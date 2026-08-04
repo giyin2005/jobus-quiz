@@ -2,41 +2,158 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>通勤天氣小幫手</title>
+<!--
+  [Level 30 Fix P1-21] 移除 maximum-scale=1.0 與 user-scalable=no。
+  那兩個屬性關掉了使用者自行放大的能力，與「樂齡大字版」的定位直接衝突，
+  也是 WCAG 2.1 準則 1.4.4 (Resize Text) 的明確失敗項。
+  （原本加它通常是為了避免 iOS 表單聚焦自動放大，但本站 input 已是 20px，不會觸發。）
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>通勤天氣小幫手 — 今天這樣出門，安全嗎？</title>
+
+<!-- [Level 30 Fix P2-28] SEO 與分享 -->
+<meta name="description" content="不只告訴你幾度、會不會下雨，而是幫你決定「今天這樣出門安全嗎」。台灣 368 行政區與全球城市，含通勤方式建議、分層信心預報與天氣穿搭。">
+<meta name="theme-color" content="#3A8DFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="通勤天氣小幫手">
+<meta property="og:description" content="把天氣數據轉成通勤決策：今天這樣出門，安全嗎？">
+<meta property="og:locale" content="zh_TW">
+
+<!--
+  [Level 30 Fix P2-15] CSP。
+  註：本檔為單一 HTML，CSS/JS 皆內聯，因此 script-src/style-src 必須保留 'unsafe-inline'。
+  但仍能有效收緊 connect-src（只允許三個 API 網域）、object-src、frame-ancestors、base-uri，
+  把「即使有 XSS 也無法外連到任意主機」這層防線建起來。
+  若日後把 JS 拆成外部檔案，請移除 'unsafe-inline' 並改用 nonce。
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com;
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:;
+  connect-src https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://nominatim.openstreetmap.org https://www.google-analytics.com;
+  object-src 'none';
+  base-uri 'none';
+  frame-ancestors 'none';
+  form-action 'none';
+">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="天氣小幫手">
 
+<!--
+  [Level 30 Fix P2-28] PWA manifest 以 data URL 內嵌，維持單一檔案架構。
+  ⚠️ 已知限制：Service Worker 的腳本必須是同源的獨立檔案，無法從 data:/blob: URL 註冊，
+  因此「離線可用」在真正的單檔架構下做不到。若要離線，必須新增一個 sw.js（見手冊 §8）。
+-->
+<link rel="manifest" href='data:application/manifest+json,{"name":"通勤天氣小幫手","short_name":"天氣小幫手","start_url":".","display":"standalone","background_color":"%23d9efff","theme_color":"%233A8DFF","lang":"zh-TW"}'>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A4%3C/text%3E%3C/svg%3E">
+
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAhFBMVEVHcEx5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXmmF1+cAAAAC3RSTlMAwz/AIBDQAO+fIN/z82tLAAAEHklEQVR42u3c63KCMBSFYS8tFBEv6P3f84K1M2bamID9r/WcO3NChqQJg4qKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq/U96+J2/j23S42b3spuPx6zDP+91wO51u9y/b6TLezZ/S9vF9+jI9PAzz9yTfH4b56fM0f0rbp2kY39/mn+X72zCM0/QpbV/G18d5/lW+P87z1/H3tM15Hqdl/l2+L/P4lrbZz8s0L/Pv8n2ZxtnPp21O47zMy/y7fF/m8Tlt0/f5vszZx/k5bZ/f5/l3+b7M8/u0fV6W+Xf5vszL9C1t0/f5vszrt7RNf87L/Lt8X+b5V9qmf+dl/l2+L/P8L22zX+Zl/l2+L/Oyn7bZb/My/y7fl3ndT9vs93mZf5fvy7ztp232x7zMv8v3Zd7+0zb7c17m3+X7Ms//0nb7fV7m3+X7Mm/3aZv9OS/z7/J9med/aZv9Oi/z7/J9mZf9+u3f52X+Xb4v8/KftunXeZl/l+9/7d49SsNQFIbh26S2iK2Id/97zkWwQ4cMOfB/rWc5y0xY8jIhRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFxcW/KW/fk7fxbTrcti+76Xj8OszjfjfcttPtw8t2uox386e0fXyfvtQPD8P8Pcn3h2F++jzNn9L2aRrG97f5Z/n+NgzjNH1K25fx9XGef5Xvj/P8dfw9bXOex2mZf5fvyzy+pW328zLNy/y7fF+mcfbzaZvTOC/zMv8u35d5fE7bND/Py/y7fF/mcX5O2+f3ef5dvi/z/D5tn5dl/l2+L/MyfUvb9Ou8zL/L92Vev6Vt+nNe5t/l+zLPv9I2/Tsv8+/yfZnnf2mb/TIv8+/yfZmX/bTNfpuX+Xf5vszrftpmv8/L/Lt8X+ZtP22zP+Zl/l2+L/P2n7bZn/My/y7fl3n+l7bb7/My/y7fl3m7T9vsz3mZf5fvyzz/S9vs13mZf5fvy7zs12/0jbncZ5/l+/LPI7T9mX+Ov4u35f5a3w/bfM8fcr3ZZ6G6UvaPrzN9yTfl3kb3se3tH2cLuPdJN+X6TLOH6ft7XuS78u8fU/LioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKfx8+A57M09B7AAAAAElFTkSuQmCC" />
 
+<!--
+  [Level 30 Fix P2-14] GA4 Consent Mode v2 — 預設全部拒絕。
+  本 App 明確面向全球城市（含歐盟），舊版無條件載入 GA 並送出使用者查詢的地點，
+  在 GDPR / ePrivacy 下有風險。改為：預設 denied，只有使用者按下「同意」才 update 為 granted。
+  拒絕或未選擇時，GA 只會收到不含識別資訊的無 cookie 訊號。
+-->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7PY1RNXJQ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+
   gtag('js', new Date());
-  gtag('config', 'G-P7PY1RNXJQ');
+  gtag('config', 'G-P7PY1RNXJQ', { 'anonymize_ip': true });
+
+  // 使用者先前已同意過就直接沿用（localStorage 讀取失敗一律視為未同意）
+  try {
+    if (localStorage.getItem('consent_analytics') === 'granted') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (e) { /* 隱私模式等情況：維持 denied */ }
 </script>
 
 <style>
+    /* ========== 主題變數 (支援深色模式) ========== */
+    /*
+      [Level 30 Fix P2-17] 深色模式。
+      「早上 6 點在被窩裡查天氣」是這個 App 的真實使用場景，
+      原本的 #d9efff 淺藍漸層在暗處相當刺眼。
+    */
+    :root{
+        --bg-top:#d9efff; --bg-bottom:#f3f8ff;
+        --card:#ffffff; --card-shadow:rgba(58,141,255,0.15);
+        --text:#333; --text-strong:#111; --text-soft:#666; --text-mute:#999;
+        --line:#eee; --line-strong:#e0e0e0;
+        --brand:#3A8DFF; --brand-dark:#2a75d9; --brand-soft:#e0e8ff; --brand-tint:#f0f7ff;
+        --input-bg:#f9fbff; --chip-bg:#f0f4f8; --panel-bg:#fafafa;
+        --cloud:#fff; --cloud-opacity:0.7;
+        --skel-a:#f0f0f0; --skel-b:#f8f8f8;
+    }
+    @media (prefers-color-scheme: dark){
+        :root{
+            --bg-top:#0f1720; --bg-bottom:#131c26;
+            --card:#1b2531; --card-shadow:rgba(0,0,0,0.45);
+            --text:#dfe6ee; --text-strong:#f4f8fc; --text-soft:#a8b4c2; --text-mute:#7d8998;
+            --line:#2b3846; --line-strong:#33414f;
+            --brand:#6aa9ff; --brand-dark:#3d7fd6; --brand-soft:#2b3a4d; --brand-tint:#22303f;
+            --input-bg:#131c26; --chip-bg:#22303f; --panel-bg:#1f2a37;
+            --cloud:#243140; --cloud-opacity:0.45;
+            --skel-a:#232f3c; --skel-b:#2b3846;
+        }
+    }
+
     /* ========== 基礎設定 (樂齡大字版) ========== */
     *{box-sizing:border-box;}
+    /*
+      [Level 30 Fix P2-18] 移除 "Noto Sans TC" 宣告。
+      原本宣告了卻沒有任何 @font-face 或 Google Fonts link，實際一直在用系統字。
+      刻意「不」載入 webfont：CJK 字檔動輒數 MB，對行動網路與樂齡使用者的等待成本太高，
+      而 macOS/iOS 的蘋方、Android 的 Noto Sans CJK 本來就是好字型。
+    */
     body{
         margin:0;
-        font-family:"Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        background:linear-gradient(#d9efff,#f3f8ff);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC",
+                     "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+        background:linear-gradient(var(--bg-top), var(--bg-bottom));
+        background-attachment: fixed;
         min-height:100vh;
         overflow-x:hidden;
-        color: #333;
+        color: var(--text);
         padding-top: env(safe-area-inset-top);
         padding-bottom: env(safe-area-inset-bottom);
     }
 
+    /*
+      [Level 30 Fix P2-17] 尊重系統的「減少動態效果」設定。
+      3 朵雲原本永遠在跑 50-70 秒的無限動畫，對前庭敏感使用者不友善，也持續耗電。
+    */
+    @media (prefers-reduced-motion: reduce){
+        *, *::before, *::after{
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        .cloud{ display:none; }
+    }
+
+    /* 鍵盤操作可見的焦點框 (滑鼠點擊時不顯示) */
+    :focus-visible{ outline: 3px solid var(--brand); outline-offset: 2px; }
+
     /* ========== 雲朵背景動畫 ========== */
     .clouds{ position:fixed; inset:0; overflow:hidden; z-index:0; pointer-events:none; }
-    .cloud{ position:absolute; background:#fff; width:220px; height:60px; border-radius:50px; filter:blur(2px); opacity:0.7; animation:moveCloud 40s linear infinite; }
-    .cloud::before, .cloud::after{ content:""; position:absolute; background:#fff; border-radius:50%; }
+    .cloud{ position:absolute; background:var(--cloud); width:220px; height:60px; border-radius:50px; filter:blur(2px); opacity:var(--cloud-opacity); animation:moveCloud 40s linear infinite; }
+    .cloud::before, .cloud::after{ content:""; position:absolute; background:var(--cloud); border-radius:50%; }
     .cloud::before{ width:110px; height:80px; top:-25px; left:5px; }
     .cloud::after{ width:130px; height:85px; top:-30px; left:90px; }
     .cloud.c1{top:40px;left:-260px;animation-duration:50s;}
@@ -48,11 +165,11 @@
     .container{ position:relative; z-index:10; max-width:520px; margin:0 auto; padding:20px 16px 40px; }
     
     .header-box { text-align: center; margin: 12px 0 8px; position: relative; }
-    h1{ font-size:26px; color: #111; font-weight: 800; letter-spacing: 1px; display: inline-block; margin: 0; }
+    h1{ font-size:26px; color: var(--text-strong); font-weight: 800; letter-spacing: 1px; display: inline-block; margin: 0; }
     .about-btn { 
         display: inline-block; 
         font-size: 20px;
-        color: #3A8DFF; 
+        color: var(--brand); 
         cursor: pointer; 
         margin-left: 8px; 
         vertical-align: middle;
@@ -61,46 +178,46 @@
     .subtitle-emoji{ text-align:center; font-size:32px; margin-bottom:16px; }
 
     /* ========== 卡片共用樣式 ========== */
-    .card{ background:#ffffff; border-radius:24px; padding:24px 22px; box-shadow:0 10px 25px rgba(58,141,255,0.15); margin-bottom:20px; transition: transform 0.2s; }
-    .card-title{ font-weight:700; margin-bottom:12px; font-size:20px; color: #444; }
+    .card{ background:var(--card); border-radius:24px; padding:24px 22px; box-shadow:0 10px 25px var(--card-shadow); margin-bottom:20px; }
+    .card-title{ font-weight:700; margin-bottom:12px; font-size:20px; color: var(--text-strong); }
 
     /* ========== 搜尋區塊 (樂齡加大) ========== */
     .search-wrapper{ position:relative; margin-top:8px; }
-    #searchInput{ width:100%; padding:15px 16px; font-size:20px; border-radius:14px; border:2px solid #e0e8ff; outline:none; background:#f9fbff; color: #333; transition: all 0.2s; }
-    #searchInput:focus { border-color: #3A8DFF; box-shadow: 0 0 0 3px rgba(58,141,255,0.15); background:#fff; }
+    #searchInput{ width:100%; padding:15px 16px; font-size:20px; border-radius:14px; border:2px solid var(--brand-soft); outline:none; background:var(--input-bg); color: var(--text); transition: all 0.2s; }
+    #searchInput:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(58,141,255,0.25); background:var(--card); }
     
-    #suggestions{ position:absolute; left:0; right:0; top:105%; background:#fff; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); max-height:280px; overflow-y:auto; display:none; z-index:100; border: 1px solid #eee; }
+    #suggestions{ position:absolute; left:0; right:0; top:105%; background:var(--card); border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); max-height:280px; overflow-y:auto; display:none; z-index:100; border: 1px solid var(--line); }
     
-    .s-item{ padding:14px 16px; cursor:pointer; font-size:18px; border-bottom: 1px solid #f5f5f5; color: #333; }
+    .s-item{ padding:14px 16px; cursor:pointer; font-size:18px; border-bottom: 1px solid var(--line); color: var(--text); min-height:48px; display:flex; align-items:center; }
     .s-item:last-child{ border-bottom: none; }
-    .s-item:hover{ background:#f0f7ff; color: #3A8DFF; font-weight: 600; }
+    .s-item:hover, .s-item.active{ background:var(--brand-tint); color: var(--brand); font-weight: 600; }
     
-    .s-header { padding: 10px 16px; font-size: 15px; color: #888; background: #fafafa; font-weight: 700; border-bottom: 1px solid #eee; }
-    .s-global { color: #555; }
+    .s-header { padding: 10px 16px; font-size: 15px; color: var(--text-soft); background: var(--panel-bg); font-weight: 700; border-bottom: 1px solid var(--line); }
+    .s-global { color: var(--text-soft); }
 
     /* ========== 按鈕組 (樂齡加大) ========== */
     .btn-row{ display:flex; gap:12px; margin-top:18px; }
     .main-btn, .ghost-btn{ flex:1; padding:14px 16px; font-size:18px; font-weight: 600; border-radius:16px; cursor:pointer; transition: transform 0.1s, background 0.2s; border:none; display: flex; align-items: center; justify-content: center; gap: 6px;}
     .main-btn:active, .ghost-btn:active { transform: scale(0.98); }
     
-    .main-btn{ background:linear-gradient(135deg, #3A8DFF, #2a75d9); color:#fff; box-shadow: 0 4px 10px rgba(58,141,255,0.3); }
-    .ghost-btn{ border:2px solid #e0e8ff; background:#fff; color:#3A8DFF; }
-    .ghost-btn:hover{ background:#f0f7ff; border-color:#3A8DFF; }
+    .main-btn{ background:linear-gradient(135deg, var(--brand), var(--brand-dark)); color:#fff; box-shadow: 0 4px 10px rgba(58,141,255,0.3); }
+    .ghost-btn{ border:2px solid var(--brand-soft); background:var(--card); color:var(--brand); }
+    .ghost-btn:hover{ background:var(--brand-tint); border-color:var(--brand); }
     
     .main-btn:disabled, .ghost-btn:disabled { opacity: 0.6; cursor: not-allowed; filter: grayscale(100%); background: #ccc; color: #666; }
 
     /* ========== 骨架屏 ========== */
     .skeleton-wrapper { display: none; }
     .skeleton {
-        background: #f0f0f0;
-        background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+        background: var(--skel-a);
+        background: linear-gradient(90deg, var(--skel-a) 25%, var(--skel-b) 50%, var(--skel-a) 75%);
         background-size: 200% 100%;
         animation: shimmer 1.5s infinite linear;
         border-radius: 8px;
     }
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-    .sk-header { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px; }
+    .sk-header { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:10px; }
     .sk-title { width: 60%; height: 36px; }
     .sk-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .sk-icon { width: 36px; height: 36px; border-radius: 50%; }
@@ -108,12 +225,12 @@
     .sk-note { width: 100%; height: 70px; margin-top: 15px; border-radius: 12px; }
 
     /* ========== 真實天氣資料區 (Compact List + 樂齡字體) ========== */
-    #weatherSummaryCard{ display:none; line-height:1.6; color: #111; animation: fadeIn 0.4s ease-out; }
+    #weatherSummaryCard{ display:none; line-height:1.6; color: var(--text-strong); animation: fadeIn 0.4s ease-out; }
     @keyframes fadeIn { from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:translateY(0);} }
 
-    .summary-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
-    #summaryCity { font-size: 26px; font-weight: 800; color: #222; }
-    #summaryTime { font-size: 16px; color: #666; margin-top: 6px; }
+    .summary-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    #summaryCity { font-size: 26px; font-weight: 800; color: var(--text-strong); }
+    #summaryTime { font-size: 16px; color: var(--text-soft); margin-top: 6px; }
 
     /* 情境標籤 (Mode Badge) */
     .mode-badge-box {
@@ -132,7 +249,7 @@
     .mode-desc {
         margin-top: 8px;
         font-size: 17px;
-        color: #555;
+        color: #333;
         line-height: 1.5;
         background: #f8f9fa;
         padding: 10px;
@@ -161,14 +278,14 @@
         word-break: break-word; 
         font-size: 21px;
         line-height: 1.5;
-        color: #222;
+        color: var(--text-strong);
         font-weight: 500;
     }
     
     .highlight-data {
         font-size: 18px;
-        color: #444;
-        background: #f0f4f8;
+        color: var(--text);
+        background: var(--chip-bg);
         padding: 6px 10px;
         border-radius: 8px;
         display: inline-block;
@@ -180,21 +297,104 @@
     .forecast-row {
         margin-top: 16px;
         padding-top: 16px;
-        border-top: 2px dashed #e0e0e0;
-        color: #444;
+        border-top: 2px dashed var(--line-strong);
+        color: var(--text);
     }
 
     #weatherBottomNote { margin-top: 20px; font-weight: 600; color: #2c5282; background: #eef6fc; padding: 16px; border-radius: 14px; font-size: 19px; line-height: 1.6; }
 
     /* ========== 通勤按鈕樣式 (加大) ========== */
     #commuteBtns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
-    .cm-btn{ flex:1 1 45%; min-width:140px; padding:18px 14px; border-radius:20px; border:1px solid #e0e8ff; background:#fff; color:#3A8DFF; font-size:19px; font-weight: 600; cursor:pointer; box-shadow:0 3px 6px rgba(0,0,0,0.03); transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .cm-btn:hover{ background: #3A8DFF; color: #fff; transform: translateY(-2px); box-shadow: 0 5px 12px rgba(58,141,255,0.25); border-color: #3A8DFF; }
+    .cm-btn{ flex:1 1 45%; min-width:140px; padding:18px 14px; border-radius:20px; border:1px solid var(--brand-soft); background:var(--card); color:var(--brand); font-size:19px; font-weight: 600; cursor:pointer; box-shadow:0 3px 6px rgba(0,0,0,0.03); transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .cm-btn:hover{ background: var(--brand); color: #fff; transform: translateY(-2px); box-shadow: 0 5px 12px rgba(58,141,255,0.25); border-color: var(--brand); }
     .cm-btn span { font-size: 28px; } 
     
-    #commuteResult{ margin-top:24px; font-size:21px; font-weight:500; line-height: 1.6; color: #333; padding: 18px; background: #fff; border-radius: 16px; border-left: 5px solid #3A8DFF; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    /*
+      [Level 30 Fix P1-19] 初始 display:none。
+      舊版未選按鈕前就顯示一個 36px 高、有藍色左邊條的空白框，看起來像元素沒載入完。
+      [Level 30 Fix P1-11] 補上 transition：舊版 JS 做 opacity 0→1 但 CSS 沒宣告過場，
+      實際效果是「消失 150ms 後硬跳出現」而非淡入。
+    */
+    #commuteResult{
+        display:none;
+        margin-top:24px; font-size:21px; font-weight:500; line-height: 1.6;
+        color: var(--text); padding: 18px; background: var(--panel-bg); border-radius: 16px;
+        border-left: 5px solid var(--brand); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        transition: opacity .18s ease;
+    }
 
-    .footer-copyright { text-align: center; padding: 40px 0 50px; font-size: 14px; color: #999; }
+    /* ========== 分層信心預報 (Level 30 新增) ========== */
+    .tab-row{ display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .tab-btn{
+        flex:1 1 auto; min-width:96px; min-height:48px; padding:12px 10px; font-size:17px; font-weight:600;
+        border-radius:14px; border:2px solid var(--brand-soft); background:var(--card);
+        color:var(--brand); cursor:pointer;
+    }
+    .tab-btn[aria-selected="true"]{ background:var(--brand); color:#fff; border-color:var(--brand); }
+
+    .confidence-note{
+        font-size:16px; line-height:1.55; padding:12px 14px; border-radius:12px; margin-bottom:16px;
+        background:var(--chip-bg); color:var(--text); border-left:4px solid var(--brand);
+    }
+    .confidence-note.warn{ border-left-color:#dd6b20; }
+    .confidence-note.strong-warn{ border-left-color:#c53030; }
+
+    /*
+      兩行版面：第 1 行 日期｜圖示｜溫度｜模式標籤（靠右），第 2 行 天氣細節（整行、縮排對齊）。
+      原本擠成一行時，在 390px 寬的手機上「晴朗・降雨 0%・風 12km/h」會斷成 4 行，
+      模式標籤也被壓成 3 行，整列高度失控。
+    */
+    .day-row{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:12px 4px; border-bottom:1px solid var(--line); }
+    .day-row:last-child{ border-bottom:none; }
+    .day-date{ min-width:56px; font-size:15px; color:var(--text-soft); line-height:1.3; }
+    .day-date b{ display:block; font-size:17px; color:var(--text-strong); }
+    .day-icon{ font-size:26px; min-width:32px; text-align:center; }
+    .day-temp{ font-size:19px; font-weight:600; color:var(--text-strong); }
+    .day-temp .lo{ color:var(--text-soft); font-weight:500; }
+    .day-meta{ flex:1 1 100%; padding-left:66px; font-size:16px; color:var(--text-soft); line-height:1.45; }
+    .day-badge{ margin-left:auto; flex-shrink:0; display:inline-block; padding:4px 10px; border-radius:8px; font-size:14px; font-weight:700; color:#fff; background:var(--brand); white-space:nowrap; }
+    @media (max-width:360px){
+        .day-meta{ padding-left:0; }
+        .day-badge{ margin-left:0; }
+    }
+    .range-bar{ position:relative; height:10px; border-radius:5px; background:var(--chip-bg); overflow:hidden; margin-top:6px; }
+    .range-bar i{ position:absolute; top:0; bottom:0; border-radius:5px; background:linear-gradient(90deg,#63b3ed,#f6ad55); }
+
+    /* ========== 天氣穿搭 (Level 30 新增) ========== */
+    .outfit-day{ border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:12px; background:var(--panel-bg); }
+    .outfit-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:18px; font-weight:700; color:var(--text-strong); margin-bottom:10px; }
+    .outfit-head .t{ font-size:16px; font-weight:500; color:var(--text-soft); }
+    .outfit-line{ display:flex; gap:10px; font-size:17px; line-height:1.55; margin-bottom:7px; }
+    .outfit-line .k{ min-width:62px; color:var(--text-soft); flex-shrink:0; }
+    .outfit-line .v{ flex:1; color:var(--text); }
+
+    .photo-zone{ border:2px dashed var(--brand-soft); border-radius:16px; padding:18px 16px; text-align:center; margin-bottom:16px; background:var(--input-bg); }
+    .photo-zone.has-photo{ border-style:solid; }
+    #photoPreview{ max-width:150px; max-height:190px; border-radius:12px; margin-top:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+    .privacy-badge{ display:inline-block; font-size:15px; line-height:1.5; color:#22543d; background:#c6f6d5; padding:8px 12px; border-radius:10px; margin-top:10px; font-weight:600; }
+    @media (prefers-color-scheme: dark){ .privacy-badge{ color:#c6f6d5; background:#22432f; } }
+
+    #promptBox{
+        width:100%; min-height:190px; font-size:14px; line-height:1.6; padding:14px;
+        border-radius:12px; border:2px solid var(--brand-soft); background:var(--input-bg);
+        color:var(--text); font-family:ui-monospace, Menlo, monospace; resize:vertical;
+    }
+
+    /* ========== 關於視窗 (Level 30 新增，取代 alert) ========== */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+    .modal-backdrop.open{ display:flex; }
+    .modal-card{ background:var(--card); color:var(--text); border-radius:22px; padding:26px 22px; max-width:460px; width:100%; max-height:82vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
+    .modal-card h2{ font-size:22px; margin:0 0 14px; color:var(--text-strong); }
+    .modal-card p{ font-size:18px; line-height:1.7; margin:0 0 14px; }
+    .modal-card .quote{ font-size:19px; line-height:1.75; font-weight:600; color:var(--brand); border-left:4px solid var(--brand); padding-left:14px; margin:18px 0; }
+
+    /* ========== 分析同意列 (Level 30 新增) ========== */
+    #consentBar{ position:fixed; left:0; right:0; bottom:0; z-index:900; display:none; background:var(--card); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(0,0,0,0.12); padding:16px 16px calc(16px + env(safe-area-inset-bottom)); }
+    #consentBar.open{ display:block; }
+    #consentBar .inner{ max-width:520px; margin:0 auto; }
+    #consentBar p{ font-size:16px; line-height:1.55; margin:0 0 12px; color:var(--text); }
+
+    .footer-copyright { position:relative; z-index:10; text-align: center; padding: 40px 0 50px; font-size: 14px; color: var(--text-mute); }
     
     @media (max-width:360px){
         .cm-btn { min-width: 130px; font-size: 17px; }
@@ -211,18 +411,24 @@
     <div class="cloud c3"></div>
 </div>
 
-<div class="container">
+<main class="container">
     <div class="header-box">
         <h1>通勤天氣小幫手</h1>
-        <div class="about-btn" onclick="showManifesto()">ℹ️</div>
+        <!--
+          [Level 30 Fix P1-22] 改為真正的 <button>。
+          舊版是 <div onclick>，尺寸只有 25×24px（其他按鈕都做到 151×107），
+          Tab 鍵到不了、螢幕閱讀器不會念成按鈕，內容還用原生 alert() 呈現。
+        -->
+        <button class="about-btn" id="aboutBtn" aria-label="關於這個 App" title="關於這個 App">ℹ️</button>
     </div>
-    <div class="subtitle-emoji">🌤</div>
+    <div class="subtitle-emoji" aria-hidden="true">🌤</div>
 
     <div class="card">
         <div class="card-title">你要去哪裡？</div>
         <div class="search-wrapper">
-            <input id="searchInput" type="text" placeholder="搜尋 台灣行政區 或 全球城市 (如: 大阪)" autocomplete="off" />
-            <div id="suggestions"></div>
+            <input id="searchInput" type="text" placeholder="搜尋 台灣行政區 或 全球城市 (如: 大阪)" autocomplete="off"
+                   aria-label="搜尋台灣行政區或全球城市" role="combobox" aria-expanded="false" aria-controls="suggestions" />
+            <div id="suggestions" role="listbox" aria-label="搜尋建議"></div>
         </div>
 
         <div class="btn-row">
@@ -243,9 +449,10 @@
         <div class="skeleton sk-note"></div>
     </div>
 
-    <div class="card" id="weatherSummaryCard">
+    <!-- [Level 30 Fix P1-23] aria-live：查完天氣時螢幕閱讀器會播報結果 -->
+    <div class="card" id="weatherSummaryCard" role="region" aria-label="天氣結果" aria-live="polite">
         <div class="summary-header">
-     
+
             <div id="summaryCity"></div>
             <div id="summaryTime"></div>
         </div>
@@ -264,12 +471,97 @@
         <div class="card-title" style="margin-bottom:15px; text-align:center;">選擇你的通勤方式</div>
         <div id="commuteBtns">
             </div>
-        <div id="commuteResult"></div>
+        <div id="commuteResult" role="status" aria-live="polite"></div>
     </div>
-</div>
+
+    <!-- ========== 分層信心預報 (Level 30 新增) ========== -->
+    <div class="card" id="forecastSection" style="display:none;" role="region" aria-label="延伸預報">
+        <div class="card-title">📅 未來天氣</div>
+
+        <div class="tab-row" role="tablist" aria-label="預報天期">
+            <button class="tab-btn" id="tabWeek"    role="tab" aria-selected="true"  data-tier="week">7 天</button>
+            <button class="tab-btn" id="tabTwoWeek" role="tab" aria-selected="false" data-tier="twoweek">2 週</button>
+            <button class="tab-btn" id="tabMonth"   role="tab" aria-selected="false" data-tier="month">30 天</button>
+        </div>
+
+        <div class="confidence-note" id="forecastNote"></div>
+        <div id="forecastBody"></div>
+    </div>
+
+    <!-- ========== 天氣穿搭 (Level 30 新增) ========== -->
+    <div class="card" id="outfitSection" style="display:none;" role="region" aria-label="天氣穿搭">
+        <div class="card-title">👔 根據天氣設計穿搭</div>
+
+        <div class="photo-zone" id="photoZone">
+            <div style="font-size:17px; line-height:1.55; color:var(--text)">
+                <b>（選填）上傳一張你的照片</b><br>
+                作為生圖時的人物參考
+            </div>
+            <input type="file" id="photoInput" accept="image/*" style="display:none">
+            <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button class="ghost-btn" id="photoPickBtn" style="flex:0 1 auto; min-width:150px;">🖼 選擇照片</button>
+                <button class="ghost-btn" id="photoClearBtn" style="flex:0 1 auto; min-width:110px; display:none;">移除</button>
+            </div>
+            <img id="photoPreview" alt="你上傳的人物參考照預覽" style="display:none">
+            <div class="privacy-badge">
+                🔒 照片只留在你的手機／電腦上，不會上傳到任何伺服器
+            </div>
+        </div>
+
+        <div id="outfitBody"></div>
+
+        <div style="margin-top:22px; padding-top:18px; border-top:2px dashed var(--line-strong);">
+            <div class="card-title" style="font-size:18px;">🎨 生圖用 Prompt（已自動填入本週真實天氣）</div>
+            <p style="font-size:16px; line-height:1.6; color:var(--text-soft); margin:0 0 12px;">
+                複製後貼到你慣用的 AI 生圖工具。若有上傳照片，請一併把照片作為角色參考圖附上。
+            </p>
+            <textarea id="promptBox" readonly aria-label="生圖用 prompt"></textarea>
+            <div class="btn-row" style="margin-top:12px;">
+                <button class="main-btn" id="copyPromptBtn">📋 複製 Prompt</button>
+            </div>
+        </div>
+    </div>
+</main>
 
 <div class="footer-copyright">
     Copyright © JOBUS ASIA 2025-26
+</div>
+
+<!-- ========== 關於視窗 (Level 30 新增，取代 alert) ========== -->
+<div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+        <h2 id="aboutTitle">《通勤天氣小幫手》</h2>
+        <p>這是一個把天氣數據轉為「通勤決策」的 Web App。</p>
+        <p>它不只告訴你幾度、會不會下雨，而是幫你回答更重要的問題：<br>
+           <b>「我今天這樣出門，安全嗎？」</b></p>
+        <div class="quote">我們不是中立的資料工具，<br>而是站在「避免風險」這一邊。</div>
+        <!--
+          [Level 31] Nominatim 使用政策要求「Clearly display attribution as suitable for your medium」，
+          OSM 的署名指引要求標示 © OpenStreetMap contributors。舊版只寫了服務名稱，不算完整署名。
+        -->
+        <p style="font-size:16px; color:var(--text-soft); line-height:1.7;">
+            <b>資料來源</b><br>
+            天氣與空氣品質、歷史氣候：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>（CC BY 4.0）<br>
+            地名搜尋：Open-Meteo Geocoding（資料來自 GeoNames）<br>
+            地名備援與定位反查：<a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Nominatim</a> —
+            地圖資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>（ODbL）
+        </p>
+        <div class="btn-row">
+            <button class="main-btn" id="aboutCloseBtn">知道了</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== 分析同意列 (Level 30 新增) ========== -->
+<div id="consentBar" role="region" aria-label="分析數據同意">
+    <div class="inner">
+        <p>我們想用匿名的使用統計（Google Analytics）了解哪些功能有用。<br>
+           選擇「不用了」也能完整使用所有功能。</p>
+        <div class="btn-row" style="margin-top:0;">
+            <button class="main-btn" id="consentYes">好，可以</button>
+            <button class="ghost-btn" id="consentNo">不用了</button>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -326,6 +618,25 @@ const CITY_TRANSLATIONS = {
  * MODULE 1: DATA LAYER (全台368行政區 + 全球搜尋)
  * =====================================================================
  */
+
+/**
+ * [Level 30] 預報天期設定
+ *
+ * ⚠️ 這裡的分層不是 UI 偏好，而是氣象學上的必要誠實：
+ * 超過約 10 天之後，逐日確定性預報幾乎沒有預報技巧 (forecast skill)。
+ * 把 30 天畫成「逐日氣溫」是給使用者假的精確度，
+ * 這與本 App「站在避免風險這一邊」的立場直接衝突 —— 假精確也是一種風險。
+ *
+ * 因此：
+ *   Tier 1 (第 1-7 天)   來源：Open-Meteo forecast    → 完整逐日 + 逐日通勤模式
+ *   Tier 2 (第 8-16 天)  來源：Open-Meteo forecast    → 溫度區間 + 降雨趨勢，明示信心較低
+ *   Tier 3 (第 17-30 天) 來源：Open-Meteo archive     → 「過去 5 年同期氣候平均」，明示這不是預報
+ */
+const FORECAST_DAYS   = 16;   // Open-Meteo 標準 forecast API 的上限
+const TIER1_DAYS      = 7;
+const CLIMO_YEARS     = 5;    // 氣候值取過去幾年平均
+const CLIMO_TOTAL_DAYS= 30;
+
 const districts = [
   // --- 基隆市 ---
   {name: "基隆市 仁愛區", lat: 25.128, lon: 121.742, geoRisk: true}, {name: "基隆市 信義區", lat: 25.127, lon: 121.758, geoRisk: true},
@@ -405,7 +716,7 @@ const districts = [
   {name: "彰化縣 和美鎮", lat: 24.113, lon: 120.500}, {name: "彰化縣 線西鄉", lat: 24.131, lon: 120.467},
   {name: "彰化縣 伸港鄉", lat: 24.152, lon: 120.485}, {name: "彰化縣 福興鄉", lat: 24.040, lon: 120.443},
   {name: "彰化縣 秀水鄉", lat: 24.037, lon: 120.501}, {name: "彰化縣 花壇鄉", lat: 24.027, lon: 120.539},
-  {name: "彰化縣 芬園鄉", lat: 23.999, lon: 120.626}, {name: "彰化縣 員林市", lat: 23.959, lon: 120.574},
+  {name: "彰化縣 芬園鄉", lat: 23.999, lon: 120.626}, {name: "彰化縣 員林鎮", lat: 23.959, lon: 120.574},
   {name: "彰化縣 溪湖鎮", lat: 23.956, lon: 120.480}, {name: "彰化縣 田中鎮", lat: 23.861, lon: 120.587},
   {name: "彰化縣 大村鄉", lat: 23.993, lon: 120.546}, {name: "彰化縣 埔鹽鄉", lat: 24.001, lon: 120.463},
   {name: "彰化縣 埔心鄉", lat: 23.953, lon: 120.543}, {name: "彰化縣 永靖鄉", lat: 23.923, lon: 120.546},
@@ -540,25 +851,49 @@ const districts = [
   {name: "連江縣 南竿鄉", lat: 26.155, lon: 119.927}, {name: "連江縣 北竿鄉", lat: 26.223, lon: 119.989},
   {name: "連江縣 莒光鄉", lat: 25.973, lon: 119.940}, {name: "連江縣 東引鄉", lat: 26.368, lon: 120.493}
 ];
-// 同時呼叫天氣與空氣 API
+/**
+ * 同時呼叫天氣與空氣 API
+ *
+ * [Level 30] 變更：
+ *  - `forecast_days` 由 2 → 16（Open-Meteo 標準 forecast API 的上限），支撐「2 週」分頁。
+ *  - daily 增補 `apparent_temperature_max/min`（穿搭引擎需要體感而非氣溫）、
+ *    `precipitation_probability_max`、`precipitation_sum`、`wind_speed_10m_max`、`uv_index_max`。
+ *  - [Fix P2-12] 移除 current 裡「抓了但從未使用」的欄位：
+ *    `precipitation`、`cloud_cover`、`surface_pressure`。
+ *    `snowfall` 保留並改為實際使用（積雪量提示）。
+ *
+ * ⚠️ 注意：daily 欄位一多，快取單筆體積也會變大（16 天約 3-5KB）。
+ *    快取淘汰機制見 `pruneWeatherCache`。
+ */
 async function fetchAllData(lat, lon) {
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-                `&current=temperature_2m,apparent_temperature,precipitation,wind_speed_10m,wind_direction_10m,weather_code,cloud_cover,snowfall,relative_humidity_2m,surface_pressure,visibility` +
-                `&daily=temperature_2m_max,temperature_2m_min,weather_code&hourly=precipitation_probability` +
-                `&forecast_days=2&timezone=auto`;
+                `&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code,snowfall,relative_humidity_2m,visibility` +
+                `&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,weather_code,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max` +
+                `&hourly=precipitation_probability` +
+                `&forecast_days=${FORECAST_DAYS}&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5`;
 
     try {
+        /**
+         * [Level 29 Fix P0-6] 空品是「加分資訊」，不得有能力擋掉「主資訊」。
+         *
+         * 舊版用 Promise.all 且只在後面檢查 aqiRes.ok —— 但 Promise.all 在
+         * 任一 fetch 於「網路層」reject 時就整組 reject，那行 aqiRes.ok
+         * 根本執行不到。結果空品 API 一斷線，使用者連天氣都看不到。
+         * 這裡在 AQI 的 fetch 上直接掛 .catch，讓它永遠不會 reject。
+         */
         const [weatherRes, aqiRes] = await Promise.all([
             fetch(weatherUrl),
-            fetch(aqiUrl)
+            fetch(aqiUrl).catch(e => { console.warn("AQI fetch failed (降級處理):", e); return null; })
         ]);
-        if (!weatherRes.ok) throw new Error("Weather API Error");
+
+        if (!weatherRes.ok) throw new Error("Weather API Error " + weatherRes.status);
         const weatherData = await weatherRes.json();
-        
+
         let aqiData = null;
-        if (aqiRes.ok) {
-            aqiData = await aqiRes.json();
+        if (aqiRes && aqiRes.ok) {
+            // JSON 解析也可能失敗，同樣不得中斷主流程
+            aqiData = await aqiRes.json().catch(e => { console.warn("AQI JSON 解析失敗:", e); return null; });
         }
 
         return { weather: weatherData, aqi: aqiData };
@@ -568,13 +903,229 @@ async function fetchAllData(lat, lon) {
     }
 }
 
-// 雙重搜尋
-async function fetchGlobalLocations(keyword) {
+/**
+ * =====================================================================
+ * [Level 30 新增] Tier 3 氣候值：第 17-30 天
+ * =====================================================================
+ * 沒有任何免費 API 能提供可信的 30 天逐日預報，所以這裡「不假裝有」。
+ * 改用 Open-Meteo 的歷史資料 API，取過去 CLIMO_YEARS 年「同一批日曆日期」
+ * 的實際觀測值平均，作為「這段時間通常長什麼樣」的氣候參考。
+ *
+ * 這在統計上是誠實的：它回答「往年這時候大概幾度」，
+ * 而不是假裝回答「第 23 天會幾度」。
+ *
+ * ⚠️ 未經真實網路驗證：本次開發環境對 archive-api.open-meteo.com 的連線被封鎖，
+ *    無法確認實際回應格式與資料延遲。任一年份失敗都會被跳過，
+ *    全部失敗則回傳 null，UI 會顯示「無法取得氣候參考資料」而不會壞掉。
+ *
+ * @returns {Promise<Array<{md:string, tMax:number, tMin:number, rain:number, samples:number}>|null>}
+ */
+async function fetchClimatology(lat, lon, startDateStr, endDateStr) {
+    const start = new Date(startDateStr + 'T00:00:00Z');
+    const end   = new Date(endDateStr   + 'T00:00:00Z');
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) return null;
+
+    const thisYear = start.getUTCFullYear();
+    const pad = n => String(n).padStart(2, '0');
+    const fmt = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+
+    // 為每個往年年份組一個相同月日區間的請求
+    const jobs = [];
+    for (let i = 1; i <= CLIMO_YEARS; i++) {
+        const s = new Date(start); s.setUTCFullYear(thisYear - i);
+        const e = new Date(end);   e.setUTCFullYear(thisYear - i);
+        const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}` +
+                    `&start_date=${fmt(s)}&end_date=${fmt(e)}` +
+                    `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`;
+        jobs.push(
+            fetch(url)
+                .then(r => r.ok ? r.json() : null)
+                .catch(() => null)
+        );
+    }
+
+    const years = (await Promise.all(jobs)).filter(y => y && y.daily && y.daily.time);
+    if (!years.length) return null;
+
+    // 以「月-日」為 key 累加，避開閏年造成的索引錯位
+    const acc = {};
+    years.forEach(y => {
+        y.daily.time.forEach((dateStr, i) => {
+            const md = dateStr.slice(5);                     // "MM-DD"
+            const tMax = y.daily.temperature_2m_max[i];
+            const tMin = y.daily.temperature_2m_min[i];
+            const rain = y.daily.precipitation_sum[i];
+            if (typeof tMax !== 'number' || typeof tMin !== 'number') return;
+            if (!acc[md]) acc[md] = { md, tMax: 0, tMin: 0, rain: 0, samples: 0 };
+            acc[md].tMax += tMax;
+            acc[md].tMin += tMin;
+            acc[md].rain += (typeof rain === 'number' ? rain : 0);
+            acc[md].samples++;
+        });
+    });
+
+    const out = Object.keys(acc).sort().map(md => {
+        const a = acc[md];
+        return {
+            md: a.md,
+            tMax: a.tMax / a.samples,
+            tMin: a.tMin / a.samples,
+            rain: a.rain / a.samples,
+            samples: a.samples
+        };
+    });
+    return out.length ? out : null;
+}
+
+/**
+ * =====================================================================
+ * [Level 31] 地名搜尋：兩條路徑，刻意分開
+ * =====================================================================
+ *
+ * ⚠️ 這一段的設計完全是被 Nominatim 的使用政策決定的，改動前請先讀：
+ *    https://operations.osmfoundation.org/policies/nominatim/
+ *
+ * 政策原文（2026-08 查證）：
+ *   「Auto-complete search — This is not yet supported by Nominatim and you
+ *     must not implement such a service on the client side using the API.」
+ *   「No heavy uses (an absolute maximum of 1 request per second).」
+ *   「Results must be cached on your side. Clients sending repeatedly the same
+ *     query may be classified as faulty and blocked.」
+ *
+ * 也就是說：把 Nominatim 掛在「打字即搜尋」的流程上是明文禁止的，
+ * 而且政策特別點名「前端實作」——正好就是 Level 30 之前的做法。
+ * 後果不是自己壞掉而已，是整批使用者共用的出口被 429 或封鎖。
+ *
+ * 因此拆成兩條路徑：
+ *
+ *   searchTypeahead()  ← 打字時用（debounce 600ms）
+ *       只打 Open-Meteo Geocoding。它是 GeoNames 資料、明確支援多語搜尋，
+ *       且沒有 autocomplete 的限制（免費額度 <10,000 次/日）。
+ *
+ *   searchDeep()       ← 只有「使用者明確按下查看天氣／Enter」時才用
+ *       Open-Meteo 找不到，才降級到 Nominatim，且經過快取 + 每秒 1 次的節流。
+ *
+ * 另外用 CITY_TRANSLATIONS 反查表把「大阪」→「Osaka」再問一次 Open-Meteo，
+ * 讓常見中文城市根本不需要走到 Nominatim（見 CITY_NAME_TO_EN）。
+ */
+
+/** 由 CITY_TRANSLATIONS 反轉出「中文 → 英文」對照，用於補強 Open-Meteo 的中文搜尋 */
+const CITY_NAME_TO_EN = (() => {
+    const m = {};
+    Object.keys(CITY_TRANSLATIONS).forEach(en => { m[CITY_TRANSLATIONS[en]] = en; });
+    return m;
+})();
+
+/**
+ * 打字用的搜尋路徑 —— 絕對不碰 Nominatim。
+ * 第一次用原字串問 Open-Meteo；沒結果且該中文名在對照表裡，就用英文名再問一次。
+ */
+async function searchTypeahead(keyword) {
     let results = await searchOpenMeteo(keyword);
-    if(results.length === 0) {
-        results = await searchNominatim(keyword);
+    if (results.length === 0) {
+        const en = CITY_NAME_TO_EN[String(keyword).trim()];
+        if (en) results = await searchOpenMeteo(en);
     }
     return results;
+}
+
+/**
+ * 深度搜尋 —— 只允許由「使用者明確送出」觸發，不可掛在 input 事件上。
+ * 這是唯一會用到 Nominatim 的搜尋路徑。
+ */
+async function searchDeep(keyword) {
+    const results = await searchTypeahead(keyword);
+    if (results.length > 0) return results;
+    return await searchNominatimGuarded(keyword);
+}
+
+/**
+ * =====================================================================
+ * [Level 31] Nominatim 存取閘門：快取 + 每秒 1 次節流
+ * =====================================================================
+ * 政策要求「結果必須快取」與「每秒最多 1 次」。這兩件事之前都沒做。
+ * 地名不會移動，所以快取可以放很久（30 天）。
+ */
+const GEO_CACHE_PREFIX = 'geo_v1_';
+const GEO_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;   // 30 天
+const NOMINATIM_MIN_GAP_MS = 1100;                // 留 100ms 餘裕，避免剛好踩在 1 秒邊界
+
+function readGeoCache(key) {
+    try {
+        const raw = localStorage.getItem(GEO_CACHE_PREFIX + key);
+        if (!raw) return null;
+        const p = JSON.parse(raw);
+        if (!p || typeof p.t !== 'number') return null;
+        if (Date.now() - p.t > GEO_CACHE_TTL) return null;
+        return p.d;
+    } catch (e) { return null; }
+}
+
+function writeGeoCache(key, data) {
+    try {
+        localStorage.setItem(GEO_CACHE_PREFIX + key, JSON.stringify({ t: Date.now(), d: data }));
+    } catch (e) {
+        // quota 爆掉：清掉地名快取再試一次，失敗就放棄（不影響功能）
+        try {
+            Object.keys(localStorage)
+                  .filter(k => k.indexOf(GEO_CACHE_PREFIX) === 0)
+                  .forEach(k => localStorage.removeItem(k));
+            localStorage.setItem(GEO_CACHE_PREFIX + key, JSON.stringify({ t: Date.now(), d: data }));
+        } catch (e2) { /* 放棄快取 */ }
+    }
+}
+
+/**
+ * 把所有 Nominatim 請求串成一條鏈，並保證相鄰兩次至少間隔 1.1 秒。
+ * 用鏈式而非計時器，是為了讓「同時觸發多個請求」也能被排隊而不是併發。
+ */
+let nominatimQueue = Promise.resolve();
+let nominatimLastAt = 0;
+
+function nominatimGate(task) {
+    const run = async () => {
+        const wait = NOMINATIM_MIN_GAP_MS - (Date.now() - nominatimLastAt);
+        if (wait > 0) await new Promise(r => setTimeout(r, wait));
+        nominatimLastAt = Date.now();
+        return task();
+    };
+    // 前一個失敗也不能卡住後面的
+    nominatimQueue = nominatimQueue.then(run, run);
+    return nominatimQueue;
+}
+
+/** 有快取、有節流的 Nominatim 地名搜尋 */
+async function searchNominatimGuarded(keyword) {
+    const key = 's:' + normalizeQuery(keyword);
+    const hit = readGeoCache(key);
+    if (hit) { console.log('🗺 地名快取命中'); return hit; }
+
+    const results = await nominatimGate(() => searchNominatim(keyword));
+    // 連「查無結果」也要快取，否則使用者重複送同一個錯字就是重複打 API
+    writeGeoCache(key, results);
+    return results;
+}
+
+/**
+ * [Level 29 Fix P1-8] 地名清洗 — 縱深防禦第二層
+ *
+ * renderSuggestions 已改用 textContent（第一層防禦），但這些字串後續還會
+ * 進入 ui.search.value / #summaryCity / localStorage 快取，所以在「入口」
+ * 就先把角括號拿掉並限制長度，避免髒資料在系統內流動。
+ * 同時把 Nominatim 動輒上百字的 display_name 截短，避免撐爆版面。
+ */
+function sanitizePlaceName(raw, maxLen = 60) {
+    const s = String(raw == null ? '' : raw)
+        .replace(/[<>]/g, '')          // 移除可能構成標籤的字元
+        .replace(/\s+/g, ' ')          // 收斂連續空白
+        .trim();
+    return s.length > maxLen ? s.slice(0, maxLen) + '…' : s;
+}
+
+/** 座標必須是合法的有限數字且在地球範圍內，否則丟棄該筆結果 */
+function isValidCoord(lat, lon) {
+    return typeof lat === 'number' && isFinite(lat) && lat >= -90  && lat <= 90 &&
+           typeof lon === 'number' && isFinite(lon) && lon >= -180 && lon <= 180;
 }
 
 async function searchOpenMeteo(keyword) {
@@ -585,11 +1136,11 @@ async function searchOpenMeteo(keyword) {
         const data = await res.json();
         if(!data.results) return [];
         return data.results.map(item => ({
-            name: `${item.name} ${item.admin1 || ''} ${item.country || ''}`,
+            name: sanitizePlaceName(`${item.name} ${item.admin1 || ''} ${item.country || ''}`),
             lat: item.latitude,
             lon: item.longitude,
             geoRisk: false
-        }));
+        })).filter(a => a.name && isValidCoord(a.lat, a.lon));
     } catch(e) { return []; }
 }
 
@@ -599,12 +1150,13 @@ async function searchNominatim(keyword) {
         const res = await fetch(url);
         if(!res.ok) return [];
         const data = await res.json();
+        if(!Array.isArray(data)) return [];
         return data.map(item => ({
-            name: item.display_name, 
+            name: sanitizePlaceName(item.display_name),
             lat: parseFloat(item.lat),
             lon: parseFloat(item.lon),
             geoRisk: false
-        }));
+        })).filter(a => a.name && isValidCoord(a.lat, a.lon));
     } catch(e) { return []; }
 }
 
@@ -623,6 +1175,21 @@ function findNearestDistrict(lat, lon) {
     return nearest;
 }
 
+/**
+ * [Level 31] 反查也走同一個閘門。
+ * 反查本來就是低頻（只在按「最近位置」時發生），但政策的快取與速率要求一樣適用。
+ * 座標取到小數 3 位（約 110 公尺）當快取 key —— 同一棟大樓內來回不需要重複查。
+ */
+async function reverseGeocodeGuarded(lat, lon) {
+    const key = 'r:' + lat.toFixed(3) + ',' + lon.toFixed(3);
+    const hit = readGeoCache(key);
+    if (hit) { console.log('🗺 反查快取命中'); return hit; }
+
+    const info = await nominatimGate(() => reverseGeocodeToCityDistrict(lat, lon));
+    writeGeoCache(key, info);
+    return info;
+}
+
 // C2：全球反查地名（經緯度→城市/國家）
 async function reverseGeocodeToCityDistrict(lat, lon) {
 
@@ -631,11 +1198,13 @@ async function reverseGeocodeToCityDistrict(lat, lon) {
         `&lat=${lat}&lon=${lon}` +
         `&zoom=12&addressdetails=1&accept-language=zh-TW`;
 
-    const res = await fetch(url, {
-        headers: {
-            "User-Agent": "Jobus-Weather-Helper"
-        }
-    });
+    /**
+     * [Level 29] 註：舊版在此設定 headers: { "User-Agent": ... }。
+     * User-Agent 是 Fetch 規範裡的 forbidden header name，瀏覽器會靜默丟棄，
+     * 那段程式碼從來沒有生效過（瀏覽器本來就會自動帶自己的 UA），已移除以免誤導。
+     * Nominatim 的使用政策 (1 req/s、禁止 autocomplete 式逐字查詢) 請見維護手冊 §6。
+     */
+    const res = await fetch(url);
 
     if (!res.ok) return {
         city: "",
@@ -647,20 +1216,21 @@ async function reverseGeocodeToCityDistrict(lat, lon) {
     const data = await res.json();
     const addr = data.address || {};
 
-    const city =
+    // [Level 29 Fix P1-8] 反查結果同樣來自 OSM 可編輯資料，一併清洗
+    const city = sanitizePlaceName(
         addr.city ||
         addr.town ||
         addr.village ||
         addr.municipality ||
-        "";
+        "", 40);
 
-    const district =
+    const district = sanitizePlaceName(
         addr.city_district ||
         addr.suburb ||
         addr.neighbourhood ||
-        "";
+        "", 40);
 
-    const country = addr.country || "";
+    const country = sanitizePlaceName(addr.country || "", 40);
 
     return {
         city,
@@ -696,77 +1266,146 @@ function shouldUseTaiwanDistrictModel(lat, lon) {
  * =====================================================================
  */
 const MODES = {
+    HEAT_SURVIVAL: 'HEAT_SURVIVAL', // 極熱生存 [Level 29 新增]
     COLD_SURVIVAL: 'COLD_SURVIVAL', // 極凍生存
+    SNOW: 'SNOW',       // 下雪 [Level 29 新增，原併入 RAIN]
     RAIN: 'RAIN',       // 降雨雷雨
     WIND: 'WIND',       // 強風
     LOW_VIS: 'LOW_VIS', // 能見度差
     BAD_AIR: 'BAD_AIR', // 空氣差
-    HEAT: 'HEAT',       // 高溫高濕
+    HEAT: 'HEAT',       // 高溫
     COLD: 'COLD',       // 一般寒冷
     STANDARD: 'STANDARD'// 標準穩定
 };
+
+/**
+ * WMO weather_code 分組 (共用常數，勿在各處重複硬寫清單)
+ * 參考 https://open-meteo.com/en/docs — WMO Weather interpretation codes
+ */
+const RAIN_CODES     = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
+const SNOW_CODES     = [71, 73, 75, 77, 85, 86];
+const FREEZING_CODES = [56, 57, 66, 67];  // 凍霧雨 / 凍雨 → 路面結冰主因
+const FOG_CODES      = [45, 48];          // 霧 / 凍霧
+
+/**
+ * [Level 29 Fix P0-1] 安全取出能見度 (km)
+ * Open-Meteo 並非所有模式/地區都提供 visibility。缺值時必須回 null，
+ * 絕不可讓 `null / 1000 === 0` 把晴天誤判成「能見度 0 公里」。
+ * @returns {number|null} km，或 null 代表此地無資料
+ */
+function getVisibilityKm(current) {
+    const v = current ? current.visibility : null;
+    return (typeof v === 'number' && isFinite(v)) ? v / 1000 : null;
+}
+
+/**
+ * [Level 29 Fix P1-15] 安全取出 US AQI
+ * @returns {number|null} AQI 數值，或 null 代表無資料
+ */
+function getAqiValue(aqi) {
+    const v = (aqi && aqi.current) ? aqi.current.us_aqi : null;
+    return (typeof v === 'number' && isFinite(v)) ? v : null;
+}
+
 // 決策中樞 (Survival First Logic)
 function determineCommuteMode(weather, aqi, district) {
     const c = weather.current;
-    const h = weather.hourly;
-    const rainProb = getHourlyProb(h);
+    const rainProb = getHourlyProb(weather.hourly, weather);
     // [Fix] 四捨五入
     const feel = Math.round(c.apparent_temperature);
     const humidity = c.relative_humidity_2m;
     const windKmh = c.wind_speed_10m;
-    const visKm = c.visibility / 1000;
-    const aqiVal = (aqi && aqi.current) ? aqi.current.us_aqi : 0;
-    // 1. 🔴 極凍生存 (Survival First) - 體感 <= 5度
-    if (feel <= 5) {
+    const code = c.weather_code;
+    const visKm = getVisibilityKm(c);   // 可能為 null
+    const aqiVal = getAqiValue(aqi);    // 可能為 null
+
+    // ══ 生存層 (Survival) — 冷熱兩側必須對稱，不看濕度、不看其他條件 ══
+
+    // 1. 🥵 極熱生存 [Level 29 Fix P0-2] — 體感 >= 38 度，不看濕度
+    //    乾熱氣候 (杜拜/拉斯維加斯/馬德里) 濕度低但體感致命；
+    //    舊版 `feel>=30 && humidity>=70` 的 && 讓這些情境整個漏掉，
+    //    導致體感 42 度時回報「天氣穩定，通勤條件良好」並建議走路。
+    if (feel >= 38) {
+        return MODES.HEAT_SURVIVAL;
+    }
+
+    // 2. 🥶 極凍生存 — 體感 <= 5 度，或出現凍雨/凍霧雨 (路面結冰)
+    if (feel <= 5 || FREEZING_CODES.includes(code)) {
         return MODES.COLD_SURVIVAL;
     }
 
-    // 2. 🌧 降雨模式 (Safety)
-    const rainCodes = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99];
-    const snowCodes = [71, 73, 75, 77, 85, 86];
-    if (rainProb >= 30 || rainCodes.includes(c.weather_code) || snowCodes.includes(c.weather_code)) {
+    // ══ 天象層 (Safety) ══
+
+    // 3. 🌨️ 下雪 [Level 29 Fix P1-16] — 風險是結冰打滑/失溫，不是「鞋襪濕」
+    if (SNOW_CODES.includes(code)) {
+        return MODES.SNOW;
+    }
+
+    // 4. 🌧 降雨模式
+    if (rainProb >= 30 || RAIN_CODES.includes(code)) {
         return MODES.RAIN;
     }
 
-    // 3. 💨 強風模式 (Stability)
+    // 5. 💨 強風模式 (Stability)
     if (windKmh >= 29) {
         return MODES.WIND;
     }
 
-    // 4. 🌁 能見度差 (Accident) - 優先於空氣
-    if (visKm < 5) {
+    // 6. 🌁 能見度差 (Accident) — 優先於空氣
+    //    [P0-1] 只有「有數值」才用數值判斷
+    //    [P1-17] 另補霧的 weather_code，避免 visibility 缺值時霧完全偵測不到
+    if ((visKm !== null && visKm < 5) || FOG_CODES.includes(code)) {
         return MODES.LOW_VIS;
     }
 
-    // 5. 😷 空氣差 (Health)
-    if (aqiVal >= 100) {
+    // ══ 舒適層 (Comfort) ══
+
+    // 7. 😷 空氣差 (Health)
+    if (aqiVal !== null && aqiVal >= 100) {
         return MODES.BAD_AIR;
     }
 
-    // 6. 🔥 高溫高濕 (Comfort) - 需同時滿足濕度
-    if (feel >= 30 && humidity >= 70) {
+    // 8. 🔥 高溫 [Level 29 Fix P0-2] — 改為「任一成立」
+    //    乾熱 (feel>=32) 或 濕熱 (feel>=30 且 humidity>=70) 都算高溫
+    if (feel >= 32 || (feel >= 30 && humidity >= 70)) {
         return MODES.HEAT;
     }
 
-    // 7. 🧥 一般寒冷 (Comfort) - 體感 <= 12度 (且無雨無風)
+    // 9. 🧥 一般寒冷 (Comfort) — 體感 <= 12度 (且無雨無風)
     if (feel <= 12) {
         return MODES.COLD;
     }
 
-    // 8. 🌤 標準模式
+    // 10. 🌤 標準模式
     return MODES.STANDARD;
 }
 
 // 取得模式標籤與說明
 function getModeInfo(mode, district) {
     switch (mode) {
+        // [Level 29 新增] 與 COLD_SURVIVAL 對稱的極端高溫等級
+        case MODES.HEAT_SURVIVAL:
+            return {
+                badge: "🥵 極熱生存模式",
+                color: "#9b2c2c",
+                bg: "#fed7d7",
+                desc: "戶外體感已達危險等級，有熱衰竭與中暑風險。請避免長時間曝曬與戶外步行，優先選擇有冷氣的密閉交通工具，並全程補充水分。"
+            };
         case MODES.COLD_SURVIVAL:
             return {
                 badge: "🥶 極凍生存模式",
                 color: "#2a4365",
                 bg: "#bee3f8",
-                
+
                 desc: "戶外極度寒冷，有失溫與路面結冰風險。通勤請務必選擇「保命」方式，避免長時間暴露。"
+            };
+        // [Level 29 新增] 下雪與下雨的風險性質不同，拆開處理
+        case MODES.SNOW:
+            return {
+                badge: "🌨️ 雪天通勤模式",
+                color: "#2c5282",
+                bg: "#bee3f8",
+                desc: "正在下雪，路面可能積雪或結冰，煞車距離與能見度都變差。請避免兩輪與長距離步行，優先選擇軌道或有暖氣的密閉交通工具。"
             };
         case MODES.RAIN:
             return {
@@ -845,8 +1484,16 @@ function getSortedCommuteOptions(mode) {
     let order = [];
     
     switch (mode) {
+        // [Level 29 新增] 極熱: 冷氣密閉 > 有遮蔽 > 室內躲避 > (禁走路/機車)
+        case MODES.HEAT_SURVIVAL:
+            order = ['mrt', 'car', 'bus', 'cafe', 'walk', 'scooter'];
+            break;
         case MODES.COLD_SURVIVAL: // 活命: 捷 > 車 > 公 > (禁機車/走路)
             order = ['mrt', 'car', 'bus', 'scooter', 'walk', 'cafe'];
+            break;
+        // [Level 29 新增] 下雪: 軌道 > 有雪胎的車 > 公車 > 室內 > (機車最危險)
+        case MODES.SNOW:
+            order = ['mrt', 'car', 'bus', 'cafe', 'walk', 'scooter'];
             break;
         case MODES.HEAT: // 熱: 捷 > 車 > 機 > 公 > 走
             order = ['mrt', 'car', 'scooter', 'bus', 'walk', 'cafe'];
@@ -875,14 +1522,48 @@ function getSortedCommuteOptions(mode) {
     return order.map(type => opts.find(o => o.type === type));
 }
 
-function getHourlyProb(hourlyData) {
-    if (!hourlyData || !hourlyData.precipitation_probability) return 0;
-    const now = new Date();
-    const currentHour = now.getHours();
-    const probCurrent = hourlyData.precipitation_probability[currentHour] || 0;
-    const probNext = (currentHour < 23) ?
-        (hourlyData.precipitation_probability[currentHour + 1] || 0) : 0;
-    return Math.max(probCurrent, probNext);
+/**
+ * [Level 29 Fix P0-4 / P0-5] 取出「目的地當地」的小時
+ *
+ * 為什麼需要這個：API 帶 timezone=auto，回傳的 48 筆 hourly 陣列是以
+ * 「目的地當地時間」從 00:00 起算。舊版直接用 new Date().getHours()
+ * (使用者所在時區) 去索引，時差幾小時就錯幾格 —— 從台北查倫敦時，
+ * 倫敦早上 90% 的降雨會被讀成 0%。
+ *
+ * @returns {number} 0-23 目的地當地小時
+ */
+function getLocalHour(weather) {
+    // 首選：current.time 就是目的地當地時間，格式 "2026-08-04T12:00"
+    const t = weather && weather.current ? weather.current.time : null;
+    if (typeof t === 'string' && t.indexOf('T') > -1) {
+        const h = parseInt(t.split('T')[1].split(':')[0], 10);
+        if (isFinite(h) && h >= 0 && h <= 23) return h;
+    }
+    // 次選：用 API 回傳的 UTC 位移自己換算
+    if (weather && typeof weather.utc_offset_seconds === 'number') {
+        return new Date(Date.now() + weather.utc_offset_seconds * 1000).getUTCHours();
+    }
+    // 最後手段：退回瀏覽器本地時間 (只有 API 欄位全缺時才會走到)
+    return new Date().getHours();
+}
+
+/**
+ * 取當前小時與下一小時的最大降雨機率
+ * [Fix P0-4] 索引改用目的地當地小時
+ * [Fix P1-18] 移除 `currentHour < 23` 的截斷 —— forecast_days=2 共 48 筆，
+ *             索引 24 就是明天 00:00，夜間通勤者本來就取得到下一小時。
+ */
+function getHourlyProb(hourlyData, weather) {
+    const probs = hourlyData ? hourlyData.precipitation_probability : null;
+    if (!probs || !probs.length) return 0;
+
+    const idx = getLocalHour(weather);
+    const cur  = probs[idx];
+    const next = probs[idx + 1];
+    return Math.max(
+        (typeof cur  === 'number' && isFinite(cur))  ? cur  : 0,
+        (typeof next === 'number' && isFinite(next)) ? next : 0
+    );
 }
 
 function getWindDirText(degree) {
@@ -903,7 +1584,17 @@ function getClothesAdvice(feel) {
     return "熱浪來襲！輕薄透氣衣物為主，注意防曬與補充水分 ☀️";
 }
 
-// 風速建議
+/**
+ * 風速建議
+ *
+ * [Level 29 Fix P0-3] 重排優先序。
+ * 舊版把「危險等級」與「溫度感受」寫成互斥的 early return，
+ * 且溫度分支排在前面 —— 結果 70km/h (8級風) 配體感 10 度時，
+ * 使用者只會看到「寒風刺骨！保暖要包緊」，完全沒有颱風等級警告。
+ * 寒流 + 強陣風是台灣東北季風增強日的真實情境，正是最該講話的時候。
+ *
+ * 新原則：先講「會不會受傷」(6級以上)，再講「舒服不舒服」(溫度)。
+ */
 function getWindAdvice(speed, temp, feel) {
     let level = 0;
     if (speed < 1) level = 0;
@@ -917,28 +1608,48 @@ function getWindAdvice(speed, temp, feel) {
     else level = 8;
     const levelStr = `${level}級風`;
 
-    // 優先：體感溫度極低
+    // ── 第一優先：人身危險等級，不得被任何溫度分支遮蔽 ──
+    if (level >= 8) return `${levelStr}，颱風等級！極度危險，請躲室內 🏠`;
+    if (level >= 6) return `${levelStr}，危險！騎車不穩，走路困難 🚫`;
+
+    // ── 第二優先：極端體感 + 中等風速，兩件事併在同一句講 ──
     if (feel < 12) {
+        if (level === 5) return `${levelStr}，強風加上低溫，寒風刺骨且雨傘容易開花 🧣`;
         if (level >= 3) return `${levelStr}，寒風刺骨！體感極低，保暖要包緊 🧥`;
-        return `${levelStr}，氣溫低，空氣冰冷請保暖 ❄️`; 
+        return `${levelStr}，氣溫低，空氣冰冷請保暖 ❄️`;
+    }
+    if (feel > 32) {
+        if (level === 5) return `${levelStr}，強風加上高溫，騎車小心側風並注意中暑 🥵`;
+        return `${levelStr}，熱浪來襲，注意中暑多喝水 🥵`;
     }
 
-    // 優先：悶熱修正 [Level 28 Fix: 門檻下修至26度]
+    // 悶熱修正 [Level 28 Fix: 門檻下修至26度]
     if (feel >= 26 && level <= 2) {
          return `${levelStr}，微風，稍顯悶熱，空氣較不流通 🫠`;
     }
 
-    if (feel > 32) {
-         return `${levelStr}，熱浪來襲，注意中暑多喝水 🥵`;
-    }
-
-    if (level >= 8) return `${levelStr}，颱風等級！極度危險，請躲室內 🏠`;
-    if (level >= 6) return `${levelStr}，危險！騎車不穩，走路困難 🚫`;
+    // ── 第三優先：一般風級描述 ──
     if (level === 5) return `${levelStr}，強風！雨傘容易開花，騎車小心側風 ⚠️`;
     if (level === 4) return `${levelStr}，風大！騎車明顯有阻力 🛵`;
     if (level === 3) return `${levelStr}，起風！樹葉搖晃，有涼意 🍃`;
-    
+
     return `${levelStr}，微風！空氣流通，舒適宜人 👌`;
+}
+
+/**
+ * [Level 29 Fix P1-15] AQI 顯示字串
+ * 光給數字對樂齡使用者沒有意義，附上 US EPA 分級文字。
+ */
+function getAqiText(aqi) {
+    const v = getAqiValue(aqi);
+    if (v === null) return "空氣品質 —";
+    let grade = "良好";
+    if (v >= 301) grade = "危害";
+    else if (v >= 201) grade = "非常不健康";
+    else if (v >= 151) grade = "不健康";
+    else if (v >= 101) grade = "敏感族群不健康";
+    else if (v >= 51) grade = "普通";
+    return `空氣品質 ${v}（${grade}）`;
 }
 
 function getWeatherIcon(code) {
@@ -954,20 +1665,224 @@ function getWeatherIcon(code) {
 // 雨具建議
 function getUmbrellaAdvice(weather, district) {
     const c = weather.current;
-    const rainProb = getHourlyProb(weather.hourly);
-    
+    // [Fix P0-4] 帶入 weather 以取得目的地當地小時
+    const rainProb = getHourlyProb(weather.hourly, weather);
+
     // 1. 下雪
-    if ([71, 73, 75, 77, 85, 86].includes(c.weather_code)) return "下雪了！帶傘擋雪 🌨️";
-    // 2. 極凍
+    if (SNOW_CODES.includes(c.weather_code)) return "下雪了！帶傘擋雪 🌨️";
+    // 2. 凍雨 [Fix P1-17] 傘擋不住結冰，重點是防滑
+    if (FREEZING_CODES.includes(c.weather_code)) return "凍雨！路面會結冰，帶傘之外請穿防滑鞋 🧊";
+    // 3. 極凍
     if (c.apparent_temperature <= 0) return "免帶傘，但請帶暖暖包 🔥";
-    // 3. 大雨
-    if (rainProb >= 30) return "一定會濕！大傘準備好 ☔";
-    // 4. 飄雨
-    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(c.weather_code)) return "外面有飄雨，建議帶傘 🌦️";
-    // 5. 地形風險
-    if (district.geoRisk === true) return "地形性風險區，建議帶著折疊傘 🌂";
-    
+    // 4. 高機率降雨 [Fix] 30-59% 與 60%+ 語氣分級，避免 30% 就說「一定會濕」
+    if (rainProb >= 60) return "一定會濕！大傘準備好 ☔";
+    if (rainProb >= 30) return `降雨機率 ${rainProb}%，建議帶傘 ☔`;
+    // 5. 飄雨 [Fix P1-17] 改用共用常數，補上原本漏掉的凍雨代碼
+    if (RAIN_CODES.includes(c.weather_code)) return "外面有飄雨，建議帶傘 🌦️";
+    // 6. 地形風險
+    if (district && district.geoRisk === true) return "地形性風險區，建議帶著折疊傘 🌂";
+
     return "免帶！放心出門 👍";
+}
+
+/**
+ * =====================================================================
+ * [Level 30 新增] 逐日模式判定（給延伸預報用）
+ * =====================================================================
+ * `determineCommuteMode` 需要 current + hourly，只能用在「今天現在」。
+ * 延伸預報只有 daily 聚合值，所以這裡用同一套優先序、但以日最高/最低體感為輸入。
+ * 刻意共用 §2 的門檻常數，避免兩套邏輯各自漂移。
+ */
+function determineDailyMode(day) {
+    const feelMax = day.feelMax;
+    const feelMin = day.feelMin;
+    const code = day.code;
+    const rainProb = day.rainProb;
+    const windMax = day.windMax;
+
+    // 生存層：用當日「最極端」的那一端判斷
+    if (typeof feelMax === 'number' && feelMax >= 38) return MODES.HEAT_SURVIVAL;
+    if ((typeof feelMin === 'number' && feelMin <= 5) || FREEZING_CODES.includes(code)) return MODES.COLD_SURVIVAL;
+    if (SNOW_CODES.includes(code)) return MODES.SNOW;
+    if ((typeof rainProb === 'number' && rainProb >= 30) || RAIN_CODES.includes(code)) return MODES.RAIN;
+    if (typeof windMax === 'number' && windMax >= 29) return MODES.WIND;
+    if (FOG_CODES.includes(code)) return MODES.LOW_VIS;
+    if (typeof feelMax === 'number' && feelMax >= 32) return MODES.HEAT;
+    if (typeof feelMin === 'number' && feelMin <= 12) return MODES.COLD;
+    return MODES.STANDARD;
+}
+
+/**
+ * 把 API 的 daily 陣列轉成好用的物件陣列
+ * @returns {Array<{date:string, tMax:number, tMin:number, feelMax:number, feelMin:number,
+ *                  code:number, rainProb:number, rainSum:number, windMax:number, uv:number}>}
+ */
+function buildDailyList(weather) {
+    const d = weather && weather.daily;
+    if (!d || !d.time || !d.time.length) return [];
+    const num = (arr, i) => {
+        const v = arr ? arr[i] : null;
+        return (typeof v === 'number' && isFinite(v)) ? v : null;
+    };
+    return d.time.map((date, i) => ({
+        date: date,
+        tMax:    num(d.temperature_2m_max, i),
+        tMin:    num(d.temperature_2m_min, i),
+        // 沒有體感欄位時退回氣溫，讓穿搭引擎仍可運作
+        feelMax: num(d.apparent_temperature_max, i) !== null ? num(d.apparent_temperature_max, i) : num(d.temperature_2m_max, i),
+        feelMin: num(d.apparent_temperature_min, i) !== null ? num(d.apparent_temperature_min, i) : num(d.temperature_2m_min, i),
+        code:    num(d.weather_code, i),
+        rainProb:num(d.precipitation_probability_max, i),
+        rainSum: num(d.precipitation_sum, i),
+        windMax: num(d.wind_speed_10m_max, i),
+        uv:      num(d.uv_index_max, i)
+    }));
+}
+
+/**
+ * =====================================================================
+ * [Level 30 新增] MODULE 2b: OUTFIT ENGINE (天氣穿搭引擎)
+ * =====================================================================
+ * 設計原則（對齊使用者提供的風格規格）：
+ *   - 真實台灣上班族 / 台北通勤 office casual，不是時尚雜誌
+ *   - 實穿、久走、通勤導向；不指定固定單品或色系，只給「厚薄／層次／材質」的方向
+ *   - 依當日體感、降雨、濕度、風速、UV 自動調整
+ *
+ * 這是純函式，可完全離線運作，也是自測的主要對象。
+ * 溫度帶以「日最高體感」決定基礎厚薄，再用「日最低體感」決定早晚溫差的層次需求。
+ */
+function getOutfitPlan(day, isFemaleNeutral) {
+    const fMax = (typeof day.feelMax === 'number') ? day.feelMax : 25;
+    const fMin = (typeof day.feelMin === 'number') ? day.feelMin : fMax - 5;
+    const diff = fMax - fMin;
+    const code = day.code;
+    const rainProb = (typeof day.rainProb === 'number') ? day.rainProb : 0;
+    const uv = (typeof day.uv === 'number') ? day.uv : 0;
+    const wind = (typeof day.windMax === 'number') ? day.windMax : 0;
+
+    const willRain = rainProb >= 30 || RAIN_CODES.includes(code) || SNOW_CODES.includes(code);
+    const isSnow = SNOW_CODES.includes(code);
+
+    // ── 溫度帶：基礎厚薄與材質 ──
+    let band, top, bottom, material;
+    if (fMax >= 34) {
+        band = '酷熱';
+        top = '最薄透氣的短袖上衣，避免貼身剪裁';
+        bottom = '薄西裝褲或透氣寬版長褲（比短褲更耐冷氣房）';
+        material = '亞麻、天絲、涼感聚酯纖維 — 排汗優先';
+    } else if (fMax >= 30) {
+        band = '悶熱';
+        top = '短袖襯衫或素色 T 恤，辦公室可加一件薄襯衫當外搭';
+        bottom = '薄長褲或及膝裙';
+        material = '棉麻混紡、涼感針織 — 吸汗且不易皺';
+    } else if (fMax >= 26) {
+        band = '溫暖舒適';
+        top = '短袖或薄長袖襯衫';
+        bottom = '一般西裝褲、長裙或牛仔褲';
+        material = '純棉、薄針織';
+    } else if (fMax >= 22) {
+        band = '舒適';
+        top = '長袖襯衫或薄針織上衣';
+        bottom = '一般長褲或長裙';
+        material = '棉、薄羊毛混紡';
+    } else if (fMax >= 18) {
+        band = '微涼';
+        top = '長袖襯衫 + 薄針織開襟衫';
+        bottom = '一般長褲，可搭薄襪';
+        material = '棉、針織 — 開始需要可脫穿的層次';
+    } else if (fMax >= 14) {
+        band = '涼冷';
+        top = '長袖內搭 + 針織衫';
+        bottom = '厚一點的長褲，或長裙配厚褲襪';
+        material = '羊毛混紡、法蘭絨';
+    } else if (fMax >= 10) {
+        band = '冷';
+        top = '發熱衣或保暖內搭 + 毛衣';
+        bottom = '厚長褲、刷毛內襯';
+        material = '羊毛、刷毛 — 保暖優先於輕薄';
+    } else if (fMax >= 5) {
+        band = '很冷';
+        top = '發熱衣 + 厚毛衣（多層次）';
+        bottom = '厚長褲 + 保暖褲襪';
+        material = '羊毛、刷毛、羽絨內層';
+    } else {
+        band = '極凍';
+        top = '發熱衣 + 厚毛衣 + 中層背心（三層以上）';
+        bottom = '厚長褲 + 內搭保暖褲';
+        material = '羽絨、羊毛、防風層 — 末梢保暖是重點';
+    }
+
+    // ── 外套 ──
+    let outer;
+    if (fMax < 5)        outer = '長版羽絨或厚大衣（防風），必備圍巾手套';
+    else if (fMax < 10)  outer = '羽絨外套或厚大衣，加圍巾';
+    else if (fMax < 14)  outer = '厚夾克、羊毛大衣或羽絨背心';
+    else if (fMax < 18)  outer = '風衣或薄夾克';
+    else if (fMax < 22)  outer = '薄外套（進辦公室可脫）';
+    // 通勤族早上出門的時間點接近日最低溫，所以外套需求要看 fMin 而不只看 fMax
+    else if (fMin < 18)  outer = `白天不冷，但早上只有 ${Math.round(fMin)}°C，建議帶一件薄外套（進辦公室可脫）`;
+    else if (diff >= 8)  outer = `早晚溫差 ${Math.round(diff)}°C，建議帶一件薄外套`;
+    else                 outer = '不需外套，但辦公室冷氣強可備一件薄開襟衫';
+    if (wind >= 29 && fMax < 26) outer += '；今日風大，選防風款式';
+
+    // ── 雨具 / 鞋 ──
+    let rainGear, shoes;
+    if (isSnow) {
+        rainGear = '防水外套 + 傘（擋雪）';
+        shoes = '防水防滑短靴 — 積雪與結冰路面絕對不要穿平底皮鞋';
+    } else if (rainProb >= 60) {
+        rainGear = `降雨機率 ${Math.round(rainProb)}%，大傘 + 防水外套；褲管建議捲起或選快乾材質`;
+        shoes = '防水或快乾的防滑平底鞋／短靴 — 避免布面鞋與皮革底';
+    } else if (willRain) {
+        rainGear = `降雨機率 ${Math.round(rainProb)}%，帶折疊傘備用`;
+        shoes = '防滑好走的包鞋或樂福鞋，避免麂皮';
+    } else {
+        rainGear = '不需雨具';
+        shoes = '好走的平底包鞋、樂福鞋或乾淨的休閒鞋（可久站久走）';
+    }
+
+    // ── 防曬 ──
+    let sun;
+    if (uv >= 8)      sun = `UV ${Math.round(uv)}（過量以上）：防曬乳 + 帽子或陽傘，通勤時走遮蔽側`;
+    else if (uv >= 6) sun = `UV ${Math.round(uv)}（高）：擦防曬，戶外久待建議帽子`;
+    else if (uv >= 3) sun = `UV ${Math.round(uv)}（中）：基礎防曬即可`;
+    else              sun = '紫外線低，防曬非必要';
+
+    // ── 包包 / 配件 ──
+    let bag = '可放筆電與折疊傘的通勤托特包或後背包（肩帶寬一點，久背不痛）';
+    if (willRain) bag = '防水或有防雨罩的通勤包，內袋放濕傘套';
+    if (fMax >= 30) bag += '；記得放水瓶與吸油面紙／小毛巾';
+
+    const accessories = [];
+    if (fMax < 14) accessories.push('圍巾');
+    if (fMax < 10) accessories.push('手套', '毛帽');
+    if (fMax >= 30) accessories.push('水瓶', '小毛巾');
+    if (uv >= 6) accessories.push('太陽眼鏡');
+    if (willRain) accessories.push('備用襪子（辦公室放一雙）');
+
+    return {
+        band: band,
+        /*
+          層次判定：
+          - 很冷 → 多層次
+          - 只要「早上會冷」或「溫差明顯」→ 洋蔥式（不能只看日最高溫，通勤族出門時接近日低溫）
+          - 但 fMax >= 30 的熱天不套用上述規則：36°/30° 這種日子建議「洋蔥式」是錯的，
+            再怎麼有溫差都不該在酷熱天加層次，散熱優先。
+        */
+        layers: (fMax < 14 ? '多層次（3 層以上）'
+                : ((fMax < 22 || (fMax < 30 && (fMin < 18 || diff >= 6)))
+                    ? '洋蔥式（可脫穿）' : '單層為主')),
+        top: top,
+        bottom: bottom,
+        outer: outer,
+        material: material,
+        shoes: shoes,
+        rainGear: rainGear,
+        sun: sun,
+        bag: bag,
+        accessories: accessories.length ? accessories.join('、') : '無特別需求',
+        grooming: '自然淡妝、乾淨俐落的髮型；濕熱天建議選持妝度高的底妝並把長髮綁起'
+    };
 }
 
 /**
@@ -1028,9 +1943,16 @@ const ui = {
                 const msg = getCommuteMsg(window.commuteMode, type);
                 const box = document.getElementById("commuteResult");
                 
+                // [Level 30 Fix P1-19] 第一次點選才顯示；CSS 已宣告 transition
+                box.style.display = "block";
                 box.style.opacity = 0;
                 setTimeout(() => {
-                    box.innerHTML = `<span style="color:#3A8DFF">💡 建議：</span>${msg}`;
+                    box.replaceChildren();
+                    const lead = document.createElement("span");
+                    lead.style.color = "var(--brand)";
+                    lead.textContent = "💡 建議：";
+                    box.appendChild(lead);
+                    box.appendChild(document.createTextNode(msg));
                     box.style.opacity = 1;
                 }, 150);
             });
@@ -1042,20 +1964,26 @@ const ui = {
         const tMin = Math.round(d.temperature_2m_min[0]);
         const feel = Math.round(c.apparent_temperature);
         const humidity = c.relative_humidity_2m;
-        const visibility = (c.visibility / 1000).toFixed(1);
-        const pressure = Math.round(c.surface_pressure);
+        // [Fix P0-1] 缺值顯示「—」而非 0.0km
+        const visKm = getVisibilityKm(c);
+        const visibilityText = (visKm === null) ? "能見度 —" : `能見度 ${visKm.toFixed(1)}km`;
         const windDir = getWindDirText(c.wind_direction_10m);
         const weatherInfo = getWeatherIcon(c.weather_code);
-        const rainProb = getHourlyProb(weather.hourly);
+        const rainProb = getHourlyProb(weather.hourly, weather);
         const umbrellaMsg = getUmbrellaAdvice(weather, district);
-        const aqiVal = (aqi && aqi.current) ? aqi.current.us_aqi : '-';
-        // 明日預報
-        const tmrMax = Math.round(d.temperature_2m_max[1]);
-        const tmrMin = Math.round(d.temperature_2m_min[1]);
-        const tmrIcon = getWeatherIcon(d.weather_code[1]);
+        // [Fix P1-15] 缺值/null 顯示「—」而非字串 "null"，並附上分級文字
+        const aqiText = getAqiText(aqi);
+
+        // 明日預報 [Fix P1-14] API 只回 1 天時不可顯示 NaN
+        const hasTomorrow = d && d.temperature_2m_max && d.temperature_2m_max.length > 1
+                              && d.temperature_2m_min && d.temperature_2m_min.length > 1;
+        const tomorrowHtml = hasTomorrow
+            ? `<b>明日預報：</b> ${getWeatherIcon(d.weather_code[1]).icon} (高:${Math.round(d.temperature_2m_max[1])} / 低:${Math.round(d.temperature_2m_min[1])})`
+            : `<b>明日預報：</b> 暫無資料`;
 
         document.getElementById("summaryCity").textContent = label;
-        document.getElementById("summaryTime").textContent = this.getTimeStr();
+        // [Fix P0-5] 顯示目的地當地時間，而非使用者所在地時間
+        document.getElementById("summaryTime").textContent = this.getTimeStr(weather);
         document.getElementById("infoList").innerHTML = `
             <div class="info-row">
                 <div class="info-icon">🌡</div>
@@ -1078,9 +2006,9 @@ const ui = {
                 <div class="info-icon">📊</div>
                 <div class="info-text">
       
-                    <span class="highlight-data">空氣品質 ${aqiVal}</span>
+                    <span class="highlight-data">${aqiText}</span>
                     <span class="highlight-data">濕度 ${humidity}%</span>
-                    <span class="highlight-data">能見度 ${visibility}km</span>
+                    <span class="highlight-data">${visibilityText}</span>
                 </div>
             </div>
             
@@ -1097,120 +2025,812 @@ const ui = {
             <div class="info-row forecast-row">
                 <div class="info-icon">📅</div>
                 <div class="info-text">
-                    <b>明日預報：</b> ${tmrIcon.icon} (高:${tmrMax} / 低:${tmrMin})
-          
+                    ${tomorrowHtml}
                 </div>
             </div>
         `;
-        document.getElementById("weatherBottomNote").style.display = "none";
+        /**
+         * [Level 30 Fix P2-13] 讓 #weatherBottomNote 真正派上用場。
+         * 舊版有 CSS、有 DOM，但每次渲染都 display='none'，是死元素。
+         * 現在用來顯示「資料時間 + 積雪量 + 來源」，這些都是使用者判斷可信度需要的資訊。
+         */
+        const noteEl = document.getElementById("weatherBottomNote");
+        const noteBits = [];
+        // [Fix P2-12] snowfall 從「抓了沒用」變成實際使用
+        if (typeof c.snowfall === 'number' && c.snowfall > 0) {
+            noteBits.push(`❄️ 目前積雪量 ${c.snowfall.toFixed(1)} cm，路面可能結冰`);
+        }
+        if (district && district.geoRisk) {
+            noteBits.push('⛰ 此區位於迎風面或山區，天氣變化比預報更快，建議出門前再看一次。');
+        }
+        noteBits.push('資料來源：Open-Meteo（每 15 分鐘更新一次快取）');
+        noteEl.textContent = noteBits.join('　');
+        noteEl.style.display = "block";
+
+        // [Level 30 Fix P1-19] 換地點時把上一個地點的通勤建議收掉，避免張冠李戴
+        const cr = document.getElementById("commuteResult");
+        cr.replaceChildren();
+        cr.style.display = "none";
 
         this.resultCard.style.display = "block";
-        this.commuteSection.style.display = "block"; 
+        this.commuteSection.style.display = "block";
         this.resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
 
-    getTimeStr() {
-        const now = new Date();
+    /**
+     * [Level 29 Fix P0-5] 顯示「資料所屬地點的當地時間」
+     * 舊版用 new Date() 顯示使用者所在地時間 —— 從台北查倫敦會顯示台北時間，
+     * 使用者會誤以為那是倫敦當地的天氣時刻。
+     */
+    getTimeStr(weather) {
         const days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+        const t = weather && weather.current ? weather.current.time : null;
+
+        if (typeof t === 'string' && t.indexOf('T') > -1) {
+            const parts = t.split('T');
+            const dateObj = new Date(parts[0] + 'T00:00:00Z');   // 用 UTC 解析避免再被時區位移
+            if (!isNaN(dateObj.getTime())) {
+                const md = `${dateObj.getUTCMonth() + 1}/${dateObj.getUTCDate()}`;
+                const zone = weather.timezone_abbreviation || weather.timezone || '';
+                return `${md} ${days[dateObj.getUTCDay()]} ${parts[1].slice(0, 5)}` +
+                       (zone ? `（當地時間 ${zone}）` : '（當地時間）');
+            }
+        }
+
+        // 退回瀏覽器本地時間 (只有 API 未提供 current.time 時才會走到)
+        const now = new Date();
         const mins = now.getMinutes().toString().padStart(2, '0');
-        return `${days[now.getDay()]} ${now.getHours()}:${mins}`;
+        return `${now.getMonth() + 1}/${now.getDate()} ${days[now.getDay()]} ${now.getHours()}:${mins}`;
     }
 };
+/**
+ * =====================================================================
+ * [Level 30 新增] MODULE 3b: 分層信心預報 UI
+ * =====================================================================
+ */
+const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+function fmtDateLabel(dateStr) {
+    const d = new Date(dateStr + 'T00:00:00Z');
+    if (isNaN(d.getTime())) return { md: dateStr, wd: '' };
+    return {
+        md: `${d.getUTCMonth() + 1}/${d.getUTCDate()}`,
+        wd: `週${WEEKDAYS[d.getUTCDay()]}`
+    };
+}
+
+/** 一列逐日預報（純 DOM 建構，無 innerHTML 拼接） */
+function buildDayRow(day, opts) {
+    opts = opts || {};
+    const row = document.createElement('div');
+    row.className = 'day-row';
+
+    const lbl = fmtDateLabel(day.date);
+    const dateEl = document.createElement('div');
+    dateEl.className = 'day-date';
+    const b = document.createElement('b');
+    b.textContent = lbl.md;
+    dateEl.appendChild(b);
+    dateEl.appendChild(document.createTextNode(lbl.wd));
+    row.appendChild(dateEl);
+
+    const iconEl = document.createElement('div');
+    iconEl.className = 'day-icon';
+    iconEl.textContent = (day.code === null) ? '—' : getWeatherIcon(day.code).icon;
+    row.appendChild(iconEl);
+
+    const tempEl = document.createElement('div');
+    tempEl.className = 'day-temp';
+    if (day.tMax === null || day.tMin === null) {
+        tempEl.textContent = '—';
+    } else {
+        tempEl.appendChild(document.createTextNode(`${Math.round(day.tMax)}°`));
+        const lo = document.createElement('span');
+        lo.className = 'lo';
+        lo.textContent = ` / ${Math.round(day.tMin)}°`;
+        tempEl.appendChild(lo);
+    }
+    row.appendChild(tempEl);
+
+    // Tier 1 才顯示逐日通勤模式標籤（Tier 2/3 的信心不足以支撐這種確定性）
+    // 標籤放在第 1 行靠右，天氣細節換到第 2 行，避免窄螢幕擠成多行
+    if (opts.showMode) {
+        const mode = determineDailyMode(day);
+        if (mode !== MODES.STANDARD) {
+            const info = getModeInfo(mode, {});
+            const badge = document.createElement('div');
+            badge.className = 'day-badge';
+            badge.style.backgroundColor = info.color;
+            badge.textContent = info.badge;
+            row.appendChild(badge);
+        }
+    }
+
+    const metaEl = document.createElement('div');
+    metaEl.className = 'day-meta';
+    const bits = [];
+    if (day.code !== null) bits.push(getWeatherIcon(day.code).text);
+    if (typeof day.rainProb === 'number') bits.push(`降雨 ${Math.round(day.rainProb)}%`);
+    if (typeof day.windMax === 'number' && (opts.showWind || day.windMax >= 29)) {
+        bits.push(`風 ${Math.round(day.windMax)}km/h`);
+    }
+    metaEl.textContent = bits.join('・');
+    row.appendChild(metaEl);
+    return row;
+}
+
+/** 一列氣候值（Tier 3）—— 刻意不畫天氣圖示，避免看起來像預報 */
+function buildClimoRow(c, year) {
+    const row = document.createElement('div');
+    row.className = 'day-row';
+
+    const dateEl = document.createElement('div');
+    dateEl.className = 'day-date';
+    const b = document.createElement('b');
+    const parts = c.md.split('-');
+    b.textContent = `${parseInt(parts[0], 10)}/${parseInt(parts[1], 10)}`;
+    dateEl.appendChild(b);
+    dateEl.appendChild(document.createTextNode('往年'));
+    row.appendChild(dateEl);
+
+    const iconEl = document.createElement('div');
+    iconEl.className = 'day-icon';
+    iconEl.textContent = '📊';
+    row.appendChild(iconEl);
+
+    const tempEl = document.createElement('div');
+    tempEl.className = 'day-temp';
+    tempEl.appendChild(document.createTextNode(`${Math.round(c.tMax)}°`));
+    const lo = document.createElement('span');
+    lo.className = 'lo';
+    lo.textContent = ` / ${Math.round(c.tMin)}°`;
+    tempEl.appendChild(lo);
+    row.appendChild(tempEl);
+
+    const metaEl = document.createElement('div');
+    metaEl.className = 'day-meta';
+    metaEl.textContent = `過去 ${c.samples} 年平均・日雨量 ${c.rain.toFixed(1)}mm`;
+    const bar = document.createElement('div');
+    bar.className = 'range-bar';
+    const fill = document.createElement('i');
+    // 以 0-40°C 映射成長條，讓使用者一眼看出冷熱趨勢
+    const lo0 = Math.max(0, Math.min(100, (c.tMin / 40) * 100));
+    const hi0 = Math.max(0, Math.min(100, (c.tMax / 40) * 100));
+    fill.style.left = lo0 + '%';
+    fill.style.width = Math.max(3, hi0 - lo0) + '%';
+    bar.appendChild(fill);
+    metaEl.appendChild(bar);
+    row.appendChild(metaEl);
+    return row;
+}
+
+const forecastUI = {
+    tier: 'week',
+    daily: [],
+    climo: null,          // null = 還沒載入 / 'failed' = 載入失敗
+    climoLoading: false,
+    lat: null, lon: null,
+
+    setData(weather, lat, lon) {
+        this.daily = buildDailyList(weather);
+        this.lat = lat; this.lon = lon;
+        this.climo = null;
+        this.climoLoading = false;
+        this.tier = 'week';
+        this.syncTabs();
+        this.render();
+        document.getElementById('forecastSection').style.display =
+            this.daily.length ? 'block' : 'none';
+    },
+
+    syncTabs() {
+        ['week', 'twoweek', 'month'].forEach(t => {
+            const btn = document.querySelector(`.tab-btn[data-tier="${t}"]`);
+            if (btn) btn.setAttribute('aria-selected', String(t === this.tier));
+        });
+    },
+
+    select(tier) {
+        this.tier = tier;
+        this.syncTabs();
+        this.render();
+        if (tier === 'month') this.ensureClimo();
+    },
+
+    async ensureClimo() {
+        if (this.climo !== null || this.climoLoading) return;
+        if (this.lat === null || this.daily.length === 0) return;
+        this.climoLoading = true;
+        this.render();
+
+        // 氣候值涵蓋 forecast 之後、到第 30 天為止
+        const lastForecast = this.daily[this.daily.length - 1].date;
+        const start = new Date(lastForecast + 'T00:00:00Z');
+        start.setUTCDate(start.getUTCDate() + 1);
+        const end = new Date(this.daily[0].date + 'T00:00:00Z');
+        end.setUTCDate(end.getUTCDate() + CLIMO_TOTAL_DAYS - 1);
+
+        const pad = n => String(n).padStart(2, '0');
+        const fmt = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+
+        try {
+            const res = await fetchClimatology(this.lat, this.lon, fmt(start), fmt(end));
+            this.climo = res || 'failed';
+        } catch (e) {
+            console.warn('氣候值取得失敗:', e);
+            this.climo = 'failed';
+        }
+        this.climoLoading = false;
+        this.render();
+    },
+
+    render() {
+        const note = document.getElementById('forecastNote');
+        const body = document.getElementById('forecastBody');
+        if (!note || !body) return;
+        body.replaceChildren();
+        note.className = 'confidence-note';
+
+        if (this.tier === 'week') {
+            note.textContent = '第 1-7 天：逐日預報，可信度高。含每日通勤模式判定。';
+            this.daily.slice(0, TIER1_DAYS).forEach(d =>
+                body.appendChild(buildDayRow(d, { showMode: true, showWind: true })));
+            return;
+        }
+
+        if (this.tier === 'twoweek') {
+            note.className = 'confidence-note warn';
+            note.textContent = '第 8-16 天：預報技巧隨天數快速下降，請把它當「趨勢」看 —— ' +
+                               '溫度走向與是否有雨大致可參考，但單日數字很可能改變。此區不做通勤模式判定。';
+            const rest = this.daily.slice(TIER1_DAYS);
+            if (!rest.length) {
+                const p = document.createElement('div');
+                p.className = 'day-meta';
+                p.textContent = '此地點目前沒有 7 天之後的預報資料。';
+                body.appendChild(p);
+                return;
+            }
+            rest.forEach(d => body.appendChild(buildDayRow(d, { showMode: false, showWind: false })));
+            return;
+        }
+
+        // ── Tier 3：30 天（= 剩餘預報 + 氣候平均值）──
+        note.className = 'confidence-note strong-warn';
+        note.textContent = `⚠️ 這一頁有兩種資料，請分開看：` +
+                           `第 8-16 天仍是預報（但信心較低，只看趨勢）；` +
+                           `第 17 天之後標示「往年」的是「過去 ${CLIMO_YEARS} 年同期的實際觀測平均」，不是預報。` +
+                           `沒有任何免費 API 能提供可信的 30 天逐日預報 —— ` +
+                           `氣候平均值回答的是「往年這時候通常幾度」，而不是「那天會幾度」。` +
+                           `請只用來做行李或行程的粗略規劃。`;
+
+        this.daily.slice(TIER1_DAYS).forEach(d =>
+            body.appendChild(buildDayRow(d, { showMode: false, showWind: false })));
+
+        const sep = document.createElement('div');
+        sep.className = 'confidence-note';
+        sep.style.marginTop = '16px';
+        sep.textContent = `↓ 以下為氣候平均值（非預報）`;
+        body.appendChild(sep);
+
+        if (this.climoLoading) {
+            const l = document.createElement('div');
+            l.className = 'day-meta';
+            l.textContent = '正在讀取往年同期氣候資料…';
+            body.appendChild(l);
+            return;
+        }
+        if (this.climo === 'failed' || this.climo === null) {
+            const l = document.createElement('div');
+            l.className = 'day-meta';
+            l.textContent = this.climo === 'failed'
+                ? '無法取得氣候參考資料（歷史資料 API 沒有回應）。前 16 天的預報仍然可用。'
+                : '尚未載入。';
+            body.appendChild(l);
+            return;
+        }
+        this.climo.forEach(c => body.appendChild(buildClimoRow(c)));
+    }
+};
+
+/**
+ * =====================================================================
+ * [Level 30 新增] MODULE 3c: 穿搭 UI + Prompt 產生器
+ * =====================================================================
+ */
+
+/**
+ * 使用者提供的風格規格 —— 逐字保留，只在前面附上當週真實天氣。
+ * 修改這段等於修改產品的視覺定位，請謹慎。
+ */
+const OUTFIT_STYLE_SPEC = `使用上傳照片作為唯一人物參考，保持臉型、五官、膚色、髮型與自然身形一致。
+根據上傳的一週天氣預報，
+設計符合當日溫度、降雨、濕度與體感的台灣職場穿搭。
+風格：
+真實台灣上班族穿搭、
+台北通勤 office casual、
+簡潔、自然、專業、實穿。
+整體以：
+適合通勤、
+長時間辦公、
+日常可直接照穿、
+符合台灣職場文化
+為核心。
+避免過度時尚化與商業大片感。
+穿搭需依天氣自動調整：
+- 服裝厚薄
+- 層次
+- 材質
+- 外套需求
+- 雨天搭配
+- 保暖需求
+- 防曬需求
+可依人物現有服裝自然搭配，
+不強制固定單品或固定色系。
+鞋子以：
+適合久走、通勤、防滑、實穿為主，
+避免不合理高跟或誇張鞋款。
+包包以：
+日常通勤實用性為主，
+符合台灣上班族使用情境。
+妝容與髮型：
+自然淡妝、
+乾淨俐落、
+真實職場感。
+場景：
+台灣辦公室、
+捷運通勤、
+城市街景、
+自然日光、
+真實生活感。
+整體感覺：
+像真實台北上班族的一週日常穿搭紀錄，
+不是時尚雜誌或精品廣告。`;
+
+const outfitUI = {
+    hasPhoto: false,
+    locationLabel: '',
+
+    setData(label, weather) {
+        this.locationLabel = label;
+        const days = buildDailyList(weather).slice(0, 7);
+        if (!days.length) {
+            document.getElementById('outfitSection').style.display = 'none';
+            return;
+        }
+        this.renderPlans(days);
+        this.renderPrompt(label, days);
+        document.getElementById('outfitSection').style.display = 'block';
+    },
+
+    renderPlans(days) {
+        const body = document.getElementById('outfitBody');
+        body.replaceChildren();
+
+        days.forEach(day => {
+            const plan = getOutfitPlan(day);
+            const lbl = fmtDateLabel(day.date);
+
+            const card = document.createElement('div');
+            card.className = 'outfit-day';
+
+            const head = document.createElement('div');
+            head.className = 'outfit-head';
+            head.appendChild(document.createTextNode(`${lbl.md} ${lbl.wd}`));
+            const icon = document.createElement('span');
+            icon.textContent = (day.code === null) ? '' : getWeatherIcon(day.code).icon;
+            head.appendChild(icon);
+            const t = document.createElement('span');
+            t.className = 't';
+            const tempTxt = (day.tMax === null) ? '' :
+                `${Math.round(day.tMax)}° / ${Math.round(day.tMin)}°`;
+            const feelTxt = (typeof day.feelMax === 'number') ?
+                `　體感 ${Math.round(day.feelMax)}° / ${Math.round(day.feelMin)}°` : '';
+            t.textContent = `${tempTxt}${feelTxt}　${plan.band}`;
+            head.appendChild(t);
+            card.appendChild(head);
+
+            const rows = [
+                ['層次', plan.layers],
+                ['上身', plan.top],
+                ['下身', plan.bottom],
+                ['外套', plan.outer],
+                ['材質', plan.material],
+                ['鞋子', plan.shoes],
+                ['雨具', plan.rainGear],
+                ['防曬', plan.sun],
+                ['包包', plan.bag],
+                ['配件', plan.accessories]
+            ];
+            rows.forEach(([k, v]) => {
+                const line = document.createElement('div');
+                line.className = 'outfit-line';
+                const kEl = document.createElement('span');
+                kEl.className = 'k';
+                kEl.textContent = k;
+                const vEl = document.createElement('span');
+                vEl.className = 'v';
+                vEl.textContent = v;
+                line.appendChild(kEl);
+                line.appendChild(vEl);
+                card.appendChild(line);
+            });
+            body.appendChild(card);
+        });
+    },
+
+    /** 把真實天氣數據填進使用者的 prompt 模板 */
+    renderPrompt(label, days) {
+        const lines = days.map(day => {
+            const lbl = fmtDateLabel(day.date);
+            const plan = getOutfitPlan(day);
+            const bits = [];
+            if (day.tMax !== null) bits.push(`氣溫 ${Math.round(day.tMin)}-${Math.round(day.tMax)}°C`);
+            if (typeof day.feelMax === 'number') bits.push(`體感 ${Math.round(day.feelMin)}-${Math.round(day.feelMax)}°C`);
+            if (day.code !== null) bits.push(getWeatherIcon(day.code).text);
+            if (typeof day.rainProb === 'number') bits.push(`降雨機率 ${Math.round(day.rainProb)}%`);
+            if (typeof day.windMax === 'number') bits.push(`風速 ${Math.round(day.windMax)}km/h`);
+            if (typeof day.uv === 'number') bits.push(`UV ${Math.round(day.uv)}`);
+            return `${lbl.md}（${lbl.wd}）${bits.join('、')} → ${plan.band}；` +
+                   `建議${plan.layers}，${plan.outer}；${plan.rainGear}`;
+        });
+
+        const header = `地點：${label}\n一週天氣預報（資料來源 Open-Meteo）：\n${lines.map(l => '- ' + l).join('\n')}`;
+        const photoNote = this.hasPhoto
+            ? ''
+            : '\n\n（註：目前沒有上傳人物參考照。若不附照片，請生成一位不特定的台灣上班族，不要指定特定真人長相。）';
+
+        document.getElementById('promptBox').value =
+            `${header}\n\n---\n\n${OUTFIT_STYLE_SPEC}${photoNote}`;
+    },
+
+    setPhoto(dataUrl) {
+        const img = document.getElementById('photoPreview');
+        const zone = document.getElementById('photoZone');
+        const clearBtn = document.getElementById('photoClearBtn');
+        if (dataUrl) {
+            img.src = dataUrl;
+            img.style.display = 'inline-block';
+            zone.classList.add('has-photo');
+            clearBtn.style.display = 'inline-flex';
+            this.hasPhoto = true;
+        } else {
+            img.removeAttribute('src');
+            img.style.display = 'none';
+            zone.classList.remove('has-photo');
+            clearBtn.style.display = 'none';
+            this.hasPhoto = false;
+        }
+        // prompt 的註解會隨有無照片改變，重新產生
+        if (lastQueryData) {
+            const days = buildDailyList(lastQueryData.weather).slice(0, 7);
+            if (days.length) this.renderPrompt(this.locationLabel, days);
+        }
+    }
+};
+
 // =====================================================================
 //  APP CONTROLLER
 // =====================================================================
 
+/**
+ * [Level 30 Fix P1-9] debounce 加上 .cancel()
+ *
+ * 舊版沒有取消機制，導致：使用者點選建議 → 選單關閉 → 但打字時排定的
+ * 600ms debounce 稍後才執行 → renderSuggestions 又把面板 display='block'，
+ * 選單在選完約 550ms 後自己彈回來蓋住結果（實測確認）。
+ */
 function debounce(func, timeout = 500){
   let timer;
-  return (...args) => {
+  const wrapped = (...args) => {
     clearTimeout(timer);
     timer = setTimeout(() => { func.apply(this, args); }, timeout);
   };
+  wrapped.cancel = () => clearTimeout(timer);
+  return wrapped;
+}
+
+/**
+ * [Level 30 Fix P1-12] 地名正規化
+ *
+ * 「臺」是官方正體字，很多注音輸入法預設就出「臺」，但 districts 全部用「台」——
+ * 舊版搜「臺北市」是 0 筆結果，使用者會以為 App 壞了（實測確認）。
+ * 順帶也讓「台北市中正區」（沒空格）可以搜到。
+ */
+function normalizeQuery(s) {
+    return String(s == null ? '' : s)
+        .replace(/臺/g, '台')
+        .replace(/\s+/g, '')
+        .toLowerCase();
+}
+
+/** 預先建好正規化索引，避免每次輸入都重算 368 筆 */
+const districtIndex = districts.map(d => ({ d: d, key: normalizeQuery(d.name) }));
+
+function searchLocalDistricts(v) {
+    const nv = normalizeQuery(v);
+    if (!nv) return [];
+    return districtIndex.filter(x => x.key.indexOf(nv) > -1).map(x => x.d);
+}
+
+/**
+ * =====================================================================
+ * CACHE LAYER  [Level 29 Fix P0-7]
+ * =====================================================================
+ * 舊版把 localStorage.setItem 放在 executeQuery 的 try 區塊裡，沒有自己的保護。
+ * 後果：資料已經抓回來了，只因為「存快取」這個純優化步驟失敗
+ * (quota 爆掉 / Safari 私密瀏覽 / 使用者關閉儲存)，就被外層 catch 接走，
+ * 跳出「資料讀取失敗」並且什麼都不顯示。
+ *
+ * 原則：快取的任何失敗都只記 console.warn，永不向上拋。
+ */
+const CACHE_PREFIX = 'weather_v29_';
+
+function readCache(key) {
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);            // 壞資料會 throw，一併吞掉
+        if (!parsed || typeof parsed.timestamp !== 'number' || !parsed.data) return null;
+        return parsed;
+    } catch (e) {
+        console.warn("快取讀取失敗（忽略）:", e.name);
+        return null;
+    }
+}
+
+function writeCache(key, data) {
+    const payload = JSON.stringify({ timestamp: Date.now(), data: data });
+    try {
+        localStorage.setItem(key, payload);
+    } catch (e) {
+        console.warn("快取寫入失敗（不影響顯示）:", e.name);
+        // quota 爆掉時清掉最舊的一批，再試一次；仍失敗就純粹放棄快取
+        pruneWeatherCache(20);
+        try { localStorage.setItem(key, payload); } catch (e2) { /* 放棄快取，不影響顯示 */ }
+    }
+}
+
+/**
+ * 保留最新的 keep 筆天氣快取，其餘刪除。
+ * 368 個行政區全跑過大約 1MB，加上其他來源的資料就有撞 quota 的風險，
+ * 而且舊版沒有任何淘汰機制。順便清掉前一版 (weather_v28_) 的殘留。
+ */
+function pruneWeatherCache(keep = 40) {
+    try {
+        const keys = Object.keys(localStorage).filter(k => k.indexOf('weather_') === 0);
+        // 先無條件清掉非當前版本的殘留
+        keys.filter(k => k.indexOf(CACHE_PREFIX) !== 0).forEach(k => localStorage.removeItem(k));
+
+        const mine = keys.filter(k => k.indexOf(CACHE_PREFIX) === 0).map(k => {
+            let ts = 0;
+            try { ts = (JSON.parse(localStorage.getItem(k)) || {}).timestamp || 0; } catch (e) {}
+            return { k: k, ts: ts };
+        }).sort((a, b) => a.ts - b.ts);   // 舊的排前面
+
+        mine.slice(0, Math.max(0, mine.length - keep)).forEach(o => localStorage.removeItem(o.k));
+    } catch (e) {
+        console.warn("快取清理失敗（忽略）:", e.name);
+    }
 }
 
 let currentLocalResults = [];
 
+/**
+ * [Level 30 Fix P1-10] 單一真相來源：使用者「明確選過」的地點。
+ * 由建議選單、定位、以及 handleSearchSubmit 的精確比對寫入；
+ * 使用者一改輸入框內容就清空。
+ */
+let selectedLocation = null;
+
+/** 最近一次成功查詢的資料，供穿搭 prompt 在照片變更時重算 */
+let lastQueryData = null;
+
+/**
+ * [Level 31] 打字時的全球搜尋 —— 只走 searchTypeahead（Open-Meteo），不碰 Nominatim。
+ * Nominatim 的使用政策明文禁止在前端做 autocomplete，詳見 searchTypeahead 上方註解。
+ * 找不到時顯示提示，讓使用者知道還有「按下查看天氣」的深度搜尋可用。
+ */
 const handleGlobalSearch = debounce(async (v) => {
-    if(v.length < 2) return; 
-    renderSuggestions(currentLocalResults, true); 
-    const globalResults = await fetchGlobalLocations(v);
-    renderSuggestions(currentLocalResults, false, globalResults);
+    if(v.length < 2) return;
+    renderSuggestions(currentLocalResults, true);
+    const globalResults = await searchTypeahead(v);
+    renderSuggestions(currentLocalResults, false, globalResults,
+                      /* showDeepHint */ globalResults.length === 0 && currentLocalResults.length === 0);
 }, 600);
-function renderSuggestions(localList, isLoadingGlobal = false, globalList = []) {
-    let html = "";
-    if(localList.length > 0) {
-        html += `<div class="s-header">📍 台灣地區</div>`;
-        html += localList.map(a => `<div class="s-item" data-src="local">${a.name}</div>`).join("");
+/**
+ * =====================================================================
+ * [Level 29 Fix P1-8] 建議選單改用 DOM API 建構，不再拼接 innerHTML
+ * =====================================================================
+ * 舊版把 a.name 直接內插進 innerHTML 字串。對全球搜尋而言 a.name 來自
+ * Nominatim 的 display_name —— 那是 OpenStreetMap 上「任何人都能編輯」
+ * 的資料。實測 `<img src=x onerror="...">` 這類 payload 確實會執行。
+ *
+ * 更麻煩的是同一個原始字串後續還會流進 ui.search.value、#summaryCity
+ * 以及 localStorage 快取，一旦寫進快取就會「每次載入都重放」。
+ *
+ * 這裡改用 createElement + textContent（瀏覽器自動轉義），
+ * 並把地點物件直接掛在 DOM 節點上，不再經過 dataset 字串來回轉換。
+ */
+function makeHeader(text, extraClass) {
+    const div = document.createElement("div");
+    div.className = extraClass ? `s-header ${extraClass}` : "s-header";
+    div.textContent = text;
+    return div;
+}
+
+function makeSuggestionItem(area, src) {
+    const div = document.createElement("div");
+    div.className = "s-item";
+    div.setAttribute("role", "option");
+    div.textContent = area.name;      // ← 自動轉義，任何 HTML 都只會被當成文字
+    div._area = area;                 // 直接帶物件，免去 parseFloat(dataset) 的來回
+    div._src = src;
+    div.onclick = () => selectSuggestion(div);
+    return div;
+}
+
+function selectSuggestion(item) {
+    const area = item._area;
+    if (!area) return;
+
+    // [Level 30 Fix P1-9] 取消還在飛的 debounce，否則選單稍後會自己彈回來
+    handleGlobalSearch.cancel();
+
+    let target;
+    if (item._src === "local") {
+        // 本地清單以 name 為唯一鍵，仍以 districts 中的正式物件為準 (帶 geoRisk)
+        target = districts.find(a => a.name === area.name);
+        if (!target) return;
+    } else {
+        target = {
+            name: area.name,
+            lat: area.lat,
+            lon: area.lon,
+            geoRisk: false,
+            isGlobal: true
+        };
     }
-    if(isLoadingGlobal) {
-        html += `<div class="s-header s-global">🌏 正在搜尋全球城市...</div>`;
+
+    // [Level 30 Fix P1-10] 記住使用者「明確選過」的地點，讓「查看天氣」按鈕也能用
+    selectedLocation = target;
+    ui.search.value = target.name;
+    closeSuggestions();
+    executeQuery(target);
+}
+
+function closeSuggestions() {
+    ui.suggestions.style.display = "none";
+    ui.search.setAttribute("aria-expanded", "false");
+    activeIndex = -1;
+}
+
+function renderSuggestions(localList, isLoadingGlobal = false, globalList = [], showDeepHint = false) {
+    const frag = document.createDocumentFragment();
+    let count = 0;
+
+    if (localList && localList.length > 0) {
+        frag.appendChild(makeHeader("📍 台灣地區"));
+        localList.forEach(a => { frag.appendChild(makeSuggestionItem(a, "local")); count++; });
     }
-    if(globalList.length > 0) {
-        html += `<div class="s-header s-global">🌏 全球結果</div>`;
-        html += globalList.map(a => `<div class="s-item" data-src="global" data-lat="${a.lat}" data-lon="${a.lon}">${a.name}</div>`).join("");
+    if (isLoadingGlobal) {
+        frag.appendChild(makeHeader("🌏 正在搜尋全球城市...", "s-global"));
+        count++;
     }
-    if(!html) {
-        ui.suggestions.style.display="none";
+    if (globalList && globalList.length > 0) {
+        frag.appendChild(makeHeader("🌏 全球結果", "s-global"));
+        globalList.forEach(a => { frag.appendChild(makeSuggestionItem(a, "global")); count++; });
+    }
+    /*
+      [Level 31] 打字路徑找不到時的提示。
+      因為 Nominatim 已從打字流程移除，這裡要明確告訴使用者深度搜尋還在，
+      否則會以為「這個地名查不到」而不是「還沒查到那一層」。
+    */
+    if (showDeepHint) {
+        frag.appendChild(makeHeader("找不到？按「🔍 查看天氣」做更完整的搜尋", "s-global"));
+        count++;
+    }
+
+    if (count === 0) {
+        ui.suggestions.style.display = "none";
+        ui.suggestions.replaceChildren();
+        ui.search.setAttribute("aria-expanded", "false");
         return;
     }
-    ui.suggestions.innerHTML = html;
+    ui.suggestions.replaceChildren(frag);
     ui.suggestions.style.display = "block";
-    document.querySelectorAll(".s-item").forEach(item => {
-        item.onclick = () => {
-            const src = item.dataset.src;
-            const name = item.textContent;
-            ui.search.value = name;
-            ui.suggestions.style.display = "none";
-            
-            if(src === "local") {
- 
-               const area = districts.find(a => a.name === name);
-                if(area) executeQuery(area);
-            } else {
-                const tempArea = {
-                    name: name,
-       
-                    lat: parseFloat(item.dataset.lat),
-                    lon: parseFloat(item.dataset.lon),
-                    geoRisk: false
-                };
-                executeQuery(tempArea);
-            
-            }
-        };
-    });
+    ui.search.setAttribute("aria-expanded", "true");
 }
 
 ui.search.addEventListener("input", () => {
     const v = ui.search.value.trim();
-    if(!v) { ui.suggestions.style.display="none"; return; }
-    currentLocalResults = districts.filter(a => a.name.includes(v));
+    // [Level 30 Fix P1-10] 使用者一改字，先前的「明確選取」就失效
+    selectedLocation = null;
+    activeIndex = -1;
+    if(!v) { handleGlobalSearch.cancel(); closeSuggestions(); return; }
+    // [Level 30 Fix P1-12] 改用正規化搜尋（臺→台、忽略空白）
+    currentLocalResults = searchLocalDistricts(v);
     renderSuggestions(currentLocalResults);
     handleGlobalSearch(v);
 });
+
+/**
+ * [Level 30 Fix P1-20] 建議選單的鍵盤操作
+ * 舊版只有 onclick，按 ↓ 再 Enter 完全沒反應 —— 桌機使用者與依賴鍵盤／
+ * 螢幕閱讀器的使用者無法完成核心流程。
+ */
+let activeIndex = -1;
+
+function visibleItems() {
+    return Array.from(ui.suggestions.querySelectorAll('.s-item'));
+}
+
+function setActive(idx) {
+    const items = visibleItems();
+    if (!items.length) return;
+    // 循環選取
+    activeIndex = (idx + items.length) % items.length;
+    items.forEach((el, i) => {
+        const on = (i === activeIndex);
+        el.classList.toggle('active', on);
+        el.setAttribute('aria-selected', String(on));
+        if (on) {
+            el.id = el.id || ('sug-item-' + i);
+            ui.search.setAttribute('aria-activedescendant', el.id);
+            el.scrollIntoView({ block: 'nearest' });
+        }
+    });
+}
+
+ui.search.addEventListener("keydown", (e) => {
+    const open = ui.suggestions.style.display === "block";
+    const items = visibleItems();
+
+    if (e.key === "ArrowDown") {
+        if (!open || !items.length) return;
+        e.preventDefault();
+        setActive(activeIndex + 1);
+    } else if (e.key === "ArrowUp") {
+        if (!open || !items.length) return;
+        e.preventDefault();
+        setActive(activeIndex - 1);
+    } else if (e.key === "Enter") {
+        if (open && activeIndex >= 0 && items[activeIndex]) {
+            e.preventDefault();
+            selectSuggestion(items[activeIndex]);
+        } else {
+            e.preventDefault();
+            handleSearchSubmit();     // 沒有選中項目時，Enter 等同按「查看天氣」
+        }
+    } else if (e.key === "Escape") {
+        handleGlobalSearch.cancel();
+        closeSuggestions();
+    }
+});
+
 document.addEventListener("click", (e) => {
-    if(!e.target.closest(".search-wrapper")) ui.suggestions.style.display="none";
+    if(!e.target.closest(".search-wrapper")) closeSuggestions();
 });
 
 document.getElementById("geoBtn").addEventListener("click", () => {
     if(typeof gtag === 'function') gtag('event', 'use_geolocation');
-    if(!navigator.geolocation) { alert("不支援定位"); return; }
+    if(!navigator.geolocation) { alert("此裝置或瀏覽器不支援定位功能"); return; }
     ui.toggleLoading(true);
-    
+
     navigator.geolocation.getCurrentPosition(
         async (pos) => {
             const lat = pos.coords.latitude;
             const lon = pos.coords.longitude;
-            
+
             // 判斷是否使用台灣行政區模型
             if (shouldUseTaiwanDistrictModel(lat, lon)) {
                 // 台灣邏輯：配對最近行政區
                 const nearest = findNearestDistrict(lat, lon);
+                selectedLocation = nearest;
                 executeQuery(nearest);
             } else {
                 // 海外邏輯：reverse geocode 取得地名
                 try {
-                    const geoInfo = await reverseGeocodeToCityDistrict(lat, lon);
+                    const geoInfo = await reverseGeocodeGuarded(lat, lon);
                     
                     // 組合友善顯示名稱：城市‧區域
                     let friendlyName = CITY_TRANSLATIONS[geoInfo.city] || geoInfo.city || "未知城市";
@@ -1226,87 +2846,160 @@ document.getElementById("geoBtn").addEventListener("click", () => {
                         isGlobal: true,           // 明確標註全球模式
                         rawGeoInfo: geoInfo       // 保留原始資料
                     };
-                    
+
+                    selectedLocation = globalDistrict;
                     executeQuery(globalDistrict);
                 } catch (e) {
                     ui.toggleLoading(false);
-                    alert("無法取得位置資訊");
+                    alert("無法取得這個位置的地名資訊，請改用搜尋。");
                 }
             }
         },
-        (err) => { 
-            ui.toggleLoading(false); 
-            alert("無法定位"); 
+        (err) => {
+            ui.toggleLoading(false);
+            // 區分失敗原因，讓使用者知道該怎麼辦
+            const msg = (err && err.code === 1)
+                ? "定位權限被拒絕。請在瀏覽器設定中允許本站取得位置，或直接用搜尋框輸入地區。"
+                : (err && err.code === 3)
+                    ? "定位逾時，請確認已開啟定位服務後再試一次。"
+                    : "無法取得目前位置，請改用搜尋框輸入地區。";
+            alert(msg);
         },
-        { timeout: 5000 }
+        { timeout: 10000 }   // 5 秒對室內 GPS 冷啟動太短，常誤判為失敗
     );
 });
 
-document.getElementById("getWeatherBtn").addEventListener("click", () => {
+/**
+ * [Level 30 Fix P1-10 / P1-11] 「查看天氣」的統一入口
+ *
+ * 舊版只查 districts，所以使用者從選單點了全球城市之後再按這顆按鈕，
+ * 會跳出「請從選單中點選搜尋結果」—— 而他明明就是從選單點的（實測確認）。
+ * 舊版也用 find(a => a.name.includes(text)) 取第一個命中，
+ * 導致「中正區」靜默查到基隆市、「信義」靜默查到基隆市，且完全不提示。
+ */
+function handleSearchSubmit() {
+    // 1. 使用者明確選過的地點優先（含全球城市與定位結果）
+    if (selectedLocation) { executeQuery(selectedLocation); return; }
+
     const text = ui.search.value.trim();
-    if(!text) return alert("請輸入地區");
-    const area = districts.find(a => a.name === text || a.name.includes(text));
-    if(area) executeQuery(area);
-    else alert("請從選單中點選搜尋結果");
-});
+    if (!text) { alert("請輸入地區，或按「最近位置」使用定位"); return; }
+
+    // 2. 完全相符
+    const exact = districts.find(a => a.name === text) ||
+                  districtIndex.filter(x => x.key === normalizeQuery(text)).map(x => x.d)[0];
+    if (exact) { selectedLocation = exact; executeQuery(exact); return; }
+
+    // 3. 部分相符：只有一筆才直接查
+    const partial = searchLocalDistricts(text);
+    if (partial.length === 1) { selectedLocation = partial[0]; executeQuery(partial[0]); return; }
+
+    // 4. 多筆相符 → 展開清單讓使用者選，不要替他猜
+    if (partial.length > 1) {
+        currentLocalResults = partial;
+        renderSuggestions(partial);
+        setActive(0);
+        return;
+    }
+
+    // 5. 台灣找不到 → 深度全球搜尋（這是唯一允許用到 Nominatim 的路徑）
+    //    使用者明確按下按鈕/Enter 才會走到這裡，符合 Nominatim「非 autocomplete」的要求。
+    ui.search.setAttribute('aria-busy', 'true');
+    renderSuggestions([], true);
+    searchDeep(text).then(results => {
+        ui.search.removeAttribute('aria-busy');
+        if (results.length) {
+            renderSuggestions([], false, results);
+            setActive(0);
+        } else {
+            closeSuggestions();
+            alert(`找不到「${text}」。請確認地名，或試試其他寫法（例如「台北市 中正區」、「Osaka」）。`);
+        }
+    });
+}
+
+document.getElementById("getWeatherBtn").addEventListener("click", handleSearchSubmit);
+
+/**
+ * [Level 30 Fix P1-13] 競態條件：用序號讓「過期的查詢」自己放棄渲染
+ *
+ * 舊版沒有任何取消機制。實測：先發一個慢查詢（台北，極凍資料），
+ * 200ms 後改點高雄（快查詢），最後畫面顯示的是「台北市 大安區／極凍生存模式」，
+ * 而輸入框寫著「高雄市 三民區」—— 使用者要的地方和看到的資料不一致。
+ */
+let queryToken = 0;
+
 async function executeQuery(district) {
+    const myToken = ++queryToken;
     const btn = document.getElementById("getWeatherBtn");
-    
+
     // 1. 防手抖
     btn.disabled = true;
-    const originalText = btn.innerText;
-    btn.innerText = "查詢中...";
+    const originalText = btn.textContent;
+    btn.textContent = "查詢中...";
 
     try {
         ui.toggleLoading(true);
         if(typeof gtag === 'function') gtag('event', 'search_weather', { 'event_label': district.name });
         ui.search.value = district.name;
+
         // 2. 檢查快取
         const CACHE_DURATION = 15 * 60 * 1000;
-        const cacheKey = `weather_v28_${district.lat.toFixed(2)}_${district.lon.toFixed(2)}`;
-        const cached = localStorage.getItem(cacheKey);
-        
+        const cacheKey = `${CACHE_PREFIX}${district.lat.toFixed(2)}_${district.lon.toFixed(2)}`;
+
         let allData;
-        if (cached) {
-            const { timestamp, data } = JSON.parse(cached);
-            if (new Date().getTime() - timestamp < CACHE_DURATION) {
-                console.log("🚀 Using Local Cache");
-                allData = data;
-            }
+        const cached = readCache(cacheKey);
+        if (cached && (Date.now() - cached.timestamp < CACHE_DURATION)) {
+            console.log("🚀 Using Local Cache");
+            allData = cached.data;
         }
 
         // 3. 呼叫 API (整合天氣 + AQI)
         if (!allData) {
             console.log("🌍 Fetching New Data");
             allData = await fetchAllData(district.lat, district.lon);
-            localStorage.setItem(cacheKey, JSON.stringify({
-                timestamp: new Date().getTime(),
-                data: allData
-            }));
+            // [Level 29 Fix P0-7] 寫快取是純優化步驟，失敗絕不可影響已成功的查詢
+            writeCache(cacheKey, allData);
         }
 
-        setTimeout(() => { 
-            ui.toggleLoading(false);
-            ui.render(district.name, allData, district);
-        }, 300);
+        // 4. 過期查詢直接放棄（已有更新的查詢在跑）
+        if (myToken !== queryToken) {
+            console.log("⏭ 放棄過期的查詢:", district.name);
+            return;
+        }
+
+        // [Level 30] 移除舊版那個純裝飾用的 setTimeout(..., 300)。
+        // 它只是為了讓骨架屏「看起來有動」，卻放大了競態窗口。
+        ui.toggleLoading(false);
+        lastQueryData = allData;
+        ui.render(district.name, allData, district);
+        forecastUI.setData(allData.weather, district.lat, district.lon);
+        outfitUI.setData(district.name, allData.weather);
     } catch (e) {
         console.error(e);
-        ui.toggleLoading(false);
-        alert("資料讀取失敗，請稍後再試");
+        if (myToken === queryToken) {
+            ui.toggleLoading(false);
+            alert("資料讀取失敗，請稍後再試");
+        }
     } finally {
-        setTimeout(() => {
+        if (myToken === queryToken) {
             btn.disabled = false;
-            btn.innerText = originalText;
-        }, 1000);
+            btn.textContent = originalText;
+        }
     }
-}
-
-function showManifesto() {
-    alert("《通勤天氣小幫手》\n\n這是一個把天氣數據轉為「通勤決策」的 Web App。\n\n它不只告訴你幾度、會不會下雨，而是幫你回答更重要的問題：「我今天這樣出門，安全嗎？」\n\n我們不是中立的資料工具，而是站在「避免風險」這一邊。");
 }
 
 // 專家矩陣建議邏輯 (Level 28 最終確認版)
 function getCommuteMsg(mode, transport){
+    // 0. 極熱生存 [Level 29 新增] — 與極凍生存對稱的最高等級
+    if (mode === MODES.HEAT_SURVIVAL) {
+        if(transport === 'walk') return "❌ 危險！體感已達熱衰竭風險等級，請勿長時間戶外行走。";
+        if(transport === 'scooter') return "❌ 危險！全程曝曬且無遮蔽，停等紅燈時最熱，請改搭有冷氣的交通工具。";
+        if(transport === 'bus') return "⚠️ 車上可以，但候車請務必找遮蔽，勿站在無遮蔽站牌下等車。";
+        if(transport === 'car') return "✅ 推薦！上車先開窗散熱再開冷氣，密閉車內溫度可比戶外更高。";
+        if(transport === 'cafe') return "☕ 正解！體感已達危險等級，先進室內避開最熱的時段。";
+        return "✅ 首選！冷氣車廂是目前最安全的選擇，記得全程補充水分。";
+    }
+
     // 1. 極凍生存
     if (mode === MODES.COLD_SURVIVAL) {
         if(transport === 'scooter') return "❌ 生命危險！路面結冰極易打滑，且易嚴重失溫，嚴格禁止騎車。";
@@ -1324,6 +3017,16 @@ function getCommuteMsg(mode, transport){
         if(transport === 'bus') return "⚠️ 注意！等車時請找遮蔽，避免長時間曝曬。";
         if(transport === 'walk') return "❌ 辛苦！容易流汗不適，建議帶條毛巾或替換衣物。";
         if(transport === 'cafe') return "☕ 正解！外面太熱了，躲進咖啡廳吹冷氣吧。";
+    }
+
+    // 2.5 下雪 [Level 29 新增] — 風險是積雪結冰與失溫，不是「鞋襪會濕」
+    if (mode === MODES.SNOW) {
+        if(transport === 'mrt') return "✅ 首選！軌道運輸不受積雪與路面結冰影響。";
+        if(transport === 'car') return "✅ 可行！但請先確認雪鏈或雪胎，避免急煞急轉並大幅拉長車距。";
+        if(transport === 'bus') return "⚠️ 尚可！車內溫暖，但候車與上下車請小心結冰地面。";
+        if(transport === 'walk') return "❌ 危險！積雪與黑冰極易滑倒，戶外久待還有失溫風險。";
+        if(transport === 'scooter') return "❌ 嚴禁！雪地與結冰路面幾乎無法控車，摔車風險極高。";
+        if(transport === 'cafe') return "☕ 明智！等除雪或雪勢緩和再出門最安全。";
     }
 
     // 3. 降雨雷雨
@@ -1385,6 +3088,516 @@ function getCommuteMsg(mode, transport){
     if(transport === 'cafe') return "☕ 點杯熱拿鐵，開啟高效工作模式。";
 
     return "祝你通勤順利！";
+}
+
+
+/**
+ * =====================================================================
+ * [Level 30 新增] 事件綁定：關於視窗、同意列、預報分頁、穿搭照片、複製 prompt
+ * =====================================================================
+ */
+
+// ── 關於視窗（取代 alert）──
+(function initAbout(){
+    const modal = document.getElementById('aboutModal');
+    const openBtn = document.getElementById('aboutBtn');
+    const closeBtn = document.getElementById('aboutCloseBtn');
+    let lastFocus = null;
+
+    function open() {
+        lastFocus = document.activeElement;
+        modal.classList.add('open');
+        closeBtn.focus();
+    }
+    function close() {
+        modal.classList.remove('open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    // 點背景關閉，但點卡片本身不關
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+})();
+
+// ── 分析同意列 ──
+(function initConsent(){
+    const bar = document.getElementById('consentBar');
+    let stored = null;
+    try { stored = localStorage.getItem('consent_analytics'); } catch (e) {}
+    if (!stored) bar.classList.add('open');
+
+    function decide(granted) {
+        try { localStorage.setItem('consent_analytics', granted ? 'granted' : 'denied'); } catch (e) {}
+        if (granted && typeof gtag === 'function') {
+            gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        }
+        bar.classList.remove('open');
+    }
+    document.getElementById('consentYes').addEventListener('click', () => decide(true));
+    document.getElementById('consentNo').addEventListener('click', () => decide(false));
+})();
+
+// ── 預報分頁 ──
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        forecastUI.select(btn.dataset.tier);
+        if (typeof gtag === 'function') gtag('event', 'forecast_tier', { 'event_label': btn.dataset.tier });
+    });
+});
+
+// ── 穿搭：照片只在本機處理 ──
+(function initPhoto(){
+    const input = document.getElementById('photoInput');
+    const pickBtn = document.getElementById('photoPickBtn');
+    const clearBtn = document.getElementById('photoClearBtn');
+
+    pickBtn.addEventListener('click', () => input.click());
+    clearBtn.addEventListener('click', () => { input.value = ''; outfitUI.setPhoto(null); });
+
+    input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        if (!/^image\//.test(file.type)) { alert("請選擇圖片檔"); input.value = ''; return; }
+        if (file.size > 8 * 1024 * 1024) {
+            alert("圖片超過 8MB，請選小一點的檔案（或先用手機內建功能壓縮）");
+            input.value = '';
+            return;
+        }
+        /**
+         * ⚠️ 隱私設計：這裡用 FileReader 讀成 data URL 只為了「在畫面上預覽」。
+         * 照片不會被 fetch、不會寫進 localStorage、不會進入任何 API 請求。
+         * 重新整理頁面就消失。若日後要接生圖 API，必須是後端 proxy 並先取得明確同意，
+         * 且需說明保存期限與刪除方式（見手冊 §9 的評估）。
+         */
+        const reader = new FileReader();
+        reader.onload = e => outfitUI.setPhoto(e.target.result);
+        reader.onerror = () => alert("讀取圖片失敗，請換一張試試");
+        reader.readAsDataURL(file);
+    });
+})();
+
+// ── 複製 prompt ──
+document.getElementById('copyPromptBtn').addEventListener('click', async () => {
+    const box = document.getElementById('promptBox');
+    const btn = document.getElementById('copyPromptBtn');
+    const original = btn.textContent;
+    try {
+        // navigator.clipboard 需要安全內容 (https/localhost)，file:// 下可能不可用
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(box.value);
+        } else {
+            box.removeAttribute('readonly');
+            box.select();
+            document.execCommand('copy');
+            box.setAttribute('readonly', 'readonly');
+        }
+        btn.textContent = '✅ 已複製';
+    } catch (e) {
+        // 複製失敗時退而求其次：幫使用者選取好，讓他自己按 Ctrl/Cmd+C
+        box.removeAttribute('readonly');
+        box.select();
+        box.setAttribute('readonly', 'readonly');
+        btn.textContent = '請按 Ctrl/Cmd+C 複製';
+    }
+    setTimeout(() => { btn.textContent = original; }, 2000);
+    if (typeof gtag === 'function') gtag('event', 'copy_outfit_prompt');
+});
+
+/**
+ * =====================================================================
+ * MODULE 4: SELF TEST  [Level 29 新增]
+ * =====================================================================
+ * 用法：在網址後面加上 ?selftest=1 開啟（例如 index.html?selftest=1）
+ *       正常使用時完全不會執行，也不影響任何行為。
+ *
+ * 為什麼要有這個：
+ * determineCommuteMode / getWindAdvice / getUmbrellaAdvice / getHourlyProb
+ * 全部都是純函式（輸入 → 輸出、無副作用），是最容易測也最值得測的程式碼。
+ * Level 28 的四個最嚴重缺陷（乾熱高溫誤判、visibility 缺值誤判、
+ * 強風警告被遮蔽、海外時區索引錯誤）用一張輸入/預期輸出對照表就全部抓得出來。
+ *
+ * 每次調整門檻或新增模式後，請務必跑一次；新增規則時請一併新增測試列。
+ * =====================================================================
+ */
+function runSelfTest() {
+    const results = [];
+    const ok   = (name, detail) => results.push({ pass: true,  name, detail: detail || '' });
+    const fail = (name, detail) => results.push({ pass: false, name, detail: detail || '' });
+
+    function eq(name, actual, expected) {
+        if (actual === expected) ok(name, `= ${actual}`);
+        else fail(name, `預期 ${expected}，實際 ${actual}`);
+    }
+    function contains(name, actual, needles) {
+        const list = Array.isArray(needles) ? needles : [needles];
+        if (list.some(n => String(actual).indexOf(n) > -1)) ok(name, `含「${list[0]}」`);
+        else fail(name, `預期含 ${list.map(n => `「${n}」`).join(' 或 ')}，實際「${actual}」`);
+    }
+    function notContains(name, actual, needle) {
+        if (String(actual).indexOf(needle) === -1) ok(name, `不含「${needle}」`);
+        else fail(name, `不應含「${needle}」，實際「${actual}」`);
+    }
+
+    /** 造一份最小可用的 weather 物件 */
+    function W(o) {
+        o = o || {};
+        const probs = o.probs || new Array(48).fill(o.prob == null ? 0 : o.prob);
+        return {
+            timezone: o.timezone || 'Asia/Taipei',
+            timezone_abbreviation: o.tzAbbr || 'GMT+8',
+            utc_offset_seconds: o.offset == null ? 28800 : o.offset,
+            current: {
+                time: o.time || '2026-08-04T12:00',
+                temperature_2m: o.temp == null ? 25 : o.temp,
+                apparent_temperature: o.feel == null ? 25 : o.feel,
+                relative_humidity_2m: o.hum == null ? 50 : o.hum,
+                wind_speed_10m: o.wind == null ? 5 : o.wind,
+                wind_direction_10m: 90,
+                weather_code: o.code == null ? 0 : o.code,
+                visibility: 'vis' in o ? o.vis : 24140,
+                surface_pressure: 1008
+            },
+            daily: {
+                time: o.dTime || ["2026-08-04", "2026-08-05"],
+                temperature_2m_max: o.dMax || [30, 31],
+                temperature_2m_min: o.dMin || [22, 23],
+                weather_code: o.dCode || [0, 1]
+                // 刻意不放 apparent_temperature_* ：用來驗證 buildDailyList 缺欄位時會退回氣溫
+            },
+            hourly: { precipitation_probability: probs }
+        };
+    }
+    const A = v => (v === null ? null : { current: { us_aqi: v } });
+
+    // ───────── 1. determineCommuteMode 模式判定 ─────────
+    // 格式：[說明, weather 參數, AQI, district, 預期模式]
+    const MODE_CASES = [
+        // [P0-2] 乾熱型極端高溫 — 舊版全部誤判為 STANDARD 並建議走路
+        ['P0-2 乾熱體感42/濕度18 → 極熱生存', {feel:42, hum:18}, 60, {}, MODES.HEAT_SURVIVAL],
+        ['P0-2 乾熱體感38/濕度50 → 極熱生存', {feel:38, hum:50}, 60, {}, MODES.HEAT_SURVIVAL],
+        ['P0-2 乾熱體感35/濕度20 → 高溫',     {feel:35, hum:20}, 60, {}, MODES.HEAT],
+        ['P0-2 體感32/濕度30 → 高溫',         {feel:32, hum:30}, 40, {}, MODES.HEAT],
+        ['P0-2 濕熱體感31/濕度72 → 高溫',     {feel:31, hum:72}, 40, {}, MODES.HEAT],
+        ['P0-2 體感30/濕度69 → 標準（邊界）',  {feel:30, hum:69}, 40, {}, MODES.STANDARD],
+
+        // [P0-1] visibility 缺值不得被當成 0 公里
+        ['P0-1 visibility=null 晴天 → 標準', {feel:25, vis:null},      40, {}, MODES.STANDARD],
+        ['P0-1 visibility 缺欄位 → 標準',    {feel:25, vis:undefined}, 40, {}, MODES.STANDARD],
+        ['P0-1 visibility=3000m → 能見度差', {feel:25, vis:3000},      40, {}, MODES.LOW_VIS],
+
+        // [P1-17] 霧與凍雨的 weather_code
+        ['P1-17 霧 code 45 → 能見度差',      {feel:25, code:45, vis:null}, 40, {}, MODES.LOW_VIS],
+        ['P1-17 霧 code 48 → 能見度差',      {feel:25, code:48, vis:null}, 40, {}, MODES.LOW_VIS],
+        ['P1-17 凍雨 code 66 → 極凍生存',    {feel:2,  code:66}, 40, {}, MODES.COLD_SURVIVAL],
+        ['P1-17 凍霧雨 code 56 → 極凍生存',  {feel:3,  code:56}, 40, {}, MODES.COLD_SURVIVAL],
+
+        // [P1-16] 下雪自成一類
+        ['P1-16 雪 code 73/體感6 → 雪天',    {feel:6,  code:73, prob:80}, 30, {}, MODES.SNOW],
+        ['P1-16 雪 code 71/體感3 → 極凍優先', {feel:3, code:71},          30, {}, MODES.COLD_SURVIVAL],
+
+        // 生存優先序（原有行為，防止退化）
+        ['體感5 → 極凍生存',                 {feel:5},                    40, {}, MODES.COLD_SURVIVAL],
+        ['體感12 → 一般寒冷',                {feel:12},                   40, {}, MODES.COLD],
+        ['體感13 → 標準',                    {feel:13},                   40, {}, MODES.STANDARD],
+        ['降雨機率30% → 雨天',               {feel:25, prob:30},          40, {}, MODES.RAIN],
+        ['風速29 → 強風',                    {feel:25, wind:29},          40, {}, MODES.WIND],
+        ['AQI 100 → 空氣差',                 {feel:25},                  100, {}, MODES.BAD_AIR],
+        ['AQI null 不得誤判空氣差',          {feel:25},                 null, {}, MODES.STANDARD],
+        ['強風優先於一般寒冷',               {feel:8,  wind:35},          40, {}, MODES.WIND],
+        ['雨優先於強風',                     {feel:25, wind:35, prob:80}, 40, {}, MODES.RAIN]
+    ];
+    MODE_CASES.forEach(([name, wOpts, aqiVal, dist, expected]) => {
+        eq(name, determineCommuteMode(W(wOpts), A(aqiVal), dist), expected);
+    });
+
+    // ───────── 2. getWindAdvice 危險等級不得被溫度遮蔽 [P0-3] ─────────
+    contains('P0-3 70km/h + 體感10 必須警告颱風', getWindAdvice(70, 12, 10), '颱風等級');
+    contains('P0-3 70km/h + 體感33 必須警告颱風', getWindAdvice(70, 35, 33), '颱風等級');
+    contains('P0-3 55km/h + 體感8 必須警告危險',  getWindAdvice(55, 10, 8),  '危險');
+    contains('P0-3 45km/h + 體感35 必須警告危險', getWindAdvice(45, 37, 35), '危險');
+    contains('P0-3 35km/h + 體感5 需同時提強風',  getWindAdvice(35, 8, 5),   ['強風', '開花']);
+    // 中低風速時溫度描述仍要保留
+    contains('低溫微風仍提保暖', getWindAdvice(3, 8, 5), '保暖');
+    contains('高溫微風仍提悶熱', getWindAdvice(3, 30, 28), '悶熱');
+    contains('無風無極端 → 微風舒適', getWindAdvice(0.5, 24, 24), '微風');
+
+    // ───────── 3. getHourlyProb 用目的地當地時間索引 [P0-4] ─────────
+    {
+        // 倫敦當地 07:00，該時段 90%；其餘 0%。瀏覽器時區刻意無關。
+        const probs = new Array(48).fill(0);
+        probs[7] = 90;
+        const w = W({ probs, time: '2026-08-04T07:00', timezone: 'Europe/London', offset: 3600 });
+        eq('P0-4 依 current.time 取到當地 07 時的 90%', getHourlyProb(w.hourly, w), 90);
+        eq('P0-4 getLocalHour 讀出 7', getLocalHour(w), 7);
+    }
+    {
+        // 無 current.time 時退回 utc_offset_seconds
+        const w = W({ offset: 3600 });
+        w.current.time = null;
+        eq('P0-4 缺 current.time 時 getLocalHour 仍回合法小時',
+           getLocalHour(w) >= 0 && getLocalHour(w) <= 23, true);
+    }
+    {
+        // [P1-18] 23 時仍須取得到「下一小時」(索引 24 = 明天 00:00)
+        const probs = new Array(48).fill(0);
+        probs[24] = 70;
+        const w = W({ probs, time: '2026-08-04T23:00' });
+        eq('P1-18 23時可取到索引24的下一小時機率', getHourlyProb(w.hourly, w), 70);
+    }
+    eq('getHourlyProb 空資料回 0', getHourlyProb(null, W({})), 0);
+    eq('getHourlyProb 空陣列回 0', getHourlyProb({ precipitation_probability: [] }, W({})), 0);
+
+    // ───────── 4. getUmbrellaAdvice ─────────
+    contains('geoRisk 區 0% 仍建議帶傘',
+        getUmbrellaAdvice(W({feel:22, prob:0, code:0}), {geoRisk:true}), '折疊傘');
+    contains('非 geoRisk 區 0% 免帶傘',
+        getUmbrellaAdvice(W({feel:22, prob:0, code:0}), {geoRisk:false}), '免帶');
+    contains('下雪建議帶傘擋雪',
+        getUmbrellaAdvice(W({feel:1, prob:80, code:73}), {geoRisk:false}), '擋雪');
+    contains('P1-17 凍雨提醒防滑',
+        getUmbrellaAdvice(W({feel:1, prob:80, code:66}), {geoRisk:false}), '防滑');
+    notContains('35% 不應宣稱「一定會濕」',
+        getUmbrellaAdvice(W({feel:22, prob:35, code:1}), {geoRisk:false}), '一定會濕');
+    contains('70% 才說一定會濕',
+        getUmbrellaAdvice(W({feel:22, prob:70, code:1}), {geoRisk:false}), '一定會濕');
+
+    // ───────── 5. 每個模式都必須有完整的 6 種通勤文案與標籤 ─────────
+    const TRANSPORTS = ['mrt', 'car', 'bus', 'scooter', 'walk', 'cafe'];
+    Object.keys(MODES).forEach(key => {
+        const mode = MODES[key];
+        const info = getModeInfo(mode, {});
+        if (info && info.badge && info.desc && info.color) ok(`${mode} 有完整標籤設定`);
+        else fail(`${mode} 有完整標籤設定`, '缺 badge/desc/color');
+
+        const opts = getSortedCommuteOptions(mode);
+        if (opts.length === 6 && opts.every(Boolean) &&
+            new Set(opts.map(o => o.type)).size === 6) ok(`${mode} 按鈕排序含 6 種且不重複`);
+        else fail(`${mode} 按鈕排序含 6 種且不重複`, JSON.stringify(opts.map(o => o && o.type)));
+
+        TRANSPORTS.forEach(t => {
+            const msg = getCommuteMsg(mode, t);
+            if (msg && msg !== '祝你通勤順利！') ok(`${mode}/${t} 有專屬建議`);
+            else fail(`${mode}/${t} 有專屬建議`, `落到預設文案：${msg}`);
+        });
+    });
+
+    // 生存模式中，最危險的選項必須明確標記 ❌
+    contains('極熱生存：走路必須標 ❌', getCommuteMsg(MODES.HEAT_SURVIVAL, 'walk'), '❌');
+    contains('極熱生存：機車必須標 ❌', getCommuteMsg(MODES.HEAT_SURVIVAL, 'scooter'), '❌');
+    contains('極凍生存：走路必須標 ❌', getCommuteMsg(MODES.COLD_SURVIVAL, 'walk'), '❌');
+    contains('極凍生存：機車必須標 ❌', getCommuteMsg(MODES.COLD_SURVIVAL, 'scooter'), '❌');
+    contains('雪天：機車必須標 ❌',     getCommuteMsg(MODES.SNOW, 'scooter'), '❌');
+    contains('雪天：走路必須標 ❌',     getCommuteMsg(MODES.SNOW, 'walk'), '❌');
+    notContains('雪天走路建議不應只講「鞋襪全濕」',
+        getCommuteMsg(MODES.SNOW, 'walk'), '鞋襪全濕');
+
+    // ───────── 6. 顯示層的 null 安全 ─────────
+    eq('P1-15 AQI null 顯示破折號', getAqiText(null), '空氣品質 —');
+    eq('P1-15 AQI us_aqi=null 顯示破折號', getAqiText({current:{us_aqi:null}}), '空氣品質 —');
+    contains('P1-15 AQI 有值時附分級', getAqiText({current:{us_aqi:58}}), '普通');
+    contains('P1-15 AQI 160 標不健康', getAqiText({current:{us_aqi:160}}), '不健康');
+    eq('P0-1 visibility null → getVisibilityKm 回 null', getVisibilityKm({visibility:null}), null);
+    eq('P0-1 visibility 24140 → 24.14km', getVisibilityKm({visibility:24140}), 24.14);
+    contains('P0-5 getTimeStr 標示為當地時間', ui.getTimeStr(W({time:'2026-08-04T07:30'})), '當地時間');
+    contains('P0-5 getTimeStr 顯示 API 的小時而非瀏覽器小時',
+        ui.getTimeStr(W({time:'2026-08-04T07:30'})), '07:30');
+
+    // ───────── 7. 地名清洗 [P1-8] ─────────
+    notContains('P1-8 清洗移除角括號',
+        sanitizePlaceName('<img src=x onerror=alert(1)>Evil'), '<');
+    eq('P1-8 過長地名被截斷', sanitizePlaceName('あ'.repeat(200)).length <= 61, true);
+    eq('P1-8 非法座標被拒', isValidCoord(NaN, 120), false);
+    eq('P1-8 合法座標通過', isValidCoord(25.03, 121.52), true);
+    eq('P1-8 建議項目以 textContent 建構（不解析 HTML）',
+        makeSuggestionItem({name:'<b>x</b>', lat:1, lon:1}, 'global').querySelector('b'), null);
+
+    // ───────── 8. 搜尋正規化 [Level 30 P1-12] ─────────
+    eq('P1-12 「臺北市」可搜到（臺→台）', searchLocalDistricts('臺北市').length, 12);
+    eq('P1-12 「台北市」結果數相同', searchLocalDistricts('台北市').length, 12);
+    eq('P1-12 忽略空白：「台北市中正區」可搜到', searchLocalDistricts('台北市中正區').length, 1);
+    eq('P1-12 「臺南市東區」可搜到', searchLocalDistricts('臺南市東區').length, 1);
+    eq('搜尋空字串回 0 筆', searchLocalDistricts('').length, 0);
+    eq('normalizeQuery 轉換臺→台並去空白', normalizeQuery(' 臺 北 市 '), '台北市');
+    eq('P2-31 員林為「鎮」不是「市」',
+       districts.filter(d => d.name.indexOf('員林') > -1).map(d => d.name).join(), '彰化縣 員林鎮');
+    eq('P1-9 debounce 具備 cancel()', typeof handleGlobalSearch.cancel, 'function');
+
+    // ───────── 9. 逐日模式 [Level 30] ─────────
+    const D = o => Object.assign({ date:'2026-08-04', tMax:30, tMin:24, feelMax:30, feelMin:24,
+                                   code:0, rainProb:0, rainSum:0, windMax:5, uv:5 }, o);
+    eq('逐日：日高體感 40 → 極熱生存', determineDailyMode(D({feelMax:40})), MODES.HEAT_SURVIVAL);
+    eq('逐日：日低體感 3 → 極凍生存',  determineDailyMode(D({feelMin:3, feelMax:8})), MODES.COLD_SURVIVAL);
+    eq('逐日：雪 code → 雪天',        determineDailyMode(D({code:73, feelMin:8, feelMax:10})), MODES.SNOW);
+    eq('逐日：降雨 60% → 雨天',        determineDailyMode(D({rainProb:60})), MODES.RAIN);
+    eq('逐日：陣風 40 → 強風',         determineDailyMode(D({windMax:40})), MODES.WIND);
+    eq('逐日：平穩 → 標準',            determineDailyMode(D({})), MODES.STANDARD);
+    eq('逐日：欄位全缺不會炸',
+       typeof determineDailyMode({feelMax:null, feelMin:null, code:null, rainProb:null, windMax:null}), 'string');
+
+    // buildDailyList 對缺欄位的容錯
+    {
+        const w = W({});
+        const list = buildDailyList(w);
+        eq('buildDailyList 回傳 2 筆（fixture 只有 2 天）', list.length, 2);
+        eq('缺 apparent_temperature_max 時退回氣溫', list[0].feelMax, 30);
+        eq('buildDailyList 對空 daily 回空陣列', buildDailyList({}).length, 0);
+    }
+
+    // ───────── 10. 穿搭引擎 [Level 30] ─────────
+    // 溫度帶必須單調：越熱越薄、越冷越厚
+    const bandOf = f => getOutfitPlan(D({feelMax:f, feelMin:f-4})).band;
+    eq('穿搭：體感 36 → 酷熱', bandOf(36), '酷熱');
+    eq('穿搭：體感 31 → 悶熱', bandOf(31), '悶熱');
+    eq('穿搭：體感 27 → 溫暖舒適', bandOf(27), '溫暖舒適');
+    eq('穿搭：體感 23 → 舒適', bandOf(23), '舒適');
+    eq('穿搭：體感 19 → 微涼', bandOf(19), '微涼');
+    eq('穿搭：體感 15 → 涼冷', bandOf(15), '涼冷');
+    eq('穿搭：體感 11 → 冷', bandOf(11), '冷');
+    eq('穿搭：體感 6 → 很冷', bandOf(6), '很冷');
+    eq('穿搭：體感 0 → 極凍', bandOf(0), '極凍');
+
+    contains('穿搭：極凍需多層次', getOutfitPlan(D({feelMax:2, feelMin:-2})).layers, '多層次');
+    contains('穿搭：極凍外套要防風', getOutfitPlan(D({feelMax:2, feelMin:-2})).outer, '防風');
+    contains('穿搭：極凍配件含手套', getOutfitPlan(D({feelMax:2, feelMin:-2})).accessories, '手套');
+    // 通勤族早上出門接近日最低溫 —— 外套與層次不可只看日最高溫
+    contains('穿搭：早上冷就要帶外套（22/17）', getOutfitPlan(D({feelMax:22, feelMin:17})).outer, '早上');
+    contains('穿搭：早上冷要洋蔥式（22/17）', getOutfitPlan(D({feelMax:22, feelMin:17})).layers, '洋蔥式');
+    contains('穿搭：溫差 10 度要帶外套', getOutfitPlan(D({feelMax:30, feelMin:20})).outer, '溫差');
+    contains('穿搭：整天都暖才說不需外套', getOutfitPlan(D({feelMax:28, feelMin:25})).outer, '不需外套');
+    eq('穿搭：整天都暖才是單層', getOutfitPlan(D({feelMax:28, feelMin:25})).layers, '單層為主');
+    // 酷熱天不論溫差多大都不該建議加層次（散熱優先）
+    eq('穿搭：36/30 酷熱天為單層而非洋蔥式', getOutfitPlan(D({feelMax:36, feelMin:30})).layers, '單層為主');
+    eq('穿搭：34/26 熱天為單層', getOutfitPlan(D({feelMax:34, feelMin:26})).layers, '單層為主');
+    eq('穿搭：極熱生存等級仍為單層', getOutfitPlan(D({feelMax:40, feelMin:31})).layers, '單層為主');
+    contains('穿搭：高降雨需防水鞋', getOutfitPlan(D({rainProb:80})).shoes, ['防水', '快乾']);
+    contains('穿搭：高降雨包包防水', getOutfitPlan(D({rainProb:80})).bag, '防水');
+    contains('穿搭：下雪要防滑短靴', getOutfitPlan(D({code:73, feelMax:2, feelMin:-2})).shoes, '防滑');
+    contains('穿搭：高 UV 要防曬', getOutfitPlan(D({uv:9})).sun, '防曬');
+    contains('穿搭：低 UV 不強迫防曬', getOutfitPlan(D({uv:1})).sun, '非必要');
+    contains('穿搭：無雨時明示不需雨具', getOutfitPlan(D({rainProb:0, code:0})).rainGear, '不需雨具');
+    contains('穿搭：風大時外套要防風', getOutfitPlan(D({windMax:35, feelMax:18, feelMin:14})).outer, '防風');
+    contains('穿搭：酷熱時包包提醒帶水', getOutfitPlan(D({feelMax:35, feelMin:30})).bag, '水瓶');
+    // 鞋子絕不可出現不合理高跟（使用者的風格規格明確要求）
+    ['鞋子'].forEach(() => {
+        const bad = [36, 30, 25, 15, 2].some(f =>
+            /高跟|細跟/.test(getOutfitPlan(D({feelMax:f, feelMin:f-4})).shoes));
+        eq('穿搭：任何溫度都不建議高跟鞋', bad, false);
+    });
+    // 每個溫度帶都必須把 10 個欄位填滿
+    {
+        const keys = ['band','layers','top','bottom','outer','material','shoes','rainGear','sun','bag','accessories','grooming'];
+        const allFilled = [38,34,30,26,22,18,14,10,5,0,-10].every(f => {
+            const p = getOutfitPlan(D({feelMax:f, feelMin:f-5}));
+            return keys.every(k => typeof p[k] === 'string' && p[k].length > 0);
+        });
+        eq('穿搭：所有溫度帶的 12 個欄位都有內容', allFilled, true);
+    }
+    eq('穿搭：缺全部欄位時不會炸', typeof getOutfitPlan({}).band, 'string');
+
+    // 使用者提供的風格規格必須逐字保留（這是產品的視覺定位）
+    ['台北通勤 office casual', '避免過度時尚化與商業大片感', '避免不合理高跟或誇張鞋款',
+     '自然淡妝', '不是時尚雜誌或精品廣告', '保持臉型、五官、膚色、髮型與自然身形一致'
+    ].forEach(frag => contains('風格規格保留：' + frag.slice(0, 12), OUTFIT_STYLE_SPEC, frag));
+
+    // ───────── 11. 預報分層設定 [Level 30] ─────────
+    eq('forecast_days 為 16（Open-Meteo 上限）', FORECAST_DAYS, 16);
+    eq('Tier 1 為 7 天', TIER1_DAYS, 7);
+    eq('氣候值取 5 年', CLIMO_YEARS, 5);
+    eq('日期標籤格式正確', JSON.stringify(fmtDateLabel('2026-08-04')), '{"md":"8/4","wd":"週二"}');
+    eq('日期標籤對壞輸入不會炸', typeof fmtDateLabel('bad').md, 'string');
+    // Tier 2/3 不得顯示逐日通勤模式（信心不足以支撐那種確定性）
+    {
+        const row = buildDayRow(D({feelMax:40}), { showMode: false });
+        eq('Tier 2 不顯示模式標籤', row.querySelector('.day-badge'), null);
+        const row2 = buildDayRow(D({feelMax:40}), { showMode: true });
+        eq('Tier 1 會顯示模式標籤', row2.querySelector('.day-badge') !== null, true);
+    }
+
+    // ───────── 12. Nominatim 政策合規 [Level 31] ─────────
+    // 政策：https://operations.osmfoundation.org/policies/nominatim/
+    //  「must not implement auto-complete on the client side」
+    //  「absolute maximum of 1 request per second」
+    //  「Results must be cached on your side」
+    // 這一區塊的目的是：讓「把 Nominatim 接回打字流程」這個退化在測試階段就被擋下。
+    eq('政策：打字路徑函式存在', typeof searchTypeahead, 'function');
+    eq('政策：深度搜尋函式存在', typeof searchDeep, 'function');
+    eq('政策：打字路徑原始碼不得出現 Nominatim',
+       /[Nn]ominatim/.test(searchTypeahead.toString()), false);
+    eq('政策：打字用的 debounce handler 不得直接呼叫 Nominatim',
+       /[Nn]ominatim/.test(handleGlobalSearch.toString()), false);
+    eq('政策：深度搜尋必須走有節流的 guarded 版本',
+       /searchNominatimGuarded/.test(searchDeep.toString()), true);
+    eq('政策：存在速率閘門', typeof nominatimGate, 'function');
+    eq('政策：最小間隔 >= 1000ms', NOMINATIM_MIN_GAP_MS >= 1000, true);
+    eq('政策：存在地名快取讀寫', typeof readGeoCache + '/' + typeof writeGeoCache, 'function/function');
+    eq('政策：反查有 guarded 版本', typeof reverseGeocodeGuarded, 'function');
+
+    // 中文城市反查表：讓常見中文名根本不需要走到 Nominatim
+    eq('反查表：大阪 → Osaka', CITY_NAME_TO_EN['大阪'], 'Osaka');
+    eq('反查表：東京 → Tokyo', CITY_NAME_TO_EN['東京'], 'Tokyo');
+    eq('反查表：首爾 → Seoul', CITY_NAME_TO_EN['首爾'], 'Seoul');
+    eq('反查表：倫敦 → London', CITY_NAME_TO_EN['London'] === undefined &&
+                                 CITY_NAME_TO_EN['倫敦'] === 'London', true);
+    eq('反查表筆數與翻譯表一致',
+       Object.keys(CITY_NAME_TO_EN).length, Object.keys(CITY_TRANSLATIONS).length);
+
+    // 地名快取：寫入後應讀得到，且過期後應失效
+    {
+        const k = '__selftest_geo__';
+        writeGeoCache(k, [{ name: 'X', lat: 1, lon: 2 }]);
+        const back = readGeoCache(k);
+        eq('地名快取可寫入並讀回', back && back[0] && back[0].name, 'X');
+        try {
+            localStorage.setItem(GEO_CACHE_PREFIX + k,
+                JSON.stringify({ t: Date.now() - GEO_CACHE_TTL - 1000, d: [{ name: 'old' }] }));
+            eq('地名快取過期後回 null', readGeoCache(k), null);
+            localStorage.removeItem(GEO_CACHE_PREFIX + k);
+        } catch (e) { ok('地名快取過期測試（localStorage 不可用，跳過）'); }
+        eq('地名快取 TTL >= 1 天', GEO_CACHE_TTL >= 24 * 60 * 60 * 1000, true);
+    }
+
+    // ───────── 13. 行政區資料完整性 ─────────
+    eq('行政區共 368 筆', districts.length, 368);
+    eq('行政區無重複名稱', new Set(districts.map(d => d.name)).size, 368);
+    eq('快取 key 無碰撞',
+        new Set(districts.map(d => `${d.lat.toFixed(2)}_${d.lon.toFixed(2)}`)).size, 368);
+    eq('座標皆在台灣範圍內',
+        districts.every(d => d.lat > 21.8 && d.lat < 26.5 && d.lon > 118 && d.lon < 122.1), true);
+
+    // ───────── 輸出報表 ─────────
+    const passed = results.filter(r => r.pass).length;
+    const failed = results.length - passed;
+
+    document.body.replaceChildren();
+    const box = document.createElement('div');
+    box.style.cssText = 'font-family:ui-monospace,Menlo,monospace;padding:20px;max-width:900px;margin:0 auto;line-height:1.7;background:#fff;color:#222;';
+    const h = document.createElement('h1');
+    h.textContent = failed === 0
+        ? `✅ 全部通過（${passed} 項）`
+        : `❌ ${failed} 項失敗 / ${passed} 項通過`;
+    h.style.cssText = `font-size:22px;padding:12px;border-radius:8px;color:#fff;background:${failed === 0 ? '#2f855a' : '#c53030'};`;
+    box.appendChild(h);
+
+    // 失敗的排在最前面，方便一眼看到
+    results.sort((a, b) => (a.pass === b.pass) ? 0 : (a.pass ? 1 : -1)).forEach(r => {
+        const row = document.createElement('div');
+        row.style.cssText = `padding:5px 8px;border-bottom:1px solid #eee;font-size:14px;color:${r.pass ? '#555' : '#c53030'};${r.pass ? '' : 'font-weight:700;background:#fff5f5;'}`;
+        row.textContent = `${r.pass ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? '  — ' + r.detail : ''}`;
+        box.appendChild(row);
+    });
+    document.body.appendChild(box);
+
+    console.log(`[SelfTest] ${passed} passed, ${failed} failed`);
+    window.__selfTestResult = { passed, failed, results };
+    return { passed, failed };
+}
+
+// 只有網址帶 ?selftest=1 才執行；正常使用完全不受影響
+if (location.search.indexOf('selftest=1') > -1) {
+    runSelfTest();
 }
 </script>
 </body>
