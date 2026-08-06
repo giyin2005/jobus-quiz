@@ -869,7 +869,10 @@ async function fetchAllData(lat, lon) {
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
                 `&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code,snowfall,relative_humidity_2m,visibility` +
                 `&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,weather_code,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max` +
-                `&hourly=precipitation_probability` +
+                // [Level 32] hourly 加回 precipitation（確定性模式的預估雨量）。
+                // Level 30 曾以「抓了沒用」為由移除，事後證明它正是交叉驗證 precipitation_probability
+                // 所必需的欄位 —— 見 getRainOutlook() 的說明。
+                `&hourly=precipitation_probability,precipitation` +
                 `&forecast_days=${FORECAST_DAYS}&timezone=auto`;
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5`;
 
@@ -1341,8 +1344,29 @@ function determineCommuteMode(weather, aqi, district) {
         return MODES.SNOW;
     }
 
-    // 4. 🌧 降雨模式
-    if (rainProb >= 30 || RAIN_CODES.includes(code)) {
+    /*
+      4. 🌧 降雨模式 [Level 32 重新校準]
+
+      舊版：`rainProb >= 30 || RAIN_CODES.includes(code)`
+      問題：precipitation_probability 的定義是「27km 網格內、該小時降下 >0.1mm 的系集機率」，
+            在台灣夏季（山區 + 午後對流 + 颱風外圍）幾乎天天都能輕鬆超過 30%。
+            結果是大晴天的早上被判成「雨天通勤模式」並警告「避免高風險移動方式」。
+
+      這種誤報比漏報更傷產品：如果 App 每天都喊狼來了，
+      使用者連「極凍生存」「颱風等級」這些真正該聽的警告也會一起忽略。
+
+      新版要求「兩個來源互相佐證」才進入雨天模式：
+        - 確定性模式的 weather_code 說在下雨（最可信）
+        - 或 未來 3 小時的確定性預估雨量 >= 0.2mm
+        - 或 系集機率 >= 60% 且現在不是明確的晴朗天空
+      只有系集在喊、確定性模式無雨量、天空又是晴的 → 不進雨天模式，
+      但仍會在資訊列明確告知「周邊有機率飄雨」與最可能的降雨時段（見 getRainText）。
+    */
+    const outlook = getRainOutlook(weather);
+    const isClearSky = (code === 0 || code === 1);
+    if (RAIN_CODES.includes(code) ||
+        outlook.nearMm >= 0.2 ||
+        (rainProb >= 60 && !isClearSky)) {
         return MODES.RAIN;
     }
 
@@ -1550,7 +1574,7 @@ function getLocalHour(weather) {
 /**
  * 取當前小時與下一小時的最大降雨機率
  * [Fix P0-4] 索引改用目的地當地小時
- * [Fix P1-18] 移除 `currentHour < 23` 的截斷 —— forecast_days=2 共 48 筆，
+ * [Fix P1-18] 移除 `currentHour < 23` 的截斷 —— forecast 共 384 筆，
  *             索引 24 就是明天 00:00，夜間通勤者本來就取得到下一小時。
  */
 function getHourlyProb(hourlyData, weather) {
@@ -1564,6 +1588,122 @@ function getHourlyProb(hourlyData, weather) {
         (typeof cur  === 'number' && isFinite(cur))  ? cur  : 0,
         (typeof next === 'number' && isFinite(next)) ? next : 0
     );
+}
+
+/**
+ * =====================================================================
+ * [Level 32 新增] getRainOutlook — 降雨展望（交叉驗證兩個來源）
+ * =====================================================================
+ *
+ * ⚠️ 這一段是為了修一個真實的誤報而寫的，改動前請先理解問題。
+ *
+ * ## 問題：「狀況：晴朗（降雨機率 92%）」
+ *
+ * 使用者回報：8/6 早上 8 點的北投，外面是大晴天，其他天氣 App 都報 15-45%，
+ * 但本 App 顯示「雨天通勤模式」+「降雨機率 92%」+「一定會濕！大傘準備好」。
+ *
+ * ## 原因：兩個欄位來自不同的模式，量的是不同的東西
+ *
+ * Open-Meteo 官方對 precipitation_probability 的定義（2026-08 查證）：
+ *   「Probability of precipitation with more than 0.1 mm of the preceding hour.
+ *     Probability is based on ensemble weather models with 0.25° (~27 km) resolution.」
+ *
+ * 拆開來看，92% 的實際意思是：
+ *   - 系集模式（~30 個成員各跑一次）中約 92% 的成員預測
+ *   - 在那一小時內
+ *   - 該 27×27 公里網格內
+ *   - 降下 **超過 0.1 毫米**（約等於「飄幾滴」）
+ *
+ * 而 27 公里的網格以北投為中心，會涵蓋整個陽明山、大屯火山群（1000 公尺以上）
+ * 與淡水河口。夏季山區 + 附近有颱風時，「網格內某處飄到 0.1mm」機率當然接近滿分。
+ * 但這跟「站在北投捷運站的你會不會淋到雨」是兩個問題。
+ *
+ * 相對地，weather_code 與 temperature 來自解析度高得多的確定性模式，
+ * 所以才會出現「晴朗」與「92%」同時成立 —— 兩者其實都沒錯，是被我們放在同一行才顯得矛盾。
+ *
+ * ## 解法：要求兩個來源互相佐證
+ *
+ * 除了系集機率，同時看確定性模式的預估雨量（hourly.precipitation, 單位 mm）。
+ *   - 機率高 + 雨量 > 0  → 真的要下，講重話
+ *   - 機率高 + 雨量 ≈ 0  → 「範圍內可能飄雨」，講輕話，並指出真正的降雨時段
+ *
+ * 同時回報「今日最可能降雨的時段」—— 這才是通勤族真正需要的資訊：
+ * 不是「今天有沒有雨」，而是「我幾點出門會淋到」。
+ *
+ * @returns {{prob:number, nearMm:number, dayMm:number, peakHour:number|null,
+ *            peakProb:number, isRainingNow:boolean, confidence:'high'|'low'|'none'}}
+ */
+function getRainOutlook(weather) {
+    const h = weather && weather.hourly;
+    const probs = h ? h.precipitation_probability : null;
+    const mms   = h ? h.precipitation : null;
+    const code  = weather && weather.current ? weather.current.weather_code : null;
+    const idx   = getLocalHour(weather);
+
+    const num = (arr, i) => {
+        const v = arr ? arr[i] : null;
+        return (typeof v === 'number' && isFinite(v)) ? v : 0;
+    };
+
+    const prob = getHourlyProb(h, weather);
+
+    // 未來 3 小時的確定性預估雨量（「現在出門會不會淋到」）
+    let nearMm = 0;
+    for (let i = idx; i < idx + 3; i++) nearMm += num(mms, i);
+
+    /*
+      今日剩餘時段（到當地日界線）的總雨量與「降雨尖峰時段」。
+
+      ⚠️ 尖峰刻意用「確定性模式的預估雨量」而不是系集機率來找。
+      用機率找會重現本次要修的那個誤導：早上 8 點系集 92%（實際 0mm）、
+      午後 85%（實際 2.5mm）—— 用機率挑會挑到早上 8 點，等於告訴使用者
+      「現在就是最可能下雨的時候」，但外面是大晴天。
+      使用者要的是「幾點會真的下雨」，那要看雨量。
+    */
+    let dayMm = 0, peakHour = null, peakMm = 0, peakProb = 0;
+    const endIdx = idx - (idx % 24) + 24;   // 當地日界線
+    for (let i = idx; i < endIdx; i++) {
+        const mm = num(mms, i);
+        dayMm += mm;
+        if (mm > peakMm) { peakMm = mm; peakHour = i % 24; peakProb = num(probs, i); }
+    }
+
+    const isRainingNow = RAIN_CODES.includes(code) || SNOW_CODES.includes(code) || nearMm >= 0.2;
+
+    // confidence：系集與確定性模式是否互相佐證
+    let confidence = 'none';
+    if (isRainingNow || (prob >= 30 && nearMm >= 0.2)) confidence = 'high';
+    else if (prob >= 30) confidence = 'low';   // 只有系集在喊，確定性模式沒雨量
+
+    return {
+        prob: prob,
+        nearMm: Math.round(nearMm * 10) / 10,
+        dayMm: Math.round(dayMm * 10) / 10,
+        peakHour: peakHour,
+        peakProb: peakProb,
+        isRainingNow: isRainingNow,
+        confidence: confidence
+    };
+}
+
+/** 把降雨展望轉成一句人話 */
+function getRainText(outlook) {
+    const o = outlook;
+    // 只有「確定性模式真的算出雨量」時才報時段，否則不硬掰
+    const peakStr = (o.peakHour !== null)
+        ? `，最可能在 ${o.peakHour}-${(o.peakHour + 1) % 24} 時`
+        : '';
+
+    if (o.confidence === 'high') {
+        if (o.nearMm >= 1) return `接下來 3 小時有雨，預估 ${o.nearMm}mm${peakStr}`;
+        return `接下來 3 小時可能有雨${peakStr}`;
+    }
+    if (o.confidence === 'low') {
+        // 這是本次修正的重點：機率高但確定性模式無雨量，講清楚是「範圍內」而不是「你頭上」
+        const dayStr = o.dayMm >= 0.5 ? `，今日預估總雨量 ${o.dayMm}mm` : '';
+        return `目前無降雨，但周邊山區有 ${Math.round(o.prob)}% 機率飄雨${peakStr}${dayStr}`;
+    }
+    return '近期無降雨跡象';
 }
 
 function getWindDirText(degree) {
@@ -1674,9 +1814,19 @@ function getUmbrellaAdvice(weather, district) {
     if (FREEZING_CODES.includes(c.weather_code)) return "凍雨！路面會結冰，帶傘之外請穿防滑鞋 🧊";
     // 3. 極凍
     if (c.apparent_temperature <= 0) return "免帶傘，但請帶暖暖包 🔥";
-    // 4. 高機率降雨 [Fix] 30-59% 與 60%+ 語氣分級，避免 30% 就說「一定會濕」
-    if (rainProb >= 60) return "一定會濕！大傘準備好 ☔";
-    if (rainProb >= 30) return `降雨機率 ${rainProb}%，建議帶傘 ☔`;
+    /*
+      4. 降雨建議 [Level 32 重新校準]
+      舊版只看系集機率，92% 就喊「一定會濕！」——但那個 92% 可能是
+      「27km 網格內某處飄 0.1mm」，實際站在路口的人是大晴天。
+      改為以「確定性模式的預估雨量」決定語氣強度，系集機率只用來提醒。
+    */
+    const o = getRainOutlook(weather);
+    if (o.nearMm >= 3)   return `接下來雨勢明顯（預估 ${o.nearMm}mm），大傘準備好 ☔`;
+    if (o.nearMm >= 0.5) return `接下來有雨（預估 ${o.nearMm}mm），記得帶傘 ☔`;
+    if (o.nearMm > 0)    return "接下來可能飄雨，折疊傘帶著 🌦️";
+    if (o.dayMm >= 1 && o.peakHour !== null)
+        return `現在沒雨，但 ${o.peakHour} 時前後預估有雨，建議帶傘出門 🌂`;
+    if (o.prob >= 60)    return "周邊山區有機會飄雨，折疊傘帶著比較保險 🌂";
     // 5. 飄雨 [Fix P1-17] 改用共用常數，補上原本漏掉的凍雨代碼
     if (RAIN_CODES.includes(c.weather_code)) return "外面有飄雨，建議帶傘 🌦️";
     // 6. 地形風險
@@ -1970,6 +2120,8 @@ const ui = {
         const windDir = getWindDirText(c.wind_direction_10m);
         const weatherInfo = getWeatherIcon(c.weather_code);
         const rainProb = getHourlyProb(weather.hourly, weather);
+        const rainOutlook = getRainOutlook(weather);      // [Level 32]
+        const rainText = getRainText(rainOutlook);
         const umbrellaMsg = getUmbrellaAdvice(weather, district);
         // [Fix P1-15] 缺值/null 顯示「—」而非字串 "null"，並附上分級文字
         const aqiText = getAqiText(aqi);
@@ -1995,7 +2147,22 @@ const ui = {
             </div>
             <div class="info-row">
                 <div class="info-icon">${weatherInfo.icon}</div>
-                <div class="info-text">狀況：${weatherInfo.text} (降雨機率 ${rainProb}%)</div>
+                <div class="info-text">狀況：${weatherInfo.text}</div>
+            </div>
+            <!--
+              [Level 32] 降雨獨立成一列。
+              舊版把「狀況」與「降雨機率」寫在同一行，於是出現
+              「狀況：晴朗（降雨機率 92%）」這種自相矛盾的畫面 ——
+              但兩者其實來自不同解析度的模式，量的是不同的東西。
+            -->
+            <div class="info-row">
+                <div class="info-icon">🌧</div>
+                <div class="info-text">
+                    ${rainText}
+                    <br><span style="font-size:15px;color:var(--text-soft);line-height:1.5">
+                        降雨機率＝約 27km 範圍內、該小時降下 0.1mm 以上的系集模式機率
+                    </span>
+                </div>
             </div>
             <div class="info-row">
    
@@ -3267,7 +3434,12 @@ function runSelfTest() {
                 weather_code: o.dCode || [0, 1]
                 // 刻意不放 apparent_temperature_* ：用來驗證 buildDailyList 缺欄位時會退回氣溫
             },
-            hourly: { precipitation_probability: probs }
+            hourly: {
+                precipitation_probability: probs,
+                // [Level 32] 確定性模式預估雨量。預設全 0 —— 也就是「系集在喊但實際沒雨」，
+                // 這正是誤報情境的預設值，測試要下雨必須明確給 mm/mmArray。
+                precipitation: o.mmArray || new Array(probs.length).fill(o.mm == null ? 0 : o.mm)
+            }
         };
     }
     const A = v => (v === null ? null : { current: { us_aqi: v } });
@@ -3302,12 +3474,16 @@ function runSelfTest() {
         ['體感5 → 極凍生存',                 {feel:5},                    40, {}, MODES.COLD_SURVIVAL],
         ['體感12 → 一般寒冷',                {feel:12},                   40, {}, MODES.COLD],
         ['體感13 → 標準',                    {feel:13},                   40, {}, MODES.STANDARD],
-        ['降雨機率30% → 雨天',               {feel:25, prob:30},          40, {}, MODES.RAIN],
+        // [L32] 語意變更：系集機率不再單獨觸發雨天模式，需確定性模式佐證
+        ['降雨30%+確定性有雨量 → 雨天',      {feel:25, prob:30, mm:0.5},  40, {}, MODES.RAIN],
+        ['降雨30%但確定性 0mm 且晴朗 → 不判雨天', {feel:25, prob:30, code:0}, 40, {}, MODES.STANDARD],
+        ['系集 92% 但確定性 0mm 且晴朗 → 不判雨天', {feel:25, prob:92, code:0}, 40, {}, MODES.STANDARD],
+        ['系集 92% 且天空非晴朗 → 判雨天',   {feel:25, prob:92, code:3},  40, {}, MODES.RAIN],
         ['風速29 → 強風',                    {feel:25, wind:29},          40, {}, MODES.WIND],
         ['AQI 100 → 空氣差',                 {feel:25},                  100, {}, MODES.BAD_AIR],
         ['AQI null 不得誤判空氣差',          {feel:25},                 null, {}, MODES.STANDARD],
         ['強風優先於一般寒冷',               {feel:8,  wind:35},          40, {}, MODES.WIND],
-        ['雨優先於強風',                     {feel:25, wind:35, prob:80}, 40, {}, MODES.RAIN]
+        ['雨優先於強風',                     {feel:25, wind:35, prob:80, mm:1}, 40, {}, MODES.RAIN]
     ];
     MODE_CASES.forEach(([name, wOpts, aqiVal, dist, expected]) => {
         eq(name, determineCommuteMode(W(wOpts), A(aqiVal), dist), expected);
@@ -3359,10 +3535,15 @@ function runSelfTest() {
         getUmbrellaAdvice(W({feel:1, prob:80, code:73}), {geoRisk:false}), '擋雪');
     contains('P1-17 凍雨提醒防滑',
         getUmbrellaAdvice(W({feel:1, prob:80, code:66}), {geoRisk:false}), '防滑');
-    notContains('35% 不應宣稱「一定會濕」',
+    // [L32] 語氣強度改由「確定性模式的預估雨量」決定，不再由系集機率決定
+    notContains('35% 機率但無雨量 → 不得宣稱一定會濕',
         getUmbrellaAdvice(W({feel:22, prob:35, code:1}), {geoRisk:false}), '一定會濕');
-    contains('70% 才說一定會濕',
-        getUmbrellaAdvice(W({feel:22, prob:70, code:1}), {geoRisk:false}), '一定會濕');
+    notContains('92% 機率但無雨量 → 不得宣稱一定會濕',
+        getUmbrellaAdvice(W({feel:22, prob:92, code:0}), {geoRisk:false}), '一定會濕');
+    contains('確定有雨量才講重話', 
+        getUmbrellaAdvice(W({feel:22, prob:70, code:61, mm:4}), {geoRisk:false}), '大傘');
+    contains('小雨量講輕話',
+        getUmbrellaAdvice(W({feel:22, prob:70, code:61, mm:0.8}), {geoRisk:false}), '記得帶傘');
 
     // ───────── 5. 每個模式都必須有完整的 6 種通勤文案與標籤 ─────────
     const TRANSPORTS = ['mrt', 'car', 'bus', 'scooter', 'walk', 'cafe'];
@@ -3515,6 +3696,74 @@ function runSelfTest() {
         const row2 = buildDayRow(D({feelMax:40}), { showMode: true });
         eq('Tier 1 會顯示模式標籤', row2.querySelector('.day-badge') !== null, true);
     }
+
+    // ───────── 11.5 降雨誤報迴歸 [Level 32] ─────────
+    /*
+      真實回報案例（2026-08-06 08:00 台北市北投區）：
+      使用者說外面是大晴天、其他 App 報 15-45%，但本 App 顯示
+      「雨天通勤模式」+「狀況：晴朗（降雨機率 92%）」+「一定會濕！大傘準備好」。
+      根因是 precipitation_probability 來自 27km 系集模式、門檻只有 0.1mm，
+      與高解析度確定性模式的 weather_code 量的不是同一件事。
+      以下測試把這個情境固定下來，避免日後把門檻改回去。
+    */
+    {
+        // 早上 8 點：晴朗(code 0)、系集 92%、但確定性模式整個上午 0mm，午後才有雨
+        const mmArr = new Array(48).fill(0);
+        [15,16,17].forEach(i => mmArr[i] = 2.5);      // 午後陣雨
+        const probArr = new Array(48).fill(20);
+        [8,9].forEach(i => probArr[i] = 92);          // 系集在早上就喊高機率
+        [15,16,17].forEach(i => probArr[i] = 85);
+        const w = W({ time:'2026-08-06T08:00', code:0, feel:37, temp:30, hum:78,
+                      probs: probArr, mmArray: mmArr });
+
+        eq('L32 晴朗早晨+系集92% 不得判為雨天模式',
+           determineCommuteMode(w, A(69), {geoRisk:true}), MODES.HEAT);
+        const o = getRainOutlook(w);
+        eq('L32 outlook.prob 仍如實回報 92', o.prob, 92);
+        eq('L32 未來3小時雨量為 0', o.nearMm, 0);
+        eq('L32 信心標為 low（只有系集在喊）', o.confidence, 'low');
+        eq('L32 找出午後降雨尖峰時段', o.peakHour, 15);
+        eq('L32 今日預估總雨量', o.dayMm, 7.5);
+        eq('L32 尖峰用雨量而非機率決定', o.peakHour, 15);
+        contains('L32 文案要說「目前無降雨」', getRainText(o), '目前無降雨');
+        contains('L32 文案要指出降雨時段', getRainText(o), '15-16 時');
+        notContains('L32 不得宣稱一定會濕',
+            getUmbrellaAdvice(w, {geoRisk:true}), '一定會濕');
+        contains('L32 仍要提醒帶傘（午後有雨）',
+            getUmbrellaAdvice(w, {geoRisk:true}), '傘');
+    }
+    {
+        // 對照組：真的在下雨 —— 必須照常進入雨天模式並講重話
+        const mmArr = new Array(48).fill(0);
+        [8,9,10].forEach(i => mmArr[i] = 4);
+        const probArr = new Array(48).fill(90);
+        const w = W({ time:'2026-08-06T08:00', code:63, feel:26, temp:25, hum:90,
+                      probs: probArr, mmArray: mmArr });
+        eq('L32 真的在下雨 → 雨天模式', determineCommuteMode(w, A(40), {}), MODES.RAIN);
+        eq('L32 真雨的信心為 high', getRainOutlook(w).confidence, 'high');
+        contains('L32 真雨要講重話', getUmbrellaAdvice(w, {}), '大傘');
+    }
+    {
+        // 邊界：晴朗但確定性模式已有雨量 → 仍須進雨天模式（不能因為 code=0 就放行）
+        const mmArr = new Array(48).fill(0);
+        [8,9].forEach(i => mmArr[i] = 0.5);
+        const w = W({ time:'2026-08-06T08:00', code:0, feel:26, temp:25,
+                      probs: new Array(48).fill(40), mmArray: mmArr });
+        eq('L32 晴朗但已有預估雨量 → 仍是雨天模式',
+           determineCommuteMode(w, A(40), {}), MODES.RAIN);
+    }
+    {
+        // 完全無雨：不得出現任何降雨字樣
+        const w = W({ time:'2026-08-06T08:00', code:0, feel:26, temp:25,
+                      probs: new Array(48).fill(5), mmArray: new Array(48).fill(0) });
+        const o = getRainOutlook(w);
+        eq('L32 無雨時 confidence 為 none', o.confidence, 'none');
+        contains('L32 無雨文案', getRainText(o), '近期無降雨');
+        contains('L32 無雨仍尊重 geoRisk', getUmbrellaAdvice(w, {geoRisk:true}), '折疊傘');
+        contains('L32 無雨且非 geoRisk → 免帶', getUmbrellaAdvice(w, {geoRisk:false}), '免帶');
+    }
+    eq('L32 getRainOutlook 對空 hourly 不會炸',
+       typeof getRainOutlook({current:{weather_code:0,time:'2026-08-06T08:00'}}).prob, 'number');
 
     // ───────── 12. Nominatim 政策合規 [Level 31] ─────────
     // 政策：https://operations.osmfoundation.org/policies/nominatim/
