@@ -926,61 +926,139 @@ async function fetchAllData(lat, lon) {
  *
  * @returns {Promise<Array<{md:string, tMax:number, tMin:number, rain:number, samples:number}>|null>}
  */
-async function fetchClimatology(lat, lon, startDateStr, endDateStr) {
-    const start = new Date(startDateStr + 'T00:00:00Z');
-    const end   = new Date(endDateStr   + 'T00:00:00Z');
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) return null;
+const _pad2 = n => String(n).padStart(2, '0');
+const _fmtDate = d => `${d.getUTCFullYear()}-${_pad2(d.getUTCMonth() + 1)}-${_pad2(d.getUTCDate())}`;
 
-    const thisYear = start.getUTCFullYear();
-    const pad = n => String(n).padStart(2, '0');
-    const fmt = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+/** 列出 start..end（含）的每一天，格式 YYYY-MM-DD */
+function listDates(startDateStr, endDateStr) {
+    const out = [];
+    const d = new Date(startDateStr + 'T00:00:00Z');
+    const end = new Date(endDateStr + 'T00:00:00Z');
+    if (isNaN(d.getTime()) || isNaN(end.getTime())) return out;
+    while (d <= end && out.length < 400) { out.push(_fmtDate(d)); d.setUTCDate(d.getUTCDate() + 1); }
+    return out;
+}
 
-    // 為每個往年年份組一個相同月日區間的請求
-    const jobs = [];
-    for (let i = 1; i <= CLIMO_YEARS; i++) {
-        const s = new Date(start); s.setUTCFullYear(thisYear - i);
-        const e = new Date(end);   e.setUTCFullYear(thisYear - i);
-        const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}` +
-                    `&start_date=${fmt(s)}&end_date=${fmt(e)}` +
-                    `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`;
-        jobs.push(
-            fetch(url)
-                .then(r => r.ok ? r.json() : null)
-                .catch(() => null)
-        );
+/**
+ * [Level 35 Fix] 算出往年要查的日期區間。
+ *
+ * 舊版把開始與結束都設成「今年減 i 年」：s.setUTCFullYear(thisYear - i)、e.setUTCFullYear(thisYear - i)。
+ * 區間跨年時就壞了 —— 例如 2026-12-30 ~ 2027-01-12，結束日被算成 2025-01-12，比開始日 2025-12-30 還早，
+ * API 拒絕請求，30 天分頁每年 12 月中旬起都顯示「無法取得氣候參考資料」。
+ * 正確做法：開始與結束「各自」往前推同樣的年數。
+ */
+function buildClimoRanges(startDateStr, endDateStr, years) {
+    const out = [];
+    for (let i = 1; i <= years; i++) {
+        const s = new Date(startDateStr + 'T00:00:00Z');
+        const e = new Date(endDateStr   + 'T00:00:00Z');
+        if (isNaN(s.getTime()) || isNaN(e.getTime())) return [];
+        s.setUTCFullYear(s.getUTCFullYear() - i);
+        e.setUTCFullYear(e.getUTCFullYear() - i);
+        out.push({ start: _fmtDate(s), end: _fmtDate(e) });
     }
+    return out;
+}
 
-    const years = (await Promise.all(jobs)).filter(y => y && y.daily && y.daily.time);
-    if (!years.length) return null;
-
-    // 以「月-日」為 key 累加，避開閏年造成的索引錯位
+/**
+ * 把多個往年回應聚合成「目標日期 → 往年平均」。
+ * [Level 35 Fix] 輸出依「目標日期」的順序排列。舊版用「月-日」字串排序，
+ * 跨年時 01-xx 會排到 12-xx 前面。
+ * @returns {Array<{date, md, tMax, tMin, rain, samples}>|null}
+ */
+function aggregateClimo(yearsData, startDateStr, endDateStr) {
     const acc = {};
-    years.forEach(y => {
+    (yearsData || []).filter(y => y && y.daily && y.daily.time).forEach(y => {
         y.daily.time.forEach((dateStr, i) => {
-            const md = dateStr.slice(5);                     // "MM-DD"
-            const tMax = y.daily.temperature_2m_max[i];
-            const tMin = y.daily.temperature_2m_min[i];
-            const rain = y.daily.precipitation_sum[i];
+            const md = String(dateStr).slice(5);      // 以「月-日」對齊，避開閏年索引錯位
+            const tMax = y.daily.temperature_2m_max ? y.daily.temperature_2m_max[i] : null;
+            const tMin = y.daily.temperature_2m_min ? y.daily.temperature_2m_min[i] : null;
+            const rain = y.daily.precipitation_sum ? y.daily.precipitation_sum[i] : null;
             if (typeof tMax !== 'number' || typeof tMin !== 'number') return;
-            if (!acc[md]) acc[md] = { md, tMax: 0, tMin: 0, rain: 0, samples: 0 };
-            acc[md].tMax += tMax;
-            acc[md].tMin += tMin;
+            if (!acc[md]) acc[md] = { tMax: 0, tMin: 0, rain: 0, samples: 0 };
+            acc[md].tMax += tMax; acc[md].tMin += tMin;
             acc[md].rain += (typeof rain === 'number' ? rain : 0);
             acc[md].samples++;
         });
     });
-
-    const out = Object.keys(acc).sort().map(md => {
+    const out = listDates(startDateStr, endDateStr).map(date => {
+        const md = date.slice(5);
         const a = acc[md];
-        return {
-            md: a.md,
-            tMax: a.tMax / a.samples,
-            tMin: a.tMin / a.samples,
-            rain: a.rain / a.samples,
-            samples: a.samples
-        };
-    });
+        if (!a || !a.samples) return null;
+        return { date: date, md: md, tMax: a.tMax / a.samples, tMin: a.tMin / a.samples,
+                 rain: a.rain / a.samples, samples: a.samples };
+    }).filter(Boolean);
     return out.length ? out : null;
+}
+
+/**
+ * [Level 30 新增 / Level 35 重構] 取「過去 CLIMO_YEARS 年同期」的實際觀測平均。
+ * 每個往年一個請求；任一年失敗跳過，全部失敗回 null。
+ * 2026-12 已用真實回應確認 archive API 的格式（daily.time / temperature_2m_max / temperature_2m_min）。
+ */
+async function fetchClimatology(lat, lon, startDateStr, endDateStr) {
+    const ranges = buildClimoRanges(startDateStr, endDateStr, CLIMO_YEARS);
+    if (!ranges.length) return null;
+    const jobs = ranges.map(r =>
+        fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}` +
+              `&start_date=${r.start}&end_date=${r.end}` +
+              `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`)
+            .then(res => res.ok ? res.json() : null)
+            .catch(() => null));
+    return aggregateClimo(await Promise.all(jobs), startDateStr, endDateStr);
+}
+
+/**
+ * =====================================================================
+ * [Level 35] 當地氣候基準：今天起 30 天的「往年同期平均」
+ * =====================================================================
+ * 用途有二：
+ *  1. 判斷「寒流 / 異常高溫」—— 氣象上的寒流是「比平常冷很多」，是相對概念。
+ *     東京 12 月最低 6°C 是常態，台北 12 月最低 9°C 卻已是寒流；固定門檻做不到這件事。
+ *  2. 30 天分頁的第 17 天之後（取代原本另外抓一次）。
+ * 往年資料不會變，快取 30 天；同一地點同一起始日只會抓一次（5 個請求）。
+ */
+const CLIMATE_CACHE_PREFIX = 'climo_v1_';
+const CLIMATE_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
+const COLD_ANOMALY = -3;   // 比往年同期冷 3°C 以上 → 才稱「寒流」
+const HOT_ANOMALY  = 3;    // 比往年同期熱 3°C 以上 → 標示「異常高溫」
+
+async function loadClimate30(lat, lon, startDateStr) {
+    const key = `${CLIMATE_CACHE_PREFIX}${lat.toFixed(2)}_${lon.toFixed(2)}_${startDateStr}`;
+    try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Date.now() - p.t < CLIMATE_CACHE_TTL && Array.isArray(p.d)) return p.d;
+        }
+    } catch (e) { /* 忽略，改抓網路 */ }
+
+    const end = new Date(startDateStr + 'T00:00:00Z');
+    end.setUTCDate(end.getUTCDate() + CLIMO_TOTAL_DAYS - 1);
+    const list = await fetchClimatology(lat, lon, startDateStr, _fmtDate(end));
+    if (list) {
+        try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: list })); }
+        catch (e) { /* 快取失敗不影響顯示 */ }
+    }
+    return list;
+}
+
+/** 把 list 轉成 date → entry 的查表 */
+function indexClimate(list) {
+    const m = {};
+    (list || []).forEach(c => { m[c.date] = c; });
+    return m;
+}
+
+/**
+ * 預報日均溫 − 往年同期日均溫（°C）。資料不足回 null。
+ * 用日均溫（最高＋最低）/2 而非單一端點，避免一天的冷熱峰值誤導。
+ */
+function getTempAnomaly(day, climateByDate) {
+    if (!day || !climateByDate) return null;
+    const c = climateByDate[day.date];
+    if (!c || typeof day.tMax !== 'number' || typeof day.tMin !== 'number') return null;
+    return Math.round(((day.tMax + day.tMin) / 2 - (c.tMax + c.tMin) / 2) * 10) / 10;
 }
 
 /**
@@ -1325,7 +1403,10 @@ const MODES = {
 const RAIN_CODES     = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
 const SNOW_CODES     = [71, 73, 75, 77, 85, 86];
 const FREEZING_CODES = [56, 57, 66, 67];  // 凍霧雨 / 凍雨 → 路面結冰主因
-const FOG_CODES      = [45, 48];          // 霧 / 凍霧
+const FOG_CODES      = [45, 48];
+
+/** [Level 35] 極凍生存的體感門檻（°C）。現況與逐日共用，勿各自硬寫。 */
+const COLD_SURVIVAL_FEEL = 0;          // 霧 / 凍霧
 
 /**
  * [Level 29 Fix P0-1] 安全取出能見度 (km)
@@ -1369,8 +1450,11 @@ function determineCommuteMode(weather, aqi, district) {
         return MODES.HEAT_SURVIVAL;
     }
 
-    // 2. 🥶 極凍生存 — 體感 <= 5 度，或出現凍雨/凍霧雨 (路面結冰)
-    if (feel <= 5 || FREEZING_CODES.includes(code)) {
+    // 2. 🥶 極凍生存 — 體感 <= 0 度（COLD_SURVIVAL_FEEL），或出現凍雨/凍霧雨 (路面結冰)
+    // [Level 35] 門檻由 5 改為 0：回到原始設計（Global Smart Edition 手冊 §3.1「極凍 <0°C」）。
+    //   這個模式的說明是「失溫與路面結冰風險」—— 體感 1~5°C 是一般冬天（東京、台灣寒流常態），
+    //   不會結冰；用 5 當門檻會讓日本冬天幾乎每天都是「極凍生存」，造成警報疲乏。
+    if (feel <= COLD_SURVIVAL_FEEL || FREEZING_CODES.includes(code)) {
         return MODES.COLD_SURVIVAL;
     }
 
@@ -1444,7 +1528,14 @@ function determineCommuteMode(weather, aqi, district) {
 }
 
 // 取得模式標籤與說明
-function getModeInfo(mode, district) {
+/**
+ * @param anomaly [Level 35] 預報日均溫 − 當地往年同期（°C），null 代表沒有氣候資料。
+ *   只影響 COLD / HEAT 的「名稱與說明」，不影響模式本身、按鈕排序或通勤建議 ——
+ *   標籤描述「天氣異不異常」（依當地氣候），建議描述「人會不會冷/熱」（依體感）。
+ *   生存模式（極凍/極熱）是物理門檻，全球一致，不受 anomaly 影響。
+ */
+function getModeInfo(mode, district, anomaly) {
+    const hasA = (typeof anomaly === 'number' && isFinite(anomaly));
     switch (mode) {
         // [Level 29 新增] 與 COLD_SURVIVAL 對稱的極端高溫等級
         case MODES.HEAT_SURVIVAL:
@@ -1498,20 +1589,29 @@ function getModeInfo(mode, district) {
                 bg: "#fefcbf",
                 desc: "今日空氣品質不佳，長時間戶外活動可能影響健康。建議減少暴露，選擇密閉、可過濾空氣的通勤方式。"
             };
-        case MODES.HEAT:
-            return {
-                badge: "🔥 高溫通勤模式",
-                color: "#c53030",
-                bg: "#fed7d7",
-                desc: "今天體感偏高、濕度重，通勤時容易流汗不適。建議優先選擇冷氣穩定、戶外暴露時間短的方式。"
+        case MODES.HEAT: {
+            const base = "通勤時容易流汗不適。建議優先選擇冷氣穩定、戶外暴露時間短的方式。";
+            if (hasA && anomaly >= HOT_ANOMALY) return {
+                badge: "🔥 異常高溫通勤模式", color: "#c53030", bg: "#fed7d7",
+                desc: `比當地往年同期熱 ${anomaly.toFixed(1)}°C，屬於異常高溫。${base}`
             };
-        case MODES.COLD:
             return {
-                badge: "🧥 寒流通勤模式",
-                color: "#2b6cb0",
-                bg: "#c3dafe",
-                desc: "今日體感偏冷，長時間戶外暴露容易不適。建議優先選擇保暖、穩定的通勤方式。"
+                badge: "🔥 高溫通勤模式", color: "#c53030", bg: "#fed7d7",
+                desc: (hasA ? `氣溫與當地往年同期相近（差 ${anomaly >= 0 ? '+' : ''}${anomaly.toFixed(1)}°C），屬當地夏季常態，但體感仍偏高。` : "今天體感偏高。") + base
             };
+        }
+        case MODES.COLD: {
+            const base = "長時間戶外暴露容易不適，建議優先選擇保暖、穩定的通勤方式。";
+            // 「寒流」是相對概念：比平常冷很多才算。東京 12 月 6°C 是常態，不該叫寒流。
+            if (hasA && anomaly <= COLD_ANOMALY) return {
+                badge: "🥶 寒流通勤模式", color: "#2b6cb0", bg: "#c3dafe",
+                desc: `比當地往年同期冷 ${Math.abs(anomaly).toFixed(1)}°C，屬於寒流等級的降溫。${base}`
+            };
+            return {
+                badge: "🧥 低溫通勤模式", color: "#2b6cb0", bg: "#c3dafe",
+                desc: (hasA ? `氣溫與當地往年同期相近（差 ${anomaly >= 0 ? '+' : ''}${anomaly.toFixed(1)}°C），屬當地冬季常態；但對習慣台灣氣候的人來說仍偏冷。` : "今日體感偏冷。") + base
+            };
+        }
         case MODES.STANDARD:
         default:
             if (district && district.geoRisk) {
@@ -1896,7 +1996,8 @@ function determineDailyMode(day) {
 
     // 生存層：用當日「最極端」的那一端判斷
     if (typeof feelMax === 'number' && feelMax >= 38) return MODES.HEAT_SURVIVAL;
-    if ((typeof feelMin === 'number' && feelMin <= 5) || FREEZING_CODES.includes(code)) return MODES.COLD_SURVIVAL;
+    // [Level 35] 同上，且逐日用的是「日最低體感」（通常在清晨），更需要和現況模式用同一門檻
+    if ((typeof feelMin === 'number' && feelMin <= COLD_SURVIVAL_FEEL) || FREEZING_CODES.includes(code)) return MODES.COLD_SURVIVAL;
     if (SNOW_CODES.includes(code)) return MODES.SNOW;
     if ((typeof rainProb === 'number' && rainProb >= 30) || RAIN_CODES.includes(code)) return MODES.RAIN;
     if (typeof windMax === 'number' && windMax >= 29) return MODES.WIND;
@@ -2114,13 +2215,9 @@ const ui = {
         const currentMode = determineCommuteMode(weather, aqi, district);
         const modeInfo = getModeInfo(currentMode, district);
         
-        // 渲染情境標籤
+        // 渲染情境標籤（氣候資料稍後到時會再呼叫 applyModeInfo 更新名稱與說明）
         this.modeBox.style.display = "block";
-        this.modeBadge.textContent = modeInfo.badge;
-        this.modeBadge.style.backgroundColor = modeInfo.color;
-        this.modeDesc.textContent = modeInfo.desc;
-        this.modeDesc.style.borderLeftColor = modeInfo.color;
-        this.modeDesc.style.backgroundColor = modeInfo.bg;
+        this.applyModeInfo(modeInfo);
         // 全域變數供按鈕使用
         window.commuteMode = currentMode;
         // 2. 渲染通勤按鈕 (動態排序)
@@ -2273,6 +2370,14 @@ const ui = {
      * 舊版用 new Date() 顯示使用者所在地時間 —— 從台北查倫敦會顯示台北時間，
      * 使用者會誤以為那是倫敦當地的天氣時刻。
      */
+    applyModeInfo(modeInfo) {
+        this.modeBadge.textContent = modeInfo.badge;
+        this.modeBadge.style.backgroundColor = modeInfo.color;
+        this.modeDesc.textContent = modeInfo.desc;
+        this.modeDesc.style.borderLeftColor = modeInfo.color;
+        this.modeDesc.style.backgroundColor = modeInfo.bg;
+    },
+
     getTimeStr(weather) {
         const days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
         const t = weather && weather.current ? weather.current.time : null;
@@ -2348,7 +2453,7 @@ function buildDayRow(day, opts) {
     if (opts.showMode) {
         const mode = determineDailyMode(day);
         if (mode !== MODES.STANDARD) {
-            const info = getModeInfo(mode, {});
+            const info = getModeInfo(mode, {}, getTempAnomaly(day, opts.climateByDate));
             const badge = document.createElement('div');
             badge.className = 'day-badge';
             badge.style.backgroundColor = info.color;
@@ -2420,6 +2525,7 @@ const forecastUI = {
     daily: [],
     climo: null,          // null = 還沒載入 / 'failed' = 載入失敗
     climoLoading: false,
+    climateByDate: null,  // [Level 35] 今天起 30 天的往年同期，供逐日標籤判斷寒流
     lat: null, lon: null,
 
     setData(weather, lat, lon) {
@@ -2427,6 +2533,7 @@ const forecastUI = {
         this.lat = lat; this.lon = lon;
         this.climo = null;
         this.climoLoading = false;
+        this.climateByDate = null;
         this.tier = 'week';
         this.syncTabs();
         this.render();
@@ -2448,6 +2555,13 @@ const forecastUI = {
         if (tier === 'month') this.ensureClimo();
     },
 
+    /** [Level 35] 套用氣候基準：更新逐日標籤，並回傳今天的偏差值 */
+    setClimate(list) {
+        this.climateByDate = indexClimate(list);
+        this.render();
+        return this.daily.length ? getTempAnomaly(this.daily[0], this.climateByDate) : null;
+    },
+
     async ensureClimo() {
         if (this.climo !== null || this.climoLoading) return;
         if (this.lat === null || this.daily.length === 0) return;
@@ -2465,8 +2579,11 @@ const forecastUI = {
         const fmt = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 
         try {
-            const res = await fetchClimatology(this.lat, this.lon, fmt(start), fmt(end));
-            this.climo = res || 'failed';
+            // [Level 35] 直接用 loadClimate30 的結果（有快取，不重複抓），取預報範圍之後的日子
+            const all = await loadClimate30(this.lat, this.lon, this.daily[0].date);
+            const from = fmt(start);
+            const res = all ? all.filter(c => c.date >= from && c.date <= fmt(end)) : null;
+            this.climo = (res && res.length) ? res : 'failed';
         } catch (e) {
             console.warn('氣候值取得失敗:', e);
             this.climo = 'failed';
@@ -2485,7 +2602,7 @@ const forecastUI = {
         if (this.tier === 'week') {
             note.textContent = '第 1-7 天：逐日預報，可信度高。含每日通勤模式判定。';
             this.daily.slice(0, TIER1_DAYS).forEach(d =>
-                body.appendChild(buildDayRow(d, { showMode: true, showWind: true })));
+                body.appendChild(buildDayRow(d, { showMode: true, showWind: true, climateByDate: this.climateByDate })));
             return;
         }
 
@@ -3195,6 +3312,17 @@ async function executeQuery(district) {
         ui.render(district.name, allData, district);
         forecastUI.setData(allData.weather, district.lat, district.lon);
         outfitUI.setData(district.name, allData.weather);
+
+        // [Level 35] 背景載入當地往年同期，到了之後再更新「寒流/低溫」等標籤。
+        // 不阻塞主畫面；失敗時保留不依賴氣候資料的標籤。
+        const dl = buildDailyList(allData.weather);
+        if (dl.length) {
+            loadClimate30(district.lat, district.lon, dl[0].date).then(list => {
+                if (myToken !== queryToken || !list) return;      // 已換地點或沒資料
+                const anomaly = forecastUI.setClimate(list);
+                ui.applyModeInfo(getModeInfo(window.commuteMode, district, anomaly));
+            }).catch(e => console.warn('氣候基準載入失敗（不影響顯示）:', e));
+        }
     } catch (e) {
         console.error(e);
         if (myToken === queryToken) {
@@ -3522,10 +3650,13 @@ function runSelfTest() {
 
         // [P1-16] 下雪自成一類
         ['P1-16 雪 code 73/體感6 → 雪天',    {feel:6,  code:73, prob:80}, 30, {}, MODES.SNOW],
-        ['P1-16 雪 code 71/體感3 → 極凍優先', {feel:3, code:71},          30, {}, MODES.COLD_SURVIVAL],
+        ['P1-16 雪 code 71/體感-1 → 極凍優先', {feel:-1, code:71},        30, {}, MODES.COLD_SURVIVAL],
+        ['L35 雪 code 71/體感3 → 雪天',       {feel:3, code:71},          30, {}, MODES.SNOW],
 
         // 生存優先序（原有行為，防止退化）
-        ['體感5 → 極凍生存',                 {feel:5},                    40, {}, MODES.COLD_SURVIVAL],
+        ['體感0 → 極凍生存',                 {feel:0},                    40, {}, MODES.COLD_SURVIVAL],
+        ['L35 體感5 → 一般寒冷（非極凍）',   {feel:5},                    40, {}, MODES.COLD],
+        ['L35 體感1 → 一般寒冷',             {feel:1},                    40, {}, MODES.COLD],
         ['體感12 → 一般寒冷',                {feel:12},                   40, {}, MODES.COLD],
         ['體感13 → 標準',                    {feel:13},                   40, {}, MODES.STANDARD],
         // [L32] 語意變更：系集機率不再單獨觸發雨天模式，需確定性模式佐證
@@ -3665,7 +3796,44 @@ function runSelfTest() {
     const D = o => Object.assign({ date:'2026-08-04', tMax:30, tMin:24, feelMax:30, feelMin:24,
                                    code:0, rainProb:0, rainSum:0, windMax:5, uv:5 }, o);
     eq('逐日：日高體感 40 → 極熱生存', determineDailyMode(D({feelMax:40})), MODES.HEAT_SURVIVAL);
-    eq('逐日：日低體感 3 → 極凍生存',  determineDailyMode(D({feelMin:3, feelMax:8})), MODES.COLD_SURVIVAL);
+    eq('逐日：日低體感 -2 → 極凍生存', determineDailyMode(D({feelMin:-2, feelMax:4})), MODES.COLD_SURVIVAL);
+    // [L35] 使用者截圖（東京 12 月）：12°/6° 晴、13°/5° 雨 —— 不得判極凍生存
+    eq('L35 12°/6° 多雲（體感低 3）→ 寒流而非極凍', determineDailyMode(D({tMax:12,tMin:6,feelMax:10,feelMin:3,code:2,rainProb:1})), MODES.COLD);
+    eq('L35 13°/5° 雨 83%（體感低 2）→ 雨天而非極凍', determineDailyMode(D({tMax:13,tMin:5,feelMax:11,feelMin:2,code:61,rainProb:83})), MODES.RAIN);
+    eq('L35 現況與逐日共用同一門檻常數', COLD_SURVIVAL_FEEL, 0);
+
+    // ───────── Level 35：當地氣候基準（寒流是相對概念）─────────
+    {
+        const r = buildClimoRanges('2026-12-30', '2027-01-12', 2);
+        eq('L35 跨年區間：開始日往前推 1 年', r[0].start, '2025-12-30');
+        eq('L35 跨年區間：結束日也各自往前推（不可比開始早）', r[0].end, '2026-01-12');
+        eq('L35 跨年區間：第 2 年', r[1].start + '~' + r[1].end, '2024-12-30~2025-01-12');
+        // 跨年聚合：輸出必須依日期順序（12 月在前），不可被「月-日」排序打亂
+        const fake = { daily: { time: ['2025-12-30','2025-12-31','2026-01-01'],
+                                temperature_2m_max: [10, 11, 12], temperature_2m_min: [2, 3, 4] } };
+        const agg = aggregateClimo([fake], '2026-12-30', '2027-01-01');
+        eq('L35 跨年聚合順序正確', agg.map(c => c.date).join(), '2026-12-30,2026-12-31,2027-01-01');
+    }
+    {
+        // 使用者 2026-12 實測的真實 archive 回應：東京 2025-12-14 ~ 12-20
+        const tokyo2025 = { daily: { time: ['2025-12-14','2025-12-15','2025-12-16','2025-12-17','2025-12-18','2025-12-19','2025-12-20'],
+            temperature_2m_max: [7.6, 12.9, 11.4, 12.0, 11.6, 10.5, 14.3],
+            temperature_2m_min: [1.8, 3.9, 3.2, 2.4, 5.5, 1.4, 3.1] } };
+        const clim = indexClimate(aggregateClimo([tokyo2025], '2026-12-14', '2026-12-20'));
+        // 截圖中 12/16 預報 12°/6°：比往年（11.4/3.2）暖 1.7°C → 不是寒流
+        const a16 = getTempAnomaly({ date:'2026-12-16', tMax:12, tMin:6 }, clim);
+        eq('L35 東京 12/16 偏差值 +1.7', a16, 1.7);
+        contains('L35 東京常態冬天 → 低溫模式（非寒流）', getModeInfo(MODES.COLD, {}, a16).badge, '低溫');
+        contains('L35 說明要提到當地常態', getModeInfo(MODES.COLD, {}, a16).desc, '冬季常態');
+        // 假設同日預報 6°/0°，比往年冷 4.3°C → 寒流
+        const aCold = getTempAnomaly({ date:'2026-12-16', tMax:6, tMin:0 }, clim);
+        contains('L35 比往年冷 3°C 以上 → 寒流', getModeInfo(MODES.COLD, {}, aCold).badge, '寒流');
+        contains('L35 寒流說明要寫冷多少度', getModeInfo(MODES.COLD, {}, aCold).desc, '冷 4.3°C');
+        eq('L35 沒有氣候資料時偏差為 null', getTempAnomaly({ date:'2026-12-25', tMax:6, tMin:0 }, clim), null);
+        contains('L35 無氣候資料 → 不可宣稱寒流', getModeInfo(MODES.COLD, {}, null).badge, '低溫');
+        contains('L35 比往年熱 3°C 以上 → 異常高溫', getModeInfo(MODES.HEAT, {}, 4).badge, '異常高溫');
+        eq('L35 生存模式不受偏差影響', getModeInfo(MODES.COLD_SURVIVAL, {}, 5).badge, getModeInfo(MODES.COLD_SURVIVAL, {}).badge);
+    }
     eq('逐日：雪 code → 雪天',        determineDailyMode(D({code:73, feelMin:8, feelMax:10})), MODES.SNOW);
     eq('逐日：降雨 60% → 雨天',        determineDailyMode(D({rainProb:60})), MODES.RAIN);
     eq('逐日：陣風 40 → 強風',         determineDailyMode(D({windMax:40})), MODES.WIND);
