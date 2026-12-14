@@ -194,6 +194,7 @@
     
     .s-header { padding: 10px 16px; font-size: 15px; color: var(--text-soft); background: var(--panel-bg); font-weight: 700; border-bottom: 1px solid var(--line); }
     .s-global { color: var(--text-soft); }
+    .s-deep { color: var(--brand); font-weight: 600; }
 
     /* ========== 按鈕組 (樂齡加大) ========== */
     .btn-row{ display:flex; gap:12px; margin-top:18px; }
@@ -394,7 +395,9 @@
     #consentBar .inner{ max-width:520px; margin:0 auto; }
     #consentBar p{ font-size:16px; line-height:1.55; margin:0 0 12px; color:var(--text); }
 
-    .footer-copyright { position:relative; z-index:10; text-align: center; padding: 40px 0 50px; font-size: 14px; color: var(--text-mute); }
+    /* [Level 33 Fix] z-index 必須小於 .container 的 10。Level 30 設成 10 時，因為頁尾在 DOM 中排在後面，
+       整個頁尾蓋在搜尋下拉選單上方，下半部的選項點不到（點擊被頁尾吃掉）。1 已足以壓過雲朵(0)。 */
+    .footer-copyright { position:relative; z-index:1; text-align: center; padding: 40px 0 50px; font-size: 14px; color: var(--text-mute); }
     
     @media (max-width:360px){
         .cm-btn { min-width: 130px; font-size: 17px; }
@@ -1023,11 +1026,40 @@ const CITY_NAME_TO_EN = (() => {
  * 打字用的搜尋路徑 —— 絕對不碰 Nominatim。
  * 第一次用原字串問 Open-Meteo；沒結果且該中文名在對照表裡，就用英文名再問一次。
  */
+/**
+ * [Level 33] 繁體字 → 日本新字體 對照。
+ * Open-Meteo 地名資料（GeoNames）的日本地名用日文新字體：恵比寿、渋谷、横浜。
+ * 台灣使用者打的是繁體：惠比壽、澀谷、橫濱 —— 字面不同，所以完全搜不到。
+ * 只收日本地名常見的異體字；轉換只用來「多問一次」，不改變使用者輸入。
+ */
+const TRAD_TO_JA_KANJI = {
+    '惠':'恵','橫':'横','壽':'寿','澀':'渋','濱':'浜','澤':'沢','櫻':'桜','廣':'広','龍':'竜',
+    '國':'国','關':'関','區':'区','驛':'駅','邊':'辺','條':'条','縣':'県',
+    '鄉':'郷','輕':'軽','觀':'観','學':'学','會':'会','團':'団','藝':'芸','鐵':'鉄',
+    '舊':'旧','黑':'黒','淺':'浅','巖':'巌','齋':'斎','髙':'高','德':'徳',
+    '萬':'万','與':'与','兩':'両','嶽':'岳','礦':'鉱','鹽':'塩','戶':'戸',
+    '圓':'円','檜':'桧','螢':'蛍','瀧':'滝','靜':'静','奧':'奥','榮':'栄',
+    '惡':'悪','屆':'届','澁':'渋','濟':'済','麥':'麦','發':'発','稻':'稲'
+};
+function toJapaneseKanji(s) {
+    return String(s).replace(/[\u4e00-\u9fff]/g, ch => TRAD_TO_JA_KANJI[ch] || ch);
+}
+
+/**
+ * 打字用的搜尋路徑 —— 絕對不碰 Nominatim。
+ * 依序：原字串 → 中文城市名轉英文（大阪→Osaka）→ 繁體轉日文新字體（惠比壽→恵比寿）
+ */
 async function searchTypeahead(keyword) {
-    let results = await searchOpenMeteo(keyword);
+    const kw = String(keyword).trim();
+    let results = await searchOpenMeteo(kw);
     if (results.length === 0) {
-        const en = CITY_NAME_TO_EN[String(keyword).trim()];
+        const en = CITY_NAME_TO_EN[kw];
         if (en) results = await searchOpenMeteo(en);
+    }
+    if (results.length === 0) {
+        // [Level 34] 轉成日文新字體後「用日文語系」查。只轉字不換語系是查不到的（Level 33 的錯誤）。
+        //  惠比壽 → 恵比寿(ja)；使用者直接打日文漢字（例如「渋谷」）也會走到這裡。
+        if (/[\u4e00-\u9fff]/.test(kw)) results = await searchOpenMeteo(toJapaneseKanji(kw), 'ja');
     }
     return results;
 }
@@ -1131,8 +1163,13 @@ function isValidCoord(lat, lon) {
            typeof lon === 'number' && isFinite(lon) && lon >= -180 && lon <= 180;
 }
 
-async function searchOpenMeteo(keyword) {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(keyword)}&count=5&language=zh&format=json`;
+/**
+ * @param lang Open-Meteo 會「用這個語系的名稱」去比對關鍵字（2026-12 實測確認）：
+ *   name=恵比寿&language=zh → 查無結果；name=恵比寿&language=ja → 東京都渋谷区 恵比寿。
+ *   所以日文地名必須用 ja 查，不能只把字轉成日文漢字。
+ */
+async function searchOpenMeteo(keyword, lang = 'zh') {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(keyword)}&count=5&language=${lang}&format=json`;
     try {
         const res = await fetch(url);
         if(!res.ok) return [];
@@ -1366,7 +1403,9 @@ function determineCommuteMode(weather, aqi, district) {
     const isClearSky = (code === 0 || code === 1);
     if (RAIN_CODES.includes(code) ||
         outlook.nearMm >= 0.2 ||
-        (rainProb >= 60 && !isClearSky)) {
+        // 系集強烈示警時，仍要求通勤窗口（未來 6 小時）內確定性模式有雨量，
+        // 否則標籤會寫「雨天通勤模式」、內文卻寫「目前無降雨」，自我矛盾。
+        (rainProb >= 60 && !isClearSky && outlook.soonMm >= 0.5)) {
         return MODES.RAIN;
     }
 
@@ -1651,6 +1690,10 @@ function getRainOutlook(weather) {
     let nearMm = 0;
     for (let i = idx; i < idx + 3; i++) nearMm += num(mms, i);
 
+    // 未來 6 小時（通勤窗口）—— 判斷「這趟通勤會不會遇到雨」，而非「今天某時會不會下雨」
+    let soonMm = 0;
+    for (let i = idx; i < idx + 6; i++) soonMm += num(mms, i);
+
     /*
       今日剩餘時段（到當地日界線）的總雨量與「降雨尖峰時段」。
 
@@ -1678,6 +1721,7 @@ function getRainOutlook(weather) {
     return {
         prob: prob,
         nearMm: Math.round(nearMm * 10) / 10,
+        soonMm: Math.round(soonMm * 10) / 10,
         dayMm: Math.round(dayMm * 10) / 10,
         peakHour: peakHour,
         peakProb: peakProb,
@@ -2892,8 +2936,18 @@ function renderSuggestions(localList, isLoadingGlobal = false, globalList = [], 
       因為 Nominatim 已從打字流程移除，這裡要明確告訴使用者深度搜尋還在，
       否則會以為「這個地名查不到」而不是「還沒查到那一層」。
     */
+    /*
+      [Level 33 Fix] 提示列改成「可點的選項」。
+      舊版是不可點的標題，而且下拉選單剛好蓋在「查看天氣」按鈕上 ——
+      使用者照提示去點按鈕，實際點到的是提示本身，什麼都不會發生。
+    */
     if (showDeepHint) {
-        frag.appendChild(makeHeader("找不到？按「🔍 查看天氣」做更完整的搜尋", "s-global"));
+        const hint = document.createElement("div");
+        hint.className = "s-item s-deep";
+        hint.setAttribute("role", "option");
+        hint.textContent = "🔍 找不到？點這裡做更完整的搜尋";
+        hint.onclick = () => { handleGlobalSearch.cancel(); closeSuggestions(); handleSearchSubmit(); };
+        frag.appendChild(hint);
         count++;
     }
 
@@ -3478,7 +3532,8 @@ function runSelfTest() {
         ['降雨30%+確定性有雨量 → 雨天',      {feel:25, prob:30, mm:0.5},  40, {}, MODES.RAIN],
         ['降雨30%但確定性 0mm 且晴朗 → 不判雨天', {feel:25, prob:30, code:0}, 40, {}, MODES.STANDARD],
         ['系集 92% 但確定性 0mm 且晴朗 → 不判雨天', {feel:25, prob:92, code:0}, 40, {}, MODES.STANDARD],
-        ['系集 92% 且天空非晴朗 → 判雨天',   {feel:25, prob:92, code:3},  40, {}, MODES.RAIN],
+        ['系集92%+多雲+通勤窗口0mm → 不判雨天', {feel:25, prob:92, code:3},        40, {}, MODES.STANDARD],
+        ['系集92%+多雲+通勤窗口有雨量 → 判雨天', {feel:25, prob:92, code:3, mm:0.3}, 40, {}, MODES.RAIN],
         ['風速29 → 強風',                    {feel:25, wind:29},          40, {}, MODES.WIND],
         ['AQI 100 → 空氣差',                 {feel:25},                  100, {}, MODES.BAD_AIR],
         ['AQI null 不得誤判空氣差',          {feel:25},                 null, {}, MODES.STANDARD],
@@ -3761,6 +3816,28 @@ function runSelfTest() {
         contains('L32 無雨文案', getRainText(o), '近期無降雨');
         contains('L32 無雨仍尊重 geoRisk', getUmbrellaAdvice(w, {geoRisk:true}), '折疊傘');
         contains('L32 無雨且非 geoRisk → 免帶', getUmbrellaAdvice(w, {geoRisk:false}), '免帶');
+    }
+    {
+        const probArr = new Array(48).fill(30); [17,18,19,20].forEach(i=>probArr[i]=84);
+        const w = W({ time:'2026-08-06T17:30', code:3, feel:37, temp:32, hum:65,
+                      probs: probArr, mmArray: new Array(48).fill(0) });
+        eq('L32b 多雲+系集84%+0mm 不得判雨天', determineCommuteMode(w, A(65), {geoRisk:true}), MODES.HEAT);
+        const mm2 = new Array(48).fill(0); [18,19].forEach(i=>mm2[i]=3.5);
+        const w2 = W({ time:'2026-08-06T17:30', code:3, feel:37, temp:32, probs: probArr, mmArray: mm2 });
+        eq('L32b 通勤窗口有雨量 → 雨天', determineCommuteMode(w2, A(65), {}), MODES.RAIN);
+    }
+    // ───────── Level 33：搜尋可用性 ─────────
+    eq('L33 惠比壽 → 恵比寿', toJapaneseKanji('惠比壽'), '恵比寿');
+    eq('L33 澀谷 → 渋谷', toJapaneseKanji('澀谷'), '渋谷');
+    eq('L33 橫濱 → 横浜', toJapaneseKanji('橫濱'), '横浜');
+    eq('L33 表外的字保持原樣', toJapaneseKanji('新宿'), '新宿');
+    eq('L34 searchOpenMeteo 支援語系參數', /language=\$\{lang\}/.test(searchOpenMeteo.toString()), true);
+    eq('L34 日文漢字查詢必須用 ja 語系', /toJapaneseKanji\(kw\), 'ja'\)/.test(searchTypeahead.toString()), true);
+    eq('L33 typeahead 仍不得碰 Nominatim', /[Nn]ominatim/.test(searchTypeahead.toString()), false);
+    {
+        const zFooter = parseInt(getComputedStyle(document.querySelector('.footer-copyright')).zIndex, 10);
+        const zMain = parseInt(getComputedStyle(document.querySelector('.container')).zIndex, 10);
+        eq('L33 頁尾疊層必須低於主容器（否則蓋住下拉選單）', zFooter < zMain, true);
     }
     eq('L32 getRainOutlook 對空 hourly 不會炸',
        typeof getRainOutlook({current:{weather_code:0,time:'2026-08-06T08:00'}}).prob, 'number');
