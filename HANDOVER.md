@@ -8,7 +8,7 @@
 | 好友遊戲 | `dev/holiday48-friends` · [f0b6a870f4adfe59f7f53805959ce84839d9c944](https://github.com/giyin2005/jobus-quiz/commit/f0b6a870f4adfe59f7f53805959ce84839d9c944) |
 | 凍結標籤 | [holiday48-v0.2.2-friends](https://github.com/giyin2005/jobus-quiz/tree/holiday48-v0.2.2-friends)，附註標籤固定已驗收提交，未變更 GitHub 分支保護 |
 | 好友 Preview | [Vercel 部署管理頁](https://vercel.com/giyin2005s-projects/jobus-quiz/6BbcYXA4UJYqYJtoiVFstKfREiWm) · `dpl_6BbcYXA4UJYqYJtoiVFstKfREiWm` |
-| 授權期間 | 台北時間 2026-12-17 00:54:08 至 **2026-12-24 00:54:08**，以 Vercel 到期欄位為準。授權網址由負責人私下保管 |
+| 授權期間 | 台北時間 2026-12-17 01:20:42 至 **2026-12-24 01:20:42**。iPhone 實機通過後已重新授權七天，舊連結已撤銷。僅使用負責人私下保管的新版 LINE 完整網址 |
 | 隔離驗收 | `dev/holiday48-acceptance` · [4d48158](https://github.com/giyin2005/jobus-quiz/commit/4d48158f490c983a4d2f847c56f5cbc7f04266c6)，含最終報告與等待網路回應的測試修正 |
 | 資料庫 | Supabase `jobus-analytics` · 遷移 `20261216164920` 已套用。先讀取現況，不重建、不清資料 |
 | 正式站 | `main` · `5ef011dfd5e18c22f447844dad87ae122de874b5` · Production `dpl_GgXnbnD4N5aj8kYdsC69BaG2wPJS`，禁止改動 |
@@ -43,6 +43,6 @@
 
 ## 現在要守住的界線
 
-- 驗收當時的 83 筆均屬測試，其中 15 筆為投票。這是驗收快照，不能當作目前好友樣本，也不要從今天的數字固定扣除 83。每次都以 `is_test IS FALSE` 篩選。
+- 初次技術驗收、LINE 除錯及更新授權後的測試批次均須排除。使用[七天查詢](holiday48-ops/ANALYSIS.md)按新版授權期間、版本與 `is_test IS FALSE` 篩選，不按固定筆數扣除。
 - 只在文件分支記錄非敏感交接資訊。不要用好友分支更新文件。推送可能觸發 Preview 並影響既有分享授權。不得提交任何密鑰、完整訪客連結、原始事件 ID、個人回覆或未清理的匯出檔。
-- 實體 iOS 與 Android 仍待補測。既有平台函式的安全提醒、保留期限、備份與新 ID 灌票風險詳見[線上結果](holiday48-ops/LIVE-ACCEPTANCE.md)。新功能、數值、引導與共用化需求先記為候選，不在本輪實作。
+- 負責人已確認實體 iPhone 的 LINE 入口驗收通過。更新授權後由全新未登入瀏覽器複驗，實體 Android 待補測。既有平台函式的安全提醒、保留期限、備份與新 ID 灌票風險詳見[線上結果](holiday48-ops/LIVE-ACCEPTANCE.md)。新功能、數值、引導與共用化需求先記為候選，不在本輪實作。

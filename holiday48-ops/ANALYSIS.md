@@ -4,7 +4,7 @@
 
 ## 取樣範圍
 
-- 使用本輪 Vercel 訪客授權的起訖作為觀察窗。台北時間自 2026-12-17 00:54:08.861 起，到 2026-12-24 00:54:08 前。開始時間保留平台記錄的毫秒，結束時間依平台秒級到期值。採左閉右開，截止後收到的事件不併入本輪。
+- 以負責人確認 iPhone 實機通過後重新簽發的七天授權為準，原授權建立至換發前的資料保留但不計入。台北時間自 2026-12-17 01:20:42.761 起，到 2026-12-24 01:20:42 前。開始時間保留平台記錄的毫秒，結束時間依平台秒級到期值。採左閉右開，截止後收到的事件不併入本輪。
 - Supabase 只取 `h48_private.events` 中 `version='0.2.2'` 且 `is_test IS FALSE`，以 `received_at` 為準。不從累計數扣固定的驗收筆數，不刪任何資料。活動期間查詢會自動截在查詢時間。
 - 這是授權時段內的非測試事件。沒有邀請名單、訪客識別或來源標記，無法知道實際收到邀請人數或誰經由哪個連結遊玩。分享建立時間可能早於首次邀請。凍結後若發生事故、續期或補丁，另列分界與影響。
 - [每日摘要](sql/summary.sql)與[全期分布](sql/breakdown.sql)供日常查詢。本輪跨八個台北日曆日期，結案用下方精確時間窗。趨勢比較採相同長度區間，七天比率一律先合計分子和分母，不平均每日百分比。
@@ -32,8 +32,8 @@
 
 ```sql
 WITH bounds AS (
-  SELECT timestamptz '2026-12-17 00:54:08.861+08' AS start_at,
-         least(statement_timestamp(),timestamptz '2026-12-24 00:54:08+08') AS stop_at
+  SELECT timestamptz '2026-12-17 01:20:42.761+08' AS start_at,
+         least(statement_timestamp(),timestamptz '2026-12-24 01:20:42+08') AS stop_at
 ), counts AS (
   SELECT e.code, count(*) AS n
   FROM h48_private.events e CROSS JOIN bounds b
