@@ -39,7 +39,11 @@
 | 核對事件與資料庫 | [規格與版歷](holiday48-ops/SPEC.md) · [已套用的 SQL 定義](holiday48-ops/sql/001_holiday48.sql) · [權限查核](holiday48-ops/sql/check_access.sql) |
 | 找驗收證據 | [線上結果](holiday48-ops/LIVE-ACCEPTANCE.md) · [測試方法](holiday48-ops/TESTS.md) · [瀏覽器腳本](holiday48-ops/tests/browser.py) |
 | 評估新遊戲能沿用哪些成果 | [Jobus Play Lab 共用技術清單](holiday48-ops/REUSE.md) |
-| Plus 額度恢復後補交 | [文件清單與差異整合流程](holiday48-ops/PLUS-GAPS.md) |
+| 找已驗收的 Plus 文件、來源及採用狀態 | [歷史文件索引](holiday48-ops/history/PLUS-INDEX.md) |
+| 分辨舊版與凍結版的玩法、收件、分享及保存規則 | [版本差異](holiday48-ops/history/PLUS-VERSIONS.md) |
+| 追蹤兩段 Plus 對話、長版 Astra 指令及其他缺件 | [待補清單](holiday48-ops/PLUS-GAPS.md) |
+
+**2026-12-17 文件交接。** 第二階段已驗收 Plus 原件，第三階段先收錄可分享的摘要。兩段歷史對話待匯出後補核。現行規則依 [Business V0.2.2 規格](holiday48-ops/SPEC.md)及[維運文件](holiday48-ops/OPERATIONS.md)，功能凍結不變。
 
 ## 現在要守住的界線
 
