@@ -10,6 +10,13 @@ const errorCode = code => error => error.code === code;
 try {
   await db.exec('create role anon; create role authenticated; create role service_role;');
   await db.exec('begin;\n'+sql('001_holiday48')+'\ncommit;');
+  const [access,role] = await db.exec(sql('check_access'));
+  assert.equal(access.rows.length,4);
+  assert.ok(access.rows.every(r=>r.relrowsecurity && r.relforcerowsecurity && !r.schema_usage &&
+    !r.can_read && !r.can_insert && !r.can_change && !r.can_delete && r.rpc===(r.rolname==='anon')));
+  const writer=role.rows[0];
+  assert.ok(writer.prosecdef && !writer.rolcanlogin && !writer.rolsuper && !writer.rolbypassrls && !writer.can_create_public);
+  assert.equal((await query(sql('check_qa')))[0].passed,false);
   const testKey = randomBytes(32).toString('hex');
   const friendsKey = randomBytes(32).toString('hex');
   for(const [key,only] of [[testKey,true],[friendsKey,false]]){
@@ -44,6 +51,17 @@ try {
   assert.equal((await query('select count(*)::int n from h48_private.events'))[0].n,29);
   assert.equal((await query('select * from h48_private.friends_daily')).length,0);
   assert.equal(Number((await query(sql('summary')))[0]['開局含重玩與重開']),0);
+  await db.exec('set role anon');
+  const ids=[];
+  for(let i=0;i<2;i++){
+    for(const code of ['start','first.bed','finish.chill','vote.fun','replay','reset','first.bed','finish.bed','vote.fun']){
+      const id=randomUUID();
+      ids.push(id);
+      assert.equal(await write(id,code,true),'test');
+    }
+  }
+  await db.exec('reset role');
+  assert.equal((await query(sql('check_qa').replace('array[]','$1'),[ids]))[0].passed,true);
   await db.exec('set role anon');
   await headers(friendsKey);
   for(const code of codes)assert.equal(await write(randomUUID(),code,false),'friends');
