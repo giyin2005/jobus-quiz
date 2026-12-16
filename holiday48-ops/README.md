@@ -1,8 +1,6 @@
-# Holiday 48 好友內測交接
+# Holiday 48｜服務設定與復原參考
 
-[線上最終驗收與好友分支實測](LIVE-ACCEPTANCE.md)
-
-V0.2.2 好友預覽版。開發基準為 `dev/holiday48-friends` 的 `3b799ba`，驗收分支為 `dev/holiday48-acceptance`。隔離預覽已通過未登入試玩及線上入庫。好友使用獨立分享連結，不要傳送隔離驗收網址或帶有測試標記的網址。每次變更部署後都需再確認分享權限。
+請先讀 [HANDOVER.md](../HANDOVER.md)。V0.2.2 已凍結於好友分支 f0b6a87，詳見[線上驗收](LIVE-ACCEPTANCE.md)及[部署與重新授權](OPERATIONS.md)。下列設定供查核和經授權的事故復原參考。
 
 - [開發規格與版本紀錄](SPEC.md)
 - [測試紀錄與通過條件](TESTS.md)
@@ -15,8 +13,8 @@ V0.2.2 好友預覽版。開發基準為 `dev/holiday48-friends` 的 `3b799ba`�
 
 ## 接手與復原順序
 
-1. 以 GitHub 遠端好友分支為準，核對 `git diff --name-only 3b799ba...HEAD`，應僅有 Holiday 48 網頁、專用 API 和本目錄。不得將工作目錄預設的 main 當成好友版。Vercel 專案為 jobus-quiz，正式站維持原狀。
-2. 在既有 Supabase 專案 jobus-analytics 確認組織與專案 ref、表結構、角色、RLS、資料保留和既有統計途徑。先查是否有同名物件與已套用的遷移，避免重複寫入或覆蓋。若尚無統計儲存且物件名稱未占用，將 [001_holiday48.sql](sql/001_holiday48.sql) 當作**單筆交易**套用一次。需具備管理 schema、角色與函式的權限。SQL Editor 手動執行時請包在 BEGIN 及 COMMIT 內。不要將 h48_private 或 h48_ingest 加入 Data API 暴露的 schema。
+1. 核對凍結標籤與好友分支。執行 `git diff --name-only 3b799ba holiday48-v0.2.2-friends` 應僅有 Holiday 48 網頁、專用 API 和本目錄。不要把 main 或文件分支當作好友版。
+2. 在既有 jobus-analytics 核對組織、專案、遷移及結構。以 [001_holiday48.sql](sql/001_holiday48.sql) 作為已套用的定義參考，遇到差異先確認原因，勿重跑。不要將 h48_private 或 h48_ingest 加入 Data API 暴露的 schema。
 3. 在 [check_access.sql](sql/check_access.sql) 檢查表權限、函式所有者與 RLS。檢閱實際政策和 default privileges，確保 anon 與 authenticated 皆不能直接讀寫兩張表。只有 anon 需要透過發佈金鑰呼叫寫入函式，還必須持有伺服器專用驗證值。確認 Data API 已啟用且 public RPC 可用。
 4. 僅在 Vercel Preview 的指定 Git 分支配置下表三個名稱，不得設定 Production 或提交任何實值。先完成驗收分支，再考慮好友分支。每一分支使用**獨立**的隨機寫入憑證。Vercel 設定更新後需部署新 Preview 才會生效。
 5. 在受控環境產生 32 個密碼學隨機位元組，轉為 64 字元小寫十六進位字串，存至分支限定的 Sensitive 環境變數。只把該字串 UTF-8 位元組的 SHA-256 摘要以 bytea 參數寫至 h48_private.writers.digest。驗收分支必須設 test_only 為 true。若只有密文而無可確認的摘要，應由授權人員輪替專用憑證，不可讀取或輸出舊值。不得使用 Service Role Key。已設定的分支憑證不可重複建立。
@@ -30,7 +28,7 @@ V0.2.2 好友預覽版。開發基準為 `dev/holiday48-friends` 的 `3b799ba`�
 
 ## 如何讀報表
 
-在已授權的 jobus-analytics SQL Editor 開啟上方任一報表。查詢需具有私有 schema 讀權，玩家無法讀取。摘要首列為總計，其餘按台北日與版本分組。重玩和重開均代表新局。回饋不要求同意自動統計，所以好玩票佔比的分母是全部有效票。結局分布的分母是完成事件，首卡分布的分母是選過卡的事件。沒有資料時比例為 NULL。
+七天結案請用[本輪限定查詢](ANALYSIS.md)。以下說明僅適用於上方的每日摘要及全期分布，請在已授權的 jobus-analytics SQL Editor 開啟。查詢需具有私有 schema 讀權，玩家無法讀取。摘要首列為總計，其餘按台北日與版本分組。重玩和重開均代表新局。回饋不要求同意自動統計，所以好玩票佔比的分母是全部有效票。結局分布的分母是完成事件，首卡分布的分母是選過卡的事件。沒有資料時比例為 NULL。
 
 報表固定讀取 h48_private.friends_daily，不含任何 is_test=true 資料。禁止把驗收數字或執行日誌當作真實好友結果。可按 [check_qa.sql](sql/check_qa.sql) 對帳獨立測試批次。沒有持久玩家或局別識別碼，所以不能推斷獨立玩家人數、留存率或個別玩家路徑。
 

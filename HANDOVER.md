@@ -1,0 +1,48 @@
+# Jobus Play Lab｜接手入口
+
+**目前階段：Holiday 48 V0.2.2 七天好友內測，功能凍結。** 專案負責人已於 2026-12-17（台北）接受技術驗收。先確認本輪是否仍在有效期間，再決定要觀察、結案或處理重大問題。到期不自動發布、解凍或續期。
+
+| 下一個對話需要的定位資訊 | 核對值 |
+|---|---|
+| 儲存庫與本入口 | [giyin2005/jobus-quiz · docs/jobus-play-lab · HANDOVER.md](https://github.com/giyin2005/jobus-quiz/blob/docs/jobus-play-lab/HANDOVER.md) |
+| 好友遊戲 | `dev/holiday48-friends` · [f0b6a870f4adfe59f7f53805959ce84839d9c944](https://github.com/giyin2005/jobus-quiz/commit/f0b6a870f4adfe59f7f53805959ce84839d9c944) |
+| 凍結標籤 | [holiday48-v0.2.2-friends](https://github.com/giyin2005/jobus-quiz/tree/holiday48-v0.2.2-friends)，附註標籤固定已驗收提交，未變更 GitHub 分支保護 |
+| 好友 Preview | [Vercel 部署管理頁](https://vercel.com/giyin2005s-projects/jobus-quiz/6BbcYXA4UJYqYJtoiVFstKfREiWm) · `dpl_6BbcYXA4UJYqYJtoiVFstKfREiWm` |
+| 授權期間 | 台北時間 2026-12-17 00:54:08 至 **2026-12-24 00:54:08**，以 Vercel 到期欄位為準。授權網址由負責人私下保管 |
+| 隔離驗收 | `dev/holiday48-acceptance` · [4d48158](https://github.com/giyin2005/jobus-quiz/commit/4d48158f490c983a4d2f847c56f5cbc7f04266c6)，含最終報告與等待網路回應的測試修正 |
+| 資料庫 | Supabase `jobus-analytics` · 遷移 `20261216164920` 已套用。先讀取現況，不重建、不清資料 |
+| 正式站 | `main` · `5ef011dfd5e18c22f447844dad87ae122de874b5` · Production `dpl_GgXnbnD4N5aj8kYdsC69BaG2wPJS`，禁止改動 |
+
+## 可直接貼到新對話
+
+> 請接續 Jobus Play Lab 的 Holiday 48。先讀 https://github.com/giyin2005/jobus-quiz/blob/docs/jobus-play-lab/HANDOVER.md 與其指向的規格，核對遠端凍結標籤、好友 Preview 的 SHA、分享效期及 Supabase 權限。依目前時間做唯讀觀察或七天結案分析，排除測試事件，列出查詢截止時間、分子、分母、資料限制與建議。沒有資料或授權時如實標示。除可重現的重大 Bug 或安全問題外，不改遊戲或部署。不動 main、正式站、首頁、既有 17 款遊戲及歷史資料。不貼金鑰或分享網址，不自動續期、不發邀請。若需我操作，集中說明路徑。
+
+## 第一輪檢查
+
+1. **確認來源。** 雲端預設可能只取回 main。Business Work 可直接閱讀上方 GitHub 文件。Codex 在既有 checkout 用以下指令比對，無須切換或清空工作目錄。
+
+   ```bash
+   git status --short --branch
+   git ls-remote origin refs/heads/main refs/heads/dev/holiday48-friends refs/heads/dev/holiday48-acceptance refs/heads/docs/jobus-play-lab 'refs/tags/holiday48-v0.2.2-friends^{}'
+   git fetch origin refs/heads/docs/jobus-play-lab:refs/remotes/origin/docs/jobus-play-lab
+   git show origin/docs/jobus-play-lab:HANDOVER.md
+   ```
+
+   核對標籤解除參照後的提交與好友分支。若有差異，先查後續事故紀錄和部署歷史，不要強制回退。
+2. **確認外部環境。** 在 Vercel 確認專案、目標 Preview、分支、來源 SHA 和分享期限。Supabase 確認對應組織與專案、遷移、RLS 和報表可讀。已安裝外掛不保證有該專案的操作權。只需分析時使用唯讀權限。
+3. **選擇工作。** 內測期間按下表查詢，記下取樣時間與異常。到期後保存去識別彙總，提出下一版假設。沒有新的任務授權時，停在分析與建議。
+
+| 要做什麼 | 先讀哪裡 |
+|---|---|
+| 查七天完成率、重玩率、選卡、稱號及回饋 | [指標、唯讀查詢與改善判準](holiday48-ops/ANALYSIS.md) |
+| 查架構、凍結例外、部署、重新授權與復原 | [執行與維運](holiday48-ops/OPERATIONS.md) · [設定名稱與資料庫復原](holiday48-ops/README.md) |
+| 核對事件與資料庫 | [規格與版歷](holiday48-ops/SPEC.md) · [已套用的 SQL 定義](holiday48-ops/sql/001_holiday48.sql) · [權限查核](holiday48-ops/sql/check_access.sql) |
+| 找驗收證據 | [線上結果](holiday48-ops/LIVE-ACCEPTANCE.md) · [測試方法](holiday48-ops/TESTS.md) · [瀏覽器腳本](holiday48-ops/tests/browser.py) |
+| 評估新遊戲能沿用哪些成果 | [Jobus Play Lab 共用技術清單](holiday48-ops/REUSE.md) |
+| Plus 額度恢復後補交 | [文件清單與差異整合流程](holiday48-ops/PLUS-GAPS.md) |
+
+## 現在要守住的界線
+
+- 驗收當時的 83 筆均屬測試，其中 15 筆為投票。這是驗收快照，不能當作目前好友樣本，也不要從今天的數字固定扣除 83。每次都以 `is_test IS FALSE` 篩選。
+- 只在文件分支記錄非敏感交接資訊。不要用好友分支更新文件。推送可能觸發 Preview 並影響既有分享授權。不得提交任何密鑰、完整訪客連結、原始事件 ID、個人回覆或未清理的匯出檔。
+- 實體 iOS 與 Android 仍待補測。既有平台函式的安全提醒、保留期限、備份與新 ID 灌票風險詳見[線上結果](holiday48-ops/LIVE-ACCEPTANCE.md)。新功能、數值、引導與共用化需求先記為候選，不在本輪實作。
