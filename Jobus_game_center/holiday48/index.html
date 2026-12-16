@@ -10,7 +10,7 @@
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Holiday 48 假期 48 小時｜Jobus 好友試玩">
 <meta property="og:description" content="下班了！給你 48 小時，你打算怎麼放假？選活動、遇驚喜，解鎖你的假期稱號。">
-<title>Holiday 48 假期 48 小時｜好友試玩 V0.2.1</title>
+<title>Holiday 48 假期 48 小時｜好友試玩 V0.2.2</title>
 <style>
 :root{--ink:#223750;--edge:2px solid var(--ink);--paper:#fffdf5;--blue:#59cce2;--yellow:#ffda69;--mint:#50d5bd}
 *{box-sizing:border-box}
@@ -270,7 +270,7 @@ dialog:has(#rating){padding:16px}
   <div><h2>下班了！這 48 小時，聽你的。</h2>
   <p>點活動卡安排假期，看看你會解鎖哪個稱號。</p></div>
   <button id="start"><svg aria-hidden="true" viewBox="0 0 12 14"><path d="M0 0h3v2h3v2h3v2h3v2H9v2H6v2H3v2H0z"/></svg>開始我的假期</button>
-  <label class="consent"><input type="checkbox" id="shareStats" autocomplete="off">同意匿名統計開局、首卡、結局與重玩</label>
+  <label class="consent"><input type="checkbox" id="shareStats" autocomplete="off">同意匿名儲存開局、首卡、結局、重開與重玩統計</label>
 </div>
 <div class="board">
   <aside class="panel" aria-label="假期狀態">
@@ -289,7 +289,7 @@ dialog:has(#rating){padding:16px}
     <div id="cards"></div>
   </section>
 </div>
-<footer>Jobus Play Lab　·　V0.2.1 好友試玩　·　遊戲數值僅供娛樂，非健康診斷</footer>
+<footer>Jobus Play Lab　·　V0.2.2 好友試玩　·　遊戲數值僅供娛樂，非健康診斷</footer>
 </main>
 <div id="toast" role="status"></div>
 <dialog id="modal" aria-labelledby="title"></dialog>
@@ -945,23 +945,35 @@ function draw(previous){
 }
 // No account, device identifier, full play history, cookies of our own or free text.
 let run;
-async function postCode(code){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),5500);
-  try{
-    const reply=await fetch('/api/holiday48',{
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),
-      mode:'same-origin',referrerPolicy:'origin',redirect:'error',cache:'no-store',
-      signal:controller.signal
-    });
-    return reply.status===204 && reply.headers.get('X-Holiday48')==='accepted';
-  }catch{return false}
-  finally{clearTimeout(timer)}
+// No per-player or per-session ID. Only retries of one event reuse its ID.
+const testMode=location.hash==='#h48-test';
+function makeEvent(code,basis){
+  if(!window.crypto?.randomUUID)return null;
+  return {id:crypto.randomUUID(),code,basis,test:testMode};
+}
+async function postEvent(event){
+  if(!event)return false;
+  for(let attempt=0;attempt<2;attempt++){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),5500);
+    try{
+      const reply=await fetch('/api/holiday48',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(event),
+        mode:'same-origin',referrerPolicy:'origin',redirect:'error',cache:'no-store',
+        signal:controller.signal,keepalive:true
+      });
+      if(reply.status===204)return reply.headers.get('X-Holiday48')==='accepted';
+      if(reply.status<500)return false;
+    }catch{/* A timeout can occur after commit. Reuse the same ID. */}
+    finally{clearTimeout(timer)}
+    if(attempt===0)await new Promise(resolve=>setTimeout(resolve,350));
+  }
+  return false;
 }
 function recordOnce(type,detail){
   if(!run?.share||run.seen.has(type))return;
   run.seen.add(type);
-  postCode(detail?type+'.'+detail:type);
+  void postEvent(makeEvent(detail?type+'.'+detail:type,'opt-in'));
 }
 function feedbackPanel(){
   const panel=document.createElement('section');
@@ -974,17 +986,19 @@ function feedbackPanel(){
     const status=round.vote;
     panel.innerHTML='<strong role="status"></strong>';
     panel.firstChild.textContent=status==='sent'?'收到！謝謝你陪我放假 ♡':
-      status==='sending'?'正在送出…':status==='failed'?'未確認送達，可再點一次或略過。':'這局玩得怎麼樣？點一下匿名回饋';
+      status==='sending'?'正在送出…':status==='failed'?'未確認送達，可重送原回饋或略過。':'這局玩得怎麼樣？點選即匿名儲存一票，可略過。';
     if(status==='sent'||status==='sending')return;
     const options=document.createElement('div');
     for(const [code,text] of [['fun','好玩！'],['ok','還可以'],['lost','有點困惑']]){
+      if(round.ballot && round.ballot.code!=='vote.'+code)continue;
       const label=document.createElement('label');
       const input=document.createElement('input');
       input.type='radio';input.name='reaction';input.value=code;
       input.onchange=async()=>{
         if(round.vote==='sending'||round.vote==='sent')return;
         round.vote='sending';refresh();
-        round.vote=await postCode('vote.'+code)?'sent':'failed';
+        round.ballot??=makeEvent('vote.'+code,'vote');
+        round.vote=await postEvent(round.ballot)?'sent':'failed';
         if(round===run)round.refresh();
       };
       label.append(input,text);options.append(label);

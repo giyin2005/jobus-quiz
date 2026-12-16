@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "test": "node database.mjs && node --test api.cjs" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.3" }
+}
