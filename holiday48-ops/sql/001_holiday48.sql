@@ -1,6 +1,9 @@
 -- Run once as a single migration on the existing jobus-analytics database.
 -- No enabled credentials are seeded. No game data is exposed through the Data API.
 create schema h48_private;
+create schema h48_ingest;
+revoke all on schema h48_ingest from public, anon, authenticated;
+grant usage on schema h48_ingest to anon;
 revoke all on schema h48_private from public, anon, authenticated;
 create role h48_rpc_writer nologin noinherit nobypassrls;
 grant h48_rpc_writer to current_user;
@@ -38,7 +41,7 @@ create policy append_event on h48_private.events for insert to h48_rpc_writer wi
 
 -- POST only. The server proves possession of a branch-specific random key.
 -- PostgREST sets request.headers from the actual request, not RPC arguments.
-create function public.h48_record_v1(p_id uuid, p_code text, p_test boolean)
+create function h48_ingest.record_v1(p_id uuid, p_code text, p_test boolean)
 returns text language plpgsql security definer set search_path = '' as $$
 declare
   credential text := current_setting('request.headers',true)::jsonb ->> 'x-h48-ingest';
@@ -63,11 +66,20 @@ begin
   return case when p_test then 'test' else 'friends' end;
 end
 $$;
+revoke all on function h48_ingest.record_v1(uuid,text,boolean) from public,anon,authenticated,service_role;
+grant execute on function h48_ingest.record_v1(uuid,text,boolean) to anon;
+grant usage, create on schema h48_ingest to h48_rpc_writer;
+alter function h48_ingest.record_v1(uuid,text,boolean) owner to h48_rpc_writer;
+revoke create on schema h48_ingest from h48_rpc_writer;
+
+-- Data API entrypoint has no elevated rights. Only the isolated implementation
+-- can access the two RLS-protected tables. Never expose h48_ingest via PostgREST.
+create function public.h48_record_v1(p_id uuid, p_code text, p_test boolean)
+returns text language sql security invoker set search_path = '' as $$
+  select h48_ingest.record_v1(p_id,p_code,p_test)
+$$;
 revoke all on function public.h48_record_v1(uuid,text,boolean) from public,anon,authenticated,service_role;
 grant execute on function public.h48_record_v1(uuid,text,boolean) to anon;
-grant create on schema public to h48_rpc_writer;
-alter function public.h48_record_v1(uuid,text,boolean) owner to h48_rpc_writer;
-revoke create on schema public from h48_rpc_writer;
 
 -- Read through the privileged SQL editor. No raw event IDs or test traffic.
 create view h48_private.friends_daily with (security_invoker=true) as

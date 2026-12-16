@@ -56,6 +56,8 @@ def exercise(browser, device, opt_in):
         page.route('**/*',offline)
     page.goto(url.split('#')[0]+'#h48-test',wait_until='domcontentloaded')
     assert urlsplit(page.url).netloc == urlsplit(base).netloc and 'V0.2.2' in page.title(), 'Guest access or version mismatch'
+    if live:
+        assert urlsplit(page.url).fragment == 'h48-test', 'QA marker lost on redirect'
     assert page.locator('#cards button').count()==12
     assert not page.locator('#shareStats').is_checked() and not requests
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -104,8 +106,16 @@ def exercise(browser, device, opt_in):
     if live:
         assert len(replies)==len(requests) and all(r==(204,'test') for r in replies)
         # Replay exactly one test request through the same browser context.
-        dupe = context.request.post(endpoint, data=requests[-1],headers={'Origin':base}, max_redirects=0)
-        assert dupe.status==204 and dupe.headers.get('x-holiday48-scope')=='test'
+        # Use the page's TLS, cookie and origin context, just like the actual game.
+        dupe = page.evaluate('''async event => {
+            const r = await fetch('/api/holiday48', {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                mode: 'same-origin', redirect: 'error', referrerPolicy: 'origin',
+                body: JSON.stringify(event)
+            });
+            return [r.status, r.headers.get('x-holiday48-scope'), r.headers.get('x-holiday48')];
+        }''', requests[-1])
+        assert dupe==[204,'test','accepted']
     else:
         assert len(requests)==len(expected)+2
         assert replies.count((503,None))==2
