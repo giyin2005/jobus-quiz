@@ -1,15 +1,19 @@
 # Holiday 48 好友內測交接
 
-V0.2.2 驗收候選版。開發基準為 `dev/holiday48-friends` 的 `3b799ba`，驗收分支為 `dev/holiday48-acceptance`。目前尚未通過線上入庫與未登入試玩驗收，請勿對外發送驗收網址。
+V0.2.2 好友預覽版。開發基準為 `dev/holiday48-friends` 的 `3b799ba`，驗收分支為 `dev/holiday48-acceptance`。隔離預覽已通過未登入試玩及線上入庫。好友使用獨立分享連結，不要傳送隔離驗收網址或帶有測試標記的網址。每次變更部署後都需再確認分享權限。
 
 - [開發規格與版本紀錄](SPEC.md)
 - [測試紀錄與通過條件](TESTS.md)
 - [每日摘要及全部統計](sql/summary.sql)
 - [首卡、結局與回饋分布](sql/breakdown.sql)
 
-## 接手順序
+## 目前線上狀態
 
-1. 以 GitHub 遠端驗收分支為準，核對 `git diff --name-only 3b799ba...HEAD`，應僅有 Holiday 48 網頁、專用 API 和本目錄。不得將工作目錄預設的 main 當成好友版。Vercel 專案為 jobus-quiz，正式站維持原狀。
+2026-12-17 已在既有 jobus-analytics 套用遷移 `20261216164920`。兩條 Preview 分支均使用各自的敏感環境變數及寫入摘要。請勿重建資料庫、重跑建表或覆蓋憑證。兩張表均強制啟用 RLS，匿名及一般登入角色均無直接讀寫權。公開 RPC 使用呼叫者權限，私有寫入函式採不可登入且不可繞過 RLS 的專用角色。
+
+## 接手與復原順序
+
+1. 以 GitHub 遠端好友分支為準，核對 `git diff --name-only 3b799ba...HEAD`，應僅有 Holiday 48 網頁、專用 API 和本目錄。不得將工作目錄預設的 main 當成好友版。Vercel 專案為 jobus-quiz，正式站維持原狀。
 2. 在既有 Supabase 專案 jobus-analytics 確認組織與專案 ref、表結構、角色、RLS、資料保留和既有統計途徑。先查是否有同名物件與已套用的遷移，避免重複寫入或覆蓋。若尚無統計儲存且物件名稱未占用，將 [001_holiday48.sql](sql/001_holiday48.sql) 當作**單筆交易**套用一次。需具備管理 schema、角色與函式的權限。SQL Editor 手動執行時請包在 BEGIN 及 COMMIT 內。不要將 h48_private 或 h48_ingest 加入 Data API 暴露的 schema。
 3. 在 [check_access.sql](sql/check_access.sql) 檢查表權限、函式所有者與 RLS。檢閱實際政策和 default privileges，確保 anon 與 authenticated 皆不能直接讀寫兩張表。只有 anon 需要透過發佈金鑰呼叫寫入函式，還必須持有伺服器專用驗證值。確認 Data API 已啟用且 public RPC 可用。
 4. 僅在 Vercel Preview 的指定 Git 分支配置下表三個名稱，不得設定 Production 或提交任何實值。先完成驗收分支，再考慮好友分支。每一分支使用**獨立**的隨機寫入憑證。Vercel 設定更新後需部署新 Preview 才會生效。

@@ -1,4 +1,4 @@
-"""Run offline by default. --preview requires the isolated acceptance host.
+"""Run offline by default. Online runs require the matching guest URL and test marker.
 Never print an access-bearing URL, credentials, headers, or event payloads.
 """
 import argparse
@@ -12,12 +12,18 @@ HOST = 'jobus-quiz-git-dev-holiday48-acceptance-giyin2005s-projects.vercel.app'
 HTML = Path(__file__).resolve().parents[2] / 'Jobus_game_center/holiday48/index.html'
 parser = argparse.ArgumentParser()
 parser.add_argument('--preview', action='store_true')
-live = parser.parse_args().preview
+parser.add_argument('--friends-test', action='store_true', help='Tagged test on the friends preview only')
+args = parser.parse_args()
+live = args.preview or args.friends_test
+if args.friends_test:
+    if args.preview:
+        parser.error('Choose one preview')
+    HOST = HOST.replace('holiday48-acceptance', 'holiday48-friends')
 base = 'https://' + HOST if live else 'http://127.0.0.1:38261'
 url = os.environ.get('H48_GUEST_URL', base+'/holiday48/') if live else base+'/holiday48/'
 if live and (urlsplit(url).scheme!='https' or urlsplit(url).netloc!=HOST
              or urlsplit(url).path!='/holiday48/'):
-    raise SystemExit('Only the acceptance branch guest URL is allowed.')
+    raise SystemExit('Expected the selected branch guest URL.')
 endpoint = base + '/api/holiday48'
 
 
@@ -57,7 +63,8 @@ def exercise(browser, device, opt_in):
     page.goto(url.split('#')[0]+'#h48-test',wait_until='domcontentloaded')
     assert urlsplit(page.url).netloc == urlsplit(base).netloc and 'V0.2.2' in page.title(), 'Guest access or version mismatch'
     if live:
-        assert urlsplit(page.url).fragment == 'h48-test', 'QA marker lost on redirect'
+        if urlsplit(page.url).fragment != 'h48-test' or page.evaluate('testMode') is not True:
+            raise RuntimeError('QA marker lost on redirect')
     assert page.locator('#cards button').count()==12
     assert not page.locator('#shareStats').is_checked() and not requests
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
