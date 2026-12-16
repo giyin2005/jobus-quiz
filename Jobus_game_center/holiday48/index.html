@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d9f6f4">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>Holiday 48 假期 48 小時｜Jobus Play Lab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Holiday 48 假期 48 小時｜Jobus 好友試玩">
+<meta property="og:description" content="下班了！給你 48 小時，你打算怎麼放假？選活動、遇驚喜，解鎖你的假期稱號。">
+<title>Holiday 48 假期 48 小時｜好友試玩 V0.2.1</title>
 <style>
 :root{--ink:#223750;--edge:2px solid var(--ink);--paper:#fffdf5;--blue:#59cce2;--yellow:#ffda69;--mint:#50d5bd}
 *{box-sizing:border-box}
@@ -230,6 +234,20 @@ h3{font-size:16px;margin:15px 0 4px}
   #companion p{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,#meters .delta{animation:none!important;transition:none!important}.delta{opacity:1}}
+/* Friends preview. Participation is optional, including after a replay. */
+#welcome .consent{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;cursor:pointer;font-size:clamp(12px,3.2vw,15px);color:#443c36}
+.consent input{width:18px;height:18px;accent-color:#08746e;margin:0}
+#welcome{gap:clamp(9px,2.6svh,24px)}
+#rating{margin:8px 0;background:#fff1cb;border-radius:12px;padding:10px;font-size:14px}
+#rating div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 2px}
+#rating label{display:grid;place-items:center;position:relative;cursor:pointer;border:2px solid;border-radius:10px;font-weight:800;background:var(--paper);min-height:42px;box-shadow:0 2px}
+#rating label:first-child{background:#8de4d6}
+#rating input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#rating label:focus-within{outline:3px solid #2675c7}
+#rating label:active{transform:translateY(2px);box-shadow:none}
+dialog:has(#rating){padding:16px}
+@media(max-width:360px){#rating{padding:7px;font-size:13px}#rating div{gap:4px}}
+@media(max-height:540px) and (orientation:landscape){#welcome .consent{font-size:12px;background:#ffebb5;border-radius:10px;padding:0 6px}}
 </style>
 </head>
 <body class="cover">
@@ -252,7 +270,7 @@ h3{font-size:16px;margin:15px 0 4px}
   <div><h2>下班了！這 48 小時，聽你的。</h2>
   <p>點活動卡安排假期，看看你會解鎖哪個稱號。</p></div>
   <button id="start"><svg aria-hidden="true" viewBox="0 0 12 14"><path d="M0 0h3v2h3v2h3v2h3v2H9v2H6v2H3v2H0z"/></svg>開始我的假期</button>
-  <small>HOLIDAY 48　·　V0.2</small>
+  <label class="consent"><input type="checkbox" id="shareStats" autocomplete="off">同意匿名統計開局、首卡、結局與重玩</label>
 </div>
 <div class="board">
   <aside class="panel" aria-label="假期狀態">
@@ -271,7 +289,7 @@ h3{font-size:16px;margin:15px 0 4px}
     <div id="cards"></div>
   </section>
 </div>
-<footer>Jobus Play Lab　·　V0.2　·　遊戲數值僅供娛樂，非健康診斷</footer>
+<footer>Jobus Play Lab　·　V0.2.1 好友試玩　·　遊戲數值僅供娛樂，非健康診斷</footer>
 </main>
 <div id="toast" role="status"></div>
 <dialog id="modal" aria-labelledby="title"></dialog>
@@ -925,7 +943,62 @@ function draw(previous){
     button.setAttribute('aria-label',name+'，'+h+' 小時，已選 '+count+' 次');
   });
 }
-function restart(){
+// No account, device identifier, full play history, cookies of our own or free text.
+let run;
+async function postCode(code){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),5500);
+  try{
+    const reply=await fetch('/api/holiday48',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),
+      mode:'same-origin',referrerPolicy:'origin',redirect:'error',cache:'no-store',
+      signal:controller.signal
+    });
+    return reply.status===204 && reply.headers.get('X-Holiday48')==='accepted';
+  }catch{return false}
+  finally{clearTimeout(timer)}
+}
+function recordOnce(type,detail){
+  if(!run?.share||run.seen.has(type))return;
+  run.seen.add(type);
+  postCode(detail?type+'.'+detail:type);
+}
+function feedbackPanel(){
+  const panel=document.createElement('section');
+  panel.id='rating';
+  // Keep replay and undo as the two primary actions.
+  modal.querySelector('.note').before(panel);
+  const round=run;
+  const refresh=()=>{
+    if(round!==run||!panel.isConnected)return;
+    const status=round.vote;
+    panel.innerHTML='<strong role="status"></strong>';
+    panel.firstChild.textContent=status==='sent'?'收到！謝謝你陪我放假 ♡':
+      status==='sending'?'正在送出…':status==='failed'?'未確認送達，可再點一次或略過。':'這局玩得怎麼樣？點一下匿名回饋';
+    if(status==='sent'||status==='sending')return;
+    const options=document.createElement('div');
+    for(const [code,text] of [['fun','好玩！'],['ok','還可以'],['lost','有點困惑']]){
+      const label=document.createElement('label');
+      const input=document.createElement('input');
+      input.type='radio';input.name='reaction';input.value=code;
+      input.onchange=async()=>{
+        if(round.vote==='sending'||round.vote==='sent')return;
+        round.vote='sending';refresh();
+        round.vote=await postCode('vote.'+code)?'sent':'failed';
+        if(round===run)round.refresh();
+      };
+      label.append(input,text);options.append(label);
+    }
+    panel.append(options);
+  };
+  round.refresh=refresh;
+  refresh();
+}
+function restart(source='reset'){
+  if(started){
+    run={share:$('shareStats').checked,seen:new Set(),vote:null};
+    recordOnce(source);
+  }
   state={last:null,left:48,values:meters.map(m=>m[3]),time:Object.fromEntries(activities.map(a=>[a[0],0])),extras:[],free:0};
   historyStack=[];deck=events.slice();
   for(let i=deck.length-1;i>0;i--){
@@ -949,6 +1022,7 @@ function spend(hours,delta){
 function choose(i){
   const [key,name,h,delta,quip]=activities[i];
   if(!started||modal.open||state.left<h)return;
+  recordOnce('first',key);
   save();state.last=key;state.time[key]+=h;spend(h,delta);
   replay($('cards').children[i],'hit');
   promptTurn(name,h,quip);cue('pick',historyStack.at(-1).values);
@@ -979,7 +1053,8 @@ function result(){
   const bars=grid(meters.map(([,label],i)=>'<span>'+label+'<b>'+state.values[i]+'</b></span>'));
   const hours=grid(rows.filter(([,h])=>h).map(([label,h])=>'<span>'+label+'<b>'+h+'h</b></span>'));
   pop(icon,'你的假期稱號',name,'<p>'+line+'</p>'+turnSummary()+bars+'<h3>48 小時去哪了？</h3>'+hours+'<p class="note">遊戲數值僅供娛樂，非健康診斷。</p>',
-    [['再玩一次',restart],['回到上一步',undo]],undo);
+    [['再玩一次',()=>restart('replay')],['回到上一步',undo]],undo);
+  recordOnce('finish',icon);feedbackPanel();
   cue('ending');
 }
 $('finish').onclick=()=>pop('flag','自由安排','把剩下的時間留白？','<p>剩餘 '+state.left+' 小時將記為「自由安排」，四項數值維持不變。看看這次放出了什麼樣的假期！</p>',
@@ -1004,7 +1079,7 @@ $('start').onclick=()=>{
   unlockAudio();
   cue('start');
   document.body.classList.remove('cover');
-  restart();
+  restart('start');
   $('cards').firstElementChild.focus({preventScroll:true});
   if($('cards').getBoundingClientRect().top>innerHeight-115)document.querySelector('.section').scrollIntoView({block:'start'});
 };
