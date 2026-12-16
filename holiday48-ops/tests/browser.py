@@ -4,6 +4,7 @@ Never print an access-bearing URL, credentials, headers, or event payloads.
 import argparse
 import os
 import shutil
+import time
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -102,7 +103,14 @@ def exercise(browser, device, opt_in):
     page.locator('#rating').wait_for()
     assert page.locator('#title').inner_text() == '棉被常駐居民'
     assert page.locator('#left').inner_text() == '0'
-    page.wait_for_load_state('networkidle')
+    # networkidle may have already fired earlier in this document. Wait for
+    # the final event and all responses after the last asynchronous click.
+    deadline = time.monotonic() + 14
+    while time.monotonic() < deadline:
+        page.wait_for_timeout(100)
+        if len(replies)==len(requests) and (not opt_in or any(
+                r['code']=='finish.bed' for r in requests)):
+            break
     assert not errors and requests
     assert all(set(r)=={'id','basis','code','test'} and r['test'] is True for r in requests)
     assert all(r['basis']==('vote' if r['code'].startswith('vote.') else 'opt-in') for r in requests)
@@ -140,7 +148,9 @@ with sync_playwright() as p:
                 ids.extend(exercise(browser, mode, consent))
             except Exception as error:
                 if live:
-                    raise SystemExit('Preview failed: '+mode+' '+type(error).__name__) from None
+                    import traceback
+                    line = traceback.extract_tb(error.__traceback__)[-1].lineno
+                    raise SystemExit('Preview failed: '+mode+' '+type(error).__name__+' line '+str(line)) from None
                 raise
     browser.close()
     assert len(ids)==len(set(ids))==18
