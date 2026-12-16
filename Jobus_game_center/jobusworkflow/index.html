@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JOBUS 協作專案流程 v2.0｜新人學習手冊</title>
-<meta name="description" content="Jobus Content Workflow v2.0 — 內容製作、審核、發布、數據回填與結案的統一協作規範。">
+<title>JOBUS 協作專案流程 v2.2｜新人學習手冊</title>
+<meta name="description" content="Jobus Content Workflow v2.2 — Carousel／Reels 雙路徑的內容製作、審核、發布、數據回填與結案統一協作規範。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
@@ -280,21 +280,61 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
   .hero{padding:44px 0 30px}
 }
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* ── v2.2 新增 ── */
+.upd{background:rgba(124,169,255,.07);border:1px solid rgba(124,169,255,.38);border-radius:12px;padding:14px 16px;margin:18px 0}
+.upd .tag{font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.1em;margin-bottom:8px}
+.upd ul,.upd ol{margin-top:6px}
+.retired{background:rgba(255,107,122,.07);border:1px dashed rgba(255,107,122,.5);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.retired b{color:var(--red)}
+.pipe-label{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--amber);margin:14px 0 2px}
+.pipe-card.rl{border-color:rgba(78,216,184,.6)}
+.pipe-card.rl .nm{color:var(--teal)}
+.pipe-card.ca{border-color:rgba(255,180,84,.6)}
+.pipe-card.ca .nm{color:var(--amber)}
+.pipe-card .zh.s{font-size:11px}
+.pipe-down{text-align:center;color:var(--muted);font-size:18px;margin:2px 0}
+.scale td:first-child,.scale th:first-child{white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.pill.must{color:var(--red);border-color:rgba(255,107,122,.6)}
+details.phase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+details.phase[open]{border-color:rgba(124,169,255,.5)}
+details.phase>summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:900;font-family:"Noto Serif TC",serif;font-size:16px;display:flex;gap:10px;align-items:center}
+details.phase>summary::-webkit-details-marker{display:none}
+details.phase>summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+details.phase[open]>summary .chev{transform:rotate(90deg);color:var(--blue)}
+.phase-body{padding:4px 14px 14px;border-top:1px solid var(--line)}
+details.step{background:var(--surface2);border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}
+details.step>summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;font-size:14.5px;display:flex;gap:8px;align-items:center}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary .chev{margin-left:auto;color:var(--muted);font-size:12px;transition:transform .2s}
+details.step[open]>summary .chev{transform:rotate(90deg);color:var(--amber)}
+details.step.new>summary::after{content:"v2.2 調整";font-size:11px;font-weight:700;color:var(--blue);border:1px solid rgba(124,169,255,.55);border-radius:999px;padding:0 8px;margin-left:4px}
+.step-body{padding:2px 16px 14px;font-size:14.5px}
+.step-body h5{font-size:13.5px;color:var(--amber);margin:14px 0 6px}
+.step-body p{margin:8px 0}
+.step-body ul,.step-body ol{padding-left:20px;margin:6px 0 10px}
+.step-body li{margin-bottom:4px}
+.step-body table{min-width:0;font-size:13.5px}
+.step-body strong{color:var(--text)}
+.appx-h{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;margin:30px 0 10px}
 </style>
 </head>
 <body>
 
 <nav class="topbar" aria-label="主導覽">
   <div class="topbar-inner">
-    <div class="brand">JOBUS<small>v2.0</small></div>
+    <div class="brand">JOBUS<small>v2.2</small></div>
     <div class="navscroll">
       <a href="#overview">流程總覽</a>
       <a href="#stages">十階段 SOP</a>
       <a href="#cards">卡片標準</a>
       <a href="#rules">鐵律與退件</a>
       <a href="#data">數據系統</a>
+      <a href="#visual">視覺與限動</a>
       <a href="#assets">舊卡治理</a>
       <a href="#newbie">新人上手</a>
+      <a href="#appendix">附錄</a>
       <a href="#quiz" class="hot">🎯 小測驗</a>
     </div>
   </div>
@@ -302,11 +342,11 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
 
 <header class="hero wrap">
   <div class="eyebrow">JOBUS CONTENT WORKFLOW</div>
-  <h1>協作專案流程優化作業 <span class="ver">v2.0</span></h1>
-  <p class="sub">建立 Jobus 內容製作、審核、發布、數據回填與結案的統一協作規範。本頁同時作為新人訓練手冊、Trello 作業母版與主管維護依據。</p>
+  <h1>協作專案流程優化作業 <span class="ver">v2.2</span></h1>
+  <p class="sub">建立 Jobus 內容製作、審核、發布、數據回填與結案的統一協作規範，涵蓋 Carousel／Reels 雙路徑。本頁同時作為新人訓練手冊、Trello 作業母版與主管維護依據。</p>
   <div class="hero-meta">
-    <span>版本 v2.0（正式版）</span>
-    <span>更新：2026 年 7 月</span>
+    <span>版本 v2.2（正式版）</span>
+    <span>更新：2026 年 12 月</span>
     <span>適用：實習小編・內容小編・設計協作者・資深小編・主管</span>
   </div>
   <div class="principle">
@@ -323,24 +363,34 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
   <h2>Workflow v2 全流程總覽</h2>
   <p class="sec-lead">這套系統不是單純把貼文從左邊拖到右邊，而是讓每一張內容卡片都有明確責任、過關條件、退回路徑與可追蹤結果。</p>
 
-  <h3>v2.0 主要更新</h3>
-  <div class="card">
-    <ul class="dash">
-      <li>新增「<b>Threads 市場驗證</b>」作為 Idea 後、Research 前的<b>條件式</b>驗證流程。</li>
-      <li>新增「<b>Research</b>」正式階段，指定 NotebookLM 為主要研究工具，並建立 Research Notes、Research Report 與來源交接規範。</li>
-      <li>更新 Draft、Design、QA、Review、Scheduled、Data、Archive 的角色界線與退回路徑。</li>
-      <li>把「原始數據、單篇貼文成績、跨貼文策略判讀」拆成<b>三個不同區域</b>，避免 Data 與策略區混用。</li>
-      <li>保留第一版的卡片治理、舊卡資產化、數據邏輯表與新人上手說明，刪除重複版本。</li>
-    </ul>
-  </div>
-
-  <h3>正式流程（固定順序）— 點擊任一階段查看 SOP</h3>
-  <div class="pipeline" role="navigation" aria-label="流程階段">
+  <h3>正式流程（點擊任一階段查看 SOP）</h3>
+  <div class="pipe-label">共同起點</div>
+  <div class="pipeline" role="navigation" aria-label="共同起點">
     <div class="pipe-node"><a class="pipe-card" href="#st-idea"><span class="emo">💡</span><span class="nm">Idea</span><span class="zh">主題成立區</span></a><span class="pipe-arrow">→</span></div>
     <div class="pipe-node"><a class="pipe-card cond" href="#st-threads"><span class="emo">🧵</span><span class="nm">Threads</span><span class="zh">市場驗證（必要時）</span></a><span class="pipe-arrow">→</span></div>
-    <div class="pipe-node"><a class="pipe-card" href="#st-research"><span class="emo">📚</span><span class="nm">Research</span><span class="zh">研究與證據區</span></a><span class="pipe-arrow">→</span></div>
-    <div class="pipe-node"><a class="pipe-card" href="#st-draft"><span class="emo">✍️</span><span class="nm">Draft</span><span class="zh">文案完成區</span></a><span class="pipe-arrow">→</span></div>
-    <div class="pipe-node"><a class="pipe-card" href="#st-design"><span class="emo">🎨</span><span class="nm">Design</span><span class="zh">視覺製作區</span></a><span class="pipe-arrow">→</span></div>
+    <div class="pipe-node"><a class="pipe-card" href="#st-research"><span class="emo">📚</span><span class="nm">Research</span><span class="zh">研究與證據區</span></a></div>
+  </div>
+  <div class="pipe-down">↓ 依 Content Format 分流</div>
+  <div class="pipe-label">Draft｜NotebookLM 起草（依形式分兩條）</div>
+  <div class="pipe-label">Carousel 路徑</div>
+  <div class="pipeline" role="navigation" aria-label="Carousel 路徑">
+    <div class="pipe-node"><a class="pipe-card ca" href="#st-draft"><span class="emo">✍️</span><span class="nm">Draft</span><span class="zh">貼文草稿</span></a><span class="pipe-arrow">→</span></div>
+    <div class="pipe-node"><a class="pipe-card ca" href="#st-draft"><span class="emo">📦</span><span class="nm">Draft</span><span class="zh">資源領取包</span></a></div>
+  </div>
+  <div class="pipe-label">Reels 路徑</div>
+  <div class="pipeline" role="navigation" aria-label="Reels 路徑">
+    <div class="pipe-node"><a class="pipe-card rl" href="#st-draft"><span class="emo">✍️</span><span class="nm">Draft</span><span class="zh">分鏡腳本逐字稿</span></a><span class="pipe-arrow">→</span></div>
+    <div class="pipe-node"><a class="pipe-card rl" href="#st-draft"><span class="emo">📦</span><span class="nm">Draft</span><span class="zh">資源領取包</span></a></div>
+  </div>
+  <div class="pipe-down">↓ NotebookLM 起草後，兩條路徑匯合</div>
+  <div class="pipe-label">Design／Production</div>
+  <div class="pipeline" role="navigation" aria-label="Canva 完稿">
+    <div class="pipe-node"><a class="pipe-card rl" href="#st-design"><span class="emo">🤖</span><span class="nm">分鏡藍圖</span><span class="zh">ChatGPT 生成（僅 Reels）</span></a><span class="pipe-arrow">→</span></div>
+    <div class="pipe-node"><a class="pipe-card" href="#st-design"><span class="emo">🎨</span><span class="nm">Canva 完稿</span><span class="zh">輪播設計＋Reels 影片</span></a></div>
+  </div>
+  <div class="pipe-down">↓ 進入共同終點</div>
+  <div class="pipe-label">共同終點</div>
+  <div class="pipeline" role="navigation" aria-label="共同終點">
     <div class="pipe-node"><a class="pipe-card" href="#st-qa"><span class="emo">🔍</span><span class="nm">QA</span><span class="zh">發文前安全閘門</span></a><span class="pipe-arrow">→</span></div>
     <div class="pipe-node"><a class="pipe-card" href="#st-review"><span class="emo">👩‍⚖️</span><span class="nm">Review</span><span class="zh">主管審稿區</span></a><span class="pipe-arrow">→</span></div>
     <div class="pipe-node"><a class="pipe-card" href="#st-scheduled"><span class="emo">🚀</span><span class="nm">Scheduled</span><span class="zh">已排程區</span></a><span class="pipe-arrow">→</span></div>
@@ -348,6 +398,33 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
     <div class="pipe-node"><a class="pipe-card" href="#st-archive"><span class="emo">🏁</span><span class="nm">Archive</span><span class="zh">結案區</span></a></div>
   </div>
   <p class="pipe-hint">🧵 <b>Threads 是條件式市場驗證</b>，不是每一篇都必須執行。沒有驗證需求的 Idea，可直接進入 Research。</p>
+  <p class="pipe-hint">📦 資源領取包與分鏡腳本逐字稿是 Draft 階段的工作節點，<b>不另增 Trello List</b>；正式結果必須回填同一張內容卡。</p>
+
+  <div class="card tone-amber" style="margin-top:18px">
+    <p style="font-weight:700;margin-bottom:6px">Content Format 決策（Idea 階段必填）</p>
+    <ul class="dash">
+      <li><b>Carousel</b>：知識整理、框架、清單、深度觀點與可逐頁閱讀內容。</li>
+      <li><b>Reels</b>：情境、Before／After、工具操作、成果展示與可視覺化解法。</li>
+      <li><b>Both</b>：同一核心觀念可發展成兩種形式，但必須各自建立可追蹤的製作產出與 Data。</li>
+    </ul>
+  </div>
+
+  <h3>v2.2 工具鏈：每個階段用什麼工具</h3>
+  <div class="tbl-scroll"><table>
+    <tr><th>階段</th><th>使用工具</th><th>產出</th></tr>
+    <tr><td>💡 Idea</td><td>Muse 職場議題情報排程 → 「職場議題轉譯」ChatGPT Project</td><td>候選議題；Top 3 推薦標題＋資源包方向；小編決定形式、主題、資源包</td></tr>
+    <tr><td>🧵 Threads</td><td>Threads（必要時）</td><td>24hr 訊號與市場洞察</td></tr>
+    <tr><td>📚 Research</td><td>NotebookLM（心智圖、報告）＋可信來源</td><td>Research Notes／Report、來源與限制；Reels 另有資源包方向</td></tr>
+    <tr><td>✍️ Draft</td><td>NotebookLM 起草（輪播：貼文草稿→資源領取包；Reels：分鏡腳本逐字稿→資源領取包）＋「輪播審稿總監」或「轉換型 Reels 審稿總監」Project ＋ 人工核對</td><td>輪播貼文草稿＋資源領取包；Reels 分鏡腳本逐字稿＋資源領取包</td></tr>
+    <tr><td>🎨 Design／Production</td><td>Canva；ChatGPT 指令（Reels 分鏡藍圖）</td><td>輪播成品；Reels 9:16 影片</td></tr>
+    <tr><td>🔍 QA</td><td>審稿 Project 輔助 ＋ 人工 Checklist</td><td>QA Checklist 完成</td></tr>
+    <tr><td>👩‍⚖️ Review</td><td>總監審核</td><td>通過／退件與內容定位</td></tr>
+    <tr><td>🚀 Scheduled</td><td>Meta Business Suite（輪播、Reels、限動）；ManyChat（自動私訊，須已測試）</td><td>排程完成、發布設定記錄</td></tr>
+    <tr><td>📊 Data</td><td>Excel（原始數據）→ Trello Data 卡</td><td>24hr 成績、判定與一句話觀察</td></tr>
+    <tr><td>🏁 Archive</td><td>Trello</td><td>結案與可查找的歷史資產</td></tr>
+  </table></div>
+  <div class="retired"><b>已停用</b>：Jobus Reels 標準化腳本 GPT、Jobus Reels 藍圖助手 GPT。舊版 Custom GPT 入口已由三個 ChatGPT Projects 取代（議題轉譯助手、輪播審稿總監、轉換型 Reels 審稿總監），新人不需要自行建立 GPT 或 Skill。</div>
+
 
   <h3>各階段一句話定位</h3>
   <div class="tbl-scroll"><table>
@@ -379,8 +456,8 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
     <tr><th>階段</th><th>負責做</th><th>不負責做</th></tr>
     <tr><td>Idea</td><td class="yes">定義 TA、痛點、核心觀念</td><td class="no">寫全文、製圖</td></tr>
     <tr><td>Research</td><td class="yes">查證、整理證據與案例</td><td class="no">決定排版、寫最終文案</td></tr>
-    <tr><td>Draft</td><td class="yes">依 Research 完成內容</td><td class="no">新增未查證資訊、改設計</td></tr>
-    <tr><td>Design</td><td class="yes">視覺化已確認內容</td><td class="no">改寫核心觀念、重做研究</td></tr>
+    <tr><td>Draft</td><td class="yes">依 Research 完成內容（輪播文案、Reels 腳本與資源包，皆在 NotebookLM 起草後人工核對）</td><td class="no">新增未查證資訊、改設計</td></tr>
+    <tr><td>Design</td><td class="yes">視覺化已確認內容（Canva 輪播與 Reels 影片）</td><td class="no">改寫核心觀念、重做研究</td></tr>
     <tr><td>QA</td><td class="yes">檢查並指出問題</td><td class="no">重新創作、替主管做品牌決策</td></tr>
     <tr><td>Review</td><td class="yes">決定是否可代表品牌發布</td><td class="no">代替小編逐字改稿、重排版</td></tr>
     <tr><td>Data</td><td class="yes">記錄單篇成績與簡短觀察</td><td class="no">決定下週內容策略</td></tr>
@@ -410,6 +487,18 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
         <li>判斷是否需要 Threads 市場驗證。</li>
         <li>先預測內容希望帶動的主要行為：留言、儲存或分享。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜議題來源與內容形式</div>
+        <ol class="num">
+          <li><b>Muse 職場議題情報排程</b>：每日自動收集職場新聞與網路社群文章。小編每天查看日報，挑出值得和 TA 分享的職場議題。</li>
+          <li>把候選議題交給「<b>職場議題轉譯</b>」ChatGPT Project，產出 <b>Top 3 推薦標題＋資源包方向</b>。</li>
+          <li>小編參考 Top 3，自己決定<b>貼文形式（Content Format）、主題與資源包</b>，並把 Project 輸出與選擇原因貼回卡片。</li>
+        </ol>
+        <ul class="dash">
+          <li>Content Format 必填：□ Carousel　□ Reels　□ Both。</li>
+          <li>Reels 題目必須能寫出具體職場情境、可執行解法、可視覺化成果，以及可能發展的資源包。若「資源包拿到後能完成什麼」或「Reels 能展示什麼成果」答不出來，先留在 Idea，不進 Research。</li>
+          <li>Content Format 可在 Research 後修正，但必須在開始 Draft 前定案並留下原因。</li>
+        </ul>
+        <p class="small">Project 給的是候選，不是結論。議題是否成立，仍以下方過關條件為準。Muse 設定方式見附錄 D.1。</p></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>TA 明確，能說出是誰。</span></label></li>
@@ -417,6 +506,9 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
         <li><label><input type="checkbox"><span>核心觀念只有一個，且能用一句話說清楚。</span></label></li>
         <li><label><input type="checkbox"><span>CTA 方向已初步確定。</span></label></li>
         <li><label><input type="checkbox"><span>已完成「是否需要市場驗證」判斷。</span></label></li>
+              <li><label><input type="checkbox"><span>議題來源（Muse 日報）與「職場議題轉譯」Project 的 Top 3 輸出，已貼回卡片。</span></label></li>
+        <li><label><input type="checkbox"><span>已決定 Content Format（Carousel／Reels／Both）並寫下原因。</span></label></li>
+        <li><label><input type="checkbox"><span>（Reels／Both）已能說出資源包拿到後能完成什麼，以及 Reels 能展示的成果。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 這張卡可以往右移了！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -444,7 +536,14 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 60px}
 
 【是否需要市場驗證】
 □ YES → 建立 Threads 測溫卡
-□ NO → 直接進 Research</pre></div>
+□ NO → 直接進 Research
+
+【議題來源（Muse）】
+【職場議題轉譯 Project：Top 3 標題＋資源包方向】
+【選定標題／資源包方向】
+
+【Content Format】
+□ Carousel　□ Reels　□ Both</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>TA：工作 1–3 年、剛進入職場的上班族。<br>痛點：明明做很多事，卻一直覺得自己沒有成長。<br>核心觀念：問題不是你沒能力，而是你用錯了評價標準。<br>判斷：主題屬於長期常見痛點，可直接進 Research。</div>
       <h4 class="red">常見錯誤</h4>
@@ -524,6 +623,13 @@ Threads：
         <li>產出 Research Notes 與 Research Report。</li>
         <li>把核心觀點、重要證據、主要來源與注意事項回填 Trello。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜用 NotebookLM 快速理解並起草</div>
+        <ul class="dash">
+          <li>以 Muse 日報挑出的核心文章為起點，在 NotebookLM 建立筆記本（命名：主題＋日期＋形式），延伸並篩選相關來源：高風險或時效性題目約 5–8 個有效來源，常青、低風險題目至少 3 個可信來源。</li>
+          <li>善用 NotebookLM 的<b>心智圖</b>與<b>報告</b>，快速理解主題、看出資訊缺口與來源矛盾。NotebookLM 是研究助理，不是最後作者。</li>
+          <li>同一個筆記本會延續到 Draft：輪播頁面文案、Reels 分鏡腳本逐字稿與資源包，都在這個筆記本起草。</li>
+          <li><b>Reels 額外交付</b>：TA 情境、最常見錯誤、代表案例、Before／After、可視覺化成果、可用畫面、分享與收藏理由，以及資源包方向（形式、名稱、使用情境、完成結果、內容架構與限制）。Reels 路徑不得只交 AI 摘要。</li>
+        </ul></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>核心訊息可被證據支持。</span></label></li>
@@ -531,6 +637,7 @@ Threads：
         <li><label><input type="checkbox"><span>已指出不能確定或不應引用的內容。</span></label></li>
         <li><label><input type="checkbox"><span>另一位小編不需重新研究即可開始 Draft。</span></label></li>
         <li><label><input type="checkbox"><span>NotebookLM、Research Report、來源連結與更新日期完整。</span></label></li>
+              <li><label><input type="checkbox"><span>（Reels／Both）已提出資源包方向，並整理 Before／After、可視覺化成果與分享、收藏理由。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 這張卡可以往右移了！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -553,7 +660,14 @@ Research Notes：
 限制／注意事項：
 
 更新日期：
-研究者：</pre></div>
+研究者：
+
+【Reels 額外交付（如適用）】
+資源包方向：
+代表案例／Before／After：
+可展示成果：
+分享理由：
+收藏理由：</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>核心觀點：AI 提升工作價值的關鍵，不是「做得更快」，而是能否把結果轉成判斷與下一步。<br>證據：整理可信研究與企業案例，區分效率提升、品質改善與責任歸屬。<br>交接：Draft 可直接使用三個證據、兩個案例與一個可操作框架。</div>
       <h4 class="red">常見錯誤</h4>
@@ -577,6 +691,19 @@ Research Notes：
         <li>所有事實、數字與案例保持與 Research 一致。</li>
         <li>完成後自行朗讀，刪除重複與跳躍段落。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜Draft 依內容形式分流（兩種撰文都在 NotebookLM 起草）</div>
+        <div class="tbl-scroll"><table>
+          <tr><th>形式</th><th>Draft 要完成什麼</th></tr>
+          <tr><td>Carousel</td><td>輪播頁面文案：首頁 Hook、中段核心內容（每頁一個主要訊息）、最後一頁 CTA，並與 Research 對照。</td></tr>
+          <tr><td>Reels</td><td>① 先完成<b>資源包定稿</b>（NotebookLM 起草，人工實測、修改後定稿）。② 再完成<b>分鏡腳本逐字稿</b>：Hook，以及逐 Shot 的秒數、功能、畫面、口白、字幕、所需素材、剪輯提醒與 CTA。</td></tr>
+        </table></div>
+        <ul class="dash">
+          <li>每支 Reels 以「留言領取資源包」為主要 CTA；影片示範部分做法，資源包提供完整執行。</li>
+          <li>影片承諾的案例、Prompt、模板與成果，必須在資源包中真實存在。</li>
+          <li><b>AI 起草不等於完成</b>：所有事實、數字與案例逐項對回 Research，並由人工修改語氣與邏輯。</li>
+          <li>起草後依形式送審稿 Project：輪播用「<b>輪播審稿總監</b>」，Reels 用「<b>轉換型 Reels 審稿總監</b>」。依回饋人工修改後再自檢。審稿 Project 通過不等於主管 Review 通過。</li>
+        </ul>
+        <div class="retired"><b>已停用</b>：Jobus Reels 標準化腳本 GPT。腳本結構與一致性，改由小編在 NotebookLM 起草、審稿 Project 審稿與人工檢查完成（附錄 C Step 17–21）。</div></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>首句能讓 TA 在 3–5 秒知道「這和我有關」。</span></label></li>
@@ -584,6 +711,8 @@ Research Notes：
         <li><label><input type="checkbox"><span>內容與 Research 一致，沒有自行臆測或捏造。</span></label></li>
         <li><label><input type="checkbox"><span>結尾有一個主要 CTA，且讀者知道下一步怎麼做。</span></label></li>
         <li><label><input type="checkbox"><span>文案已達到可直接 Design 的程度，不是提綱或半成品。</span></label></li>
+              <li><label><input type="checkbox"><span>（Reels／Both）資源包已定稿並實測；分鏡腳本逐字稿的每個 Shot 都有秒數、功能、畫面、口白、字幕與素材。</span></label></li>
+        <li><label><input type="checkbox"><span>已送審稿 Project，並完成人工修改與自檢。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 這張卡可以往右移了！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -608,7 +737,15 @@ P5：
 【資料對照】
 Research 中使用的證據／案例：
 
-【交付給 Design 的注意事項】</pre></div>
+【交付給 Design 的注意事項】
+
+【Reels Script（如適用）】
+資源包定稿連結：
+NotebookLM 筆記本：
+分鏡腳本逐字稿：
+審稿 Project 回饋摘要：
+人工修改摘要：
+最終分鏡腳本：</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>問題：第 3 頁直接從痛點跳到結論。<br>修正：補上一頁說明「為什麼忙碌會讓人誤判成長」，再提供判斷方法。<br>結果：Design 不必猜測轉場，可直接視覺化。</div>
       <h4 class="red">常見錯誤</h4>
@@ -618,7 +755,7 @@ Research 中使用的證據／案例：
 
   <!-- 🎨 Design -->
   <details class="stage" id="st-design">
-    <summary><span class="emo">🎨</span><span><span class="ttl">Design｜視覺製作區</span><span class="ask">回答：「如何讓已確認的內容更容易閱讀？」</span></span><span class="chev">▶</span></summary>
+    <summary><span class="emo">🎨</span><span><span class="ttl">Design｜視覺製作區（含 Reels Production）</span><span class="ask">回答：「如何讓已確認的內容更容易閱讀？」</span></span><span class="chev">▶</span></summary>
     <div class="stage-body">
       <h4>定位</h4>
       <p>Design 負責把 Draft 安全地視覺化。它不是重新寫文案或測試另一個內容方向，而是讓資訊層級、閱讀節奏與品牌視覺清楚一致。</p>
@@ -632,6 +769,14 @@ Research 中使用的證據／案例：
         <li>以手機尺寸檢查每一頁。</li>
         <li>把最新 Canva 連結回填卡片。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜Design／Production：輪播與 Reels 都在 Canva 完成</div>
+        <ul class="dash">
+          <li><b>Carousel</b>：在 Canva 依 Jobus 模板排版，手機可讀、資訊層級清楚。字級與顏色規則見「視覺與限動規格」。</li>
+          <li><b>Reels</b>：依序完成。① 取得審稿後的最終分鏡腳本。② 用 ChatGPT 指令生成<b>分鏡藍圖</b>（製作參考，指令範本見附錄 D.3）。③ 在 Canva 完成 9:16 影片，素材、畫面、字幕、音效與品牌元素都在 Canva 內取得與製作。④ 把藍圖與 Canva 連結回填卡片。</li>
+          <li>分鏡藍圖只用來對照製作，不得新增腳本與資源包沒有的承諾。</li>
+          <li>必要素材取不到、成果無法重現時，退回腳本或 Research 修正，不可用假成果替代。</li>
+        </ul>
+        <div class="retired"><b>已停用</b>：Jobus Reels 藍圖助手 GPT。分鏡藍圖改由小編用 ChatGPT 指令生成。</div></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>使用正確的 Jobus 模板與品牌規範。</span></label></li>
@@ -639,6 +784,7 @@ Research 中使用的證據／案例：
         <li><label><input type="checkbox"><span>圖文一致，視覺沒有製造與文案相反的訊息。</span></label></li>
         <li><label><input type="checkbox"><span>頁序、頁碼、CTA 與文案完全對應。</span></label></li>
         <li><label><input type="checkbox"><span>Canva 連結為最新版本。</span></label></li>
+              <li><label><input type="checkbox"><span>（Reels）已依分鏡藍圖在 Canva 完成 9:16 影片；前 3 秒、字幕安全區與素材皆已確認。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 這張卡可以往右移了！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -654,7 +800,14 @@ Research 中使用的證據／案例：
 素材來源：
 需要 Draft 確認的文字：
 最新更新日期：
-設計者：</pre></div>
+設計者：
+
+【Reels Production（如適用）】
+最終分鏡腳本：
+分鏡藍圖（ChatGPT 輸出）：
+Canva 影片連結：
+素材來源（Canva 內）：
+最終影片：</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>問題：手機預覽時，P4 文字密度過高。<br>處理：先確認不能刪除的核心訊息，再退回 Draft 精簡；Design 重新安排留白與層級。<br>結果：內容責任與設計責任沒有混在一起。</div>
       <h4 class="red">常見錯誤</h4>
@@ -677,6 +830,18 @@ Research 中使用的證據／案例：
         <li>在手機尺寸閱讀並朗讀全文。</li>
         <li>完成 Checklist；發現問題時退回責任階段。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜Reels QA 額外檢查（Reels／Both 適用）</div>
+        <ul class="chk">
+          <li><label><input type="checkbox"><span>前 3 秒能看懂問題、對象或成果；Hook 與封面一致。</span></label></li>
+          <li><label><input type="checkbox"><span>Shot 順序、畫面、口白、字幕與最終分鏡腳本一致。</span></label></li>
+          <li><label><input type="checkbox"><span>字幕在手機可讀，畫面沒有裁切、遮擋、錯字或不明素材。</span></label></li>
+          <li><label><input type="checkbox"><span>Before／After 與示範成果可重現，沒有未查證或誇大資訊。</span></label></li>
+          <li><label><input type="checkbox"><span>影片、Caption、CTA 關鍵字與資源包名稱／內容一致。</span></label></li>
+          <li><label><input type="checkbox"><span>留言觸發、第一則私訊、按鈕、下載連結與實際領取流程均已測試。</span></label></li>
+          <li><label><input type="checkbox"><span>若使用 Trial Reels，已記錄測試版本、對照版本與判斷條件。</span></label></li>
+        </ul>
+        <p class="chk-done">✓ Reels 額外檢查全部完成</p>
+        <p class="small" style="margin-top:8px">QA 可先用審稿 Project 輔助檢查，但 Checklist 仍須人工逐項確認。自動私訊規則未建立驗證前，文案不寫「自動私訊」。</p></div>
       <h4 class="teal">QA Checklist（全部確認才過關）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>首句能吸引 TA 停留。</span></label></li>
@@ -712,7 +877,13 @@ Research 中使用的證據／案例：
 □ 字數符合版面
 
 QA 人員：
-QA 日期：</pre></div>
+QA 日期：
+
+【Reels QA（如適用）】
+□ 前 3 秒、Shot、字幕與畫面通過
+□ 影片、Caption、CTA 與資源包一致
+□ 留言—私訊—下載流程測試通過
+□ 若使用 Trial Reels：版本與判斷條件已記錄</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>發現 CTA 寫成「記得支持我們」，讀者不知道要做什麼。<br>處理：退回 Draft，改成明確行動與使用情境；Design 更新後重新 QA。<br>發現 P6 數字與 Research 不一致：退回 Research／Draft 對照後修正。</div>
       <h4 class="red">常見錯誤</h4>
@@ -735,6 +906,12 @@ QA 日期：</pre></div>
         <li>主管留下清楚的通過或退件理由。</li>
         <li>主管預判內容偏向留言、儲存、分享或混合型。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜Reels 審核補充</div>
+        <ul class="dash">
+          <li>主管同時檢查最終影片、Caption、資源包、留言關鍵字與自動私訊流程。</li>
+          <li>確認影片值得代表 Jobus、沒有過度承諾，且資源包能真的完成影片承諾的結果。</li>
+          <li>退件需指定責任位置：Research／資源包／腳本／Production；修正後重新 QA。</li>
+        </ul></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>符合品牌定位與目標 TA。</span></label></li>
@@ -802,12 +979,27 @@ QA 日期：</pre></div>
         <li>填寫預計 Data 回填日期。</li>
         <li>發布後補上正式貼文連結。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜統一用 Meta Business Suite 排程</div>
+        <ol class="num">
+          <li>Review 通過後，上傳最終版本（輪播圖片或 Reels 影片）。</li>
+          <li>填寫正確的 Caption、封面、平台與發布時間。</li>
+          <li>設定 CTA、連結與留言／私訊流程。自動私訊僅限已測試驗證的關鍵字。</li>
+          <li>排程後更新 Trello 卡片：發布時間、平台、預計 Data 回填日。</li>
+          <li>發布後<b>親自到 IG 檢查</b>貼文是否正確。</li>
+        </ol>
+        <ul class="dash">
+          <li>輪播、Reels、限動都用 Business Suite 排程。IG App 只用來查看結果與必要的原生互動，不再作主要發布工具。</li>
+          <li><b>Reels 發布設定</b>：補齊 Caption、搜尋詞、Hashtag、封面、留言關鍵字、公開回覆、第一則私訊與資源連結。正式發布前，以非管理帳號完成一次「留言到領取」的全流程測試，並記錄是否使用 Trial Reels。</li>
+          <li><b>限動</b>：輪播先發布，拿到貼文網址後，再用 Business Suite 建立 3 則限動並貼上連結貼紙（細節見「視覺與限動規格」）。</li>
+        </ul></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>已完成審稿。</span></label></li>
         <li><label><input type="checkbox"><span>已完成發布排程。</span></label></li>
         <li><label><input type="checkbox"><span>卡片中記錄發布時間、平台與預計數據回填日。</span></label></li>
         <li><label><input type="checkbox"><span>發布設定與 Review 通過版本一致。</span></label></li>
+              <li><label><input type="checkbox"><span>（Reels）已完成留言到領取的全流程測試，且發布設定與 Review 通過版本一致。</span></label></li>
+        <li><label><input type="checkbox"><span>（有搭配限動者）已記錄限動計畫：輪播發布後取得網址，再排程 3 則連結貼紙限動。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 這張卡可以往右移了！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -832,7 +1024,22 @@ Scheduled 後原則上不再修改內容。
 排程工具：
 發布連結：（發布後補）
 預計數據回填日：
-設定備註：</pre></div>
+設定備註：
+
+【Reels 發布設定（如適用）】
+Caption：
+搜尋詞：
+Hashtag：
+封面：
+留言關鍵字：
+公開回覆：
+第一則私訊：
+資源連結：
+Trial Reels：YES／NO
+
+【限動（如適用）】
+限動排程時間：
+連結貼紙網址（當天輪播貼文）：</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>發布時間：2026/07/22 20:00。平台：Instagram。<br>預計數據回填日：2026/07/23 20:00 後。<br>發布前臨時改 CTA：退回 Draft，更新 Design，重跑 QA，不能直接在 Scheduled 偷改。</div>
       <h4 class="red">常見錯誤</h4>
@@ -856,6 +1063,15 @@ Scheduled 後原則上不再修改內容。
         <li>判斷是否值得延伸系列。</li>
         <li>爆款或可延伸內容加上對應標籤。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜Reels 三層 Data</div>
+        <ul class="dash">
+          <li><b>觸及與觀看</b>：播放次數、觸及人數、非追蹤者觸及、3 秒觀看、平均觀看時間、平均觀看百分比、完播率。</li>
+          <li><b>擴散與內容價值</b>：分享、分享率、收藏、收藏率、按讚、按讚率、新增追蹤數。</li>
+          <li><b>留言與資源轉換</b>：留言總數、有效關鍵字留言、成功觸發私訊、資源連結點擊、實際領取與重複領取。</li>
+          <li>不得把關鍵字留言量直接等同爆款；擴散、觀看與資源轉換要分開判讀。</li>
+          <li>記錄單篇假設、卡關與 Trial Reels 結果；策略假設回到 Idea，不在本卡做策略。</li>
+          <li>有發限動時，隔天另記錄每則限動的觀看數、連結點擊次數與回覆人數。</li>
+        </ul></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>24hr 數據完整。</span></label></li>
@@ -863,6 +1079,7 @@ Scheduled 後原則上不再修改內容。
         <li><label><input type="checkbox"><span>已填一句話觀察。</span></label></li>
         <li><label><input type="checkbox"><span>已判斷是否延伸內容。</span></label></li>
         <li><label><input type="checkbox"><span>必要標籤已加入。</span></label></li>
+              <li><label><input type="checkbox"><span>（Reels）三層指標已分開記錄，沒有只填留言數。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 這張卡可以往右移了！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -900,7 +1117,18 @@ Data 是記錄貼文成效，
 【標籤】
 □ 🔴 爆款
 □ 🟡 可延伸
-□ ⚪ 一般</pre></div>
+□ ⚪ 一般
+
+【Reels Data（如適用）】
+播放／觸及／非追蹤者觸及：
+3 秒觀看／平均觀看時間／完播率：
+分享／分享率／收藏／收藏率：
+留言／有效關鍵字留言：
+私訊觸發／連結點擊／實際領取：
+實驗假設與下一步：
+
+【限動（如適用）】
+每則觀看數／連結點擊次數／回覆人數：</pre></div>
       <h4>實務例子</h4>
       <div class="exbox good"><b>✓ 範例</b>數據：留言高、儲存低、分享普通。<br>一句話觀察：讀者願意分享自身經驗，但內容缺少可保存的工具或步驟。<br>處理：本卡照常進 Archive；若要形成下週策略，另把案例摘要加入「高留言觀察卡」。</div>
       <h4 class="red">常見錯誤</h4>
@@ -922,12 +1150,19 @@ Data 是記錄貼文成效，
         <li>確認正式貼文、文案、Canva 與 Research 連結仍可查找。</li>
         <li>將卡片移入 Archive 並標示完成。</li>
       </ul>
+      <div class="upd"><div class="tag">v2.2｜Reels 結案資產</div>
+        <ul class="dash">
+          <li>保存資源包最終版、Research、最終分鏡腳本、分鏡藍圖、Canva 專案、最終影片、Caption 與自動私訊設定。</li>
+          <li>保存 24hr／後續 Data、實驗假設、卡關與可重複使用的素材。</li>
+          <li>未完成資源領取測試或 Reels Data，不得 Archive。</li>
+        </ul></div>
       <h4 class="teal">過關條件（打勾練習）</h4>
       <ul class="chk">
         <li><label><input type="checkbox"><span>貼文生命週期完成。</span></label></li>
         <li><label><input type="checkbox"><span>Data 已完成並回填。</span></label></li>
         <li><label><input type="checkbox"><span>本篇正式結案。</span></label></li>
         <li><label><input type="checkbox"><span>卡片可作為未來內容與數據參考。</span></label></li>
+              <li><label><input type="checkbox"><span>（Reels）資源領取測試與 Reels Data 皆已完成。</span></label></li>
       </ul>
       <p class="chk-done">✓ 全部過關 — 正式結案！</p>
       <h4 class="red">不過關會怎樣</h4>
@@ -1047,7 +1282,15 @@ Checklist：已完成／未完成
 【附件】
 參考資料：
 素材資料夾：
-其他附件：</pre></div>
+其他附件：
+
+【v2.2 增補欄位】
+【Content Format】Carousel／Reels／Both
+【議題來源】Muse 日報／職場議題轉譯 Project Top 3
+【Resource Pack】名稱／成果／定稿連結／測試結果
+【Reels Production】最終分鏡腳本／分鏡藍圖／Canva 影片連結／最終影片
+【Reels QA】前 3 秒／字幕／資源一致性／留言私訊下載測試
+【Reels Data】觸及觀看／擴散價值／留言轉換／實驗</pre></div>
 
   <h3>附件與資訊集中規則</h3>
   <div class="card">
@@ -1098,6 +1341,9 @@ Checklist：已完成／未完成
       <button data-r="3">排版、字級、圖片、裁切、品牌視覺問題</button>
       <button data-r="4">Review 後任何內容／設計調整</button>
       <button data-r="5">Scheduled 後需要改版</button>
+      <button data-r="6">資源包內容不足，或影片承諾了資源包沒有的內容</button>
+      <button data-r="7">Reels 腳本做不到、素材在 Canva 內取不到</button>
+      <button data-r="8">Reels 畫面、字幕、剪輯或安全區問題</button>
     </div>
     <div class="router-out" id="routerOut">
       <p class="back">退回階段：<b id="routerBack"></b></p>
@@ -1120,6 +1366,15 @@ Checklist：已完成／未完成
       <li>Scheduled 後為了趕時間偷換圖片或 CTA，不重跑 QA。</li>
       <li>Data 沒填完整就把卡片丟到 Archive。</li>
       <li>把所有臨時想法、閒聊與不確定內容長期堆在 Description。</li>
+    </ul>
+  </div>
+
+  <h3>雙路徑治理規則</h3>
+  <div class="card">
+    <ul class="dash">
+      <li>不為 Reels 另建平行看板；同一條生產線以 Content Format、資源包與 Production 欄位管理。</li>
+      <li>AI 輸出（NotebookLM 起草、審稿 Project 回饋、ChatGPT 分鏡藍圖）都不是通過證明。人員仍須依 Research、資源包與品牌規範審核。</li>
+      <li>Reels 問題退回責任節點：證據回 Research、資源承諾回資源包、腳本回 Draft、畫面回 Production（Design）。</li>
     </ul>
   </div>
 
@@ -1198,6 +1453,125 @@ Checklist：已完成／未完成
       <li>只有具代表性的案例，才摘要進數據邏輯區。</li>
       <li>策略區寫的是可重複規則，不是單篇數字列表。</li>
       <li>新的策略假設回到 Idea，重新走完整流程。</li>
+    </ul>
+  </div>
+
+  <h3>Reels 策略回流</h3>
+  <div class="card">
+    <ul class="dash">
+      <li>單篇 Reels Data 先記錄事實；只有具代表性的 Hook、分享、完播或資源轉換案例，才摘要進數據邏輯區。</li>
+      <li>擴散高但資源轉換低、資源轉換高但觸及低，代表不同問題，不可用單一「爆款」標籤取代分析。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 視覺與限動規格 ═══════════ -->
+<section id="visual">
+  <div class="sec-eyebrow">PART C-2</div>
+  <h2>視覺與限動規格</h2>
+  <p class="sec-lead">輪播的字級與顏色規則、以及每篇輪播搭配的 3 則限動，都在這裡。Design 階段與 QA 階段都以此為準。</p>
+
+  <h3>輪播文字字級（三級）<span class="pill must">強制</span></h3>
+  <p style="margin-bottom:12px">每頁文字尺寸太多又太接近，會讓讀者抓不到重點。全篇統一成三級，製作時一律用<b>標準值</b>，QA 時落在<b>容許範圍</b>內不退件，超出才退回 Design。</p>
+  <div class="tbl-scroll"><table class="scale">
+    <tr><th>級別</th><th>標準值</th><th>容許範圍</th><th>用在哪裡</th></tr>
+    <tr><td><b>標題</b>（粗體）</td><td><b>65</b></td><td>64–66</td><td>每頁標題；每行不超過 9 到 10 個字</td></tr>
+    <tr><td><b>次標</b>（粗體）</td><td><b>41</b></td><td>40–42</td><td>每頁 👉 結論句、封面副標、「你腦中的想法」「裡面包含」這類小標</td></tr>
+    <tr><td><b>內文</b></td><td><b>34</b></td><td>33–35</td><td>正文、對話框文字、表格內容；行高 1.5 倍</td></tr>
+    <tr><td><b>固定標籤</b></td><td><b>27</b></td><td>26–28</td><td>每頁上方 #職客QA 標籤、封面左下角領取說明；位置與大小每頁固定，不屬於閱讀層級</td></tr>
+    <tr><td><b>特殊表格</b></td><td><b>31</b></td><td>固定</td><td>版面太擠的表格，整張一起降到 31</td></tr>
+  </table></div>
+  <ul class="dash" style="margin-top:6px">
+    <li>除了這幾級，不要再出現其他尺寸。對話框、A／B 標籤說明、清單，全部併入「內文」級。</li>
+    <li>表格降到 31 時，左右兩欄必須同一個尺寸；左欄靠粗體和顏色區分，不要用字級區分。</li>
+    <li>每頁 👉 結論句要放大到「次標」級（41），橘色粗體，是每頁最醒目的一句。</li>
+  </ul>
+
+  <h3>輪播顏色規則<span class="pill must">強制</span></h3>
+  <div class="card">
+    <ul class="dash">
+      <li><b style="color:var(--amber)">橘色</b>專門給 👉 結論句，不要用在其他地方。</li>
+      <li><b style="color:var(--red)">紅色</b>只保留在指定處（例如強調的專有名詞、表格左欄標籤），不用來做一般強調。需要突出的字改用白色粗體或放大。</li>
+      <li>顏色種類越少，重點越清楚。</li>
+      <li>底圖維持凸顯版的壓暗程度，不要調亮，白字對比才夠。</li>
+    </ul>
+  </div>
+
+  <h3>只調排版，不改文案</h3>
+  <div class="card tone-red">
+    <ul class="dash">
+      <li>修改版面時<b>只調整排版，不更動任何文案</b>。法條相關文字尤其不要自行改寫。</li>
+      <li>需要改文案，退回 Draft，不由 Design 私下處理。</li>
+    </ul>
+  </div>
+
+  <h3>改完後的手機檢查</h3>
+  <ol class="num">
+    <li>每頁標題和 👉 結論句，快速滑動時看得清楚。</li>
+    <li>內文不用放大就讀得完。</li>
+    <li>表格文字沒有小到吃力。</li>
+  </ol>
+
+  <details class="stage" style="margin-top:18px">
+    <summary><span class="emo">🧩</span><span><span class="ttl">實例：職客QA《你們公司是很少人生病，還是很少人敢請病假？》</span><span class="ask">看這些規則在一篇真實輪播上怎麼落實</span></span><span class="chev">▶</span></summary>
+    <div class="stage-body">
+      <ul class="dash" style="margin-top:14px">
+        <li>採用「凸顯文字版本」為底稿；一般版只借第 9 頁的對話框排版，其餘以凸顯版為準。</li>
+        <li><b>第 2 頁</b>：三句內心話維持左對齊堆疊，文字用內文級；「你腦中的想法」改回白色粗體。</li>
+        <li><b>第 5 頁</b>：「最方便的評價方式」拿掉紅色，改白色粗體；「出勤」兩個字維持放大粗體。</li>
+        <li><b>第 7 頁</b>：「出勤主義」是紅色保留處之一。</li>
+        <li><b>第 8、9 頁</b>：表格左欄紅字標籤、右欄說明；版面擠時整張降到 31，兩欄同尺寸。第 8 頁法條文字不改寫。</li>
+        <li><b>第 9 頁</b>：請假訊息範本用一般版的白色對話框包住，文字用內文級，讓讀者像看真的訊息、方便照抄。</li>
+        <li><b>第 10 頁</b>：右下角工具包預覽圖放大，或只秀封面；「裡面包含」用次標級；「讓你知道怎麼請、怎麼回、怎麼保護自己」維持橘色，尺寸比照結論句。</li>
+        <li>留言關鍵字是「病假」，和先前請假 Reel 的「請假」是不同關鍵字、不同工具包，不要混用。</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3 style="margin-top:36px">限動 SOP：每篇輪播搭配 3 則限動</h3>
+  <div class="card tone-amber">
+    <p style="font-weight:700;margin-bottom:6px">總原則</p>
+    <ul class="dash">
+      <li>每篇輪播配 <b>3 則</b>限動，不要多做。</li>
+      <li>限動用 <b>Meta Business Suite</b> 發佈。互動貼紙只能用 <b>URL 連結貼紙</b>，所以不做投票、問答這類貼紙；互動改用畫面提問引導回覆。</li>
+      <li>每則限動<b>只給讀者一個動作</b>，不要同時叫人留言又叫人看輪播。</li>
+      <li>3 則的連結貼紙<b>全部連回當天這篇輪播貼文的網址</b>，目的是把人送去貼文底下留言關鍵字。</li>
+    </ul>
+  </div>
+
+  <h3>製作規格</h3>
+  <div class="tbl-scroll"><table>
+    <tr><th>項目</th><th>規格</th></tr>
+    <tr><td>版面</td><td>每則重新排成直式 <b>1080×1920</b>。不要把輪播的 4:5 頁面直接拉長或裁切硬湊。</td></tr>
+    <tr><td>字級</td><td>標題 <b>90 以上</b>，內文不低於 <b>48</b>。</td></tr>
+    <tr><td>底圖</td><td>維持輪播凸顯版的壓暗程度，白字對比才夠。</td></tr>
+    <tr><td>連結貼紙位置</td><td>放在畫面<b>下三分之一</b>，避開最上方的帳號列和最下方的回覆框；旁邊可加一個小箭頭圖形指向貼紙。</td></tr>
+    <tr><td>按鈕</td><td><b>不要另外做按鈕圖形</b>。讀者點了沒反應只會困惑，畫面上能點的只有連結貼紙。</td></tr>
+    <tr><td>貼紙文字</td><td>自訂文字上限 <b>25 字</b>，依下方指定文字使用，不要自行加長。</td></tr>
+  </table></div>
+
+  <h3>3 則限動的建議結構（以病假篇為例）</h3>
+  <div class="tbl-scroll"><table>
+    <tr><th>則</th><th>角色</th><th>畫面內容</th><th>連結貼紙文字</th></tr>
+    <tr><td>第 1 則</td><td>鉤子加提問</td><td>用封面人物圖重新排版，大標寫貼文的核心問題；標題下做左右二選一圖形（A／B），加一句小字「你是哪一種？回覆 A 或 B 告訴我」。<b>這一則先讓人表態，不寫領取工具包。</b></td><td>看完整貼文</td></tr>
+    <tr><td>第 2 則</td><td>重點清單</td><td>用輪播的重點頁（例如「請病假，你有這四項保障」）重新排成直式，左欄紅字標籤、右欄說明的格式維持，文字不自行改寫（法條尤其不更動）。加一句「截圖存起來，下次請假前看一次」。</td><td>留言「病假」領工具包</td></tr>
+    <tr><td>第 3 則</td><td>可複製範本</td><td>用輪播的訊息範本頁，白色對話框置中放大；標題「下次請病假，這樣說就好」，下方加「清楚交代，不必過度道歉」收尾。不再加其他 CTA。</td><td>留言「病假」領工具包</td></tr>
+  </table></div>
+  <p class="note">第 2、3 則是同一個動作、同一個目的地。留言關鍵字依當篇工具包而定，不要寫錯、也不要和其他篇混用。</p>
+
+  <h3>發佈順序與時間</h3>
+  <ol class="num">
+    <li><b>輪播先發佈</b>，拿到貼文網址。</li>
+    <li>再用 Business Suite 建立這 3 則限動並貼上連結貼紙。<b>限動不要和輪播同時發。</b></li>
+    <li>排程在晚上 <b>20:00 台北時間</b>左右發佈，3 則一次排好、依序出現。</li>
+    <li>發佈前先確認：連結貼紙點下去連到的是<b>今天這篇貼文</b>，不是首頁或其他貼文。</li>
+  </ol>
+
+  <h3>注意事項與隔天回報</h3>
+  <div class="card">
+    <ul class="dash">
+      <li>「自動私訊」規則建好並驗證之前，限動和文案都不要寫「自動私訊」字樣。</li>
+      <li>隔天請回報三個數字：<b>每則限動的觀看數</b>、<b>連結點擊次數</b>、<b>回覆人數</b>（病假篇是回覆 A 或 B 的人數）。截圖或文字都可以。</li>
     </ul>
   </div>
 </section>
@@ -1280,6 +1654,24 @@ Checklist：已完成／未完成
   <div class="sec-eyebrow">PART G</div>
   <h2>新人快速上手</h2>
   <p class="sec-lead">剛加入？先看這一段就好，其他的等遇到再回來查。</p>
+  <div class="card tone-teal">
+    <p style="font-weight:700;margin-bottom:8px">這個網頁是新人必修自學教材</p>
+    <ol class="num">
+      <li>閱讀流程總覽與十階段 SOP，理解每階段的工作範圍與過關條件。</li>
+      <li>理解 Trello 卡片標準、退件與重新 QA 規則。</li>
+      <li>完成本頁最下方的小測驗。</li>
+      <li>在指定 Trello 卡片記錄心得與問題，等待學姐答疑。</li>
+    </ol>
+  </div>
+
+  <h3>雙路徑速查</h3>
+  <div class="card">
+    <ul class="dash">
+      <li><b>Carousel</b>：Idea →（Threads）→ Research → Draft → Design → QA → Review → Scheduled → Data → Archive。</li>
+      <li><b>Reels</b>：Idea →（Threads）→ Research → 資源包定稿 → 分鏡腳本 → Production → QA → Review → Scheduled → Data → Archive。</li>
+    </ul>
+  </div>
+
 
   <div class="card tone-amber">
     <div class="sec-eyebrow" style="margin-bottom:6px">新人 3 分鐘版・只記住一件事</div>
@@ -1317,6 +1709,18 @@ Checklist：已完成／未完成
     </ol>
   </div>
 
+  
+  <h3>v2.2 新增的常見錯誤</h3>
+  <div class="card tone-red">
+    <ul class="dash">
+      <li>把 NotebookLM 或 ChatGPT 起草的內容直接當定稿，沒有逐項對回 Research 來源。</li>
+      <li>先做 Reels 影片，才發現資源包沒有影片承諾的成果。</li>
+      <li>一則限動同時叫人留言又叫人看輪播；或連結貼紙連到首頁、別篇貼文。</li>
+      <li>自動私訊規則還沒建立驗證，就在文案或限動寫「自動私訊」。</li>
+      <li>用 IG App 直接發布，沒有走 Business Suite 排程。</li>
+    </ul>
+  </div>
+
   <h3>主管／資深小編導入檢查表</h3>
   <ul class="chk">
     <li><label><input type="checkbox"><span>看板已有 v2 Workflow 順序與清楚的 List 名稱。</span></label></li>
@@ -1345,15 +1749,1195 @@ Checklist：已完成／未完成
   </div>
 </section>
 
+<!-- ═══════════ 附錄 ═══════════ -->
+<section id="appendix">
+  <div class="sec-eyebrow">APPENDIX</div>
+  <h2>附錄：範本、完整 SOP 與工具指南</h2>
+  <p class="sec-lead">需要時再展開。附錄 B（版本紀錄）在頁面最下方。</p>
+  <details class="stage" id="appx-a"><summary><span class="emo">📋</span><span><span class="ttl">附錄 A｜可直接貼入 Trello 的 List Description</span><span class="ask">每個 List 一段，點「複製」直接貼進 Trello</span></span><span class="chev">▶</span></summary><div class="stage-body"><h4>💡 Idea</h4><div class="tpl"><button class="copybtn">複製</button><pre>這一欄只確認主題是否成立。先用 Muse 日報與「職場議題轉譯」Project 找出並轉譯議題，完成 TA、具體痛點、唯一核心觀念，決定 Content Format（Carousel／Reels／Both），並判斷是否需要 Threads 市場驗證。資料不足不得往右移。</pre></div><h4>📚 Research</h4><div class="tpl"><button class="copybtn">複製</button><pre>根據已確認的 Idea，使用 NotebookLM（心智圖、報告）與可信來源完成研究。必須留下 Research Report、核心證據、主要來源與限制，讓 Draft 可直接接手。Reels 另需提出資源包方向。</pre></div><h4>✍ Draft</h4><div class="tpl"><button class="copybtn">複製</button><pre>在 NotebookLM 起草並人工核對：輪播頁面文案，或 Reels 的資源包定稿與分鏡腳本逐字稿。需有 Hook、中段邏輯與一個主要 CTA；不得自行新增未查證資訊。送審稿 Project 後依回饋修改。</pre></div><h4>🎨 Design</h4><div class="tpl"><button class="copybtn">複製</button><pre>在 Canva 把已確認的 Draft 視覺化（輪播或 Reels 影片）。Reels 先用 ChatGPT 指令生成分鏡藍圖作為製作參考。負責排版、字體、配色、圖像與手機可讀性；如需改文案，退回 Draft。</pre></div><h4>🔍 QA</h4><div class="tpl"><button class="copybtn">複製</button><pre>發布前最後一道品質檢查。核對 Research、文案、視覺、CTA、頁序、手機閱讀與品牌語氣；Reels 另查前 3 秒、字幕、資源一致性與留言—私訊—下載測試。Checklist 未完成不得送 Review。</pre></div><h4>👩‍⚖️ Review</h4><div class="tpl"><button class="copybtn">複製</button><pre>主管確認內容是否值得代表 Jobus 發布。主管決定通過或退回 Research／資源包／Draft／Design（Production）；修改後需重新 QA。</pre></div><h4>🚀 Scheduled</h4><div class="tpl"><button class="copybtn">複製</button><pre>已完成審稿，並用 Meta Business Suite 排程（輪播、Reels、限動），屬於最終版本。填寫發布時間、平台與數據回填日；任何改動需重新 QA。</pre></div><h4>📊 Data</h4><div class="tpl"><button class="copybtn">複製</button><pre>發布 24 小時後填寫觸及、觀看、留言、儲存與分享，完成表現判定與一句話觀察。Reels 另分三層記錄（觸及觀看、擴散價值、留言轉換）。這是單篇成績，不是策略區。</pre></div><h4>🏁 Archive</h4><div class="tpl"><button class="copybtn">複製</button><pre>代表貼文生命週期、Data 回填與所有後續工作均已完成。本卡正式結案，不再修改。Reels 另需保存資源包、腳本、藍圖與素材。</pre></div></div></details>
+  <details class="stage" id="appx-c"><summary><span class="emo">🎬</span><span><span class="ttl">附錄 C｜轉換型 Reels 完整作業 SOP</span><span class="ask">選題、研究、資源包、腳本、製作、發布、成效紀錄；點開每個階段看步驟</span></span><span class="chev">▶</span></summary><div class="stage-body">
+<p class="small" style="margin-bottom:12px">本附錄依《Jobus 實習小編｜轉換型 Reels 完整作業 SOP 2026 修正版》整合，保留「選題、研究、資源包、腳本、製作、發布、成效紀錄」的完整順序。v2.2 調整了工具與製作方式，但不改變「資源包先定稿、影片與資源一致、人工最終負責」的原則。標示「v2.2 調整」的步驟，是與 v2.1 不同的地方。</p>
+
+<div class="upd"><div class="tag">v2.2｜工具嵌入位置</div>
+<ul class="dash">
+  <li><b>Step 1–5</b>：Muse 日報＋「職場議題轉譯」Project（取代 Inoreader／Google News）。</li>
+  <li><b>Step 6–10、12–13、17</b>：NotebookLM 研究，並起草資源包與分鏡腳本逐字稿。</li>
+  <li><b>Step 19–21</b>：「轉換型 Reels 審稿總監」Project 審稿＋人工檢查（標準化腳本 GPT 已停用）。</li>
+  <li><b>Step 21-1</b>：用 ChatGPT 指令生成分鏡藍圖（藍圖助手 GPT 已停用）。</li>
+  <li><b>Step 22–26</b>：全部在 Canva 完成，素材一律在 Canva 內取得。</li>
+  <li><b>Step 28-1</b>：用 Meta Business Suite 排程與發布。</li>
+</ul></div>
+
+<h5 class="appx-h" style="font-size:16px;margin-top:22px">SOP 目的與核心原則</h5>
+<p>這套流程適用於 Jobus 目前的內容模式：每支 Reels 都以<b>留言領取資源包</b>為主要 CTA。資源包可能是 Workbook、Prompt 包、模板、檢查表、話術包、題庫、工作表、操作指南、練習手冊、流程表或 PDF 教學文件。</p>
+<div class="tbl-scroll"><table>
+<tr><th>目標</th><th>內容</th></tr>
+<tr><td><b>主要目標</b></td><td>讓 TA：① 看懂影片要解決的職場問題；② 看見部分實際做法與成果；③ 留言指定關鍵字；④ 成功收到並使用資源包。</td></tr>
+<tr><td><b>次要目標</b></td><td>影片具備足夠的觀看與留存價值、值得收藏的實用內容、值得傳給同事或朋友的分享理由，以及接觸非追蹤者的機會。「是否值得傳給別人」要在腳本階段設計，不能只在發布後記錄分享數。</td></tr>
+</table></div>
+<div class="card tone-amber">
+<p style="font-weight:700;margin-bottom:6px">實習小編必須記住</p>
+<ul class="dash">
+<li>先完成完整解法，再製作 Reels。</li>
+<li>Reels 示範部分做法，資源包提供完整執行。</li>
+<li>影片承諾什麼，資源包就必須真的有。</li>
+<li>留言負責轉換，觀看、分享與收藏負責擴散。</li>
+<li>不能把大量關鍵字留言，直接當成影片會爆的證據。</li>
+</ul></div>
+<p class="note">本 SOP 不採用「兩三分鐘一定比較好」、「單字留言一定傷觸及」、「分享權重固定是按讚數倍」等未經可靠證實的說法。</p>
+<h5 class="appx-h" style="font-size:16px;margin-top:22px">八個階段</h5><details class="phase"><summary>第一階段｜選題與初步篩選<span class="chev">▶</span></summary><div class="phase-body"><details class="step new"><summary>Step 1｜設定並查看 Muse 職場日報<span class="chev">▶</span></summary><div class="step-body"><p>Muse 職場議題情報排程會每日收集職場新聞與網路社群媒體文章。小編每天查看日報，從中找出值得與 Jobus TA 分享的職場議題。</p>
+<p><strong>作業方式</strong></p>
+<ul>
+<li>依「附錄 D.1｜Muse 設定指南」設定排程，確認主題、子題、來源與交付時間</li>
+<li>每天固定時間查看日報；先看標題與重點，再打開原始頁面確認發布日期與來源</li>
+<li>日報沒有符合條件的內容時，不硬湊題目</li>
+</ul>
+<p><strong>產出</strong></p>
+<p>建立「候選題目清單」。每個候選題目至少記錄：</p>
+<ul>
+<li>文章標題</li>
+<li>來源</li>
+<li>發布日期</li>
+<li>連結</li>
+<li>可能對應的職場問題</li>
+<li>是否有資源包發展可能</li>
+<li>是否有可視覺化成果</li>
+</ul>
+</div></details><details class="step new"><summary>Step 2｜補充題材範圍<span class="chev">▶</span></summary><div class="step-body"><p>除了 Muse 日報，也可以從網路社群、競品與新聞補充題材。題材範圍如下：</p>
+<p><strong>補充題材範圍</strong></p>
+<ul>
+<li><p>AI 工具更新</p></li>
+<li><p>職場趨勢</p></li>
+<li><p>面試議題</p></li>
+<li><p>求職新聞</p></li>
+<li><p>工作效率</p></li>
+<li><p>社群熱門討論</p></li>
+<li><p>新工作方法</p></li>
+<li><p>上班族常見問題</p></li>
+<li><p>台灣職場制度與工作文化</p></li>
+</ul>
+<p><strong>注意</strong></p>
+<p>不能因為題目熱門，就直接判斷適合製作。</p>
+<p>必須確認：</p>
+<ul>
+<li><p>Jobus TA 是否真的會遇到</p></li>
+<li><p>是否有具體工作情境</p></li>
+<li><p>是否能提出可執行解法</p></li>
+<li><p>是否能設計值得領取的資源包</p></li>
+<li><p>是否能產生案例、成果或 Before／After</p></li>
+<li><p>是否值得收藏或傳給別人</p></li>
+</ul>
+</div></details><details class="step"><summary>Step 3｜以時間、TA 與內容價值快速篩選<span class="chev">▶</span></summary><div class="step-body"><p><strong>初篩問題</strong></p>
+<ol type="1">
+<li><p>是否仍具時效性？</p></li>
+<li><p>是否與 25–35 歲台灣職場年輕人有關？</p></li>
+<li><p>是否有明確工作情境？</p></li>
+<li><p>是否有具體問題，而不是大方向概念？</p></li>
+<li><p>是否能提供實際方法？</p></li>
+<li><p>是否能做成模板、Prompt、Workbook 或檢查表？</p></li>
+<li><p>是否能展示成果？</p></li>
+<li><p>是否有值得收藏的部分？</p></li>
+<li><p>是否有人會想傳給同事或求職朋友？</p></li>
+<li><p>是否只是新聞摘要，沒有行動價值？</p></li>
+</ol>
+<p><strong>不優先題目</strong></p>
+<ul>
+<li><p>只有名人故事</p></li>
+<li><p>只有公司新聞</p></li>
+<li><p>只有抽象觀念</p></li>
+<li><p>和台灣職場距離過遠</p></li>
+<li><p>無法形成具體使用情境</p></li>
+<li><p>無法設計資源包</p></li>
+<li><p>沒有成果或案例可展示</p></li>
+<li><p>只能整理成知識摘要</p></li>
+<li><p>近期已做過高度相似內容</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 4｜將潛力議題加入候選池<span class="chev">▶</span></summary><div class="step-body"><p>把通過初篩的議題與標籤記錄下來，不要把所有可能有用的內容都存進去。</p>
+<p><strong>建議標籤</strong></p>
+<ul>
+<li><p>AI 工具</p></li>
+<li><p>求職</p></li>
+<li><p>面試</p></li>
+<li><p>工作效率</p></li>
+<li><p>職場溝通</p></li>
+<li><p>情緒管理</p></li>
+<li><p>職涯成長</p></li>
+<li><p>Reels 候選</p></li>
+<li><p>可做資源包</p></li>
+<li><p>有 Before／After</p></li>
+<li><p>高收藏潛力</p></li>
+<li><p>高分享潛力</p></li>
+</ul>
+<p><strong>產出</strong></p>
+<p>每週建立「Reels 候選池」。</p>
+<p>避免把所有可能有用的文章都存進去，候選題目必須至少符合：</p>
+<ul>
+<li><p>有明確 TA</p></li>
+<li><p>有具體問題</p></li>
+<li><p>有可執行解法</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 5｜用「職場議題轉譯」Project 選出一個明確職場問題<span class="chev">▶</span></summary><div class="step-body"><p>把通過初篩的候選議題交給「職場議題轉譯」ChatGPT Project，取得 <strong>Top 3 推薦標題與資源包方向</strong>。小編參考 Top 3，<strong>自己決定貼文形式、主題與資源包</strong>，並完成下方題目卡。Project 的輸出是候選，不是結論。</p>
+<p>不能只選大主題。</p>
+<p><strong>錯誤</strong></p>
+<ul>
+<li><p>AI</p></li>
+<li><p>面試</p></li>
+<li><p>Canva</p></li>
+<li><p>履歷</p></li>
+<li><p>溝通</p></li>
+<li><p>情緒管理</p></li>
+</ul>
+<p><strong>正確</strong></p>
+<ul>
+<li><p>面試被問最近關注什麼 AI，只會列工具名稱</p></li>
+<li><p>有公司活動照片，但不會做成短影音</p></li>
+<li><p>主管臨時問進度，不知道怎麼簡短回報</p></li>
+<li><p>履歷只寫工作內容，沒有寫出成果</p></li>
+<li><p>開會有想法，但發言時講不出重點</p></li>
+</ul>
+<p><strong>必填題目卡</strong></p>
+<ul>
+<li><p>目標 TA：</p></li>
+<li><p>具體職場情境：</p></li>
+<li><p>TA 現在的困難：</p></li>
+<li><p>TA 希望完成的結果：</p></li>
+<li><p>最常見錯誤：</p></li>
+<li><p>可以提供的資源包：</p></li>
+<li><p>資源包拿到後能完成什麼：</p></li>
+<li><p>Reels 可以展示的成果：</p></li>
+<li><p>值得收藏的內容：</p></li>
+<li><p>觀眾可能傳給誰：</p></li>
+<li><p>最可能產生分享的句子或畫面：</p></li>
+</ul>
+<p>若「資源包拿到後能完成什麼」答不出來，暫不進入研究。</p>
+<p>若「Reels 可以展示的成果」答不出來，需重新評估題目是否適合影片。</p>
+</div></details></div></details>
+<details class="phase"><summary>第二階段｜研究與事實整理<span class="chev">▶</span></summary><div class="phase-body"><details class="step new"><summary>Step 6｜建立 NotebookLM 筆記本（命名格式）<span class="chev">▶</span></summary><div class="step-body"><p>輪播與 Reels 都在 NotebookLM 研究並起草；同一個筆記本會延續到 Draft 階段。</p>
+<p><strong>主題＋日期＋Reels</strong></p>
+<p>例如：</p>
+<p>Canva 工作短影音_20260717_Reels</p>
+<p><strong>作業方式</strong></p>
+<ul>
+<li><p>每個主題建立獨立 Notebook</p></li>
+<li><p>不同主題不要混在一起</p></li>
+<li><p>加入核心來源</p></li>
+<li><p>保留來源名稱、日期與連結</p></li>
+<li><p>對時效性高的工具功能註明查核日期</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 7｜加入核心文章<span class="chev">▶</span></summary><div class="step-body"><p>以 Muse 日報挑出的核心文章為起點。</p>
+<p>核心文章應該：</p>
+<ul>
+<li><p>直接說明問題</p></li>
+<li><p>有清楚案例</p></li>
+<li><p>來源可信</p></li>
+<li><p>有可採用方法</p></li>
+<li><p>不是只有二手轉述</p></li>
+<li><p>與題目直接相關</p></li>
+</ul>
+<p>核心文章不是用來直接改寫成貼文，而是提供：</p>
+<ul>
+<li><p>問題背景</p></li>
+<li><p>事實</p></li>
+<li><p>方法</p></li>
+<li><p>案例</p></li>
+<li><p>數據</p></li>
+<li><p>限制</p></li>
+<li><p>可能的錯誤理解</p></li>
+</ul>
+</div></details><details class="step"><summary>Step 8｜搜尋並篩選相關來源<span class="chev">▶</span></summary><div class="step-body"><p><strong>一般原則</strong></p>
+<p>高風險或時效性題目，建議使用約 5–8 個有效來源。</p>
+<p>例如：</p>
+<ul>
+<li><p>法規</p></li>
+<li><p>薪資</p></li>
+<li><p>AI 最新功能</p></li>
+<li><p>工具規格</p></li>
+<li><p>數據</p></li>
+<li><p>招募市場趨勢</p></li>
+</ul>
+<p>常青型、低風險題目，可依內容複雜度使用至少 3 個可信來源，不必為了達到數量而加入重複 資料。</p>
+<p><strong>來源組合</strong></p>
+<p>盡量包含：</p>
+<ul>
+<li><p>官方資料</p></li>
+<li><p>原始研究</p></li>
+<li><p>專業媒體</p></li>
+<li><p>工具官方說明</p></li>
+<li><p>實際案例</p></li>
+<li><p>台灣職場資料</p></li>
+<li><p>不同觀點來源</p></li>
+</ul>
+<p>不可只依賴</p>
+<ul>
+<li><p>單一網紅</p></li>
+<li><p>未標示來源文章</p></li>
+<li><p>重複轉載</p></li>
+<li><p>AI 農場文章</p></li>
+<li><p>無法確認日期的舊資料</p></li>
+<li><p>工具商宣稱的固定成效數字</p></li>
+<li><p>沒有說明研究方法的演算法結論</p></li>
+</ul>
+<p>產出表 來源 日期 可使用內容 可信度 是否納入</p>
+</div></details><details class="step new"><summary>Step 9｜要求 NotebookLM 比較、整理與歸納<span class="chev">▶</span></summary><div class="step-body"><p>請 NotebookLM 整理：</p>
+<ol type="1">
+<li><p>這個職場問題是什麼？</p></li>
+<li><p>哪些人最常遇到？</p></li>
+<li><p>常見錯誤是什麼？</p></li>
+<li><p>有哪些解決方法？</p></li>
+<li><p>哪些做法有來源支持？</p></li>
+<li><p>不同來源是否矛盾？</p></li>
+<li><p>有哪些限制或風險？</p></li>
+<li><p>哪些內容適合製作資源包？</p></li>
+<li><p>哪一個案例最適合拍成 Reels？</p></li>
+<li><p>哪些資訊需要人工查證？</p></li>
+<li><p>哪些說法只是工具商或創作者經驗？</p></li>
+<li><p>哪些說法不能寫成普遍規則？</p></li>
+</ol>
+<p><strong>注意</strong></p>
+<p>NotebookLM 是研究助理，不是最後作者。</p>
+<p>它的輸出可以作為資源包與腳本的<strong>起草材料</strong>，但在人工核對來源、修改並定稿之前，不能直接成為：</p>
+<ul>
+<li><p>資源包定稿</p></li>
+<li><p>Reels 腳本</p></li>
+<li><p>Caption</p></li>
+<li><p>事實查核結論</p></li>
+</ul>
+<p>善用 NotebookLM 的<strong>心智圖</strong>，快速看出問題結構與資訊缺口。</p>
+</div></details><details class="step new"><summary>Step 10｜產生研究報告<span class="chev">▶</span></summary><div class="step-body"><p>研究報告至少包括：</p>
+<ul>
+<li><p>題目背景</p></li>
+<li><p>TA 痛點</p></li>
+<li><p>使用情境</p></li>
+<li><p>核心觀念</p></li>
+<li><p>可行做法</p></li>
+<li><p>來源支持</p></li>
+<li><p>代表案例</p></li>
+<li><p>限制</p></li>
+<li><p>可能誤解</p></li>
+<li><p>可製作的資源形式</p></li>
+<li><p>Reels 可使用畫面</p></li>
+<li><p>可收藏內容</p></li>
+<li><p>可分享內容</p></li>
+<li><p>待查證資訊</p></li>
+</ul>
+<p><strong>產出</strong></p>
+<p>完成：</p>
+<p>Reels 主題研究摘要</p>
+<p>可使用 NotebookLM 的<strong>報告</strong>功能產生初稿，再由人工整理並核對來源。</p>
+</div></details></div></details>
+<details class="phase"><summary>第三階段｜資源包策略與製作<span class="chev">▶</span></summary><div class="phase-body"><details class="step"><summary>Step 11｜定義資源包的具體成果<span class="chev">▶</span></summary><div class="step-body"><p>資源包不是附加贈品，而是可執行解法。</p>
+<p>使用公式：</p>
+<p>這份資源包幫助＿＿＿＿，利用＿＿＿＿，完成＿＿＿＿。</p>
+<p>例如：</p>
+<p>這份 Workbook 幫助沒有剪輯經驗的上班族，利用工作照片與 Canva Prompt，完 成第一支工作短影音。</p>
+<p><strong>必填欄位</strong></p>
+<ul>
+<li><p>資源包名稱：</p></li>
+<li><p>適用對象：</p></li>
+<li><p>解決問題：</p></li>
+<li><p>使用前要準備：</p></li>
+<li><p>使用步驟：</p></li>
+<li><p>最後能完成：</p></li>
+<li><p>包含哪些案例：</p></li>
+<li><p>包含哪些模板或 Prompt：</p></li>
+<li><p>如何替換成自己的情境：</p></li>
+<li><p>常見錯誤如何處理：</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 12｜設計資源包內容架構<span class="chev">▶</span></summary><div class="step-body"><p>資源包的架構與內容可先在 NotebookLM 起草，再由小編逐項測試、修改。</p>
+<p>資源包通常應包括：</p>
+<ol type="1">
+<li><p>適合誰</p></li>
+<li><p>解決什麼問題</p></li>
+<li><p>使用前準備</p></li>
+<li><p>使用步驟</p></li>
+<li><p>一個完整示範</p></li>
+<li><p>可直接套用內容</p></li>
+<li><p>更多工作情境</p></li>
+<li><p>替換與延伸方法</p></li>
+<li><p>常見錯誤</p></li>
+<li><p>完成檢查表</p></li>
+</ol>
+<p>不一定每份都需要十項，但必須讓 TA 知道：</p>
+<ul>
+<li><p>從哪裡開始</p></li>
+<li><p>要填什麼</p></li>
+<li><p>要替換什麼</p></li>
+<li><p>最後如何判斷完成</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 13｜完成並定稿資源包<span class="chev">▶</span></summary><div class="step-body"><p>資源包若由 NotebookLM 起草，定稿前必須逐項人工測試，並核對來源。</p>
+<p><strong>定稿前檢查</strong></p>
+<ul>
+<li><p>步驟是否能執行</p></li>
+<li><p>Prompt 或模板是否實際測試</p></li>
+<li><p>是否有完整範例</p></li>
+<li><p>是否說明如何替換</p></li>
+<li><p>是否符合台灣職場情境</p></li>
+<li><p>是否有過度保證</p></li>
+<li><p>是否引用錯誤或過時資料</p></li>
+<li><p>是否只提供固定答案</p></li>
+<li><p>是否能完成承諾成果</p></li>
+<li><p>是否與 Reels CTA 相符</p></li>
+<li><p>手機開啟時是否可讀</p></li>
+<li><p>下載與使用方式是否清楚</p></li>
+</ul>
+<p><strong>原則</strong></p>
+<p>資源包定稿後，Reels 必須以定稿內容製作。</p>
+<p>不得為了影片更吸引人，臨時增加資源包沒有的：</p>
+<ul>
+<li><p>案例</p></li>
+<li><p>Prompt</p></li>
+<li><p>模板</p></li>
+<li><p>功能</p></li>
+<li><p>成果承諾</p></li>
+</ul>
+</div></details></div></details>
+<details class="phase"><summary>第四階段｜Reels 內容策略<span class="chev">▶</span></summary><div class="phase-body"><details class="step"><summary>Step 14｜從資源包挑出一個代表案例<span class="chev">▶</span></summary><div class="step-body"><p><strong>選擇條件</strong></p>
+<p>代表案例應：</p>
+<ul>
+<li><p>TA 一看就懂</p></li>
+<li><p>有明確問題</p></li>
+<li><p>有 Before／After 或成果</p></li>
+<li><p>能示範部分做法</p></li>
+<li><p>能代表資源包價值</p></li>
+<li><p>不需要大量背景知識</p></li>
+<li><p>有收藏或分享理由</p></li>
+</ul>
+<p>不要一次塞入所有案例</p>
+<p>資源包若有四個案例，Reels 通常：</p>
+<ul>
+<li><p>完整示範一個案例</p></li>
+<li><p>快速預告其他案例</p></li>
+<li><p>把完整內容保留在資源包</p></li>
+</ul>
+<p>影片長度原則 一般預設</p>
+<ul>
+<li><p>簡單題目：35–60 秒</p></li>
+<li><p>較複雜案例：60–90 秒</p></li>
+<li><p>超過 90 秒：需主管或學姐確認</p></li>
+</ul>
+<p>判斷原則</p>
+<p>30–60 秒不是硬性限制。</p>
+<p>但不能因為平台允許較長影片，就加入：</p>
+<ul>
+<li><p>重複說明</p></li>
+<li><p>不必要背景</p></li>
+<li><p>冗長操作</p></li>
+<li><p>相同觀念的多次改寫</p></li>
+</ul>
+<p>使用原則：</p>
+<p>用完成承諾所需的最短時間，讓 TA 看懂案例、部分做法、成果與資源價值。</p>
+</div></details><details class="step"><summary>Step 15｜確認 Reels 展示與資源包保留內容<span class="chev">▶</span></summary><div class="step-body"><p>建立兩欄表：</p>
+<p>Reels 展示 資源包保留</p>
+<p>一個代表案例 更多案例</p>
+<p>一部分 Prompt 完整 Prompt</p>
+<p>一段操作流程 完整操作步驟</p>
+<p>一個成果 延伸與替換方法</p>
+<p>一個常見錯誤 完整排錯指南</p>
+<p>一段模板 完整模板與填寫說明</p>
+<p>Reels 看完後，TA 應該：</p>
+<ul>
+<li><p>知道方法可以做什麼</p></li>
+<li><p>看懂第一步怎麼開始</p></li>
+<li><p>看見具體成果</p></li>
+<li><p>相信自己也能執行</p></li>
+<li><p>理解資源包如何使用</p></li>
+<li><p>仍有理由留言領取完整內容</p></li>
+</ul>
+<p>不可出現</p>
+<ul>
+<li><p>只展示成果，不說做法</p></li>
+<li><p>只介紹工具，不說工作用途</p></li>
+<li><p>故意把最重要答案藏起來</p></li>
+<li><p>影片已經講完所有內容，資源包只是逐字稿</p></li>
+<li><p>資源包沒有影片承諾的內容</p></li>
+</ul>
+</div></details><details class="step"><summary>Step 16｜設計主標題與 Hook<span class="chev">▶</span></summary><div class="step-body"><p><strong>主標題原則</strong></p>
+<p>優先寫：</p>
+<ul>
+<li><p>結果</p></li>
+<li><p>問題</p></li>
+<li><p>反差</p></li>
+<li><p>工作情境</p></li>
+</ul>
+<p>不要只寫工具名稱。</p>
+<p>較弱</p>
+<ul>
+<li><p>Canva AI 教學</p></li>
+<li><p>ChatGPT 面試技巧</p></li>
+<li><p>Notion 新功能</p></li>
+<li><p>AI 履歷模板</p></li>
+</ul>
+<p>較強</p>
+<ul>
+<li><p>一張工作照片，15 分鐘變成短影音</p></li>
+<li><p>面試聊 AI，只列工具名稱還不夠</p></li>
+<li><p>主管臨時問進度，這樣回比較清楚</p></li>
+<li><p>履歷只寫工作內容？用這三步改成成果</p></li>
+</ul>
+<p>Hook 常用形式</p>
+<ul>
+<li><p>Before／After</p></li>
+<li><p>原始素材→完成成果</p></li>
+<li><p>普通回答→完整回答</p></li>
+<li><p>錯誤版本→可用版本</p></li>
+<li><p>明確職場問題</p></li>
+<li><p>可量化結果</p></li>
+<li><p>真實工作場景</p></li>
+<li><p>一句直接可套用的話</p></li>
+</ul>
+</div></details><details class="step"><summary>Step 16-1｜設計分享、收藏與留言理由<span class="chev">▶</span></summary><div class="step-body"><p>每支 Reels 必須分別回答三題。</p>
+<h5 id="a.-分享理由">A. 分享理由</h5>
+<ul>
+<li><p>觀眾會把影片傳給誰？</p></li>
+<li><p>同事、朋友、求職者、實習生或主管？</p></li>
+<li><p>哪一句話或哪個畫面會讓他想到這個人？</p></li>
+</ul>
+<p>填寫：</p>
+<p>這支影片可能被傳給： 最值得分享的句子／畫面：</p>
+<h5 id="b.-收藏理由">B. 收藏理由</h5>
+<p>影片中哪一段值得稍後重新查看？</p>
+<p>可能包括：</p>
+<ul>
+<li><p>可直接套用句子</p></li>
+<li><p>回答公式</p></li>
+<li><p>操作步驟</p></li>
+<li><p>Before／After</p></li>
+<li><p>工作模板</p></li>
+<li><p>判斷清單</p></li>
+<li><p>Prompt 寫法</p></li>
+</ul>
+<p>填寫：</p>
+<p>最值得收藏的內容： 出現秒數：</p>
+<h5 id="c.-留言理由">C. 留言理由</h5>
+<p>觀眾看完影片後，為什麼仍值得領取資源包？</p>
+<p>可能包括：</p>
+<ul>
+<li><p>更多案例</p></li>
+<li><p>完整模板</p></li>
+<li><p>完整 Prompt</p></li>
+<li><p>可填寫工作表</p></li>
+<li><p>替換方式</p></li>
+<li><p>排錯方法</p></li>
+<li><p>練習題</p></li>
+</ul>
+<p>填寫：</p>
+<p>影片展示： 資源包多提供：</p>
+<p>若三題無法分別回答，暫不進入腳本製作。</p>
+</div></details><details class="step new"><summary>Step 17｜撰寫完整 Reels 分鏡腳本<span class="chev">▶</span></summary><div class="step-body"><p>分鏡腳本逐字稿在 NotebookLM 起草（沿用 Research 筆記本與已定稿的資源包），再由小編人工修改。</p>
+<p><strong>建議基本結構</strong></p>
+<ol type="1">
+<li><p>成果／Hook</p></li>
+<li><p>職場痛點</p></li>
+<li><p>代表案例</p></li>
+<li><p>使用前準備</p></li>
+<li><p>部分做法示範</p></li>
+<li><p>產出結果</p></li>
+<li><p>資源包價值</p></li>
+<li><p>留言 CTA</p></li>
+</ol>
+<p>此順序可依題目調整，但不得缺少：</p>
+<ul>
+<li><p>具體問題</p></li>
+<li><p>部分做法</p></li>
+<li><p>實際成果</p></li>
+<li><p>資源使用價值</p></li>
+</ul>
+<p>每個 Shot 必填欄位 欄位 說明</p>
+<p>鏡號 Shot 編號</p>
+<p>秒數 開始與結束時間</p>
+<p>本鏡功能 停滑、痛點、案例、示範、成果、分享點、收藏點、資源價值或 CTA</p>
+<p>畫面 實際會出現什麼</p>
+<p>口白 配音或人物對白</p>
+<p>字幕 畫面主要文字</p>
+<p>所需素材 照片、錄屏、人物、模板等</p>
+<p>剪輯提醒 轉場、放大、速度等</p>
+<p>互動價值 無、值得收藏、值得分享、促進留言</p>
+<p>口白原則</p>
+<ul>
+<li><p>一句只講一件事</p></li>
+<li><p>畫面能表達的，不要再完整念一次</p></li>
+<li><p>避免長句</p></li>
+<li><p>避免大量背景</p></li>
+<li><p>避免抽象概念堆疊</p></li>
+<li><p>避免過度銷售</p></li>
+<li><p>避免把 TA 說得太弱或太笨</p></li>
+<li><p>避免過度使用「你不是……而是……」</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 18｜建立素材清單（以 Canva 內可取得為準）<span class="chev">▶</span></summary><div class="step-body"><p>逐 Shot 列出：</p>
+<ul>
+<li><p>原始照片</p></li>
+<li><p>Before 畫面</p></li>
+<li><p>After 畫面</p></li>
+<li><p>螢幕錄影</p></li>
+<li><p>Prompt 輸入畫面</p></li>
+<li><p>模板畫面</p></li>
+<li><p>資源包封面</p></li>
+<li><p>資源包內頁</p></li>
+<li><p>人物演出</p></li>
+<li><p>道具</p></li>
+<li><p>音效</p></li>
+<li><p>字卡</p></li>
+<li><p>Logo</p></li>
+<li><p>CTA 留言動畫</p></li>
+<li><p>分享點畫面</p></li>
+<li><p>收藏點畫面</p></li>
+</ul>
+<p>若必要素材無法取得，必須先修改腳本，不可等到剪輯時才處理。</p>
+<p>素材以 Canva 內可取得者為準。若必要素材在 Canva 內取不到，必須先修改腳本，不可等到製作時才處理。</p>
+</div></details></div></details>
+<details class="phase"><summary>第五階段｜腳本審核<span class="chev">▶</span></summary><div class="phase-body"><details class="step new"><summary>Step 19｜將資源包與腳本一起送審稿 Project<span class="chev">▶</span></summary><div class="step-body"><p>使用「<strong>轉換型 Reels 審稿總監</strong>」ChatGPT Project 審稿（標準化腳本 GPT 已停用）。</p>
+<p>必須同時提供：</p>
+<ol type="1">
+<li><p>完整資源包</p></li>
+<li><p>完整 Reels 分鏡</p></li>
+<li><p>目標 TA</p></li>
+<li><p>CTA 關鍵字</p></li>
+<li><p>預計片長</p></li>
+<li><p>分享理由</p></li>
+<li><p>收藏理由</p></li>
+<li><p>資源包領取後的成果</p></li>
+</ol>
+<p>不能只提供腳本，否則無法檢查：</p>
+<ul>
+<li><p>影片與資源是否一致</p></li>
+<li><p>CTA 是否誇大</p></li>
+<li><p>示範內容是否真的存在</p></li>
+<li><p>資源包是否比影片更完整</p></li>
+<li><p>是否仍有留言理由</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 20｜依照最重要的 3 點修改<span class="chev">▶</span></summary><div class="step-body"><p>優先修改：</p>
+<ol type="1">
+<li><p>最影響前段停留的問題</p></li>
+<li><p>最影響資源價值理解的問題</p></li>
+<li><p>最影響留言轉換的問題</p></li>
+</ol>
+<p>若分享與收藏理由完全不存在，也應列入前三項。</p>
+<p>修改後確認</p>
+<ul>
+<li><p>是否仍符合資源包</p></li>
+<li><p>是否沒有增加不存在的內容</p></li>
+<li><p>是否沒有讓腳本過長</p></li>
+<li><p>是否仍能實際拍攝</p></li>
+<li><p>是否至少有一個分享點</p></li>
+<li><p>是否至少有一個收藏點</p></li>
+<li><p>CTA 是否仍然單一明確</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 21｜人工最終檢查<span class="chev">▶</span></summary><div class="step-body"><h5 id="a.-事實">A. 事實</h5>
+<ul>
+<li><p>人名</p></li>
+<li><p>日期</p></li>
+<li><p>數據</p></li>
+<li><p>工具功能</p></li>
+<li><p>使用限制</p></li>
+<li><p>案例真實性</p></li>
+<li><p>是否把經驗寫成演算法規則</p></li>
+<li><p>是否使用未經證實的成效倍數</p></li>
+</ul>
+<h5 id="b.-ta">B. TA</h5>
+<ul>
+<li><p>是否為 25–35 歲台灣職場年輕人的問題</p></li>
+<li><p>情境是否自然</p></li>
+<li><p>是否有明確工作用途</p></li>
+<li><p>是否把 TA 說得太笨</p></li>
+<li><p>是否過度依賴國外職場情境</p></li>
+</ul>
+<h5 id="c.-資源一致性">C. 資源一致性</h5>
+<ul>
+<li><p>案例存在於資源包</p></li>
+<li><p>Prompt 存在於資源包</p></li>
+<li><p>模板存在於資源包</p></li>
+<li><p>CTA 承諾可兌現</p></li>
+<li><p>拿到後能重現影片成果</p></li>
+</ul>
+<h5 id="d.-語氣">D. 語氣</h5>
+<ul>
+<li><p>台灣職場自然用語</p></li>
+<li><p>沒有中國網路詞</p></li>
+<li><p>沒有過度 AI 感</p></li>
+<li><p>沒有誇大承諾</p></li>
+<li><p>沒有教訓口吻</p></li>
+</ul>
+<h5 id="e.-內容擴散">E. 內容擴散</h5>
+<ul>
+<li><p>是否有分享理由</p></li>
+<li><p>是否有收藏理由</p></li>
+<li><p>是否只有最後要求留言</p></li>
+<li><p>是否能在無聲播放時理解前 3 秒</p></li>
+</ul>
+<h5 id="f.-製作可行性canva">F. 製作可行性（Canva）</h5>
+<ul>
+<li><p>每個 Shot 能完成</p></li>
+<li><p>字幕長度合理</p></li>
+<li><p>秒數足夠</p></li>
+<li><p>素材已準備</p></li>
+<li><p>畫面不重複</p></li>
+<li><p>成果不會太晚出現</p></li>
+</ul>
+</div></details></div></details>
+<details class="phase"><summary>第六階段｜製作與剪輯<span class="chev">▶</span></summary><div class="phase-body"><details class="step new"><summary>Step 21-1｜用 ChatGPT 指令生成分鏡藍圖（Design／Production）<span class="chev">▶</span></summary><div class="step-body"><p>把審稿後的最終分鏡腳本交給 ChatGPT，用「分鏡藍圖指令」生成逐 Shot 的 9:16 視覺藍圖，作為 Canva 製作的<strong>對照參考</strong>。這一步在 Design／Production 階段完成，指令範本見附錄 D.3。（藍圖助手 GPT 已停用）</p>
+<p><strong>輸入</strong></p>
+<ul>
+<li>最終分鏡腳本全文</li>
+<li>Jobus 品牌規範</li>
+<li>Canva 內可取得的素材</li>
+<li>資源包可展示頁面</li>
+<li>必須保留的 CTA</li>
+</ul>
+<p><strong>輸出</strong></p>
+<ul>
+<li>逐 Shot 的構圖、字幕安全區、主視覺、素材與轉場提醒</li>
+<li>素材清單與製作順序</li>
+</ul>
+<p><strong>規則</strong></p>
+<ul>
+<li>藍圖只是製作前的確認工具，不是最終影片</li>
+<li>不得新增腳本與資源包沒有的案例、Prompt、模板或成果承諾</li>
+<li>若某個 Shot 的素材在 Canva 內取不到，或成果無法重現，回到腳本或 Research 修正，不可用假成果替代</li>
+<li>藍圖輸出回填 Trello 卡片</li>
+</ul>
+</div></details><details class="step new"><summary>Step 22｜先製作必要成果素材<span class="chev">▶</span></summary><div class="step-body"><p>素材與成果畫面都在 Canva 內取得與製作。</p>
+<p>正式剪輯前先完成：</p>
+<ul>
+<li><p>Before</p></li>
+<li><p>After</p></li>
+<li><p>實際操作結果</p></li>
+<li><p>Prompt 測試</p></li>
+<li><p>模板套用</p></li>
+<li><p>生成成果</p></li>
+<li><p>回答範例</p></li>
+<li><p>資源包翻頁畫面</p></li>
+</ul>
+<p>不能先剪影片，再發現成果做不出來。</p>
+<p>若實際成果與腳本不同：</p>
+<ol type="1">
+<li><p>先調整做法。</p></li>
+<li><p>無法重現時修改腳本。</p></li>
+<li><p>不得使用與資源包不符的假成果。</p></li>
+</ol>
+</div></details><details class="step new"><summary>Step 23｜素材取得與畫面規格（Canva）<span class="chev">▶</span></summary><div class="step-body"><p>所有素材在 Canva 內取得；以下是畫面規格。</p>
+<p><strong>畫面規格</strong></p>
+<ul>
+<li><p>直式 9:16</p></li>
+<li><p>重要文字放在安全區</p></li>
+<li><p>游標與點擊位置清楚</p></li>
+<li><p>操作過程適度加速</p></li>
+<li><p>Prompt 只展示規劃內容</p></li>
+<li><p>Before／After 差異明確</p></li>
+<li><p>資源包內頁要看得出價值</p></li>
+<li><p>不能閃得太快</p></li>
+<li><p>也不能停留到整份資源被抄完</p></li>
+</ul>
+<p><strong>畫面原則</strong></p>
+<p>畫面應證明口白，而不是只做裝飾。</p>
+<p>避免：</p>
+<ul>
+<li><p>長時間只有人物說話</p></li>
+<li><p>抽象 AI 動畫取代實際案例</p></li>
+<li><p>全片只錄工具介面</p></li>
+<li><p>口白和字幕完全相同</p></li>
+</ul>
+</div></details><details class="step new"><summary>Step 24｜在 Canva 完成第一版粗剪<span class="chev">▶</span></summary><div class="step-body"><h5 id="a.-前-3-秒">A. 前 3 秒</h5>
+<ul>
+<li><p>無聲播放是否看得懂？</p></li>
+<li><p>是否出現成果、反差或明確問題？</p></li>
+<li><p>是否先介紹工具，卻還沒說用途？</p></li>
+<li><p>是否需要大量背景才能理解？</p></li>
+</ul>
+<h5 id="b.-觀看推進">B. 觀看推進</h5>
+<ul>
+<li><p>是否有過長背景說明？</p></li>
+<li><p>是否有只靠口白、沒有新畫面的段落？</p></li>
+<li><p>每段是否帶來新的問題、做法或成果？</p></li>
+<li><p>是否重複相同觀念？</p></li>
+</ul>
+<p>「每 3–5 秒有新資訊」是剪輯檢查原則，不是必須機械式換鏡頭。</p>
+<p>新資訊也可以是：</p>
+<ul>
+<li><p>新例子</p></li>
+<li><p>新結果</p></li>
+<li><p>新操作</p></li>
+<li><p>新字幕</p></li>
+<li><p>視覺對比</p></li>
+<li><p>問題推進</p></li>
+</ul>
+<h5 id="c.-成果與信任">C. 成果與信任</h5>
+<ul>
+<li><p>成果是否出現得太晚？</p></li>
+<li><p>是否真的展示如何得到結果？</p></li>
+<li><p>是否有過度保證？</p></li>
+<li><p>是否讓 TA 相信自己也能做？</p></li>
+</ul>
+<h5 id="d.-分享與收藏">D. 分享與收藏</h5>
+<ul>
+<li><p>是否至少有一段值得轉傳？</p></li>
+<li><p>是否至少有一段值得保存？</p></li>
+<li><p>分享或收藏點是否清楚可辨認？</p></li>
+</ul>
+<h5 id="e.-cta">E. CTA</h5>
+<ul>
+<li><p>CTA 是否自然接在成果後？</p></li>
+<li><p>是否說清楚留言關鍵字？</p></li>
+<li><p>是否說清楚拿到什麼？</p></li>
+<li><p>是否說清楚如何使用？</p></li>
+<li><p>是否同時要求留言、分享、收藏和追蹤，造成過多指令？</p></li>
+</ul>
+<p>CTA 原則</p>
+<p>畫面收尾保留一個主要行動：</p>
+<p>留言指定關鍵字領取資源。</p>
+<p>分享或收藏提醒可在影片中段或 Caption 自然出現，不要在結尾一次塞滿。</p>
+</div></details><details class="step"><summary>Step 25｜加入字幕、音效與品牌元素<span class="chev">▶</span></summary><div class="step-body"><p><strong>字幕</strong></p>
+<ul>
+<li><p>一個畫面一個主要重點</p></li>
+<li><p>不放完整逐字稿</p></li>
+<li><p>關鍵字適度放大</p></li>
+<li><p>使用台灣繁體中文</p></li>
+<li><p>避免過多標點與 Emoji</p></li>
+<li><p>手機畫面需可讀</p></li>
+</ul>
+<p>音效</p>
+<p>優先使用在：</p>
+<ul>
+<li><p>Before／After</p></li>
+<li><p>點擊操作</p></li>
+<li><p>關鍵句</p></li>
+<li><p>成果出現</p></li>
+<li><p>CTA 出現</p></li>
+</ul>
+<p>音效不能蓋過口白。</p>
+<p>品牌元素</p>
+<ul>
+<li><p>@jobus.asia</p></li>
+<li><p>固定 Logo 位置</p></li>
+<li><p>字體與版面一致</p></li>
+<li><p>不遮住操作畫面</p></li>
+<li><p>不搶過主要資訊</p></li>
+</ul>
+</div></details></div></details>
+<details class="phase"><summary>第七階段｜交件與發布<span class="chev">▶</span></summary><div class="phase-body"><details class="step new"><summary>Step 26｜交件審核<span class="chev">▶</span></summary><div class="step-body"><p><strong>交件內容</strong></p>
+<ul>
+<li><p>Reels 成片</p></li>
+<li><p>主標題</p></li>
+<li><p>封面</p></li>
+<li><p>Caption</p></li>
+<li><p>CTA 關鍵字</p></li>
+<li><p>資源包</p></li>
+<li><p>公開回覆文字</p></li>
+<li><p>自動私訊內容</p></li>
+<li><p>下載連結</p></li>
+<li><p>來源紀錄</p></li>
+<li><p>使用素材</p></li>
+<li><p>分享理由</p></li>
+<li><p>收藏理由</p></li>
+</ul>
+<p>審核確認</p>
+<ul>
+<li><p>影片與資源包一致</p></li>
+<li><p>CTA 關鍵字正確</p></li>
+<li><p>下載連結有效</p></li>
+<li><p>沒有錯字</p></li>
+<li><p>封面說明具體結果</p></li>
+<li><p>資源包名稱一致</p></li>
+<li><p>Caption 與影片主題一致</p></li>
+<li><p>分享與收藏點確實出現在影片中</p></li>
+</ul>
+<p><strong>v2.2 補充交件內容</strong></p>
+<ul>
+<li>分鏡藍圖（ChatGPT 輸出）</li>
+<li>Canva 影片連結</li>
+</ul>
+</div></details><details class="step"><summary>Step 27｜撰寫 Caption<span class="chev">▶</span></summary><div class="step-body"><p>Caption 不要重複影片全部內容。</p>
+<p><strong>建議結構</strong></p>
+<ol type="1">
+<li><p>補充一個職場情境</p></li>
+<li><p>說明常見錯誤</p></li>
+<li><p>補充影片沒說完的實用資訊</p></li>
+<li><p>說明資源包適合誰</p></li>
+<li><p>CTA</p></li>
+</ol>
+<p>搜尋詞原則</p>
+<p>先選定一組主要搜尋詞，例如：</p>
+<ul>
+<li><p>面試 AI 趨勢題</p></li>
+<li><p>工作進度回報</p></li>
+<li><p>Canva 短影音</p></li>
+<li><p>履歷成果寫法</p></li>
+<li><p>新人主管溝通</p></li>
+</ul>
+<p>將主要搜尋詞自然放入：</p>
+<ul>
+<li><p>封面主標</p></li>
+<li><p>Caption 前段</p></li>
+<li><p>影片字幕或口白</p></li>
+<li><p>資源包名稱</p></li>
+</ul>
+<p>避免：</p>
+<ul>
+<li><p>重複堆疊相同詞</p></li>
+<li><p>Caption 只寫情緒句，完全看不出主題</p></li>
+<li><p>使用與內容無關的熱門詞</p></li>
+</ul>
+<p>Hashtag 內部規則</p>
+<ul>
+<li><p>使用 0–5 個高度相關標籤</p></li>
+<li><p>以主題、TA 或情境為主</p></li>
+<li><p>不大量堆疊泛用標籤</p></li>
+<li><p>不把 Hashtag 當作主要觸及手段</p></li>
+</ul>
+<p><strong>CTA 公式</strong></p>
+<p>留言「關鍵字」，領取《資源包名稱》，利用＿＿＿＿完成＿＿＿＿。</p>
+<p>例如：</p>
+<p>留言「Canva」，領取《上班族工作短影音 Workbook》，用現有工作照片完成第一 支 Reels。</p>
+</div></details><details class="step new"><summary>Step 28｜設定留言與資源領取流程<span class="chev">▶</span></summary><div class="step-body"><h5 id="a.-留言關鍵字">A. 留言關鍵字</h5>
+<p>關鍵字應：</p>
+<ul>
+<li><p>簡短</p></li>
+<li><p>好輸入</p></li>
+<li><p>不易打錯</p></li>
+<li><p>與資源直接相關</p></li>
+</ul>
+<p>例如：</p>
+<ul>
+<li><p>Canva</p></li>
+<li><p>履歷</p></li>
+<li><p>面試</p></li>
+<li><p>進度</p></li>
+<li><p>簡報</p></li>
+</ul>
+<p>單字留言主要負責觸發資源流程，不把它當作提升觸及的唯一策略。</p>
+<h5 id="b.-公開回覆">B. 公開回覆</h5>
+<p>可設定公開回覆，例如：</p>
+<ul>
+<li><p>已私訊給你，請查看訊息邀請。</p></li>
+<li><p>資料已送出，沒看到可以再告訴我們。</p></li>
+<li><p>已寄出，請檢查私訊。</p></li>
+<li><p>Workbook 已送出，記得查看訊息邀請。</p></li>
+</ul>
+<p>建議準備 3–5 種自然版本輪替。</p>
+<p>公開回覆的作用是：</p>
+<ul>
+<li><p>告知已寄出</p></li>
+<li><p>提醒查看訊息邀請</p></li>
+<li><p>降低使用者不確定感</p></li>
+<li><p>方便處理未收到問題</p></li>
+</ul>
+<p>不能宣稱公開回覆一定能提高觸及或保證私訊送達。</p>
+<h5 id="c.-第一則私訊">C. 第一則私訊</h5>
+<p>必須清楚說明：</p>
+<ul>
+<li><p>對方剛留言的是哪一份資源</p></li>
+<li><p>資源名稱</p></li>
+<li><p>內容能解決什麼</p></li>
+<li><p>點擊後會取得什麼</p></li>
+<li><p>下一步怎麼開始</p></li>
+</ul>
+<p>避免只傳：</p>
+<p>這是你要的資料。</p>
+<p>建議：</p>
+<p>你剛才留言領取的是《上班族工作短影音 Workbook》。裡面包含素材準備、操作 步驟、Prompt 範例與常見錯誤排除。點擊下方連結即可開啟。</p>
+<h5 id="d.-私訊流程測試">D. 私訊流程測試</h5>
+<p>依自動化工具功能，可測試：</p>
+<p>流程一：直接提供連結</p>
+<p>留言後，第一則私訊直接傳送資源。</p>
+<p>流程二：先點按鈕，再提供連結</p>
+<p>第一則私訊請使用者點選「領取資源」，再傳送下載內容。</p>
+<p>不要假設其中一種一定較好，以實際數據比較：</p>
+<ul>
+<li><p>私訊成功率</p></li>
+<li><p>按鈕點擊率</p></li>
+<li><p>資源開啟率</p></li>
+<li><p>使用者回報未收到數量</p></li>
+</ul>
+<h5 id="e.-發布前測試">E. 發布前測試</h5>
+<p>至少使用：</p>
+<ul>
+<li><p>已追蹤 Jobus 的帳號</p></li>
+<li><p>未追蹤 Jobus 的帳號</p></li>
+</ul>
+<p>確認：</p>
+<ul>
+<li><p>留言是否觸發</p></li>
+<li><p>公開回覆是否出現</p></li>
+<li><p>私訊是否收到</p></li>
+<li><p>是否進入訊息邀請</p></li>
+<li><p>按鈕是否可點</p></li>
+<li><p>下載連結是否有效</p></li>
+<li><p>手機能否開啟</p></li>
+<li><p>檔案權限是否正確</p></li>
+<li><p>中英文大小寫是否影響觸發</p></li>
+<li><p>錯字或近似關鍵字是否需要支援</p></li>
+</ul>
+<h5 id="f.-trial-reels-選用">F. Trial Reels 選用</h5>
+<p>若帳號介面提供 Trial Reels，可用於測試：</p>
+<ul>
+<li><p>新 Hook</p></li>
+<li><p>新片長</p></li>
+<li><p>新敘事形式</p></li>
+<li><p>與平常不同的題材</p></li>
+<li><p>新的代表案例</p></li>
+</ul>
+<p>Trial Reels 會先向非追蹤者展示；約 24 小時後可查看觀看、按讚、留言與分享等指標，再決定 是否分享給所有人。此功能作為測試工具，不保證一定增加觸及。(Facebook)</p>
+<p>Trial Reels 為選用流程，不是每支必做。</p>
+</div></details><details class="step new"><summary>Step 28-1｜用 Meta Business Suite 排程並發布<span class="chev">▶</span></summary><div class="step-body"><p>Review 通過後，用 Meta Business Suite 排程 Reels。輪播與限動也用同一個工具。</p>
+<ul>
+<li>上傳最終影片</li>
+<li>填入 Caption、封面、平台與發布時間</li>
+<li>設定 CTA、連結與留言／私訊流程（自動私訊須已測試）</li>
+<li>排程後更新 Trello：發布時間、平台、預計 Data 回填日</li>
+<li>發布後親自到 IG 檢查影片、Caption 與連結是否正確</li>
+</ul>
+<p>IG App 只用來查看結果與必要的原生互動，不再作主要發布工具。若同時有輪播，限動在輪播發布後再建立（見「視覺與限動規格」）。</p>
+</div></details></div></details>
+<details class="phase"><summary>第八階段｜發布後紀錄<span class="chev">▶</span></summary><div class="phase-body"><details class="step"><summary>Step 29｜記錄成效<span class="chev">▶</span></summary><div class="step-body"><p>不能只看播放量或留言數。</p>
+<p>應分為四組。</p>
+<h5 id="a.-觸及與觀看">A. 觸及與觀看</h5>
+<ul>
+<li><p>播放次數</p></li>
+<li><p>觸及人數</p></li>
+<li><p>非追蹤者觸及</p></li>
+<li><p>3 秒觀看率</p></li>
+<li><p>平均觀看時間</p></li>
+<li><p>平均觀看百分比</p></li>
+<li><p>完播率</p></li>
+<li><p>重播情況（後台有提供時）</p></li>
+</ul>
+<h5 id="b.-擴散與內容價值">B. 擴散與內容價值</h5>
+<ul>
+<li><p>分享數</p></li>
+<li><p>分享率</p></li>
+<li><p>收藏數</p></li>
+<li><p>收藏率</p></li>
+<li><p>按讚數</p></li>
+<li><p>按讚率</p></li>
+<li><p>新增追蹤數</p></li>
+</ul>
+<p>計算方式：</p>
+<p>分享率＝分享數 ÷ 觸及人數</p>
+<p>收藏率＝收藏數 ÷ 觸及人數</p>
+<p>按讚率＝按讚數 ÷ 觸及人數</p>
+<p>若後台沒有觸及人數，需註明改用播放數計算，不可混用後直接比較。</p>
+<h5 id="c.-留言與資源轉換">C. 留言與資源轉換</h5>
+<ul>
+<li><p>總留言數</p></li>
+<li><p>有效關鍵字留言數</p></li>
+<li><p>成功觸發私訊數</p></li>
+<li><p>資源連結點擊數</p></li>
+<li><p>實際領取數</p></li>
+<li><p>回報未收到人數</p></li>
+<li><p>重複觸發數</p></li>
+</ul>
+<p>計算方式：</p>
+<p>留言轉換率＝有效關鍵字留言數 ÷ 播放數</p>
+<p>私訊觸發成功率＝成功私訊數 ÷ 有效關鍵字留言數</p>
+<p>資源點擊率＝資源連結點擊數 ÷ 成功私訊數</p>
+<p>資源領取率＝實際領取數 ÷ 成功私訊數</p>
+<p>若無法取得某項數據，標示「目前無法追蹤」，不可自行推估。</p>
+<h5 id="d.-問題判讀">D. 問題判讀</h5>
+<p>播放高、留言低</p>
+<p>可能問題：</p>
+<ul>
+<li><p>資源包價值不清楚</p></li>
+<li><p>CTA 太弱</p></li>
+<li><p>影片已經把內容講完</p></li>
+<li><p>題目吸引，但資源不值得領</p></li>
+</ul>
+<p>留言高、私訊成功率低</p>
+<p>可能問題：</p>
+<ul>
+<li><p>自動化設定</p></li>
+<li><p>關鍵字未完整涵蓋</p></li>
+<li><p>私訊進入邀請</p></li>
+<li><p>工具權限或 API 問題</p></li>
+</ul>
+<p>私訊成功、點擊率低</p>
+<p>可能問題：</p>
+<ul>
+<li><p>第一則私訊不清楚</p></li>
+<li><p>連結不明顯</p></li>
+<li><p>資源名稱與影片不一致</p></li>
+<li><p>需要額外登入</p></li>
+</ul>
+<p>收藏高、分享低</p>
+<p>可能表示：</p>
+<ul>
+<li><p>內容適合個人備用</p></li>
+<li><p>但沒有明確可轉給特定人的情境</p></li>
+</ul>
+<p>分享高、留言低</p>
+<p>可能表示：</p>
+<ul>
+<li><p>題目有共鳴</p></li>
+<li><p>但資源包或 CTA 未承接影片價值</p></li>
+</ul>
+</div></details><details class="step"><summary>Step 30｜記錄心得、卡關與實驗結果<span class="chev">▶</span></summary><div class="step-body"><p>每支 Reels 記錄：</p>
+<p><strong>內容資料</strong></p>
+<ul>
+<li><p>主題</p></li>
+<li><p>影片長度</p></li>
+<li><p>Hook 類型</p></li>
+<li><p>第一個成果出現秒數</p></li>
+<li><p>代表案例</p></li>
+<li><p>收藏點內容與秒數</p></li>
+<li><p>分享點內容與秒數</p></li>
+<li><p>CTA 關鍵字</p></li>
+<li><p>資源包名稱</p></li>
+</ul>
+<p><strong>發布資料</strong></p>
+<ul>
+<li><p>Caption 主要搜尋詞</p></li>
+<li><p>Hashtag 數量</p></li>
+<li><p>是否使用 Trial Reels</p></li>
+<li><p>公開回覆版本</p></li>
+<li><p>第一則私訊內容</p></li>
+<li><p>直接連結或按鈕流程</p></li>
+</ul>
+<p><strong>成效資料</strong></p>
+<ul>
+<li><p>哪個 Hook 有效</p></li>
+<li><p>哪一段留存下降</p></li>
+<li><p>哪個案例最容易理解</p></li>
+<li><p>哪個畫面最多人分享</p></li>
+<li><p>哪個內容最多人收藏</p></li>
+<li><p>哪種 CTA 轉換較高</p></li>
+<li><p>私訊送達是否出現問題</p></li>
+<li><p>資源包哪裡讓使用者不清楚</p></li>
+</ul>
+<p><strong>製作反思</strong></p>
+<ul>
+<li><p>製作卡在哪裡</p></li>
+<li><p>哪個素材太晚準備</p></li>
+<li><p>哪個 Shot 實際無法執行</p></li>
+<li><p>哪些口白可以縮短</p></li>
+<li><p>下次應保留或刪除什麼</p></li>
+<li><p>是否需要修改資源包</p></li>
+</ul>
+<p>將內容整理進：</p>
+<p>Jobus Reels 案例資料庫</p>
+</div></details></div></details>
+<h5 class="appx-h" style="font-size:16px;margin-top:26px">最終工作流速查表</h5><ol class="num"><li>打開 Muse 職場日報</li><li>補充社群、競品與新聞題材</li><li>依時間、TA、職場情境與內容價值篩選</li><li>將潛力議題加入候選池</li><li>用職場議題轉譯 Project 取得 Top 3，選出明確職場問題並完成題目卡</li><li>建立 NotebookLM 筆記本</li><li>加入核心文章</li><li>搜尋並篩選相關來源</li><li>比較、整理與查核（可用心智圖）</li><li>完成 Reels 主題研究摘要（可用報告）</li><li>定義資源包能幫 TA 完成什麼</li><li>設計資源包架構（NotebookLM 起草）</li><li>測試並定稿資源包</li><li>從資源包選一個代表案例</li><li>決定 Reels 展示與資源包保留內容</li><li>設計主標題與 Hook</li><li>定義分享理由、收藏理由與留言理由</li><li>在 NotebookLM 起草並完成分鏡腳本逐字稿</li><li>建立素材清單（Canva 內可取得）</li><li>資源包＋腳本一起送「轉換型 Reels 審稿總監」Project</li><li>修改最重要的 3 個問題</li><li>人工檢查事實、TA、語氣與資源一致性</li><li>用 ChatGPT 指令生成分鏡藍圖</li><li>在 Canva 完成 Before／After 與實際成果素材</li><li>在 Canva 製作畫面並完成第一版粗剪</li><li>加入字幕、音效與品牌元素</li><li>完成交件審核</li><li>撰寫含主要搜尋詞的 Caption</li><li>設定並測試留言、公開回覆與私訊流程</li><li>視需要使用 Trial Reels 測試</li><li>用 Business Suite 排程並正式發布</li><li>記錄觸及、觀看、分享與收藏</li><li>記錄留言、私訊與資源領取轉換</li><li>記錄心得、卡關與實驗結果</li></ol><h5 class="appx-h" style="font-size:16px;margin-top:22px">新進實習小編合格標準</h5><p>實習小編應能獨立完成：</p><ol class="num"><li>找到與 Jobus TA 有關的具體題目。</li><li>從一篇核心文章擴充可信來源。</li><li>區分事實、經驗與未證實的演算法說法。</li><li>製作能實際使用的資源包。</li><li>從資源包選出適合 Reels 的代表案例。</li><li>設計成果先行的 Hook。</li><li>明確區分影片展示與資源包保留內容。</li><li>設計一個分享理由、一個收藏理由及一個留言理由。</li><li>寫出可以執行的完整分鏡。</li><li>檢查影片與資源包完全一致。</li><li>在 Canva 完成素材、粗剪、字幕及品牌處理。</li><li>設定並測試留言領取流程，並用 Business Suite 排程。</li><li>分開判讀擴散成效與資源轉換。</li><li>留下卡關、修正方式與下次改善紀錄。</li></ol><h5 class="appx-h" style="font-size:16px;margin-top:22px">最終執行原則</h5><ul class="dash"><li>資源包先定稿，Reels 才開始寫。</li><li>成果先出現，工具與背景後補。</li><li>影片必須示範，但不必把資源包全部講完。</li><li>每支影片都要有分享、收藏與留言三種理由。</li><li>留言數不等於爆款；觸及、觀看、分享、收藏與領取要分開判讀。</li><li>平台經驗可以測試，但不能把沒有官方依據的說法寫成固定規則。</li><li>AI 起草不等於完成：事實、數字與案例都要人工對回來源。</li></ul></div></details>
+  <details class="stage" id="appx-d"><summary><span class="emo">🤖</span><span><span class="ttl">附錄 D｜Muse、ChatGPT Projects 與分鏡藍圖操作指南</span><span class="ask">取代 v2.1 的兩支 Reels GPT 操作指南</span></span><span class="chev">▶</span></summary><div class="stage-body"><h4>D.1｜Muse 職場議題情報排程</h4><p>這是一套「每天早上自動收到一份職場新聞整理」的設定方法。把下方模板貼進你的 Muse 聊天室，把【】裡的內容改成自己的版本即可。表格裡的範例只是參考，全部可以改掉。</p><h5 style="color:var(--amber);margin:14px 0 6px">三步驟</h5><ol class="num"><li>複製下方「模板訊息」整段，把【】裡的內容改成你的版本。</li><li>貼進你的 Muse 聊天室，告訴它要送到哪個聊天室、每天幾點送（例如每天早上 8 點）。</li><li>隔天早上開始，你就會收到第一份日報。之後想調整，隨時跟它說「把時間改成晚上 9 點」「子題加一個」即可。</li></ol><h5 style="color:var(--amber);margin:14px 0 6px">參數怎麼改</h5><div class="tbl-scroll"><table><tr><th>參數</th><th>怎麼改（含範例）</th></tr><tr><td><b>主題領域</b></td><td>預設是職場。可以縮小（例如只看台灣勞動政策），或換方向（例如科技業職場、金融業職場）。</td></tr><tr><td><b>子題清單</b></td><td>列出你關心的 4–8 個子題。範例：人工智慧與工作文化、混合／遠距工作、員工投入與身心健康、管理與領導、台灣及東亞職場、人才與職涯趨勢。</td></tr><tr><td><b>第二部分要不要</b></td><td>範例是「職場實務 Q&amp;A」（向上管理、轉職、談薪、離職界線等具體問題）。也可以改成「產業動態」，或直接刪掉只留一部分。</td></tr><tr><td><b>每週回顧要不要</b></td><td>範例是週一加第三部分，回顧過去七天最值得深看的內容。不需要可以刪除。</td></tr><tr><td><b>交付時間與頻率</b></td><td>範例是每天早上 8 點一份。可改成通勤前、午休、週一到週五。</td></tr><tr><td><b>數量上限</b></td><td>範例是第一部分最多 8 則、第二部分最多 3 則。怕太長就調低，寧可少而準。</td></tr><tr><td><b>來源優先順序</b></td><td>範例是政府與國際組織 → 可靠研究機構 → 日本媒體 → 台灣媒體 → 其他可信媒體。可以加入自己信任的來源，或指定只看某幾家。</td></tr><tr><td><b>語言</b></td><td>範例是全繁體中文，原始標題保留原文並附中文翻譯。</td></tr><tr><td><b>主動通知界線</b></td><td>一般新聞只放日報；只有重大政策改變、大型裁員等高影響事件才另外通知。怕被打擾就把門檻寫高一點。</td></tr></table></div><h5 style="color:var(--amber);margin:14px 0 6px">模板訊息（整段複製，改好【】再貼給 Muse）</h5><div class="tpl"><button class="copybtn">複製範本</button><pre>請幫我建立一個每日職場日報排程，送到這個聊天室，每天一份，不要拆成多則訊息。
+
+日報分【數字，例如 2 或 3】個部分：
+第一部分「【部分名稱，例如：職場新聞與研究】」：整理過去 24 小時內發布或實質更新的新聞與研究，子題只限【子題清單，4–8 個】。最多【數字】則，依對工作者與管理者的實際影響排序。
+第二部分「【部分名稱，例如：職場實務 Q&amp;A】」：過去 24 小時內值得關注的具體職場問題與建議，主題只限【主題範圍】。最多【數字】則，只挑有具體情境、具體建議或高討論度的內容。
+【（選用）第三部分「每週回顧」：每週一加入，回顧過去七天最值得深看的內容。不需要可整行刪除。】
+
+共同規則：
+・全文使用【語言，例如：繁體中文】；原始標題、來源名稱與連結可保留原文，但每則都要附中文標題翻譯。
+・只整理過去 24 小時內的內容，必須打開原始頁面核對發布日期，不得只看搜尋摘要；過舊但被重新推播的內容排除。
+・兩個（或三個）部分共用同一份去重清單，同一調查、同一事件只能出現在一個部分。
+・來源優先順序：【來源優先順序，例如：政府與國際組織 → 可靠研究機構 → 日本媒體 → 台灣媒體 → 其他可信媒體】。排除純產品促銷、無出處意見文、內容農場、重複轉載。
+・引用統計或研究時，保留樣本數、調查時間、地區範圍與原始出處；無法確認的標註「需人工確認」，不要把不確定寫成確定。
+・每則附：原始標題與中文翻譯、來源名稱、原始連結、發布日期、一句話重點、對職場的啟示。
+・沒有符合條件的內容時，第一部分只寫「今天沒有值得回報的內容。」，第二部分只寫「今天沒有值得回報的職場 Q&amp;A。」，不要硬湊。
+・一般新聞只放在日報，不要另外主動通知；只有重大勞動政策改變、大型裁員、重要研究發布等高影響且可驗證的變化，才另外訊息通知我。</pre></div><h5 style="color:var(--amber);margin:14px 0 6px">小提醒</h5><ul class="dash"><li>第一次收到後，覺得太長就叫它減少則數，覺得漏了什麼就加子題，設定隨時可改。</li><li>如果某個主題不想再追蹤，直接說「某某主題不用再追蹤，停止」，它就會從日報裡拿掉。</li><li>想看它查了什麼、排除了什麼，可以叫它附執行紀錄；不需要就不用。</li><li>日報只是找題材的起點。挑出的議題仍要回到原始來源確認，再交給「職場議題轉譯」Project。</li></ul><h4 style="margin-top:32px">D.2｜三大 ChatGPT Projects</h4><p>三個 Project 全面取代舊版 Custom GPT 入口。新人不需要自行建立 GPT 或 Skill，只要「正確進入專案、提供資料、理解審稿、人工修改、重新審稿、回填 Trello」。進入方式請看培訓 PPT 或 Trello 工具資源區。</p><div class="tbl-scroll"><table><tr><th>Project</th><th>用在哪個階段</th><th>你要提供</th><th>你會得到</th></tr><tr><td><b>職場議題轉譯助手</b></td><td>Idea</td><td>Muse 日報挑出的候選議題、TA</td><td>Top 3 推薦標題＋資源包方向；你再決定形式、主題與資源包</td></tr><tr><td><b>輪播審稿總監</b></td><td>Draft（輪播）；QA 輔助</td><td>輪播頁面文案、TA、CTA、Research 對照</td><td>審稿回饋與修改方向</td></tr><tr><td><b>轉換型 Reels 審稿總監</b></td><td>Draft（Reels）；QA 輔助</td><td>完整資源包、完整分鏡腳本、目標 TA、CTA 關鍵字、預計片長、分享理由、收藏理由、資源包領取後的成果</td><td>影片與資源是否一致、CTA 是否誇大、示範內容是否真的存在等檢查，以及最重要的三項修改建議</td></tr></table></div><div class="card tone-amber"><ul class="dash"><li>審稿 Project 通過<b>不等於</b>QA 完成，也不等於主管 Review 通過。</li><li>不能只提供腳本，一定要連資源包一起提供，否則無法檢查影片與資源是否一致。</li><li>依回饋修改後，仍須人工檢查事實、TA、資源一致性、語氣與可製作性（附錄 C Step 21）。</li></ul></div><h4 style="margin-top:32px">D.3｜分鏡藍圖 ChatGPT 指令（Reels）</h4><p>用途：把審稿後的最終分鏡腳本，轉成逐 Shot 的 9:16 製作藍圖，讓你在 Canva 製作時對照。藍圖不是最終影片，也不得新增腳本與資源包沒有的承諾。這一步在 Design／Production 階段完成。</p><!-- TODO(Mario)：確認或替換為團隊現行的分鏡藍圖指令 --><div class="tpl"><button class="copybtn">複製指令</button><pre>你是 Jobus Reels 分鏡藍圖助理。請根據我提供的「最終分鏡腳本」，產出逐 Shot 的 9:16 製作藍圖，供我在 Canva 製作影片時對照使用。
+
+【最終分鏡腳本（全文）】
+（貼上審稿並人工修改後的最終腳本）
+
+【Jobus 品牌規範】
+（字體、配色、Logo 位置）
+
+【Canva 內可取得的素材】
+（模板、素材庫、已上傳的畫面）
+
+【資源包可展示的頁面】
+（封面、內頁、成果畫面）
+
+【必須保留的 CTA】
+（留言關鍵字與領取內容）
+
+請輸出：
+1. 逐 Shot 藍圖表：鏡號、秒數、構圖、字幕安全區、主視覺、所需素材、轉場與剪輯提醒。
+2. 素材清單：Before／After、Prompt 操作畫面、成果畫面、資源包封面與內頁、Logo、CTA 畫面。
+3. 建議的製作順序。
+
+規則：
+- 每個 Shot 都必須對回腳本，不得新增腳本與資源包沒有的案例、Prompt、模板或成果承諾。
+- 字幕與 CTA 放在手機安全可讀區。
+- 若某個 Shot 需要的素材在 Canva 內取不到，或成果無法重現，請標示「需回腳本修正」，不要自行替代。</pre></div><h5 style="color:var(--amber);margin:14px 0 6px">藍圖完成條件</h5><ul class="chk"><li><label><input type="checkbox"><span>每個 Shot 都能對回最終分鏡腳本。</span></label></li><li><label><input type="checkbox"><span>必要成果素材、資源包畫面與素材需求均已列出，且在 Canva 內可取得。</span></label></li><li><label><input type="checkbox"><span>字幕與 CTA 位於手機安全可讀區。</span></label></li><li><label><input type="checkbox"><span>不含腳本或資源包沒有的新承諾。</span></label></li><li><label><input type="checkbox"><span>可以直接依藍圖在 Canva 製作。</span></label></li></ul><p class="chk-done">✓ 藍圖完成</p><h5 style="color:var(--red);margin:14px 0 6px">退回規則</h5><ul class="dash"><li>畫面做不到：回腳本（Draft）。</li><li>成果不能重現：回 Research 或資源包。</li><li>純視覺問題：留在 Production（Design）。</li></ul></div></details>
+  <details class="stage" id="appx-e"><summary><span class="emo">🗂️</span><span><span class="ttl">附錄 E｜Reels Trello 卡片欄位與快速模板</span><span class="ask">Reels 卡片 Description、QA 快速檢查、Data 模板與新人快速路徑</span></span><span class="chev">▶</span></summary><div class="stage-body"><h4>E.1｜Reels 卡片 Description</h4><div class="tpl"><button class="copybtn">複製範本</button><pre>【基本定位】
+主題：
+TA：
+具體職場情境：
+痛點：
+核心觀念：
+Content Format：Reels／Both
+議題來源（Muse）／職場議題轉譯 Project Top 3：
+是否需要 Threads 驗證：YES／NO
+
+【Research】
+核心文章：
+NotebookLM：
+Research Report：
+主要來源：
+代表案例／Before／After：
+可展示成果：
+分享理由：
+收藏理由：
+
+【Resource Pack】
+名稱：
+格式：
+適合誰：
+使用情境：
+領取後可完成的成果：
+內容架構：
+定稿連結：
+測試結果：
+
+【Reels Script】
+NotebookLM 筆記本：
+分鏡腳本逐字稿（初稿）：
+審稿 Project（轉換型 Reels 審稿總監）回饋摘要：
+人工修改摘要：
+最終腳本：
+
+【Production（Design 階段）】
+分鏡藍圖（ChatGPT 輸入／輸出）：
+素材來源（Canva 內）：
+Canva 影片連結：
+粗剪：
+最終影片：
+
+【QA／Review】
+Reels QA 日期／人員：
+留言—私訊—下載測試：
+主管結果：
+退件／通過原因：
+
+【Scheduled（Meta Business Suite）】
+Caption：
+搜尋詞：
+Hashtag：
+留言關鍵字：
+公開回覆：
+第一則私訊：
+資源連結：
+Trial Reels：YES／NO
+發布時間：
+發布連結：
+限動排程（3 則，連結貼紙連回當天貼文）：
+
+【Reels Data】
+播放／觸及／非追蹤者觸及：
+3 秒觀看／平均觀看時間／完播率：
+分享／分享率／收藏／收藏率：
+留言／有效關鍵字留言：
+私訊觸發／連結點擊／實際領取：
+限動觀看數／連結點擊／回覆人數：
+一句話觀察：
+實驗假設與下一步：</pre></div><h4>E.2｜Reels QA 快速 Checklist</h4><ul class="chk"><li><label><input type="checkbox"><span>前 3 秒看懂主題、TA 或成果。</span></label></li><li><label><input type="checkbox"><span>影片、腳本、Caption、CTA 與資源包一致。</span></label></li><li><label><input type="checkbox"><span>字幕手機可讀；聲音、畫面、素材與品牌元素正確。</span></label></li><li><label><input type="checkbox"><span>Before／After 與成果可重現，無誇大或未查證內容。</span></label></li><li><label><input type="checkbox"><span>留言觸發、公開回覆、第一則私訊、按鈕與下載連結測試成功。</span></label></li><li><label><input type="checkbox"><span>最終版、資源包、腳本、分鏡藍圖與 Canva 連結均回填 Trello。</span></label></li></ul><p class="chk-done">✓ 快速檢查完成</p><h4>E.3｜Reels Data 快速模板</h4><div class="tbl-scroll"><table><tr><th>層級</th><th>核心指標</th><th>判讀問題</th></tr><tr><td><b>觸及／觀看</b></td><td>播放、觸及、非追蹤者觸及、3 秒觀看、平均觀看時間、完播率</td><td>Hook 與節奏是否讓正確 TA 看懂並留下？</td></tr><tr><td><b>擴散／價值</b></td><td>分享、分享率、收藏、收藏率、按讚、追蹤</td><td>內容是否值得保存或傳給別人？</td></tr><tr><td><b>留言／轉換</b></td><td>留言、有效關鍵字、私訊觸發、連結點擊、實際領取</td><td>CTA 與資源包是否承接得住？</td></tr><tr><td><b>實驗</b></td><td>Trial Reels、版本、假設、結果、卡關</td><td>下一次應測 Hook、素材、節奏、CTA 還是資源包？</td></tr></table></div><h4>E.4｜新人 Reels 快速路徑</h4><ol class="num"><li>從 Muse 日報挑出可解決具體職場問題的議題，交給「職場議題轉譯」Project 取得 Top 3，並決定形式、主題與資源包方向。</li><li>建立 Idea，必要時先用 Threads 驗證切角。</li><li>在 NotebookLM 延伸 5–8 個相關來源，用心智圖與報告完成 Research Report。</li><li>定義資源包成果、完成內容架構（NotebookLM 起草），人工測試並定稿。</li><li>從資源包選一個代表案例，在 NotebookLM 完成分鏡腳本逐字稿。</li><li>送「轉換型 Reels 審稿總監」Project 審稿，人工修改並定稿。</li><li>用 ChatGPT 指令生成分鏡藍圖，確認素材在 Canva 內可取得。</li><li>在 Canva 完成成果素材、畫面、粗剪、字幕、音效與品牌元素。</li><li>完成 Reels QA、留言／私訊／下載測試與主管 Review。</li><li>用 Business Suite 排程發布，回填三層 Data，保存資源包、腳本、藍圖、素材與實驗紀錄後 Archive。</li></ol></div></details>
+</section>
+
 <!-- ═══════════ 小測驗 ═══════════ -->
 <section id="quiz">
   <div class="sec-eyebrow">FINAL CHECK</div>
   <h2>🎯 情境小測驗</h2>
-  <p class="sec-lead">十道實戰情境題。全部答對，代表你已經可以獨立在看板上作業了。答錯沒關係，每題都會告訴你對應的規則在哪。</p>
-  <p class="quiz-progress">得分：<b id="quizScore">0</b> / 10</p>
+  <p class="sec-lead">實戰情境題。全部答對，代表你已經可以獨立在看板上作業了。答錯沒關係，每題都會告訴你對應的規則在哪。</p>
+  <p class="quiz-progress">得分：<b id="quizScore">0</b> / <span id="quizTotal"></span></p>
   <div id="quizBox"></div>
   <div class="quiz-result" id="quizResult">
-    <div class="score"><span id="finalScore">0</span> / 10</div>
+    <div class="score"><span id="finalScore">0</span> / <span id="finalTotal"></span></div>
     <p id="finalMsg"></p>
     <button class="btn-main" id="quizRetry">重新測驗</button>
   </div>
@@ -1361,6 +2945,29 @@ Checklist：已完成／未完成
 
 </main>
 
+<section id="updates" class="wrap"><div class="sec-eyebrow">VERSION NOTES</div><h2>版本更新重點</h2><p class="sec-lead">給主管與資深小編：這一版改了什麼。新人學習可以跳過。</p>
+  <div class="card tone-amber">
+    <p style="font-weight:700;margin-bottom:8px">v2.2（本次）｜工具鏈與製作方式更新</p>
+    <ul class="dash">
+      <li><b>Idea</b> 改用「<b>Muse 職場議題情報排程</b>」每日收集議題，再由「<b>職場議題轉譯</b>」ChatGPT Project 產出 <b>Top 3 推薦標題＋資源包方向</b>，小編據此決定貼文形式、主題與資源包。</li>
+      <li><b>Research</b> 用 <b>NotebookLM</b> 的心智圖與報告快速理解主題；<b>輪播頁面文案、Reels 分鏡腳本逐字稿、資源包</b>都在 NotebookLM 起草，人工核對後才定稿。</li>
+      <li><b>停用</b>「標準化腳本 GPT」與「藍圖助手 GPT」。腳本審稿改用 ChatGPT Projects；分鏡藍圖改由小編用 ChatGPT 指令生成，在 Design／Production 階段當作 Canva 製作參考。</li>
+      <li><b>輪播與 Reels 影片都在 Canva 完成</b>，Reels 素材一律在 Canva 內取得。</li>
+      <li><b>Scheduled</b> 統一用 <b>Meta Business Suite</b> 排程輪播、Reels 與限動。</li>
+      <li>新增「<b>視覺與限動規格</b>」：輪播字級與顏色規則（強制）、每篇輪播搭配 3 則限動的製作與發佈 SOP。</li>
+    </ul>
+    <p style="font-weight:700;margin:16px 0 8px">v2.1｜Carousel／Reels 雙路徑</p>
+    <ul class="dash">
+      <li>同一條生產線在 Research 後依 Content Format 分流，Trello List 不增加，以卡片欄位與 Checklist 管理。</li>
+      <li>Reels 資源包 Gate、Reels QA、留言私訊領取測試、Trial Reels 選用、Reels 三層 Data、完整 30 步 SOP。</li>
+    </ul>
+    <p style="font-weight:700;margin:16px 0 8px">v2.0</p>
+    <ul class="dash">
+      <li>新增 Threads 條件式市場驗證與 Research 正式階段；把原始數據、單篇成績、跨貼文策略拆成三個區域。</li>
+    </ul>
+  </div>
+
+  </section>
 <footer>
   <div class="wrap">
     <p class="ending">你不是只在做一篇貼文。<br>你是在讓一張卡片，從主題、證據、內容、視覺、品質、品牌、發布、數據，<br>一路走到<span>可被保留與學習的結案</span>。</p>
@@ -1369,6 +2976,8 @@ Checklist：已完成／未完成
       <tr><th>版本</th><th>日期</th><th>更新摘要</th></tr>
       <tr><td>v1.0</td><td>第一版</td><td>建立 Idea → Draft → Design → QA → Review → Scheduled → Data → Archive 生產線、卡片模板、數據與舊卡治理概念。</td></tr>
       <tr><td>v2.0</td><td>2026-07</td><td>新增 Threads 條件式驗證與 Research 正式階段；更新所有 Stage SOP、交接規則、Data／Archive 邏輯與文件結構。</td></tr>
+      <tr><td>v2.1</td><td>2026-07</td><td>加入 Carousel／Reels 雙路徑、Reels 資源包 Gate、標準化腳本 GPT 與藍圖助手 GPT、Reels QA、留言自動私訊測試、Trial Reels、Reels 三層 Data、30 步 SOP 與卡片模板。</td></tr>
+      <tr><td>v2.2</td><td>2026-12</td><td>Idea 改用 Muse＋職場議題轉譯 Project；Research 與 Draft 以 NotebookLM 起草；停用標準化腳本 GPT 與藍圖助手 GPT，改用 ChatGPT Projects 審稿與分鏡藍圖指令；輪播與 Reels 在 Canva 完成；Scheduled 統一用 Meta Business Suite；新增輪播字級與顏色規則（強制）及 3 則限動 SOP。</td></tr>
     </table></div>
     <h3 style="justify-content:center">文件維護規則</h3>
     <div class="card">
@@ -1379,7 +2988,7 @@ Checklist：已完成／未完成
         <li>發布新版前，檢查所有 List Description、範本卡與新人教材是否同步。</li>
       </ul>
     </div>
-    <p class="foot-meta">JOBUS 協作專案流程優化作業 v2.0（正式版）・2026 年 7 月・本頁與 Word 母版同步維護</p>
+    <p class="foot-meta">JOBUS 協作專案流程優化作業 v2.2（正式版）・2026 年 12 月・本頁與 Word 母版同步維護</p>
   </div>
 </footer>
 
@@ -1433,7 +3042,10 @@ var routes = [
   {back:'Draft', path:'Draft → Design → QA'},
   {back:'Design', path:'Design → QA'},
   {back:'對應責任階段', path:'修正 → QA → 必要時 Review'},
-  {back:'對應責任階段', path:'修正 → QA → Review／重新排程'}
+  {back:'對應責任階段', path:'修正 → QA → Review／重新排程'},
+  {back:'資源包（Draft 階段）；證據有問題則回 Research', path:'資源包 → 分鏡腳本 → Production → QA'},
+  {back:'Draft（分鏡腳本）；成果無法重現則回 Research／資源包', path:'腳本 → Production → QA'},
+  {back:'Design／Production', path:'Production → QA'}
 ];
 var routerOut = document.getElementById('routerOut');
 document.querySelectorAll('#routerOpts button').forEach(function(btn){
@@ -1508,7 +3120,44 @@ var quizData = [
     opts:['內容豐富很好，直接進 Research','拆成多張卡片，每張只留一個核心觀念','先全部寫完再說','讓 Design 決定要留哪個'],
     ans:1,
     expl:'<b>鐵律 5</b>：一張卡只有一個核心觀念。主題太大就拆卡，否則觀眾與數據都無法判讀。'
+  },
+  {
+    q:'Muse 日報裡有一則很熱的職場新聞，你想直接拿來當題目。v2.2 的正確做法是？',
+    opts:['直接建 Idea 卡，標題照抄新聞','回到原始來源確認後，交給「職場議題轉譯」Project 產出 Top 3 推薦標題與資源包方向，再由你決定形式、主題與資源包','交給 NotebookLM 直接寫成貼文','丟給審稿總監判斷要不要做'],
+    ans:1,
+    expl:'<b>Idea 階段</b>：Muse 日報只是找題材的起點。挑出的議題要確認原始來源，由「職場議題轉譯」Project 給 Top 3 與資源包方向，最後形式、主題與資源包由小編決定。'
+  },
+  {
+    q:'NotebookLM 產出的輪播草稿或 Reels 分鏡腳本逐字稿，可以直接當最終版嗎？',
+    opts:['可以，AI 寫的就是完成品','可以當起草材料，但必須由人工查證、確認後才算定稿','完全不能用，只能手寫','只有 Reels 腳本可以直接用'],
+    ans:1,
+    expl:'<b>AI 起草不等於完成</b>：v2.2 允許在 NotebookLM 起草，但事實、TA、資源一致性與語氣都要人工查證定稿，之後才能進審稿與 QA。'
+  },
+  {
+    q:'Reels 的分鏡藍圖應該在哪個階段、用什麼完成？',
+    opts:['Idea 階段，用 Muse','Draft 階段，用 NotebookLM','Design／Production 階段，用 ChatGPT 指令生成，作為 Canva 製作的參考','Scheduled 階段，由主管提供'],
+    ans:2,
+    expl:'<b>分鏡藍圖</b>在 Design／Production 階段產出，是 Canva 製作時對照的參考；藍圖不得新增腳本與資源包沒有的承諾。Reels 素材都在 Canva 內取得。'
+  },
+  {
+    q:'要排程輪播、Reels 或限動，v2.2 規定使用哪個工具？',
+    opts:['Instagram App 直接發','Meta Business Suite','Canva 內建發布','ManyChat'],
+    ans:1,
+    expl:'<b>Scheduled 階段</b>：輪播、Reels、限動統一用 Meta Business Suite 排程。ManyChat 只在自動化流程測試通過後才使用。'
+  },
+  {
+    q:'每篇輪播貼文搭配的限時動態，規格是？',
+    opts:['1 則，附投票貼紙','3 則，全部帶連結貼紙，連到當天那篇輪播貼文','3 則，其中 1 則只轉發不帶連結','不用限動'],
+    ans:1,
+    expl:'<b>限動 SOP</b>：每篇 3 則，每則只做一個動作，全部用「連結貼紙」連到當天輪播貼文網址，不用投票或問答。先發輪播，再於 Business Suite 建立限動（約 20:00）。'
+  },
+  {
+    q:'輪播設計稿中，橘色可以用在哪裡？',
+    opts:['任何想強調的字都可以','只用在 👉 結論句','標題與標籤','背景底色'],
+    ans:1,
+    expl:'<b>輪播視覺規則（強制）</b>：橘色只用於 👉 結論句；紅色只用在指定位置；底圖暗化要保留。字級也有標準值：標題 65、小標 41、內文 34、標籤 27、特殊表格 31。'
   }
+
 ];
 
 var quizBox = document.getElementById('quizBox');
@@ -1518,6 +3167,7 @@ var score = 0, answered = 0;
 function renderQuiz(){
   score = 0; answered = 0;
   quizScoreEl.textContent = '0';
+  document.getElementById('quizTotal').textContent = quizData.length;
   document.getElementById('quizResult').classList.remove('show');
   quizBox.innerHTML = '';
   quizData.forEach(function(item, qi){
@@ -1555,10 +3205,11 @@ function renderQuiz(){
 function showResult(){
   var r = document.getElementById('quizResult');
   document.getElementById('finalScore').textContent = score;
+  document.getElementById('finalTotal').textContent = quizData.length;
   var msg;
-  if(score === 10) msg = '滿分！你已經完全掌握 v2 流程，可以獨立作業，甚至帶新人了 🎉';
-  else if(score >= 8) msg = '很棒！只差一點點，回頭看一下答錯那題對應的章節就完整了。';
-  else if(score >= 5) msg = '基礎有了。建議重讀「七大鐵律」與「角色邊界」，再測一次。';
+  if(score === quizData.length) msg = '滿分！你已經完全掌握 v2 流程，可以獨立作業，甚至帶新人了 🎉';
+  else if(score >= Math.ceil(quizData.length*0.8)) msg = '很棒！只差一點點，回頭看一下答錯那題對應的章節就完整了。';
+  else if(score >= Math.ceil(quizData.length*0.5)) msg = '基礎有了。建議重讀「七大鐵律」與「角色邊界」，再測一次。';
   else msg = '別擔心，先回到「新人 3 分鐘版」和「十階段 SOP」慢慢看，看完再來挑戰。';
   document.getElementById('finalMsg').textContent = msg;
   r.classList.add('show');
