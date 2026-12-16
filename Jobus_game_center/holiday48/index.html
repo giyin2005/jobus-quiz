@@ -136,15 +136,109 @@ h3{font-size:16px;margin:15px 0 4px}
   .util{width:33px}.controls{gap:6px}dialog{padding:17px}
 }
 @media(max-height:540px){.panel{position:static}}
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.delta{opacity:1}}
+/* Opening scene */
+.cover .board,.cover #reset,.cover #help,.cover footer,body:not(.cover) #welcome{display:none}
+.cover{background:#ffebb5}
+.cover main{width:100%;height:100vh;height:100svh;min-height:560px;position:relative;isolation:isolate;padding:0}
+.cover nav{position:absolute;left:50%;transform:translateX(-50%);width:min(94%,1150px);top:max(18px,env(safe-area-inset-top));z-index:2}
+.cover .hero{position:absolute;inset:0;box-shadow:none;border:0;border-radius:0;background:#78daf9}
+.cover #scene{width:100%;height:100%;aspect-ratio:auto}
+.cover h1{width:min(84%,68svh,700px);left:50%;top:24%;transform:translate(-50%,-50%);gap:clamp(5px,1svh,16px)}
+.cover .subtitle{font-size:clamp(17px,3svh,29px);border-width:3px;border-radius:11px;box-shadow:0 4px var(--ink)}
+.cover .z{left:51.5%;top:40.5%;right:auto;font-size:clamp(17px,2.4svh,24px)}
+#welcome{position:absolute;inset:66% 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3svh,32px)}
+#welcome h2{font-size:clamp(19px,min(5.5vw,3.7svh),34px);font-weight:900;letter-spacing:.015em}
+#welcome p{font-size:clamp(13px,min(3.65vw,2.2svh),19px);margin-top:7px;color:#453d40;font-weight:600}
+#start{font-size:clamp(21px,3svh,29px);letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:15px;width:min(78%,350px);height:clamp(57px,8.4svh,82px);background:#ffda55;border:3px solid;border-radius:17px;box-shadow:inset 0 5px #fff2a3,inset 0 -7px #f0a33a,0 5px var(--ink);font-weight:900}
+#start svg{height:1em;width:1em;fill:var(--ink);stroke:none;animation:go 1s steps(3) infinite}
+#start:active{box-shadow:inset 0 4px #ffe594,0 1px var(--ink);transform:translateY(4px)}
+@media(hover:hover){#start:hover{background:#ffe577}}
+@keyframes go{50%{transform:translateX(5px)}}
+#welcome small{color:#625041;font:700 clamp(11px,1.6svh,15px) monospace;letter-spacing:.08em}
+.cover .controls button{width:auto;gap:6px;padding:0 13px;font-size:15px}
+.cover .controls button::after{content:attr(aria-label)}
+#music[aria-pressed="false"] .slash{display:block}
+.slash{display:none}
+#music[aria-pressed="false"],#sound[aria-pressed="false"]{color:#576679;background:#e4f3f4}
+@media(max-width:480px){
+  .cover .controls button{padding:0 9px;font-size:13px;gap:4px}
+  .controls{gap:6px}
+  .cover nav{top:max(13px,env(safe-area-inset-top))}
+  .brand{font-size:clamp(15px,4.5vw,18px)}
+  .cover h1{width:min(89%,65svh);top:24%}
+  .cover .z{top:40%}
+  #welcome{gap:clamp(16px,3.4svh,32px)}
+}
+@media(max-width:355px){
+  .cover .controls button{padding:0 7px}
+  .brand canvas{width:26px}.brand{gap:3px}
+  .controls{gap:5px}
+  #welcome p{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .cover main{min-height:340px}
+  .cover h1{left:28%;width:42%;top:32%}
+  .cover .subtitle{font-size:15px}
+  .cover .z{left:28%;top:47%}
+  #welcome{inset:32% 1% 0 49%;gap:16px}
+  #welcome div{padding:9px 12px;background:#fff9e6f5;border:var(--edge);border-radius:16px}
+  #welcome h2{font-size:17px}
+  #welcome p{font-size:12px;margin-top:3px}
+  #start{font-size:18px;height:50px;width:80%}
+  .cover nav{top:10px}
+}
+/* The prompt becomes a live account of the last turn. */
+.enter{animation:pop .22s ease-out}
+.section{min-height:46px;gap:5px}
+#companion{display:flex;align-items:center;gap:10px;min-width:0}
+#companion canvas{width:39px;flex:none}
+#companion h2{font-size:19px;line-height:1.35;letter-spacing:0}
+#companion p{font-size:14px;color:#39576b;font-weight:500}
+#companion b{color:#ab4327;font:900 .94em monospace}
+#companion .positive{color:#097253}
+.undo{flex:none}
+.guide .card:first-child{background:#fff3b8;outline:3px solid #f4ac32;outline-offset:2px}
+.guide .card:first-child::after{content:'';position:absolute;width:22px;height:26px;right:8px;bottom:28px;pointer-events:none;background:var(--ink);clip-path:polygon(0 0,20% 0,20% 12%,40% 12%,40% 25%,60% 25%,60% 37%,80% 37%,80% 50%,100% 50%,100% 60%,61% 60%,61% 76%,76% 76%,76% 100%,51% 100%,51% 83%,40% 83%,40% 67%,30% 67%,30% 75%,18% 75%,18% 85%,0 85%);animation:tap 1.25s steps(5) infinite}
+@keyframes tap{0%,65%,100%{transform:translate(5px,4px)}30%,45%{transform:translate(-3px,-4px)}}
+#left{display:inline-block}
+#clock{position:relative}
+.card.hit{animation:hit .42s ease-out}
+.hit canvas{animation:flip .45s ease-out}
+@keyframes hit{0%{background:#ffdc6a;transform:translateY(3px) scale(.96)}45%{background:#ffeab4;transform:translateY(-3px) scale(1.03)}}
+@keyframes flip{35%{transform:translateY(-7px) rotate(-12deg)}68%{transform:rotate(7deg)}}
+.flash{animation:jump .48s both}
+@keyframes jump{30%{transform:scale(1.19) translateY(-1px);color:#ba5026}60%{transform:scale(.96)}}
+.statLabel .tag canvas{flex:none}
+#meters .delta{font-weight:900;animation:rise 2.4s forwards}
+.track i{transition:width .54s cubic-bezier(.2,.7,.25,1)}
+.lastMove{background:#e0f5f0;border-radius:10px;color:#225358;padding:8px 5px;font-size:14px}
+.lastMove span{display:inline-block;padding:0 4px;font:bold 13px monospace}
+.lastMove canvas{display:inline-block;vertical-align:middle;width:17px;margin:0 2px 0 0}
+.lastMove div{margin-top:5px}
+@media(min-width:761px){.section{margin-bottom:12px}}
+@media(max-width:760px){
+  #companion{gap:6px}#companion canvas{width:28px}
+  #companion h2{font-size:15px}#companion p{font-size:12px;line-height:1.4}
+  .section{margin:12px 0 9px;min-height:45px}
+  .undo{padding:7px 9px}
+  .guide .card:first-child::after{width:16px;height:20px;right:6px;bottom:24px}
+}
+@media(max-width:365px){
+  #companion h2{font-size:14px}
+  #companion canvas{display:none}
+  .undo{padding:6px;font-size:12px}
+  #companion p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,#meters .delta{animation:none!important;transition:none!important}.delta{opacity:1}}
 </style>
 </head>
-<body>
+<body class="cover">
 <main>
 <nav aria-label="遊戲控制">
   <div class="brand"><canvas data-icon="island"></canvas>Jobus Play Lab</div>
   <div class="controls">
-    <button id="sound" class="util" aria-label="音效" aria-pressed="false" title="開啟音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button>
+    <button id="music" class="util" aria-label="音樂" aria-pressed="true" title="關閉音樂"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="15" rx="3" ry="2.5" fill="currentColor"/><path class="slash" d="M3 3l18 18"/></svg></button>
+    <button id="sound" class="util" aria-label="音效" aria-pressed="true" title="關閉音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
     <button id="help" class="util" aria-label="玩法說明" title="玩法說明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14m0 3v.1"/></svg></button>
     <button id="reset" class="util" aria-label="重新開始" title="重新開始"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.6 7"/></svg></button>
   </div>
@@ -152,8 +246,14 @@ h3{font-size:16px;margin:15px 0 4px}
 <header class="hero">
   <canvas id="scene" aria-hidden="true"></canvas>
   <h1><canvas id="logo" role="img" aria-label="Holiday 48"></canvas><span class="subtitle">假期 48 小時</span></h1>
-  <span class="z" aria-hidden="true">Z <sup>z</sup></span>
+  <span id="reaction" class="z" aria-hidden="true">Z <sup>z</sup></span>
 </header>
+<div id="welcome">
+  <div><h2>下班了！這 48 小時，聽你的。</h2>
+  <p>點活動卡安排假期，看看你會解鎖哪個稱號。</p></div>
+  <button id="start"><svg aria-hidden="true" viewBox="0 0 12 14"><path d="M0 0h3v2h3v2h3v2h3v2H9v2H6v2H3v2H0z"/></svg>開始我的假期</button>
+  <small>HOLIDAY 48　·　V0.2</small>
+</div>
 <div class="board">
   <aside class="panel" aria-label="假期狀態">
     <div>
@@ -165,13 +265,13 @@ h3{font-size:16px;margin:15px 0 4px}
   </aside>
   <section>
     <div class="section">
-      <h2 class="tag"><canvas data-icon="calendar"></canvas>想做點什麼？</h2>
+      <div id="companion"><canvas data-icon="pet"></canvas><div role="status"><h2 id="turn"></h2><p id="tip"></p></div></div>
       <button class="undo" id="undo" disabled><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11q7 0 7 7v2"/></svg>上一步</button>
     </div>
     <div id="cards"></div>
   </section>
 </div>
-<footer>Jobus Play Lab　·　V0.1　·　遊戲數值僅供娛樂，非健康診斷</footer>
+<footer>Jobus Play Lab　·　V0.2　·　遊戲數值僅供娛樂，非健康診斷</footer>
 </main>
 <div id="toast" role="status"></div>
 <dialog id="modal" aria-labelledby="title"></dialog>
@@ -180,7 +280,12 @@ h3{font-size:16px;margin:15px 0 4px}
 // Original pixel artwork. Each primitive snaps to whole pixels on the low-resolution canvas.
 function brushes(canvas) {
   const ctx=canvas.getContext('2d');
-  const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+  let scale=1;
+  const box=(x,y,w,h,c)=>{
+    ctx.fillStyle=c;
+    const left=Math.round(x*scale),top=Math.round(y*scale);
+    ctx.fillRect(left,top,Math.round((x+w)*scale)-left,Math.round((y+h)*scale)-top);
+  };
   function line(x,y,X,Y,c,b=1){
     const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);
     for(let i=0;i<=n;i++)box(x+(X-x)*i/n,y+(Y-y)*i/n,b,b,c);
@@ -203,12 +308,13 @@ function brushes(canvas) {
       for(let i=0;i<hits.length;i+=2)box(hits[i],y,hits[i+1]-hits[i],1,c);
     }
   }
-  return [box,oval,line,poly,ctx];
+  return [box,oval,line,poly,ctx,s=>scale=s];
 }
 const ink='#223750', milk='#fffdf0', gold='#ffca43', coral='#ff7458', aqua='#54d4cb', green='#80d16f';
-function beach(canvas,small,phase) {
-  const W=canvas.width=small?258:456, H=canvas.height=90;
-  const [r,o,l,p,c]=brushes(canvas);
+function beach(canvas,small,phase,cover,landscape) {
+  const W=canvas.width=cover?Math.max(154,Math.round(300*canvas.clientWidth/canvas.clientHeight)):(small?258:456);
+  const H=canvas.height=cover?300:90;
+  const [r,o,l,p,c,setScale]=brushes(canvas);
   let seed=152;
   const rnd=n=>(seed=seed*16807%2147483647)%n;
   for(const [y,color] of [[0,'#68c8f5'],[7,'#78d5fa'],[18,'#8de1ff'],[29,'#a5ecff'],[39,'#c7f6ff'],[47,'#439fce'],[49,'#37c3df'],[54,'#4adcd9'],[60,'#74e9d8'],[66,'#a0f6de']])r(0,y,W,H-y,color);
@@ -226,29 +332,11 @@ function beach(canvas,small,phase) {
     }
     r(x-5,y+8,11,1,milk);r(x+48*s,y+9,16,1,milk);
   }
-  cloud(-20,25,1.4);cloud(W-194,30,.8);cloud(W-126,17,1.2);cloud(W-57,32,1);cloud(27,40,.7);
-  if(!small){cloud(81,18,.8);cloud(205,39,.55)}
-  for(let i=0;i<12;i++)r(rnd(W),rnd(42),rnd(11)+2,1,'#ffffff80');
-  for(let x of [-5,W-181,W-21]){
-    for(let j=0;j<8;j++)o(x+3*j,39+rnd(5),12,9,'#67bed0');
-    r(x-3,47,40,2,'#92dbcd');r(x,48,32,1,'#fff1b5');
-  }
-  for(let i=0;i<170;i++)r(rnd(W),49+rnd(19),2+rnd(10),1,i%3?'#b9ffef88':'#eaffff');
   function gull(x,y){
     l(x,y,x+3,y+2,ink);l(x+3,y+2,x+7,y-1,ink);r(x-1,y,2,1,ink);r(x+7,y-1,2,1,ink);
   }
-  gull(W-154,14);gull(W-143,9);if(!small)gull(53,17);
-  const bx=small?14:65;
-  p(milk,bx,51,bx+8,38,bx+8,51);p(coral,bx+10,51,bx+10,42,bx+15,51);
-  l(bx+9,38,bx+9,53,'#8f7670');r(bx-1,52,18,1,ink);r(bx+1,53,14,2,'#c46143');
-  for(let x=0;x<W;x++){
-    const y=Math.round(68+Math.cos(x/13)*1.3+Math.sin(x/34)*2-6*x/W);
-    r(x,y-3,1,32,milk);r(x,y,1,30,'#ffd389');r(x,y+3,1,30,'#ffeaac');
-    if(rnd(3)==0)r(x,y-5,3,1,milk);
-  }
-  for(let i=0;i<140;i++)r(rnd(W),71+rnd(19),1+rnd(4),1,i%3?'#f9cc7b':'#fff8d7');
   function palm(x,y,flip,s){
-    c.save();c.translate(x,y);c.scale(flip*s,s);
+    c.save();c.translate(x,y);c.scale(flip,1);setScale(s);
     p('#594655',-3,0,3,-1,13,14,21,38,26,70,13,70,12,39,6,17);
     p('#b76945',-1,0,3,1,12,15,19,38,24,69,15,69,13,40,8,17);
     for(let i=0;i<7;i++){
@@ -268,9 +356,8 @@ function beach(canvas,small,phase) {
       }
     }
     leaf(-52,8,13,9);leaf(-35,-9,9,10);leaf(-25,24,8,11);leaf(-9,29,6,9);leaf(33,13,12,10);leaf(22,27,9,9);leaf(30,-6,8,11);
-    o(-3,4,8,8,'#694352');o(2,1,8,8,'#854745');o(3,2,5,4,'#c47541');c.restore();
+    o(-3,4,8,8,'#694352');o(2,1,8,8,'#854745');o(3,2,5,4,'#c47541');setScale(1);c.restore();
   }
-  palm(W-36,7,1,1);palm(21,-3,-1,small?.77:1.1);
   function bush(x,y,dir){
     c.save();c.translate(x,y);c.scale(dir,1);
     for(let i=0;i<14;i++){
@@ -283,22 +370,137 @@ function beach(canvas,small,phase) {
     }
     c.restore();
   }
+  if(!cover){
+  cloud(-20,25,1.4);cloud(W-194,30,.8);cloud(W-126,17,1.2);cloud(W-57,32,1);cloud(27,40,.7);
+  if(!small){cloud(81,18,.8);cloud(205,39,.55)}
+  for(let i=0;i<12;i++)r(rnd(W),rnd(42),rnd(11)+2,1,'#ffffff80');
+  for(let x of [-5,W-181,W-21]){
+    for(let j=0;j<8;j++)o(x+3*j,39+rnd(5),12,9,'#67bed0');
+    r(x-3,47,40,2,'#92dbcd');r(x,48,32,1,'#fff1b5');
+  }
+  for(let i=0;i<170;i++)r(rnd(W),49+rnd(19),2+rnd(10),1,i%3?'#b9ffef88':'#eaffff');
+  gull(W-154,14);gull(W-143,9);if(!small)gull(53,17);
+  const bx=small?14:65;
+  p(milk,bx,51,bx+8,38,bx+8,51);p(coral,bx+10,51,bx+10,42,bx+15,51);
+  l(bx+9,38,bx+9,53,'#8f7670');r(bx-1,52,18,1,ink);r(bx+1,53,14,2,'#c46143');
+  for(let x=0;x<W;x++){
+    const y=Math.round(68+Math.cos(x/13)*1.3+Math.sin(x/34)*2-6*x/W);
+    r(x,y-3,1,32,milk);r(x,y,1,30,'#ffd389');r(x,y+3,1,30,'#ffeaac');
+    if(rnd(3)==0)r(x,y-5,3,1,milk);
+  }
+  for(let i=0;i<140;i++)r(rnd(W),71+rnd(19),1+rnd(4),1,i%3?'#f9cc7b':'#fff8d7');
+  palm(W-36,7,1,1);palm(21,-3,-1,small?.77:1.1);
   bush(0,80,1);bush(15,93,1);bush(W,77,-1);bush(W-12,92,-1);
-  // Beach towel, calico cat and a glass of iced tea.
-  c.save();c.translate(W-(small?100:130),25);
+  }else openingBeach();
+  function openingBeach(){
+    const wide=W>340,mid=Math.round(W/2);
+    const sea=wide?119:114,shore=163;
+    for(const [y,color] of [[0,'#5abff2'],[17,'#6bcdfa'],[42,'#7ad8fb'],[65,'#90e4ff'],[87,'#abedff'],[103,'#c8f5ff']])
+      r(0,y,W,H-y,color);
+    const sun=Math.round(W*.81);
+    o(sun-16,66,32,32,'#fff1a6');o(sun-13,69,26,26,'#ffda64');
+    for(let x=-48;x<W;x+=63+rnd(45))cloud(x,sea-10-rnd(15),1+rnd(10)/10);
+    cloud(-11,51,1.3);cloud(W-47,29,1.5);cloud(W*.62,sea-10,.75);
+    for(let i=0;i<26;i++)r(rnd(W),20+rnd(83),rnd(14)+4,1,'#ffffff75');
+    for(let x of [-12,W-58,Math.round(W*.6)]){
+      for(let j=0;j<12;j++)o(x+j*4,sea-4-rnd(9),18,18,'#63baca');
+      for(let j=0;j<15;j++)o(x+j*4,sea-3-rnd(4),13,11,'#49adac');
+      r(x,sea-2,55,3,'#fff0b2');
+    }
+    for(const [y,color] of [[sea,'#3699c5'],[sea+3,'#29b5d7'],[sea+11,'#37cada'],[sea+21,'#4fe1da'],[sea+31,'#84efd9'],[sea+40,'#aeffe1']])
+      r(0,y,W,H-y,color);
+    for(let i=0;i<W*1.4;i++)r(rnd(W),sea+1+rnd(45),rnd(10)+1,1,['#bafbf5','#eafffd','#177fb344'][i%3]);
+    for(let i=0;i<42;i++)r(sun-13+rnd(24),sea+1+rnd(39),rnd(9)+2,1,'#fffbc8');
+    for(let x=0;x<W;x++){
+      const y=shore+Math.round(2*Math.cos(x/11)+3*Math.sin(x/22));
+      if(rnd(4)==1)r(x,y-6,rnd(6),1,milk);
+      r(x,y-3,1,H-y+3,milk);r(x,y,1,H-y,'#f8be77');r(x,y+5,1,H-y,'#ffdf95');r(x,y+12,1,H-y,'#ffe6ad');
+    }
+    for(let i=0;i<W*2;i++){
+      let x=rnd(W),y=shore+14+rnd(122);
+      if(y>193&&Math.abs(mid-x)<Math.min(108,W*.45))continue;
+      r(x,y,1+rnd(4),1,i%2?'#f8cc8b':'#fff3ca');
+    }
+    gull(mid-45,92);gull(mid-55,97);gull(mid+38,102);
+    const bx=wide?mid-88:Math.round(W*.21);
+    p(milk,bx,sea+10,bx+11,sea-9,bx+11,sea+10);
+    p(coral,bx+13,sea+10,bx+13,sea-4,bx+21,sea+10);
+    r(bx+12,sea-9,1,22,'#94655a');r(bx-1,sea+11,24,2,ink);r(bx+1,sea+13,20,2,'#e65b3c');r(bx-4,sea+15,26,1,milk);
+    const edge=Math.min(Math.round(W*.16),Math.max(16,mid-100));
+    if(wide){
+      palm(edge-9,102,-1,1.1);palm(W-edge+6,99,1,1.14);
+    }
+    palm(edge,wide?54:87,-1,wide?1.9:1.47);
+    palm(W-edge,wide?42:81,1,wide?2.1:1.57);
+    function grove(x,y,dir,s){
+      c.save();c.translate(x,y);setScale(s);bush(0,0,dir);setScale(1);c.restore();
+    }
+    for(const dir of [1,-1]){
+      const x=dir===1?0:W;
+      grove(x,177,dir,wide?2.55:.94);grove(x,188,dir,wide?1.7:.78);
+      if(wide)grove(x+dir*26,194,dir,1.15);
+      grove(x,H,dir,wide?2.7:1.1);grove(x+dir*16,H+3,dir,wide?1.9:1);
+    }
+    // Shells, an inquisitive crab and a starfish.
+    const x=mid+Math.min(88,Math.round(W*.385)),y=188;
+    o(x-2,y+5,17,3,'#e8ac62');
+    for(const k of [0,7]){r(x+k,y+3,4,3,'#b6413b');r(x+k-2,y-2,4,5,coral)}
+    r(x+1,y,10,5,'#b64240');r(x+1,y,10,4,'#ff7742');
+    r(x+3,y-1,2,2,ink);r(x+7,y-1,2,2,ink);
+    const sx=mid-Math.min(94,Math.round(W*.36));
+    p('#ee8059',sx,179,sx+2,184,sx+8,184,sx+4,187,sx+5,191,sx,188,sx-6,191,sx-4,186,sx-7,183,sx-2,184);
+    r(sx-1,184,2,2,'#ffbe60');
+    if(wide){
+      for(let a of [mid-138,mid+158,mid-168]){
+        o(a,218,13,3,'#e4b26f');o(a,212,12,7,'#f79981');o(a+2,211,8,6,'#fff6cb');l(a+6,216,a+5,212,'#e9ac91');
+      }
+    }
+  }
+
+  // Cache the static vista. Only sparkles, waves and the cat move.
+  const backdrop=document.createElement('canvas');
+  backdrop.width=W;backdrop.height=H;
+  backdrop.getContext('2d').drawImage(canvas,0,0);
+  const scale=cover?(landscape?1.35:Math.min(1.18,Math.max(1,W/200))):1;
+  const center=landscape?W*.28:W/2;
+  return (frame,mood)=>{
+  c.drawImage(backdrop,0,0);
+  for(let i=0;i<(cover?36:12);i++){
+    const x=(i*71+13)%W,y=cover?123+(i*19)%32:51+(i*13)%11;
+    const v=(i*13+frame)%16;
+    if(v<6)r(x-1,y,3,1,milk);
+    if(v===3||v===4)r(x,y-2,1,5,milk);
+  }
+  if(cover){
+    for(let i=0;i<9;i++){
+      const x= i*62%W;
+      r(x+frame%12,156-((i*13)%5),5+i%4,1,milk);
+    }
+  }
+  c.save();
+  if(cover){
+    c.translate(Math.round(center-36*scale),Math.round((landscape?256:189)-57*scale));
+    setScale(scale);
+  }else c.translate(W-(small?100:130),25);
   o(-10,47,110,12,'#efb86b');
   p('#ae5451',0,42,83,42,95,57,90,58,-9,58);
   p('#ff7854',0,41,82,41,94,56,-7,56);
   for(let x=2;x<=76;x+=12)p(milk,x,41,x+6,41,x+Math.round(x/4),56,x-6+Math.round(x/4),56);
   o(4,43,75,10,'#cc624d');
+  // Tail and head are animated independently, with paws planted on the towel.
+  const sleepy=mood==='sleep', happy=mood==='happy';
+  const flick=[0,0,1,2,3,2,1,0][frame%8];
+  const tip=27-(sleepy?0:flick*(happy?3:1));
   // Tail
   for(const [b,d,col] of [[8,0,ink],[4,2,'#f4a446']]){
-    l(54+d,39+d,67+d,39+d,col,b);l(67+d,39+d,73+d,33+d,col,b);l(73+d,33+d,73+d,27+d,col,b);
+    l(54+d,39+d,67+d,39+d,col,b);l(67+d,39+d,73+d,33+d,col,b);l(73+d,33+d,73+d,tip+d,col,b);
   }
-  r(75,32,4,2,'#bf6d37');r(72,37,4,2,'#bf6d37');
+  r(75,tip+4,4,2,'#bf6d37');r(72,37,4,2,'#bf6d37');
   o(26,17,42,32,ink);o(28,19,38,28,milk);
   o(43,19,17,11,'#ffb34d');o(50,21,11,10,'#ffb34d');
   o(47,35,19,15,ink);o(48,36,16,12,milk);o(47,36,8,7,milk);r(51,45,1,3,'#daaa8a');
+  c.save();
+  c.translate(0,(sleepy?4:happy?-2:0)+(frame%10>5?1:0));
   p(ink,5,23,6,4,10,3,22,12,31,11,43,3,46,4,47,25);
   p(milk,7,23,8,6,10,6,24,15,31,14,43,6,44,6,45,23);
   p('#ff9d87',10,18,10,9,18,15);p('#ff9d87',36,15,42,9,42,19);
@@ -313,15 +515,29 @@ function beach(canvas,small,phase) {
     l(x+5,23,x+2,26,'#80bfd2',2);l(x+10,23,x+6,27,'#5284a3');
   }
   r(24,31,3,2,ink);l(25,33,23,35,ink);l(25,33,27,35,ink);r(21,34,2,1,ink);r(28,34,2,1,ink);
+  if(happy){
+    o(21,34,9,6,ink);o(23,36,5,3,coral);
+    for(let x of [11,33]){
+      r(x,25,7,2,'#ffe670');r(x+2,23,3,6,'#fff9c4');
+    }
+  }else if(sleepy){
+    o(22,33,7,5,ink);r(24,36,3,2,'#ffa49b');
+  }else if(mood==='worry'){
+    o(43,15,6,8,ink);o(44,16,4,6,'#7ee6ff');r(45,17,1,2,milk);
+    r(21,33,9,4,milk);r(22,35,7,2,ink);
+  }
+  c.restore();
   for(let x of [6,29]){
     o(x,38,15,12,ink);o(x+2,39,11,9,milk);r(x+4,45,1,3,'#dca989');r(x+7,45,1,3,'#dca989');
   }
-  c.translate(-17,31);
+  c.translate(Math.round(-17*scale),Math.round(31*scale));
   l(8,9,12,-2,ink,2);r(12,-2,5,2,ink);
   p(ink,0,5,16,5,14,23,3,23);p('#ffe68e',2,7,14,7,12,21,5,21);r(5,13,7,7,'#ff9238');
   o(-3,0,10,10,ink);o(-2,1,8,8,gold);r(1,2,1,6,milk);r(-1,4,6,1,milk);r(6,9,2,5,milk);
-  c.restore();
+  setScale(1);c.restore();
   if(phase)r(0,0,W,H,phase===1?'#ff82332b':'#12246155');
+  };
+
 }
 function wordmark(canvas){
   const letters=[
@@ -477,23 +693,144 @@ const endings=[
   ['party','快樂充電站','手機剩下 1%，你還有力氣再說一個冷笑話。',(t,s)=>s[1]>=85],
   ['coffee','假日混搭玩家','休息、玩耍、忙一下。這杯假期特調，只有你知道配方。',()=>true]
 ];
-let state,historyStack,deck,toastTimer,ctx,sound=false;
+let state,historyStack,deck,toastTimer,started=false;
 const modal=$('modal');
-function ding(high=false){
-  if(!sound)return;
-  try{
-    ctx??=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state==='suspended')ctx.resume();
-    const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime;
-    osc.type='triangle';osc.frequency.value=high?784:523;
-    osc.frequency.setValueAtTime(high?1046:659,t+.07);
-    gain.gain.setValueAtTime(.13,t);gain.gain.exponentialRampToValueAtTime(.001,t+.21);
-    osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.22);
-  }catch{sound=false;showSound()}
+let music=true,sound=true,ctx,musicBus,fxBus,score,sea,building=false;
+// "Friday Tide" — 16 bars in C, 80 bpm. Render one bar at a time, wrapping note
+// tails around the loop. No requests, external samples or timer-based playback.
+async function compose(context){
+  const rate=24000,beat=.75,length=rate*beat*64;
+  const loop=context.createBuffer(1,length,rate),pcm=loop.getChannelData(0);
+  const chords=[
+    [41,57,60,64,67],[40,55,59,62,67],[38,53,57,60,64],[43,53,59,62,64],
+    [36,52,55,59,62],[33,52,55,60,64],[38,53,57,60,64],[43,53,57,59,62]
+  ];
+  const tune=[
+    [76,79,81,0,79,76],[74,0,71,74,0,0],[72,76,77,76,0,72],[71,0,69,67,0,0],
+    [67,71,74,76,0,79],[76,0,72,0,71,69],[69,72,76,0,74,72],[71,0,0,69,0,0],
+    [72,76,79,0,81,84],[83,79,0,76,74,0],[77,76,72,0,69,72],[74,0,71,0,69,67],
+    [76,0,79,83,0,79],[81,76,0,72,71,0],[72,0,69,72,76,74],[71,74,0,67,0,0]
+  ];
+  const tau=2*Math.PI;
+  function note(at,midi,dur,level,part){
+    const step=tau*440*2**((midi-69)/12)/rate,start=Math.round(at*rate*beat);
+    const n=Math.floor(rate*dur),attack=rate*(part==='keys'?.019:.007);
+    for(let i=0;i<n;i++){
+      const a=i*step,t=i/n;
+      const env=Math.min(1,i/attack)*(1-t)**3;
+      let v=Math.sin(a);
+      if(part==='lead')v+=.24*Math.sin(a*3)+.09*Math.sin(a*5);
+      if(part==='keys')v+=.25*(1-t)*Math.sin(a*2.003);
+      if(part==='bass')v+=.32*Math.sin(a*2);
+      pcm[(start+i)%length]+=v*level*env;
+    }
+  }
+  let seed=48;
+  function drum(at,kind){
+    const start=Math.round(at*rate*beat),n=Math.floor(rate*[.22,.13,.056][kind]);
+    let prev=0;
+    for(let i=0;i<n;i++){
+      const t=i/n,noise=(seed=seed*16807%2147483647)/1073741824-1;
+      const v=kind===0?.104*Math.sin(tau*(54*i/rate+1.6*(1-Math.exp(-20*t)))) :
+        kind===1?.037*(noise+prev):.016*(noise-prev);
+      pcm[(start+i)%length]+=v*(1-t)**3*Math.min(i/20,1);prev=noise;
+    }
+  }
+  for(let bar=0;bar<16;bar++){
+    const start=bar*4,[bass,...keys]=chords[bar%8];
+    keys.forEach((k,i)=>{
+      note(start+.025*i,k,2.48,.048,'keys');
+      note(start+2.56+.023*i,k,.94,.028,'keys');
+    });
+    note(start,bass,1.55,.103,'bass');note(start+2.03,bass+12,.86,.07,'bass');
+    tune[bar].forEach((k,i)=>{
+      if(!k)return;
+      const at=start+[.07,.57,1.53,2.04,2.57,3.03][i];
+      note(at,k,.68,.066,'lead');note(at+.76,k,.57,.013,'lead');
+    });
+    drum(start,0);drum(start+2.04,0);drum(start+1.02,1);drum(start+3.03,1);
+    for(let j=0;j<4;j++)drum(start+j+.56,2);
+    await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  return loop;
 }
-function showSound(){
+function loopSource(buffer,bus){
+  const src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;
+  src.connect(bus);src.start();return src;
+}
+function startSea(){
+  // Filtered surf with two overlapping swells; the wave envelope closes at both ends.
+  const rate=24000,buf=ctx.createBuffer(1,rate*16,rate),data=buf.getChannelData(0);
+  let slow=0,fast=0;
+  for(let i=0;i<data.length;i++){
+    const t=i/data.length,noise=Math.random()*2-1;
+    slow+=.018*(noise-slow);fast+=.29*(noise-fast);
+    const wave=Math.sin(2*Math.PI*t)**4+.42*Math.sin(3*Math.PI*t)**4;
+    data[i]=(.09*fast+.34*slow)*wave*.4;
+  }
+  return loopSource(buf,fxBus);
+}
+function unlockAudio(){
+  if(!started||(!music&&!sound))return;
+  try{
+    if(!ctx){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      musicBus=ctx.createGain();fxBus=ctx.createGain();
+      musicBus.gain.value=music?.49:0;fxBus.gain.value=sound?.72:0;
+      musicBus.connect(ctx.destination);fxBus.connect(ctx.destination);
+    }
+    // Called synchronously by the Start tap, before yielding to the score renderer.
+    if(ctx.state!=='running')ctx.resume().catch(()=>toast('輕觸音樂開關再試一次'));
+    if(sound&&!sea)sea=startSea();
+    if(music&&!score&&!building){
+      building=true;
+      compose(ctx).then(buffer=>{
+        score=loopSource(buffer,musicBus);
+      }).catch(()=>{music=false;audioLabels();toast('音樂暫時無法播放')}).finally(()=>building=false);
+    }
+  }catch{
+    music=sound=false;audioLabels();toast('裝置無法播放聲音，可繼續遊玩');
+  }
+}
+function audioLabels(){
   $('waves').setAttribute('d',sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'m16 10 5 5m0-5-5 5');
-  $('sound').setAttribute('aria-pressed',sound);$('sound').title=sound?'關閉音效':'開啟音效';
+  for(const [id,on] of [['music',music],['sound',sound]]){
+    $(id).setAttribute('aria-pressed',on);
+    $(id).title=(on?'關閉':'開啟')+$(id).getAttribute('aria-label');
+  }
+}
+function toggleAudio(id){
+  if(id==='music')music=!music;else sound=!sound;
+  audioLabels();unlockAudio();
+  if(ctx){
+    musicBus.gain.setTargetAtTime(music?.49:0,ctx.currentTime,.025);
+    fxBus.gain.setTargetAtTime(sound?.72:0,ctx.currentTime,.014);
+    if(id==='sound'&&sound)cue('tap');
+  }
+  const on=id==='music'?music:sound;
+  toast((id==='music'?'音樂':'音效與海浪')+(on?'已開啟':'已關閉'));
+}
+function cue(kind,previous){
+  if(!sound||!ctx||!fxBus)return;
+  function ping(midi,delay,duration,level=.1,type='triangle'){
+    const at=ctx.currentTime+delay,osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=type;osc.frequency.value=440*2**((midi-69)/12);
+    gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(level,at+.006);
+    gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+    osc.connect(gain).connect(fxBus);osc.start(at);osc.stop(at+duration+.01);
+  }
+  if(kind==='pick'){
+    ping(76,0,.1);
+    const diff=state.values.slice(0,2).map((v,i)=>v-previous[i]);
+    const dominant=Math.abs(diff[0])>=Math.abs(diff[1])?diff[0]:diff[1];
+    if(dominant){
+      ping(dominant>0?79:72,.065,.18,.077);
+      ping(dominant>0?84:67,.135,.26,.06,'sine');
+    }
+    return;
+  }
+  const motifs={start:[67,72,76,79],tap:[79,84],undo:[74,67],event:[76,83,81],ending:[72,76,79,84,88,91]};
+  motifs[kind].forEach((n,i)=>ping(n,(kind==='event'?.21:0)+i*(kind==='ending'?.112:.083),kind==='ending'?.48:.26,.102));
 }
 function toast(text){
   clearTimeout(toastTimer);
@@ -504,6 +841,7 @@ function pop(icon,kicker,title,body,actions,cancel){
   toast('');
   modal.innerHTML='<canvas></canvas><span class="kicker">'+kicker+'</span><h2 id="title">'+title+'</h2>'+body;
   sprite(modal.querySelector('canvas'),icon);
+  modal.querySelectorAll('[data-icon]').forEach(el=>sprite(el,el.dataset.icon));
   for(const [label,run,disabled] of actions){
     const button=document.createElement('button');
     button.className='action'+(modal.querySelector('button')?' alt':'');
@@ -514,17 +852,61 @@ function pop(icon,kicker,title,body,actions,cancel){
   modal.oncancel=e=>{e.preventDefault();if(cancel){modal.close();cancel()}};
   modal.showModal();modal.scrollTop=0;
 }
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let paint,animation,frame=0;
 function drawScene(){
+  const canvas=$('scene'),cover=!started;
   const hour=(48-state.left)%24;
   const phase=hour>=13&&hour<22?2:hour>=10&&hour<13?1:0;
-  const key=phase+'-'+mobile.matches;
-  if($('scene').dataset.sky!==key){
-    beach($('scene'),mobile.matches,phase);
-    $('scene').dataset.sky=key;
+  const key=cover?'cover-'+canvas.clientWidth+'-'+canvas.clientHeight:phase+'-'+mobile.matches;
+  if(canvas.dataset.sky!==key){
+    paint=beach(canvas,mobile.matches,phase,cover,matchMedia('(max-height:540px) and (orientation:landscape)').matches);
+    canvas.dataset.sky=key;
   }
+  const [body,mind]=state.values;
+  const mood=cover?'relax':state.last==='bed'?'sleep':state.last==='message'||mind<25?'worry':
+    body<18?'sleep':mind>=65||['pet','party','trip','coffee'].includes(state.last)?'happy':phase===2?'sleep':'relax';
+  canvas.dataset.mood=mood;
+  $('reaction').textContent=({sleep:'Z ᶻ',relax:cover?'♫':'♪',happy:'♥',worry:'!?'})[mood];
+  $('reaction').style.color=mood==='happy'?'#da384e':phase===2?milk:ink;
+  clearInterval(animation);
+  paint(0,mood);
+  if(!motion.matches&&!document.hidden)animation=setInterval(()=>paint(++frame,mood),195);
+}
+function replay(el,className){
+  if(motion.matches)return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+function promptTurn(name,h,quip){
+  const count=historyStack.length;
+  document.body.classList.toggle('guide',!count);
+  $('turn').textContent=name||'點一張活動卡，開始放假！';
+  if(name){
+    const tag=document.createElement('b');
+    tag.textContent=h>0?' −'+h+'h':h<0?' +'+(-h)+'h':' 0h';
+    if(h<0)tag.className='positive';
+    $('turn').append(tag);
+  }
+  $('tip').textContent=!count?'右上角是花費時間，8h 就是 8 小時。':
+    count===1?'還能再選同一張，選錯按「上一步」。':
+    count===2?'再選一張，就有突發事件！':quip;
+  replay($('companion'),'enter');
+}
+function turnSummary(){
+  const old=historyStack.at(-1);
+  if(!old)return '';
+  const icons=state.values.map((v,i)=>{
+    const amount=v-old.values[i];
+    return amount?'<span aria-label="'+meters[i][1]+' '+amount+'"><canvas data-icon="'+meters[i][0]+'"></canvas>'+(amount>0?'+':'')+amount+'</span>':'';
+  }).join('');
+  const name=state.free?'自由安排':activities.find(a=>a[0]===state.last)?.[1];
+  return '<section class="lastMove">'+name+(state.extras.length>old.extras.length?'＋事件':'')+'　−'+(old.left-state.left)+'h'+(icons?'<div>'+icons+'</div>':'')+'</section>';
 }
 function draw(previous){
   drawScene();
+  if(previous&&Number($('left').textContent)!==state.left)replay($('left'),'flash');
   $('left').textContent=state.left;
   $('clock').firstElementChild.style.width=(100*state.left/48)+'%';
   $('undo').disabled=!historyStack.length;
@@ -533,6 +915,7 @@ function draw(previous){
     el.querySelector('b').textContent=v;
     el.querySelector('i').style.width=v+'%';
     el.querySelector('.delta')?.remove();
+    if(n)replay(el.querySelector('canvas'),'flash');
     if(n)el.querySelector('.tag').insertAdjacentHTML('beforeend','<span class="delta '+(n<0?'minus':'')+'">'+(n>0?'+':'')+n+'</span>');
   }
   activities.forEach(([key,name,h],i)=>{
@@ -543,44 +926,51 @@ function draw(previous){
   });
 }
 function restart(){
-  state={left:48,values:meters.map(m=>m[3]),time:Object.fromEntries(activities.map(a=>[a[0],0])),extras:[],free:0};
+  state={last:null,left:48,values:meters.map(m=>m[3]),time:Object.fromEntries(activities.map(a=>[a[0],0])),extras:[],free:0};
   historyStack=[];deck=events.slice();
   for(let i=deck.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [deck[i],deck[j]]=[deck[j],deck[i]];
   }
-  toast('');draw();window.scrollTo(0,0);
+  toast('');draw();promptTurn();window.scrollTo(0,0);
 }
 function save(){historyStack.push(JSON.parse(JSON.stringify(state)))}
 function undo(){
   if(!historyStack.length)return;
-  const old=state.values;state=historyStack.pop();draw(old);ding();toast('已撤銷上一步');
+  const old=state;state=historyStack.pop();draw(old.values);cue('undo');
+  promptTurn('已撤銷上一步',old.left-state.left,'想換個過法？再挑一張卡吧。');
 }
 function spend(hours,delta){
+  const previous=state.values;
   state.left-=hours;
   state.values=state.values.map((v,i)=>Math.min(100,Math.max(0,v+delta[i])));
-  draw(historyStack.at(-1).values);
+  draw(previous);
 }
 function choose(i){
   const [key,name,h,delta,quip]=activities[i];
-  if(modal.open||state.left<h)return;
-  save();state.time[key]+=h;spend(h,delta);ding();
+  if(!started||modal.open||state.left<h)return;
+  save();state.last=key;state.time[key]+=h;spend(h,delta);
+  replay($('cards').children[i],'hit');
+  promptTurn(name,h,quip);cue('pick',historyStack.at(-1).values);
   const n=historyStack.length/3;
   if(!state.left)return result();
   if(Number.isInteger(n)&&n<=deck.length)return surprise(deck[n-1]);
-  toast(quip);
+
 }
 function surprise([icon,title,text,...options]){
   const actions=options.map(([label,h,delta])=>[
     label+' <small>'+(h>state.left?'時間不足':h?'−'+h+'h':'不耗時')+'</small>',
     ()=>{
       if(h>state.left)return;
-      state.extras.push([label,h]);spend(h,delta);ding(true);
+      state.extras.push([label,h]);const old=state.values;
+      spend(h,delta);cue('pick',old);
+      promptTurn(label,h,h?'事件也算進假期囉！':'時間留給自己。');
       if(!state.left)return result();
-      toast(label+'！'+(h?'花了 '+h+' 小時。':'時間留給自己。'));
+
     },h>state.left
   ]);
-  pop(icon,'突發事件  ·  剩餘 '+state.left+' 小時',title,'<p>'+text+'</p>',actions);
+  cue('event');
+  pop(icon,'突發事件  ·  剩餘 '+state.left+' 小時',title,'<p>'+text+'</p>'+turnSummary(),actions);
 }
 function result(){
   const [icon,name,line]=endings.find(e=>e[3]({...state.time,free:state.free},state.values));
@@ -588,15 +978,16 @@ function result(){
   const grid=items=>'<div class="summary">'+items.join('')+'</div>';
   const bars=grid(meters.map(([,label],i)=>'<span>'+label+'<b>'+state.values[i]+'</b></span>'));
   const hours=grid(rows.filter(([,h])=>h).map(([label,h])=>'<span>'+label+'<b>'+h+'h</b></span>'));
-  pop(icon,'你的假期稱號',name,'<p>'+line+'</p>'+bars+'<h3>48 小時去哪了？</h3>'+hours+'<p class="note">遊戲數值僅供娛樂，非健康診斷。</p>',
+  pop(icon,'你的假期稱號',name,'<p>'+line+'</p>'+turnSummary()+bars+'<h3>48 小時去哪了？</h3>'+hours+'<p class="note">遊戲數值僅供娛樂，非健康診斷。</p>',
     [['再玩一次',restart],['回到上一步',undo]],undo);
-  ding(true);
+  cue('ending');
 }
 $('finish').onclick=()=>pop('flag','自由安排','把剩下的時間留白？','<p>剩餘 '+state.left+' 小時將記為「自由安排」，四項數值維持不變。看看這次放出了什麼樣的假期！</p>',
   [['結算假期',()=>{save();state.free=state.left;state.left=0;draw();result()}],['繼續選活動']],()=>{});
 $('reset').onclick=()=>pop('island','重新開始','再放一次假？','<p>這局的安排會清空，重新獲得 48 小時。</p>',[['重新開始',restart],['繼續這一局']],()=>{});
 $('help').onclick=()=>pop('island','玩法說明','放假 48 小時，你怎麼過？','<p>點一張卡就安排一次活動。角落的 3h 代表會用掉 3 小時，×2 代表已選兩次。時間夠就能再選。</p><p>四項狀態會在 0 到 100 之間變化。每三次安排會遇到一個驚喜，每局最多四次。按「上一步」可連同事件一起撤銷。</p><p>用完時間或按「自由安排」即可結算。共有 '+endings.length+' 種稱號，沒有標準答案。</p>',[['知道了']],()=>{});
-$('sound').onclick=()=>{sound=!sound;showSound();ding(true);toast(sound?'音效已開啟':'音效已關閉')};
+$('music').onclick=()=>toggleAudio('music');
+$('sound').onclick=()=>toggleAudio('sound');
 $('undo').onclick=undo;
 $('meters').innerHTML=meters.map(([id,name,color])=>'<div><div class="statLabel"><span class="tag"><canvas data-icon="'+id+'"></canvas>'+name+'</span><b></b></div><div class="track" style="--color:'+color+'"><i></i></div></div>').join('');
 activities.forEach(([key,name,h],i)=>{
@@ -607,8 +998,26 @@ activities.forEach(([key,name,h],i)=>{
 });
 document.querySelectorAll('[data-icon]').forEach(el=>{el.setAttribute('aria-hidden','true');sprite(el,el.dataset.icon)});
 const mobile=matchMedia('(max-width:760px)');
-mobile.addEventListener('change',drawScene);
+$('start').onclick=()=>{
+  if(started)return;
+  started=true;
+  unlockAudio();
+  cue('start');
+  document.body.classList.remove('cover');
+  restart();
+  $('cards').firstElementChild.focus({preventScroll:true});
+  if($('cards').getBoundingClientRect().top>innerHeight-115)document.querySelector('.section').scrollIntoView({block:'start'});
+};
 wordmark($('logo'));restart();
+new ResizeObserver(drawScene).observe($('scene'));
+motion.addEventListener('change',drawScene);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){clearInterval(animation);if(ctx)ctx.suspend().catch(()=>{})}
+  else{drawScene();if(ctx&&(music||sound))ctx.resume().catch(()=>{})}
+});
+document.addEventListener('click',()=>{
+  if(started&&ctx&&ctx.state!=='running'&&(music||sound))ctx.resume().catch(()=>{});
+},true);
 </script>
 </body>
 </html>
