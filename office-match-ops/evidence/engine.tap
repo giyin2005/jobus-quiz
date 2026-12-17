@@ -1,0 +1,57 @@
+TAP version 13
+# {"strategy":"reject","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"cold":2000}}
+# {"strategy":"defer","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"debt":2000}}
+# {"strategy":"accept","n":2000,"onTime":0,"length":{"14":538,"15":1462},"rare":{"ufo":200,"angel":200},"counts":{"love":1600,"ufo":200,"angel":200}}
+# {"strategy":"mixed","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"keeper":1948,"escape":52}}
+# {"strategy":"random","n":2000,"onTime":1085,"length":{"12":776,"13":776,"14":342,"15":106},"rare":{"ufo":200,"angel":200},"counts":{"escape":148,"debt":959,"awkward":210,"cold":456,"angel":66,"love":23,"burnout":71,"ufo":66,"keeper":1}}
+# Subtest: 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+ok 1 - 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+  ---
+  duration_ms: 2.626126
+  type: 'test'
+  ...
+# Subtest: reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+ok 2 - reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+  ---
+  duration_ms: 5.529989
+  type: 'test'
+  ...
+# Subtest: dominant axis with diagonal, short and downward dead zones
+ok 3 - dominant axis with diagonal, short and downward dead zones
+  ---
+  duration_ms: 0.410196
+  type: 'test'
+  ...
+# Subtest: every chain changes the deck only if accepted, even on the last card
+ok 4 - every chain changes the deck only if accepted, even on the last card
+  ---
+  duration_ms: 1.142857
+  type: 'test'
+  ...
+# Subtest: choice changes actual state, including reported cap and overtime
+ok 5 - choice changes actual state, including reported cap and overtime
+  ---
+  duration_ms: 0.300712
+  type: 'test'
+  ...
+# Subtest: ending boundaries and priority
+ok 6 - ending boundaries and priority
+  ---
+  duration_ms: 0.360492
+  type: 'test'
+  ...
+# Subtest: seeded strategy runs terminate, preserve invariants, reach every ending
+ok 7 - seeded strategy runs terminate, preserve invariants, reach every ending
+  ---
+  duration_ms: 214.28274
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 351.414486

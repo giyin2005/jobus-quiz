@@ -1,0 +1,188 @@
+[
+  {
+    "check": "browser",
+    "chromium": "156.0.8078.79",
+    "physicalDevice": false
+  },
+  {
+    "check": "layout",
+    "viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        360,
+        640
+      ],
+      [
+        375,
+        667
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        412,
+        915
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ]
+    ]
+  },
+  {
+    "check": "swipe",
+    "viewport": [
+      1440,
+      900
+    ],
+    "input": "mouse",
+    "round": 12,
+    "invalid": 4,
+    "moves": 3,
+    "extraClicksIgnored": 30,
+    "scroll": 0,
+    "history": true,
+    "replay": true
+  },
+  {
+    "check": "swipe",
+    "viewport": [
+      390,
+      844
+    ],
+    "input": "CDP touch",
+    "round": 12,
+    "invalid": 4,
+    "moves": 3,
+    "extraClicksIgnored": 30,
+    "scroll": 0,
+    "history": true,
+    "replay": true
+  },
+  {
+    "check": "strategy",
+    "strategy": "accept",
+    "clock": "20:19",
+    "title": "辦公室戀愛腦",
+    "cards": [
+      "報表小乖",
+      "慶生蛋糕",
+      "尾牙麥霸",
+      "甩鍋小惡魔",
+      "印表機阿伯",
+      "終身平底鍋",
+      "董事長的貓",
+      "續命小拿鐵",
+      "簡報寶寶 V8",
+      "逆時小鬧鐘",
+      "簡報寶寶 V9",
+      "核銷精靈",
+      "簡報寶寶 V10",
+      "臭蟲弟弟",
+      "時間黑洞"
+    ]
+  },
+  {
+    "check": "strategy",
+    "strategy": "reject",
+    "clock": "18:00",
+    "title": "工作界海王",
+    "cards": [
+      "報表小乖",
+      "慶生蛋糕",
+      "尾牙麥霸",
+      "甩鍋小惡魔",
+      "印表機阿伯",
+      "董事長的貓",
+      "續命小拿鐵",
+      "簡報寶寶 V8",
+      "逆時小鬧鐘",
+      "核銷精靈",
+      "臭蟲弟弟",
+      "時間黑洞"
+    ]
+  },
+  {
+    "check": "strategy",
+    "strategy": "defer",
+    "clock": "18:00",
+    "title": "明日的我會處理",
+    "cards": [
+      "報表小乖",
+      "慶生蛋糕",
+      "尾牙麥霸",
+      "甩鍋小惡魔",
+      "印表機阿伯",
+      "董事長的貓",
+      "續命小拿鐵",
+      "簡報寶寶 V8",
+      "逆時小鬧鐘",
+      "核銷精靈",
+      "臭蟲弟弟",
+      "時間黑洞"
+    ]
+  },
+  {
+    "check": "strategy",
+    "strategy": "mixed",
+    "clock": "18:00",
+    "title": "下班守門員",
+    "cards": [
+      "報表小乖",
+      "慶生蛋糕",
+      "尾牙麥霸",
+      "甩鍋小惡魔",
+      "印表機阿伯",
+      "董事長的貓",
+      "續命小拿鐵",
+      "簡報寶寶 V8",
+      "逆時小鬧鐘",
+      "核銷精靈",
+      "臭蟲弟弟",
+      "時間黑洞"
+    ]
+  },
+  {
+    "check": "fallback",
+    "malformedJSON": "retry",
+    "allWebP": "blocked",
+    "audio": "unavailable",
+    "api": "blocked",
+    "round": 12,
+    "replay": true
+  },
+  {
+    "check": "network",
+    "pageErrors": [],
+    "writes": [],
+    "thirdParty": []
+  }
+]

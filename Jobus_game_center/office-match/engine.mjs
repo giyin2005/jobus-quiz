@@ -87,7 +87,7 @@ export function result(data,state){
   let title
   if(took('angel')) title='angel'
   else if(took('ufo')) title='ufo'
-  else if(debt>=45 || count.defer>=7) title='debt'
+  else if(debt>=60 || count.defer>=7) title='debt'
   else if(boss<35 || count.reject>=10) title='cold'
   else if(count.accept>=9) title='love'
   else if(energy<30) title='burnout'

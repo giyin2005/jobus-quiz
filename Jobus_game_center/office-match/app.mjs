@@ -39,7 +39,7 @@ function beep(move){
 function status(){
   el('stats').innerHTML=stats.map(k=>{
     const overtime=k==='time' && state.time<0
-    const pct={time:state.time/60*100,energy:state.energy,boss:state.boss,debt:state.debt/45*100}[k]
+    const pct={time:state.time/60*100,energy:state.energy,boss:state.boss,debt:state.debt/60*100}[k]
     const warn=overtime || (k==='debt'?pct>=100:pct<30)
     return `<div class="stat ${k}${warn?' warn':''}"><span>${overtime?'已加班':labels[k]}</span>
       <b>${icon(artIcon[k])}${Math.abs(state[k])}${['time','debt'].includes(k)?'<small>分</small>':''}</b>
@@ -56,12 +56,11 @@ function checkArt(parent){
   img.onerror=fail
   if(img.complete && !img.naturalWidth) fail()
 }
-function showCard(){
-  const c=data.cards[current(state)]
-  const index=state.log.length
+function fillCard(target,index){
+  const c=data.cards[state.deck[index]]
   const tag=c.urgent?'urgent':c.rare?'rare':c.kind==='連鎖'?'chain':''
-  card.className=data.art[c.art].shade
-  card.innerHTML=`<div class="photo">
+  target.className=data.art[c.art].shade
+  target.innerHTML=`<div class="photo">
     <div class="tag ${tag}">${icon(c.urgent?'fire':'spark')}${escape(c.tag)}</div>
     <div class="number"><b>${pad(index+1)}</b> / ${state.deck.length}</div>
     <div class="ground"></div>
@@ -75,10 +74,16 @@ function showCard(){
     <span>${icon('timer')}${c.accept.time} 分鐘</span></div>
     <p>${escape(c.quote)}</p>
   </div>`
-  mood=c.mood
-  checkArt(card)
-  const next=state.deck[index+1]
-  if(next) new Image().src='art/'+data.cards[next].art+'.webp'
+  if(target!==card) target.querySelector('defs').remove()
+  checkArt(target)
+}
+function showCard(){
+  const index=state.log.length
+  fillCard(card,index)
+  const back=el('peek')
+  if(state.deck[index+1])fillCard(back,index+1)
+  else back.innerHTML='<div class="backLogo">Office Match</div>'
+  mood=data.cards[current(state)].mood
   card.removeAttribute('data-move')
   card.style.transform=''
   card.style.opacity=''
@@ -88,6 +93,7 @@ function changes(e){
 }
 function respond(e){
   const f=el('feedback')
+  f.style.top=(card.querySelector('.photo').offsetHeight-53)+'px'
   clearTimeout(feedbackTimer)
   f.innerHTML=`<div>${escape(e.reply)}${e.next?' <b>＋1 張</b>':''}</div><div class="changes">${changes(e)}</div>`
   f.hidden=false
@@ -109,7 +115,7 @@ function decide(move){
   react(move)
   beep(move)
   const x=move==='reject'?-1:move==='accept'?1:0
-  const duration=reduced.matches?0:255
+  const duration=reduced.matches?0:245
   const transform=x?`translateX(${x*128}%) rotate(${x*22}deg)`:'translateY(-108%) scale(.53) rotate(6deg)'
   card.classList.remove('dragging','returning')
   card.style.transition='none'
@@ -128,6 +134,7 @@ function decide(move){
       el('message').textContent=e.reply+'。下一張，'+c.name+'，'+c.tag+'，'+c.quote+'，'+c.accept.time+' 分鐘。'
       respond(e)
     }else{
+      el('peek').replaceChildren()
       showReport()
       beep('finish')
     }
@@ -168,6 +175,7 @@ card.addEventListener('pointerup',e=>{
 })
 for(const k of ['pointercancel','lostpointercapture'])card.addEventListener(k,e=>{if(e.pointerId===drag?.id) release()})
 window.addEventListener('blur',release)
+window.addEventListener('resize',()=>{release();el('feedback').hidden=true})
 card.addEventListener('contextmenu',e=>e.preventDefault())
 document.addEventListener('keydown',e=>{
   if(!keys[e.key]||dialog.open||e.ctrlKey||e.metaKey||e.altKey||el('play').hidden)return
@@ -181,6 +189,7 @@ function showReport(){
   const summary=[['接受',state.count.accept],['拒絕',state.count.reject],['延期',state.count.defer],
     ['精神值',state.energy],['主管好感',state.boss],['明日債務',state.debt+' 分']]
   el('play').hidden=true
+  card.replaceChildren()
   const report=el('report')
   report.innerHTML=`
     <div class="ribbon">✦　職 場 感 情 報 告　✦</div>
