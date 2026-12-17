@@ -284,3 +284,117 @@ dialog svg{font-size:1.2em;margin:0 2px 3px}
 @media(max-width:610px) and (orientation:landscape){
   header{gap:8px}nav{gap:4px}.brand img{display:none}
 }
+/* Opening screen */
+#welcome{
+  width:min(100%,446px);height:min(100%,765px);padding:7px;border-radius:32px;
+  background:white;box-shadow:0 15px 42px #764a932e,0 3px 7px #58398516;
+  display:flex;flex-direction:column;overflow:auto;text-align:center;
+  overscroll-behavior:contain;scrollbar-width:thin;animation:pop .23s ease;
+}
+.cover{position:relative;flex:1;min-height:130px;overflow:hidden;background:var(--sky);border-radius:26px 26px 18px 18px;isolation:isolate}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(112% 32% at 50% 114%,#fff6 99%,transparent 100%)}
+.timeBadge{position:absolute;top:14px;left:14px;color:#714c3c;background:#fffc;
+  padding:6px 11px;border-radius:40px;font:bold 15px Arial;z-index:2}
+.timeBadge svg{vertical-align:-2px}
+#cast{width:100%;height:100%}
+#cast>div{position:absolute;display:grid;place-items:center;filter:drop-shadow(0 8px 5px #8b4c402f)}
+#cast>div:nth-child(1){inset:25% auto 7% -6%;width:49%;transform:rotate(-9deg)}
+#cast>div:nth-child(2){inset:9% 13% 0;z-index:1}
+#cast>div:nth-child(3){inset:26% -7% 7% auto;width:51%;transform:rotate(9deg)}
+#cast .toy{inset:0;width:100%;height:100%;animation:hover 3.5s ease-in-out infinite}
+#cast>div:nth-child(2) .toy{animation-delay:-1.3s}
+#cast>div:nth-child(3) .toy{animation-delay:-2.1s}
+.cover .love{left:76%;width:15%;top:5%}
+.cover .star{top:auto;bottom:2%;left:15%;z-index:2;width:12%}
+.cover .tw.one{left:24%;top:21%;font-size:24px}
+.cover .tw.two{top:69%;left:83%;z-index:1}
+.instructions{padding:clamp(10px,1.9vh,20px) 5% 3%;flex:none}
+.instructions h2{font-size:clamp(23px,3.34vh,31px);letter-spacing:.02em;line-height:1.45;font-weight:900}
+.instructions em{font:bold 1.23em/1 Arial;color:#ed536c}
+.instructions p{font-size:clamp(14px,1.82vh,16px);color:#665977;line-height:1.6;text-wrap:balance;margin-top:6px}
+.instructions strong{color:#6e4eb4}
+.how{display:flex;align-items:center;justify-content:space-around;margin:clamp(10px,1.6vh,16px) 0;padding:9px 0;background:#f8f5ff;border-radius:17px}
+.how div{width:33.333%;font-weight:700;font-size:15px}
+.how div+div{border-left:1px solid #e7e0f6}
+.how b{display:block;color:var(--color);font:bold 30px/1.1 Arial;margin-bottom:3px}
+.options{display:flex;gap:10px;margin:clamp(11px,2vh,20px) auto 7px}
+.options button{height:43px;flex:1;border:1px solid #e8e3f1;color:#746789;border-radius:14px;gap:6px;font-size:15px;font-weight:700}
+.options svg{font-size:18px}
+.options i{border-radius:16px;padding:3px;width:32px;background:#c1bacc;transition:background .2s}
+.options i:before{content:"";display:block;width:13px;height:13px;background:white;border-radius:50%;box-shadow:0 1px 2px #221f4440;transition:transform .18s}
+.options [aria-pressed=true]{color:#553b92;background:#f9f6ff;border-color:#e4d9ff}
+.options [aria-pressed=true] i{background:#7a52d3}
+.options [aria-pressed=true] i:before{transform:translateX(13px)}
+nav [aria-pressed=true]{color:#6840c0;background:#fff}
+nav [aria-pressed=false]{color:#756890;background:#ffffff9c}
+.consent{display:flex;align-items:flex-start;text-align:left;gap:10px;font-weight:650;line-height:1.5;cursor:pointer;font-size:15px;padding:8px 0}
+.consent input{flex:none;margin:2px 0 0;cursor:pointer;accent-color:#7547d0;width:19px;height:19px}
+.consent small{font-size:12px;margin-left:7px;font-weight:500;color:#746688}
+.consent span span{display:block;font-weight:400;color:#726384;font-size:13px;margin-top:3px}
+.privacy{border-top:1px solid #eee8f7;margin:14px 0;padding-top:6px}
+.privacy p{font-size:13px;margin:7px 0}
+#start{margin:8px 0 0;min-height:53px;border-radius:17px;background:linear-gradient(115deg,#865fdf,#7046c7);box-shadow:0 4px 0 #5937a9;gap:12px;letter-spacing:.06em}
+#start span{font:600 24px/1 Arial}
+#recover{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:4;white-space:nowrap;border-radius:20px;background:var(--ink);padding:9px 17px;color:#fff;box-shadow:var(--shadow);font-size:15px}
+@media(max-width:395px){
+  nav{gap:6px}
+  .how div,.options button{font-size:14px}
+  .instructions{padding-left:4%;padding-right:4%}
+  .instructions p{font-size:14px}
+  .consent span span{font-size:12px}
+}
+@media(max-width:360px){
+  nav{gap:4px}nav button{width:35px;height:35px;font-size:19px}
+  .brand{gap:4px}.brand img{width:34px}
+  .options button{gap:4px}
+}
+@media(max-height:710px){
+  #welcome{padding:5px;border-radius:27px}
+  .cover{min-height:106px;border-radius:22px 22px 14px 14px}
+  .timeBadge{top:8px;left:8px;font-size:12px;padding:5px 8px}
+  .instructions{padding:7px 4% 10px}
+  .instructions h2{font-size:22px}
+  .instructions p{font-size:14px;line-height:1.45;margin-top:3px}
+  .how{margin:9px 0;padding:6px 0}
+  .how div{font-size:14px}
+  .how b{font-size:25px}
+  .options{margin:10px 0 3px}
+  .options button{height:39px;font-size:14px}
+  .consent{font-size:14px;padding:6px 0;gap:7px}
+  .consent span span{margin-top:0;font-size:12px}
+  #start{min-height:43px;margin-top:5px}
+}
+@media(max-width:349px){
+  #welcome .instructions>p{font-size:13px}
+  .options svg{font-size:15px}
+  .options{gap:6px}
+  .consent span span{font-size:12px}
+}
+@media(max-height:535px) and (orientation:landscape){
+  header{gap:8px}
+  #welcome{width:min(100%,780px);display:grid;grid-template-columns:38% 62%;height:min(100%,450px)}
+  #welcome .cover{border-radius:22px 11px 11px 22px}
+  #welcome .instructions{margin:auto 0}
+  body:has(#welcome:not([hidden])) header{left:14px;top:13px;width:33%;margin:0}
+  body:has(#welcome:not([hidden])) header .brand, #welcome .timeBadge{display:none}
+  .cover .tw.one{top:29%}
+  .cover .love{top:21%}
+  .cover .star{bottom:10%}
+}
+@media(max-height:370px) and (orientation:landscape){
+  #welcome .instructions{padding:2px 3% 6px}
+  .instructions h2{font-size:18px}
+  .instructions p{font-size:12px;line-height:1.3}
+  .how{margin:4px 0;padding:3px 0}
+  .how b{font-size:20px;margin-bottom:0}
+  .how div{font-size:12px}
+  .options{margin:5px 0 0}
+  .options button{height:33px}
+  .consent{padding:3px 0}
+  #start{min-height:35px;font-size:16px}
+}
+.how svg{width:.8em;height:.8em;vertical-align:middle;margin-bottom:.12em}
+.how .reject svg{transform:rotate(-90deg)}
+.how .accept svg{transform:rotate(90deg)}
+
+#restartSound{margin:13px 0;padding:10px 15px;border-radius:14px;background:#efe8ff;color:#6546a9;font-size:15px;font-weight:700;gap:5px}

@@ -15,6 +15,8 @@
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.8" cy="17.8" rx="3.3" ry="2.8" fill="currentColor"/><ellipse cx="17.8" cy="15.8" rx="3.3" ry="2.8" fill="currentColor"/></symbol>
+<symbol id="silentNote" viewBox="0 0 24 24"><path d="M9 17V9m0-4 12-2v12M3 2l18 20"/><ellipse cx="5.8" cy="17.8" rx="3.3" ry="2.8" fill="currentColor"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q3 4 0 8m3-11q5 7 0 14"/></symbol>
 <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><path d="M7 8a5 4.6 0 1 1 7 4c-2 1-2 1.7-2 3" stroke-width="3"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/></symbol>
@@ -34,13 +36,38 @@
 <header>
   <div class="brand"><img alt="" src="case.svg"><h1>下班保衛戰<small>OFFICE MATCH</small></h1></div>
   <nav aria-label="遊戲工具">
-    <button id="audio" aria-label="開啟音效" title="開啟音效"><svg><use href="#mute"/></svg></button>
-    <button id="past" aria-label="選擇紀錄" title="選擇紀錄" disabled><svg><use href="#history"/></svg></button>
+    <button id="music" data-audio="music" aria-label="背景音樂" hidden></button>
+    <button id="audio" data-audio="effects" aria-label="音效" hidden></button>
+    <button id="past" aria-label="選擇紀錄" title="選擇紀錄" hidden><svg><use href="#history"/></svg></button>
     <button id="guide" aria-label="玩法說明" title="玩法說明"><svg><use href="#help"/></svg></button>
   </nav>
 </header>
 <main>
   <div id="loading" role="status">正在配對工作…</div>
+  <section id="welcome" hidden aria-label="開始遊戲">
+    <div class="cover peach" aria-hidden="true">
+      <span class="timeBadge"><svg><use href="#timer"/></svg> 17:00</span>
+      <i class="prop love"></i><i class="prop star"></i>
+      <i class="tw one"><svg><use href="#spark"/></svg></i><i class="tw two"><svg><use href="#spark"/></svg></i>
+      <div id="cast"></div>
+    </div>
+    <div class="instructions">
+      <h2>離下班還有 <em>60</em> 分鐘！</h2>
+      <p>按下「開始配對」，滑動卡片決定接不接。</p>
+      <div class="how">
+        <div class="reject"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>左滑拒絕</div>
+        <div class="defer"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>上滑排明天</div>
+        <div class="accept"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>右滑接受</div>
+      </div>
+      <p>滑完 <strong>12～15 張</strong>就能看職場感情報告。<br>接工作才扣時間，超過六點算加班。</p>
+      <div class="options">
+        <button data-audio="music" id="startMusic" aria-label="背景音樂"></button>
+        <button data-audio="effects" id="startEffects" aria-label="音效"></button>
+      </div>
+      <div id="consentArea"></div>
+      <button class="primary" id="start">開始配對 <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
   <section id="play" aria-label="任務配對" hidden>
     <section id="stats" aria-label="工作狀態"></section>
     <div class="deck">
@@ -54,6 +81,7 @@
   <section id="report" aria-label="職場感情報告" hidden></section>
   <p id="message" class="sr" aria-live="polite"></p>
 </main>
+<button id="recover" aria-live="polite" hidden>聲音中斷，點一下恢復</button>
 <div class="signature">JOBUS <b>✦</b> PLAY LAB</div>
 <dialog aria-labelledby="dialogTitle">
  <div class="panelHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="關閉"><svg><use href="#reject"/></svg></button></div>

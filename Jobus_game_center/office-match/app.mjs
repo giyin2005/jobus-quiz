@@ -1,4 +1,6 @@
 import {validate,begin,choose,current,result,gesture,stats,moves} from './engine.mjs'
+import {createSound} from './audio.mjs'
+import {createCounts} from './counts.mjs'
 import {toy,expression} from './faces.mjs'
 const el=id=>document.getElementById(id)
 const card=el('card'), dialog=document.querySelector('dialog')
@@ -8,33 +10,60 @@ const artIcon={time:'time',energy:'energy',boss:'heart',debt:'debt',reject:'reje
 const keys={ArrowLeft:'reject',ArrowUp:'defer',ArrowRight:'accept'}
 const hint={reject:'左滑拒絕',defer:'上滑延到明天',accept:'右滑接受'}
 let data, state, busy=false, drag=null, mood='', feedbackTimer
-let sound, enabled=false
+const counts=createCounts()
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const pad=n=>String(n).padStart(2,'0')
-function markAudio(on) {
-  enabled=on
-  el('audio').title=on?'關閉音效':'開啟音效'
-  el('audio').setAttribute('aria-label',el('audio').title)
-  el('audio').innerHTML=icon(on?'sound':'mute')
+const sound=createSound((prefs,needsTap)=>{
+  el('recover').hidden=!needsTap
+  document.querySelectorAll('[data-audio]').forEach(button=>{
+    const key=button.dataset.audio, on=prefs[key]
+    if(button.getAttribute('aria-pressed')===String(on))return
+    const glyph=key==='music'?(on?'note':'silentNote'):(on?'sound':'mute')
+    button.setAttribute('aria-pressed',String(on))
+    button.title=(on?'關閉':'開啟')+button.getAttribute('aria-label')
+    button.innerHTML=icon(glyph)+(button.closest('#welcome')?
+      button.getAttribute('aria-label')+'<i aria-hidden="true"></i>':'')
+  })
+})
+for(const button of document.querySelectorAll('[data-audio]')){
+  button.onclick=()=>sound.toggle(button.dataset.audio)
 }
-function beep(move){
-  if(!enabled) return
-  try {
-    sound??=new (window.AudioContext||window.webkitAudioContext)()
-    if(sound.state==='suspended') sound.resume().catch(()=>markAudio(false))
-    const tones={reject:[390,259],accept:[590,880],defer:[672,565,455],finish:[523,659,784,1046]}
-    tones[move].forEach((f,i)=>{
-      const t=sound.currentTime+i*.075, wave=sound.createOscillator(), amp=sound.createGain()
-      wave.frequency.value=f
-      amp.gain.setValueAtTime(.0001,t)
-      amp.gain.exponentialRampToValueAtTime(.07,t+.012)
-      amp.gain.exponentialRampToValueAtTime(.0001,t+.18)
-      wave.connect(amp).connect(sound.destination)
-      wave.start(t)
-      wave.stop(t+.2)
-    })
-  } catch { markAudio(false) }
+el('recover').onclick=sound.restart
+
+function consentOption(id){
+  if(!counts.enabled)return '<p class="offline">離線版不傳送任何統計。</p>'
+  return `<label class="consent"><input id="${id}" type="checkbox" autocomplete="off">
+    <span>我願意提供匿名統計<small>選填</small>
+    <span>只計開局和結局，不記錄個別滑動。</span></span></label>`
+}
+function syncConsent(event){
+  el('optIn').checked=event.target.checked
+  counts.set(event.target.checked)
+}
+function welcome(){
+  const cast=el('cast')
+  for(const id of ['tea','report','cat']){
+    const actor=document.createElement('div')
+    actor.innerHTML=toy(data,data.cards[id])
+    if(cast.childElementCount)actor.querySelector('defs').remove()
+    cast.append(actor)
+    checkArt(actor)
+  }
+  el('consentArea').innerHTML=consentOption('optIn')
+  if(counts.enabled){
+    el('optIn').checked=false
+    el('optIn').onchange=syncConsent
+  }
+  el('welcome').hidden=false
+  el('start').onclick=()=>{
+    if(state)return
+    el('welcome').hidden=true
+    el('cast').replaceChildren()
+    for(const id of ['music','audio','past'])el(id).hidden=false
+    if(counts.enabled)counts.set(el('optIn').checked)
+    start()
+  }
 }
 function status(){
   el('stats').innerHTML=stats.map(k=>{
@@ -113,7 +142,7 @@ function decide(move){
   busy=true
   el('feedback').hidden=true
   react(move)
-  beep(move)
+  sound.cue(move)
   const x=move==='reject'?-1:move==='accept'?1:0
   const duration=reduced.matches?0:245
   const transform=x?`translateX(${x*128}%) rotate(${x*22}deg)`:'translateY(-108%) scale(.53) rotate(6deg)'
@@ -136,7 +165,7 @@ function decide(move){
     }else{
       el('peek').replaceChildren()
       showReport()
-      beep('finish')
+      sound.cue('finish')
     }
     busy=false
   },duration)
@@ -184,6 +213,7 @@ document.addEventListener('keydown',e=>{
 })
 function showReport(){
   const {title,clock,highlight}=result(data,state)
+  counts.finish(title)
   const [name,line]=data.endings[title]
   const c=data.cards[highlight.id]
   const summary=[['接受',state.count.accept],['拒絕',state.count.reject],['延期',state.count.defer],
@@ -208,7 +238,8 @@ function showReport(){
   report.scrollTop=0
 }
 function start(){
-  const replay=!!state
+  sound.start()
+  counts.begin()
   clearTimeout(feedbackTimer)
   el('feedback').hidden=true
   el('report').hidden=true
@@ -218,7 +249,7 @@ function start(){
   state=begin(data)
   status()
   showCard()
-  if(replay)card.focus({preventScroll:true})
+  card.focus({preventScroll:true})
 }
 function panel(title,body){
   if(busy)return
@@ -230,8 +261,11 @@ function panel(title,body){
   dialog.scrollTop=0
 }
 el('close').onclick=()=>dialog.close()
+el('guide').disabled=true
 dialog.onclick=e=>{if(e.target===dialog && (e.clientX<dialog.getBoundingClientRect().left || e.clientX>dialog.getBoundingClientRect().right || e.clientY<dialog.getBoundingClientRect().top || e.clientY>dialog.getBoundingClientRect().bottom))dialog.close()}
-el('guide').onclick=()=>panel('怎麼守住下班時間？',`
+el('guide').onclick=()=>{
+  if(busy)return
+  panel('怎麼守住下班時間？',`
   <p class="slogan">工作一直來，但你不必每個都愛。</p>
   <p>下午五點，離下班還有 60 分鐘。滑完 12 張任務卡就能看報告，有些工作會再帶來新卡，最多加 3 張。</p>
   <div class="guideList">
@@ -241,12 +275,25 @@ el('guide').onclick=()=>panel('怎麼守住下班時間？',`
   </div>
   <p>慢慢讀，時間只跟著選擇走。用超過 60 分鐘就算加班。可用方向鍵或下方按鈕，隨時按 ${icon('history')} 回顧選擇。</p>
   <p><b>挑戰「下班守門員」</b><br>準時完成所有 ${icon('verified')} 急件，保留 65 精神、80 主管好感，明日債務不超過 22 分。外星和離職邀約另有特殊結局。</p>
-  <small>Jobus Play Lab　•　Game 03　•　V0.1</small>`)
+  ${state && document.querySelector('nav [data-audio][aria-pressed=true]')?
+    '<button id="restartSound">'+icon('again')+'重新啟動聲音</button>':''}
+  ${counts.enabled?`<div class="privacy">${consentOption('guideOptIn')}
+  <p>同意後，僅在這次開啟的頁面生效。中途開啟從下一局開始，關閉後立即停止後續傳送。已送出的匿名紀錄無法個別辨識或撤回。</p>
+  <p>統計用於改善遊戲，事件只寫入 Vercel 短期日誌。平台可能另存 IP 等連線資料。</p></div>`:''}
+  <small>Jobus Play Lab　•　Game 03　•　V0.1.1</small>`)
+  if(el('restartSound'))el('restartSound').onclick=()=>{
+    sound.restart()
+    dialog.close()
+  }
+  if(counts.enabled){
+    el('guideOptIn').checked=el('optIn').checked
+    el('guideOptIn').onchange=syncConsent
+  }
+}
 el('past').onclick=()=>panel('選擇紀錄',state.log.length?[...state.log].reverse().map((e,i)=>`
   <section class="entry"><h3>${pad(state.log.length-i)}　${escape(data.cards[e.id].name)} <b class="${e.move}">${labels[e.move]}</b></h3>
   <p>${escape(e.reply)}</p><div class="changes">${changes(e)}</div>
   ${e.next?'<small>追加任務・'+escape(data.cards[e.next].name)+'</small>':''}</section>`).join(''):'<p>滑出第一張卡後，就能回來看工作們的回覆。</p>')
-el('audio').onclick=()=>{markAudio(!enabled);beep('accept')}
 el('controls').innerHTML=moves.map(k=>`<button class="${k}" aria-label="${hint[k]}" title="${hint[k]}">
   <span>${icon(artIcon[k])}</span><b>${k==='defer'?'上滑排明天':hint[k]}</b></button>`).join('')
 moves.forEach(k=>document.querySelector('#controls .'+k).addEventListener('click',()=>decide(k)))
@@ -256,10 +303,11 @@ async function load(){
     const response=await fetch('./content.json',{signal:AbortSignal.timeout?.(9000)})
     if(!response.ok)throw Error('內容載入失敗')
     data=validate(await response.json())
-    start()
-    el('past').disabled=false
+    welcome()
+    el('guide').disabled=false
     el('loading').hidden=true
   }catch{
+    el('welcome').hidden=true
     el('play').hidden=true
     el('loading').innerHTML='工作卡片暫時連不上，請再試一次。<button class="primary">重新載入</button>'
     el('loading').querySelector('button').onclick=load
