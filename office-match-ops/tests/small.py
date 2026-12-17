@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(5000)
     p.add_init_script("let seed=113;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)")
     p.goto(url)
+    p.locator('#start').tap()
     p.wait_for_selector('#card .toy')
     r=p.evaluate("""async()=>{
         const all=new Set()

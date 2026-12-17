@@ -2,11 +2,11 @@
   "date": "2026-12-17",
   "provider": "Vercel",
   "target": "Preview",
-  "access": "Vercel connector with share authorization",
+  "access": "Vercel connector with share authorization, GET only",
   "freshBrowser": false,
   "physicalDevice": false,
-  "id": "dpl_2YGU6tPrqExG66SSnkM6xfv9d5xN",
-  "sha": "871e462014070fbbb5117676cff8afd24e2634b2",
+  "id": "dpl_xWDm5GRat9Qbdu9Ax7kp5VYza9Vw",
+  "sha": "84eea77e8688f1efef5895468bc281057a82b0f8",
   "branch": "dev/game03-office-match-prototype",
   "readyState": "READY",
   "root": "/office-match/",
@@ -14,170 +14,55 @@
     {
       "path": "index.html",
       "status": 200,
-      "matchesLocalText": true,
+      "identical": true,
       "mime": "text/html; charset=utf-8"
     },
     {
       "path": "style.css",
       "status": 200,
-      "matchesLocalText": true,
+      "identical": true,
       "mime": "text/css; charset=utf-8"
     },
     {
       "path": "engine.mjs",
       "status": 200,
-      "matchesLocalText": true,
+      "identical": true,
       "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "app.mjs",
       "status": 200,
-      "matchesLocalText": true,
+      "identical": true,
+      "mime": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "audio.mjs",
+      "status": 200,
+      "identical": true,
+      "mime": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "counts.mjs",
+      "status": 200,
+      "identical": true,
       "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "faces.mjs",
       "status": 200,
-      "matchesLocalText": true,
+      "identical": true,
       "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "content.json",
       "status": 200,
-      "matchesLocalText": true,
+      "identical": true,
       "mime": "application/json; charset=utf-8"
     },
     {
-      "path": "case.svg",
-      "status": 200,
-      "matchesLocalText": true,
-      "mime": "image/svg+xml"
-    },
-    {
-      "path": "sky.svg",
-      "status": 200,
-      "matchesLocalText": true,
-      "mime": "image/svg+xml"
-    },
-    {
-      "path": "art/report.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/bill.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/tea.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/coin.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/coffee.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/clock.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/cat.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/printer.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/meeting.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/archive.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/mic.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/mail.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/calendar.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/bug.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/pan.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/cake.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/pitch.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/wifi.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/angel.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/devil.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/hole.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/ufo.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/star.webp",
-      "status": 200,
-      "nonempty": true
-    },
-    {
-      "path": "art/love.webp",
-      "status": 200,
-      "nonempty": true
+      "path": "/api/office-match",
+      "status": 405,
+      "allow": "POST"
     }
   ]
 }

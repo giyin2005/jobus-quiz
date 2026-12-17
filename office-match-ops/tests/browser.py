@@ -30,6 +30,10 @@ def open_page(w,h,touch=False,fast=False,seed=291):
 def load(p):
     response=p.goto(base)
     assert response.ok and "Office Match" in p.title(),response.status
+    p.wait_for_selector('#welcome')
+    assert not p.locator('#optIn').is_checked()
+    assert '12～15' in p.locator('#welcome').inner_text()
+    p.locator('#start').click()
     p.wait_for_selector("#card .toy")
     p.wait_for_function("document.querySelector('.toy img').complete")
     assert p.locator('.missing').count()==0
@@ -161,8 +165,22 @@ def strategies():
         assert stats(p)==['60分','80','60','0分'] and count(p)==1 and '/ 12' in p.locator('#card .number').inner_text()
         event("strategy",strategy=strategy,clock=clock,title=ending,cards=names)
         p.close()
+def welcome_layout(cases):
+    p=open_page(390,844,True,True)
+    p.goto(base)
+    p.wait_for_selector('#start')
+    p.evaluate("Promise.all([...document.querySelectorAll('#cast img')].map(img=>img.decode()))")
+    for w,h in cases:
+        p.set_viewport_size(dict(width=w,height=h))
+        assert p.locator('#welcome').evaluate('e=>e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1'),(w,h)
+        assert p.locator('#start').evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight')
+        if w in (390,320,1440):p.screenshot(path=out/('welcome-'+str(w)+'.png'))
+    event('welcome',viewports=cases)
+    p.close()
+
 def responsive():
     cases=[(320,568),(360,640),(375,667),(390,844),(412,915),(430,932),(568,320),(844,390),(768,1024),(1024,768),(1280,720),(1440,900)]
+    welcome_layout(cases)
     p=open_page(390,844,True,True)
     load(p)
     for w,h in cases:
@@ -182,6 +200,7 @@ def failures():
     p.goto(base)
     p.locator('#loading button').click()
     p.wait_for_selector('.missing')
+    p.locator('#start').click()
     p.locator('#audio').click()
     for i in range(12):p.locator('#controls .reject').tap()
     p.wait_for_selector('#report .missing')

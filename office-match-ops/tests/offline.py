@@ -19,10 +19,10 @@ for name in ('sky.svg','case.svg','art/love.webp','art/star.webp'):
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
 data=json.loads(read('content.json'))
 images={k:uri('art/'+k+'.webp') for k in data['art']}
-code='const images='+json.dumps(images)+'\n'+read('engine.mjs')+read('faces.mjs')+read('app.mjs')
+code='const images='+json.dumps(images)+'\n'+read('engine.mjs')+read('faces.mjs')+read('audio.mjs')+'\nfunction createCounts(){return {enabled:false,begin(){},finish(){}}}\n'+read('app.mjs')
 code=re.sub(r'^import .*?$', '', code, flags=re.M)
 code=code.replace('art/${c.art}.webp','${images[c.art]}')
-code=code[:code.index('    const response=await fetch(')]+'    data=validate('+json.dumps(data,ensure_ascii=False)+')\n'+code[code.index('    start()\n    el('):]
+code=code[:code.index('    const response=await fetch(')]+'    data=validate('+json.dumps(data,ensure_ascii=False)+')\n'+code[code.index('    welcome()\n    el('):]
 assert 'fetch(' not in code and '</script' not in code
 html=html.replace('<script type="module" src="app.mjs"></script>','<script type="module">'+code+'</script>')
 name='Office-Match-V0.1.html'
@@ -39,7 +39,10 @@ with tempfile.TemporaryDirectory(dir=ops) as tmp, sync_playwright() as pw:
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.on('request',lambda req:errors.append(req.url) if req.url.startswith('http') else None)
     p.set_content(path.read_text())
-    p.wait_for_selector('.toy img')
+    p.wait_for_selector('#welcome')
+    assert p.locator('#optIn').count()==0
+    p.locator('#start').tap()
+    p.wait_for_selector('#card .toy img')
     count=0
     while p.locator('#play').is_visible():
         p.wait_for_function("document.querySelector('.toy img').naturalWidth>0")

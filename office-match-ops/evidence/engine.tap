@@ -1,57 +1,69 @@
 TAP version 13
+# Subtest: Preview-only endpoint, opt-in, strict schema, no raw request logging
+ok 1 - Preview-only endpoint, opt-in, strict schema, no raw request logging
+  ---
+  duration_ms: 6.632827
+  type: 'test'
+  ...
+# Subtest: no pre-consent POST, cancellation and no late finish after revocation
+ok 2 - no pre-consent POST, cancellation and no late finish after revocation
+  ---
+  duration_ms: 1.951874
+  type: 'test'
+  ...
 # {"strategy":"reject","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"cold":2000}}
 # {"strategy":"defer","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"debt":2000}}
 # {"strategy":"accept","n":2000,"onTime":0,"length":{"14":538,"15":1462},"rare":{"ufo":200,"angel":200},"counts":{"love":1600,"ufo":200,"angel":200}}
 # {"strategy":"mixed","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"keeper":1948,"escape":52}}
 # {"strategy":"random","n":2000,"onTime":1085,"length":{"12":776,"13":776,"14":342,"15":106},"rare":{"ufo":200,"angel":200},"counts":{"escape":148,"debt":959,"awkward":210,"cold":456,"angel":66,"love":23,"burnout":71,"ufo":66,"keeper":1}}
 # Subtest: 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
-ok 1 - 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+ok 3 - 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
   ---
-  duration_ms: 2.626126
+  duration_ms: 2.95024
   type: 'test'
   ...
 # Subtest: reject malformed cards, broken references, duplicate IDs, cycles, missing endings
-ok 2 - reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+ok 4 - reject malformed cards, broken references, duplicate IDs, cycles, missing endings
   ---
-  duration_ms: 5.529989
+  duration_ms: 5.754913
   type: 'test'
   ...
 # Subtest: dominant axis with diagonal, short and downward dead zones
-ok 3 - dominant axis with diagonal, short and downward dead zones
+ok 5 - dominant axis with diagonal, short and downward dead zones
   ---
-  duration_ms: 0.410196
+  duration_ms: 0.312368
   type: 'test'
   ...
 # Subtest: every chain changes the deck only if accepted, even on the last card
-ok 4 - every chain changes the deck only if accepted, even on the last card
+ok 6 - every chain changes the deck only if accepted, even on the last card
   ---
-  duration_ms: 1.142857
+  duration_ms: 1.256773
   type: 'test'
   ...
 # Subtest: choice changes actual state, including reported cap and overtime
-ok 5 - choice changes actual state, including reported cap and overtime
+ok 7 - choice changes actual state, including reported cap and overtime
   ---
-  duration_ms: 0.300712
+  duration_ms: 1.080038
   type: 'test'
   ...
 # Subtest: ending boundaries and priority
-ok 6 - ending boundaries and priority
+ok 8 - ending boundaries and priority
   ---
-  duration_ms: 0.360492
+  duration_ms: 0.410064
   type: 'test'
   ...
 # Subtest: seeded strategy runs terminate, preserve invariants, reach every ending
-ok 7 - seeded strategy runs terminate, preserve invariants, reach every ending
+ok 9 - seeded strategy runs terminate, preserve invariants, reach every ending
   ---
-  duration_ms: 214.28274
+  duration_ms: 255.607944
   type: 'test'
   ...
-1..7
-# tests 7
+1..9
+# tests 9
 # suites 0
-# pass 7
+# pass 9
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 351.414486
+# duration_ms 384.359258
