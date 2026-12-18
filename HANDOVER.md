@@ -1,5 +1,13 @@
 # Jobus Play Lab｜接手入口
 
+## 固定網址好友內測
+
+新一輪遊戲請從 [內測手冊](https://github.com/giyin2005/jobus-playtest/blob/main/README.md) 查編號、固定網址與期限，從 [Game 01、03 復盤與驗收紀錄](https://github.com/giyin2005/jobus-playtest/blob/main/docs/friends-retrospective.md) 查部署、攔截紀錄和待驗項目。兩份文件都需要內測庫讀取權限。
+
+## Holiday 48 舊版 Preview 紀錄
+
+以下時程、訪客連結及 iPhone 結論僅適用當時的 Preview。請勿套用到固定網域的 Game 01。
+
 **目前階段：Holiday 48 V0.2.2 七天好友內測，功能凍結。** 專案負責人已於 2026-12-17（台北）接受技術驗收。先確認本輪是否仍在有效期間，再決定要觀察、結案或處理重大問題。到期不自動發布、解凍或續期。
 
 | 下一個對話需要的定位資訊 | 核對值 |
