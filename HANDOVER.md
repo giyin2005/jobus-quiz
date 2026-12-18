@@ -13,6 +13,12 @@
 | 資料庫 | Supabase `jobus-analytics` · 遷移 `20261216164920` 已套用。先讀取現況，不重建、不清資料 |
 | 正式站 | `main` · `5ef011dfd5e18c22f447844dad87ae122de874b5` · Production `dpl_GgXnbnD4N5aj8kYdsC69BaG2wPJS`，禁止改動 |
 
+## 新遊戲開發入口
+
+- 從 [新遊戲開發入口](docs/play-lab/NEW_GAME_START.md) 啟動任務，並閱讀 [遊戲設計速度與精緻度指導藍圖](docs/play-lab/GAME_DESIGN_BLUEPRINT.md)。需要 Word 時可取用 [V1.2 閱讀版](docs/play-lab/GAME_DESIGN_BLUEPRINT_V1.2.docx)。
+- 開發新作時，在 BRIEF 填寫首個操作、兩個有取捨的決策情境、玩家可讀的後果，以及適用的重玩理由。先做可玩原型，再批量製作素材。
+- 記下本次實際讀取的藍圖版本。新對話無法開啟文件分支時，附上同版本的 Markdown 或 Word。
+
 ## 可直接貼到新對話
 
 > 請接續 Jobus Play Lab 的 Holiday 48。先讀 https://github.com/giyin2005/jobus-quiz/blob/docs/jobus-play-lab/HANDOVER.md 與其指向的規格，核對遠端凍結標籤、好友 Preview 的 SHA、分享效期及 Supabase 權限。依目前時間做唯讀觀察或七天結案分析，排除測試事件，列出查詢截止時間、分子、分母、資料限制與建議。沒有資料或授權時如實標示。除可重現的重大 Bug 或安全問題外，不改遊戲或部署。不動 main、正式站、首頁、既有 17 款遊戲及歷史資料。不貼金鑰或分享網址，不自動續期、不發邀請。若需我操作，集中說明路徑。
