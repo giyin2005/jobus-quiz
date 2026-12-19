@@ -1,10 +1,12 @@
 # Jobus Play Lab 交接
 
-## 新遊戲任務（Astra 與 Codex）
+## 所有遊戲開發與改版（Astra 與 Codex）
 
-從 GitHub `giyin2005/jobus-quiz` 的 `docs/jobus-play-lab` 最新提交開始，即使遊戲分支沒有本文也要按[交接](HANDOVER.md)的啟動指令執行。先讀[啟動規則](docs/play-lab/NEW_GAME_START.md)、[設計指導藍圖 V1.3](docs/play-lab/GAME_DESIGN_BLUEPRINT.md)（母藍圖 V1.0）、[學習紀錄](docs/play-lab/LEARNING_LOG.md)及相關 REUSE、TESTS 與復盤。歷史 Plus 原型指令僅供追溯。
+從 GitHub `giyin2005/jobus-quiz` 的 `docs/jobus-play-lab` 最新提交開始，即使遊戲分支沒有本文也要依[交接入口](HANDOVER.md)執行。所有新作、改版及精修須遵守[開發與精修流程](docs/play-lab/REFINEMENT_PROTOCOL.md)及[驗收與退件標準](docs/play-lab/QUALITY_GATE.md)。先讀[設計指導藍圖](docs/play-lab/GAME_DESIGN_BLUEPRINT.md)、[學習紀錄](docs/play-lab/LEARNING_LOG.md)、作品企劃、可追溯的決策及相關 REUSE、TESTS 與復盤。歷史 Plus 原型指令僅供追溯。
 
-先驗 BRIEF 與來源，再開始獨立分支原型。依啟動規則執行 start、finish、published 三次檢查，保留輸出及人工核對證據。缺來源標 BLOCKED，未回歸、未回寫或未重讀不得結案。不改 main、正式站、既有 17 款、凍結版、資料庫安全政策或部署設定。公開發布另須核准。
+改程式前須核對基準與核准範圍，追溯核心玩法約束，走完受影響的流程，並依設計先寫可判定成敗的驗收條件。必要條件失敗即標 FAIL，修正後重驗。自動化結果須搭配指定版本的操作證據與體驗審查。L5 須做根因分析並由未參與方案撰寫或實作的審查者做反方審查。負責人保留的設計確認、超範圍變更及發布，均須取得明確核准。
+
+新作另依[啟動規則](docs/play-lab/NEW_GAME_START.md)驗 BRIEF，執行 start、finish、published 三次檢查，保留輸出及人工核對證據。遊戲開發使用獨立候選分支。缺必要來源標 BLOCKED，未回歸、未回寫或未重讀不得結案。不改 main、正式站、既有 17 款、凍結版、資料庫安全政策或部署設定。
 
 ## 好友內測
 

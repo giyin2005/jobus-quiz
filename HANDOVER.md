@@ -4,7 +4,11 @@
 
 [跨帳號交接紀錄](holiday48-ops/V0.3-HANDOVER.md) · [完整企劃（16 章）](holiday48-ops/V0.3-PROPOSAL.md)
 
-目前僅授權保存文件。五項決策待核准，V0.2.2 維持凍結。接手時先核對文件及基準提交，回報待決事項。
+負責人已核准 ①A 至 ⑤A，並將 V0.3 第一階段重評為 **L5／FAIL**。依 V0.3 交接的最新狀態復盤與重審，精修設計須由負責人確認後才能改程式。V0.2.2 維持凍結。
+
+## 所有遊戲的開發與精修
+
+[開發與精修流程](docs/play-lab/REFINEMENT_PROTOCOL.md) · [驗收與退件標準](docs/play-lab/QUALITY_GATE.md) · [AGENTS.md](AGENTS.md)
 
 ## 新遊戲開發入口
 
