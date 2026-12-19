@@ -1,0 +1,111 @@
+Game 03 | Office Match V0.1.1 | 2026-12-19 | Linux desktop
+
+遊戲交付提交 c0a304fd1d5ad50b2f848db30c902bd24c5ef37d
+
+各版分別從 git archive 解出。指令與限制見 ../HANDOVER.md。
+Node.js v24.22.3 / Python 3.12.14 / Playwright 1.62.0 / Chromium 156.0.8078.79 / Brave 1.101.66
+手機實機及線上統計 POST 均未測試。
+
+[原型] Node TAP 節錄
+ok 1 - Preview-only endpoint, opt-in, strict schema, no raw request logging
+ok 2 - no pre-consent POST, cancellation and no late finish after revocation
+# {"strategy":"reject","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"cold":2000}}
+# {"strategy":"defer","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"debt":2000}}
+# {"strategy":"accept","n":2000,"onTime":0,"length":{"14":538,"15":1462},"rare":{"ufo":200,"angel":200},"counts":{"love":1600,"ufo":200,"angel":200}}
+# {"strategy":"mixed","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"keeper":1948,"escape":52}}
+# {"strategy":"random","n":2000,"onTime":1085,"length":{"12":776,"13":776,"14":342,"15":106},"rare":{"ufo":200,"angel":200},"counts":{"escape":148,"debt":959,"awkward":210,"cold":456,"angel":66,"love":23,"burnout":71,"ufo":66,"keeper":1}}
+ok 3 - 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+ok 4 - reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+ok 5 - dominant axis with diagonal, short and downward dead zones
+ok 6 - every chain changes the deck only if accepted, even on the last card
+ok 7 - choice changes actual state, including reported cap and overtime
+ok 8 - ending boundaries and priority
+ok 9 - seeded strategy runs terminate, preserve invariants, reach every ending
+# tests 9
+# pass 9
+# fail 0
+# skipped 0
+
+[原型] browser.py
+{"check": "browser", "chromium": "156.0.8078.79", "physicalDevice": false}
+{"check": "welcome", "viewports": [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915], [430, 932], [568, 320], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1440, 900]]}
+{"check": "layout", "viewports": [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915], [430, 932], [568, 320], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1440, 900]]}
+{"check": "swipe", "viewport": [1440, 900], "input": "mouse", "round": 12, "invalid": 4, "moves": 3, "extraClicksIgnored": 30, "scroll": 0, "history": true, "replay": true}
+{"check": "swipe", "viewport": [390, 844], "input": "CDP touch", "round": 12, "invalid": 4, "moves": 3, "extraClicksIgnored": 30, "scroll": 0, "history": true, "replay": true}
+{"check": "strategy", "strategy": "accept", "clock": "20:19", "title": "辦公室戀愛腦", "cards": ["報表小乖", "慶生蛋糕", "尾牙麥霸", "甩鍋小惡魔", "印表機阿伯", "終身平底鍋", "董事長的貓", "續命小拿鐵", "簡報寶寶 V8", "逆時小鬧鐘", "簡報寶寶 V9", "核銷精靈", "簡報寶寶 V10", "臭蟲弟弟", "時間黑洞"]}
+{"check": "strategy", "strategy": "reject", "clock": "18:00", "title": "工作界海王", "cards": ["報表小乖", "慶生蛋糕", "尾牙麥霸", "甩鍋小惡魔", "印表機阿伯", "董事長的貓", "續命小拿鐵", "簡報寶寶 V8", "逆時小鬧鐘", "核銷精靈", "臭蟲弟弟", "時間黑洞"]}
+{"check": "strategy", "strategy": "defer", "clock": "18:00", "title": "明日的我會處理", "cards": ["報表小乖", "慶生蛋糕", "尾牙麥霸", "甩鍋小惡魔", "印表機阿伯", "董事長的貓", "續命小拿鐵", "簡報寶寶 V8", "逆時小鬧鐘", "核銷精靈", "臭蟲弟弟", "時間黑洞"]}
+{"check": "strategy", "strategy": "mixed", "clock": "18:00", "title": "下班守門員", "cards": ["報表小乖", "慶生蛋糕", "尾牙麥霸", "甩鍋小惡魔", "印表機阿伯", "董事長的貓", "續命小拿鐵", "簡報寶寶 V8", "逆時小鬧鐘", "核銷精靈", "臭蟲弟弟", "時間黑洞"]}
+{"check": "fallback", "malformedJSON": "retry", "allWebP": "blocked", "audio": "unavailable", "api": "blocked", "round": 12, "replay": true}
+{"check": "network", "pageErrors": [], "writes": [], "thirdParty": []}
+
+[原型] small.py
+{'rounds': 22, 'total': 327, 'minPhotoHeight': 195.609375, 'seen': ['報表小乖', '逆時小鬧鐘', '會議先生', '手搖飲公主', '會議紀錄君', '忘記付款怪', '甩鍋小惡魔', '未讀小紅點', '終身平底鍋', '訊號小主管', '行事曆妹妹', '續命小拿鐵', '臭蟲弟弟', '離職小天使', '時間黑洞', '歸檔小箱', '核銷精靈', '簡報寶寶 V8', '董事長的貓', '簡報寶寶 V9', '慶生蛋糕', '印表機阿伯', '尾牙麥霸', '簡報寶寶 V10', '外星總部特派員'], 'width': 320, 'height': 568, 'chromium': '156.0.8078.79', 'physicalDevice': False}
+
+[原型] audio.py / Chromium
+chromium no autoplay, music only after Start
+chromium music signal beyond 40-second loop
+chromium music muted, effect signal on choice
+chromium effects muted independently of music
+chromium pagehide/pageshow events, music and effects restored
+chromium spontaneous suspend/resume
+chromium simulated interrupted state returns to real running context
+chromium closed context rebuilt on gesture
+chromium rejected resume, preferences preserved, manual recovery
+chromium stalled resume, retry after watchdog
+chromium full round and replay, no extra context
+chromium manual restart from Help preserves current card
+chromium both off, re-enable effects alone
+
+[原型] audio.py / Brave
+brave no autoplay, music only after Start
+brave music signal beyond 40-second loop
+brave music muted, effect signal on choice
+brave effects muted independently of music
+brave pagehide/pageshow events, music and effects restored
+brave spontaneous suspend/resume
+brave simulated interrupted state returns to real running context
+brave closed context rebuilt on gesture
+brave rejected resume, preferences preserved, manual recovery
+brave stalled resume, retry after watchdog
+brave full round and replay, no extra context
+brave manual restart from Help preserves current card
+brave both off, re-enable effects alone
+
+[原型] consent.py / 攔截請求
+[{'check': 'default off', 'requestsSoFar': []}, {'check': 'opt in before replay', 'requestsSoFar': ['start', 'finish.cold']}, {'check': 'stop during play', 'requestsSoFar': ['start', 'finish.cold', 'start']}, {'check': 'checkbox alone does not submit', 'requestsSoFar': ['start', 'finish.cold', 'start']}, {'check': 'opt in on welcome, simulated delivery failure, gameplay completed', 'requestsSoFar': ['start', 'finish.cold', 'start', 'start', 'finish.cold']}]
+
+[原型] offline.py / set_content
+{'sha256': 'cb640eddc8d202a384a8f2017dcd66ddf527c2c60cf08ee2e9b072edb258dc11', 'chromium': '156.0.8078.79', 'offline': True, 'source': 'set_content from ZIP', 'physicalDevice': False, 'accepted': 15, 'replay': True, 'errors': []}
+
+[接力測試分支] 7c34796e721f09819880aad9d82b3a96a553a207
+只測 start-label.test.mjs
+not ok 1 - Game 03 \#start button label is 開始下班挑戰
+  code: 'ERR_ASSERTION'
+  expected: '開始下班挑戰'
+  actual: '開始配對'
+# tests 1
+# pass 0
+# fail 1
+# skipped 0
+全部 *.test.mjs
+not ok 10 - Game 03 \#start button label is 開始下班挑戰
+  code: 'ERR_ASSERTION'
+  expected: '開始下班挑戰'
+  actual: '開始配對'
+# tests 10
+# pass 9
+# fail 1
+# skipped 0
+
+[接力測試分支] 8353c2a98515b1731fe8923a381c0e73b494475e
+只測 start-label.test.mjs
+# tests 1
+# pass 1
+# fail 0
+# skipped 0
+全部 *.test.mjs
+# tests 10
+# pass 10
+# fail 0
+# skipped 0
