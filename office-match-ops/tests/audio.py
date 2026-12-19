@@ -139,7 +139,7 @@ with sync_playwright() as pw:
         p.wait_for_function("n=>!document.querySelector('#report').hidden || +document.querySelector('.number b').textContent!==n",arg=n)
     p.wait_for_selector('#report')
     music()
-    tap('#replay')
+    tap('#replay');tap('#go')
     music()
     assert p.evaluate('contexts.length')==4
     step('full round and replay, no extra context')
@@ -162,4 +162,4 @@ with sync_playwright() as pw:
                 method='Web Audio AnalyserNode on both buses, synthetic lifecycle events',
                 checks=timed,pageErrors=errors)
     b.close()
-(Path(__file__).resolve().parents[1]/'evidence'/('audio-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
+(Path(__file__).resolve().parents[1]/'evidence'/'v02'/('audio-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')

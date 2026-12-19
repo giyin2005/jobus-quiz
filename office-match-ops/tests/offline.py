@@ -14,21 +14,22 @@ html=read('index.html')
 html=re.sub('<link rel="preload".*?>','',html)
 html=html.replace('href="case.svg"','href="'+uri('case.svg')+'"').replace('src="case.svg"','src="'+uri('case.svg')+'"')
 css=read('style.css')
-for name in ('sky.svg','case.svg','art/love.webp','art/star.webp'):
+for name in ('scenes/day.webp','scenes/night.webp','case.svg','art/love.webp','art/star.webp'):
     css=css.replace('url('+name+')','url("'+uri(name)+'")')
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
 data=json.loads(read('content.json'))
 images={k:uri('art/'+k+'.webp') for k in data['art']}
-code='const images='+json.dumps(images)+'\n'+read('engine.mjs')+read('faces.mjs')+read('audio.mjs')+'\nfunction createCounts(){return {enabled:false,begin(){},finish(){}}}\n'+read('app.mjs')
+scenes={k:uri('scenes/'+k+'.webp') for k in [*data['endings'],'v9']}
+code='const scenes='+json.dumps(scenes)+'\nconst images='+json.dumps(images)+'\n'+read('engine.mjs')+read('progress.mjs')+read('faces.mjs')+read('audio.mjs')+'\nfunction createCounts(){return {enabled:false,begin(){},finish(){}}}\n'+read('app.mjs')
 code=re.sub(r'^import .*?$', '', code, flags=re.M)
-code=code.replace('art/${c.art}.webp','${images[c.art]}')
+code=code.replace('`scenes/${key}.webp`','scenes[key]').replace('art/${c.art}.webp','${images[c.art]}')
 code=code[:code.index('    const response=await fetch(')]+'    data=validate('+json.dumps(data,ensure_ascii=False)+')\n'+code[code.index('    welcome()\n    el('):]
 assert 'fetch(' not in code and '</script' not in code
 html=html.replace('<script type="module" src="app.mjs"></script>','<script type="module">'+code+'</script>')
-name='Office-Match-V0.1.html'
-archive=ops/'Office-Match-V0.1.zip'
+name='Office-Match-V0.2.html'
+archive=ops/'Office-Match-V0.2.zip'
 with zipfile.ZipFile(archive,'w') as z:
-    z.writestr(zipfile.ZipInfo(name,date_time=(2026,12,17,0,0,0)),html,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    z.writestr(zipfile.ZipInfo(name,date_time=(2026,12,20,0,0,0)),html,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
 with tempfile.TemporaryDirectory(dir=ops) as tmp, sync_playwright() as pw:
     with zipfile.ZipFile(archive) as z:
         path=Path(z.extract(name,tmp))
@@ -52,10 +53,11 @@ with tempfile.TemporaryDirectory(dir=ops) as tmp, sync_playwright() as pw:
         p.wait_for_function("n=>!document.querySelector('#report').hidden || +document.querySelector('.number b').textContent!==n",arg=count)
         assert count<=15
     assert 14<=count<=15 and p.locator('#report').is_visible()
-    p.locator('#replay').tap()
+    p.wait_for_function("document.querySelector('.portrait img').naturalWidth>0")
+    p.locator('#replay').tap();p.locator('#go').tap()
     assert p.locator('.number b').first.inner_text()=='01' and not errors
     proof=dict(sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),chromium=b.version,
                offline=True,source='set_content from ZIP',physicalDevice=False,accepted=count,replay=True,errors=errors)
     b.close()
-(ops/'evidence'/'offline.json').write_text(json.dumps(proof,indent=2)+'\n')
+(ops/'evidence'/'v02'/'offline.json').write_text(json.dumps(proof,indent=2)+'\n')
 print(proof)

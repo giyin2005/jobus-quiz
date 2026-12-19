@@ -1,0 +1,10 @@
+{
+  "sha256": "933ffc8b469638945f665cf9098764dca49ff2741c8e7200c9182fd1b672360e",
+  "chromium": "156.0.8078.79",
+  "offline": true,
+  "source": "set_content from ZIP",
+  "physicalDevice": false,
+  "accepted": 15,
+  "replay": true,
+  "errors": []
+}

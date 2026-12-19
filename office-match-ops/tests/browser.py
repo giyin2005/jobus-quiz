@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:3703/"
-out = Path(__file__).resolve().parents[1] / "evidence"
+out = Path(__file__).resolve().parents[1] / "evidence" / "v02"
 out.mkdir(exist_ok=True)
 records=[]
 errors=[]
@@ -119,16 +119,16 @@ def drag_game(touch):
     assert count(p)==4
     get('#close').click()
     get('#guide').click()
-    assert '下班守門員' in get('#detail').inner_text()
+    assert '交完就走' in get('#detail').inner_text()
     p.keyboard.press('Escape')
     get('#audio').click()
     get('#audio').click()
     while get('#play').is_visible():
         drag(p,-123,4,client)
         p.wait_for_timeout(305)
-    assert get('#report').is_visible() and '工作界海王' in get('#report').inner_text()
+    assert get('#report').is_visible() and '勿擾模式' in get('#report').inner_text()
     assert get('.totals b').all_text_contents()[:3]==['1','10','1']
-    get('#replay').click()
+    get('#replay').click();get('#go').click()
     assert stats(p)==['60分','80','60','0分'] and count(p)==1
     get('#past').click()
     assert get('.entry').count()==0
@@ -158,10 +158,10 @@ def strategies():
         assert (clock=='18:00') == (strategy!='accept')
         assert p.locator('.totals b').all_inner_texts()[:3]==[str(actions.count(m)) for m in ('accept','reject','defer')]
         if strategy=='accept':
-            assert 14<=len(actions)<=15 and any(n in names for n in ['簡報寶寶 V9','忘記付款怪','會議紀錄君','終身平底鍋'])
+            assert 14<=len(actions)<=15 and any(n in names for n in ['簡報寶寶 V9','飲料錢還沒轉','會議紀錄君','負責人寫你'])
             p.screenshot(path=out/'report.png')
-        if strategy!='mixed': assert ending!='下班守門員'
-        p.locator('#replay').click()
+        if strategy!='mixed': assert ending!='交完就走'
+        p.locator('#replay').click();p.locator('#go').click()
         assert stats(p)==['60分','80','60','0分'] and count(p)==1 and '/ 12' in p.locator('#card .number').inner_text()
         event("strategy",strategy=strategy,clock=clock,title=ending,cards=names)
         p.close()
@@ -204,8 +204,8 @@ def failures():
     p.locator('#audio').click()
     for i in range(12):p.locator('#controls .reject').tap()
     p.wait_for_selector('#report .missing')
-    assert p.locator('#report h2').inner_text()=='工作界海王'
-    p.locator('#replay').tap()
+    assert p.locator('#report h2').inner_text()=='勿擾模式'
+    p.locator('#replay').tap();p.locator('#go').tap()
     assert count(p)==1
     event("fallback",malformedJSON="retry",allWebP="blocked",audio="unavailable",api="blocked",round=12,replay=True)
     p.close()

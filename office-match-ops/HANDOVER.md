@@ -1,3 +1,11 @@
+# Game 03《下班保衛戰 Office Match》V0.2 試玩交接
+
+[本輪規格、三局玩法、九張稱號卡與驗收](V0.2.md) · [離線備份](Office-Match-V0.2.zip) · [操作錄影](evidence/v02/story.mp4)
+
+分支 `dev/game03-office-match-v02-preview`，程式提交 `84b1d884956c48caa90988c88a343758bc3c002c`。交接與測試檔跟在程式提交之後。核對 `git diff 84b1d88 HEAD -- Jobus_game_center` 應為空。Vercel 專案 jobus-quiz 的 Preview 路徑為 `/office-match/`，須核對工作分支與最新 SHA，限時授權網址不要存進 Git。僅限負責人試玩。手機 Brave 斷音與其他實機仍待驗收。等待回饋，不合併、不發布。
+
+---
+
 # Game 03《下班保衛戰 Office Match》V0.1.1 交接
 
 2026-12-20（台北）｜[giyin2005/jobus-quiz](https://github.com/giyin2005/jobus-quiz) · [工作分支 dev/game03-office-match-prototype](https://github.com/giyin2005/jobus-quiz/tree/dev/game03-office-match-prototype) · [12 月 19 日重跑輸出](evidence/handover-20261219.txt)

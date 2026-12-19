@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         for i in range(12):
             p.keyboard.press('ArrowLeft')
             p.wait_for_function("n=>!document.querySelector('#report').hidden || +document.querySelector('.number b').textContent!==n",arg=i+1)
-        assert p.locator('#report h2').inner_text()=='工作界海王'
+        assert p.locator('#report h2').inner_text()=='勿擾模式'
         p.wait_for_timeout(120)
     def verify(name,expected):
         assert requests==expected,(name,requests)
@@ -40,10 +40,10 @@ with sync_playwright() as pw:
     tap('#guide')
     tap('#guideOptIn')
     tap('#close')
-    tap('#replay')
+    tap('#replay');tap('#go')
     game()
     verify('opt in before replay',['start','finish.cold'])
-    tap('#replay')
+    tap('#replay');tap('#go')
     tap('#guide')
     tap('#guideOptIn')
     tap('#close')
@@ -59,4 +59,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     b.close()
 print(proof)
-(Path(__file__).resolve().parents[1]/'evidence'/'consent.json').write_text(json.dumps(proof,indent=2)+'\n')
+(Path(__file__).resolve().parents[1]/'evidence'/'v02'/'consent.json').write_text(json.dumps(proof,indent=2)+'\n')

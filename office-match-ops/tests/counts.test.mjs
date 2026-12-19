@@ -17,12 +17,12 @@ test('Preview-only endpoint, opt-in, strict schema, no raw request logging', t=>
   const oldEnv={...process.env}
   t.after(()=>{process.env=oldEnv})
   process.env.VERCEL_ENV='production'
-  process.env.VERCEL_GIT_COMMIT_REF='dev/game03-office-match-prototype'
+  process.env.VERCEL_GIT_COMMIT_REF='dev/game03-office-match-v02-preview'
   assert.equal(call(good),404)
   process.env.VERCEL_ENV='preview'
   process.env.VERCEL_GIT_COMMIT_REF='dev/game-02'
   assert.equal(call(good),404)
-  process.env.VERCEL_GIT_COMMIT_REF='dev/game03-office-match-prototype'
+  process.env.VERCEL_GIT_COMMIT_REF='dev/game03-office-match-v02-preview'
   assert.equal(call(good,{method:'GET'}),405)
   assert.equal(call(good,{headers:{...headers,origin:'https://other.example'}}),403)
   assert.equal(call(good,{headers:{...headers,'content-type':'text/plain'}}),415)
@@ -34,7 +34,7 @@ test('Preview-only endpoint, opt-in, strict schema, no raw request logging', t=>
   assert.equal(log.mock.callCount(),0)
   for(const event of ['start',...endings.map(id=>'finish.'+id)]){
     assert.equal(call({...good,event}),204)
-    assert.deepEqual(log.mock.calls.at(-1).arguments,['office-match-v0.1.1',event])
+    assert.deepEqual(log.mock.calls.at(-1).arguments,['office-match-v0.2.0',event])
   }
   assert.equal(log.mock.callCount(),10)
 })

@@ -1,0 +1,39 @@
+[
+  {
+    "check": "default off",
+    "requestsSoFar": []
+  },
+  {
+    "check": "opt in before replay",
+    "requestsSoFar": [
+      "start",
+      "finish.cold"
+    ]
+  },
+  {
+    "check": "stop during play",
+    "requestsSoFar": [
+      "start",
+      "finish.cold",
+      "start"
+    ]
+  },
+  {
+    "check": "checkbox alone does not submit",
+    "requestsSoFar": [
+      "start",
+      "finish.cold",
+      "start"
+    ]
+  },
+  {
+    "check": "opt in on welcome, simulated delivery failure, gameplay completed",
+    "requestsSoFar": [
+      "start",
+      "finish.cold",
+      "start",
+      "start",
+      "finish.cold"
+    ]
+  }
+]

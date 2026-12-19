@@ -40,7 +40,7 @@ with sync_playwright() as pw:
                 total++
             }
             check(qs('#report').scrollWidth<=qs('#report').clientWidth+1,'report')
-            qs('#replay').click()
+            qs('#replay').click();qs('#go').click()
         }
         return {rounds,total,minPhotoHeight:height,seen:Array.from(all)}
     }""")
@@ -48,4 +48,4 @@ with sync_playwright() as pw:
     r.update(width=320,height=568,chromium=b.version,physicalDevice=False)
     b.close()
 print(r)
-(Path(__file__).resolve().parents[1]/'evidence'/'small.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+(Path(__file__).resolve().parents[1]/'evidence'/'v02'/'small.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')

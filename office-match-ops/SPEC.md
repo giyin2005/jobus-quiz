@@ -1,5 +1,7 @@
 # Office Match V0.1.1 技術與玩法規格
 
+本頁留存原型規格。請優先讀 [V0.2 同牌重玩、工具、獎金與稱號](V0.2.md)。
+
 [企劃](BRIEF.md) · [程式](../Jobus_game_center/office-match/) · [JSON](../Jobus_game_center/office-match/content.json) · [規則](../Jobus_game_center/office-match/engine.mjs) · [測試](TESTS.md)
 
 ## 開局及資料

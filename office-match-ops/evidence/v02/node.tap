@@ -1,0 +1,111 @@
+TAP version 13
+# Subtest: Preview-only endpoint, opt-in, strict schema, no raw request logging
+ok 1 - Preview-only endpoint, opt-in, strict schema, no raw request logging
+  ---
+  duration_ms: 9.537876
+  type: 'test'
+  ...
+# Subtest: no pre-consent POST, cancellation and no late finish after revocation
+ok 2 - no pre-consent POST, cancellation and no late finish after revocation
+  ---
+  duration_ms: 8.629762
+  type: 'test'
+  ...
+# {"strategy":"reject","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"cold":2000}}
+# {"strategy":"defer","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"debt":2000}}
+# {"strategy":"accept","n":2000,"onTime":0,"length":{"14":538,"15":1462},"rare":{"ufo":200,"angel":200},"counts":{"love":1600,"ufo":200,"angel":200}}
+# {"strategy":"mixed","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"keeper":1948,"escape":52}}
+# {"strategy":"random","n":2000,"onTime":1085,"length":{"12":776,"13":776,"14":342,"15":106},"rare":{"ufo":200,"angel":200},"counts":{"escape":148,"debt":959,"awkward":210,"cold":456,"angel":66,"love":23,"burnout":71,"ufo":66,"keeper":1}}
+# Subtest: 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+ok 3 - 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+  ---
+  duration_ms: 2.508285
+  type: 'test'
+  ...
+# Subtest: reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+ok 4 - reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+  ---
+  duration_ms: 4.085753
+  type: 'test'
+  ...
+# Subtest: dominant axis with diagonal, short and downward dead zones
+ok 5 - dominant axis with diagonal, short and downward dead zones
+  ---
+  duration_ms: 0.205127
+  type: 'test'
+  ...
+# Subtest: every chain changes the deck only if accepted, even on the last card
+ok 6 - every chain changes the deck only if accepted, even on the last card
+  ---
+  duration_ms: 1.13922
+  type: 'test'
+  ...
+# Subtest: choice changes actual state, including reported cap and overtime
+ok 7 - choice changes actual state, including reported cap and overtime
+  ---
+  duration_ms: 0.303315
+  type: 'test'
+  ...
+# Subtest: ending boundaries and priority
+ok 8 - ending boundaries and priority
+  ---
+  duration_ms: 0.425349
+  type: 'test'
+  ...
+# Subtest: seeded strategy runs terminate, preserve invariants, reach every ending
+ok 9 - seeded strategy runs terminate, preserve invariants, reach every ending
+  ---
+  duration_ms: 262.179146
+  type: 'test'
+  ...
+# Subtest: same 12 cards: all left → trial PPT → earned tea, every round starts clean
+ok 10 - same 12 cards: all left → trial PPT → earned tea, every round starts clean
+  ---
+  duration_ms: 5.384882
+  type: 'test'
+  ...
+# Subtest: all left cannot earn either challenge, impossible V9 cannot be selected
+ok 11 - all left cannot earn either challenge, impossible V9 cannot be selected
+  ---
+  duration_ms: 1.126781
+  type: 'test'
+  ...
+# Subtest: winning the spirit challenge can depend on a late five-minute task
+ok 12 - winning the spirit challenge can depend on a late five-minute task
+  ---
+  duration_ms: 0.707462
+  type: 'test'
+  ...
+# Subtest: challenge completion requires final card, accepted V9, and precise thresholds
+ok 13 - challenge completion requires final card, accepted V9, and precise thresholds
+  ---
+  duration_ms: 1.169385
+  type: 'test'
+  ...
+# Subtest: previews are pure, tools apply only on the first eligible acceptance
+ok 14 - previews are pure, tools apply only on the first eligible acceptance
+  ---
+  duration_ms: 1.3991
+  type: 'test'
+  ...
+# Subtest: reopening and stale tabs cannot collect or spend the same reward twice
+ok 15 - reopening and stale tabs cannot collect or spend the same reward twice
+  ---
+  duration_ms: 0.337607
+  type: 'test'
+  ...
+# Subtest: unavailable storage keeps progress in memory and preserves previously earned points
+ok 16 - unavailable storage keeps progress in memory and preserves previously earned points
+  ---
+  duration_ms: 0.269685
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 433.77041
