@@ -1,8 +1,25 @@
 # Game 03《下班保衛戰 Office Match》V0.1.1 交接
 
-2026-12-19（台北）｜[giyin2005/jobus-quiz](https://github.com/giyin2005/jobus-quiz) · [工作分支 dev/game03-office-match-prototype](https://github.com/giyin2005/jobus-quiz/tree/dev/game03-office-match-prototype) · [本次重跑輸出](evidence/handover-20261219.txt)
+2026-12-20（台北）｜[giyin2005/jobus-quiz](https://github.com/giyin2005/jobus-quiz) · [工作分支 dev/game03-office-match-prototype](https://github.com/giyin2005/jobus-quiz/tree/dev/game03-office-match-prototype) · [12 月 19 日重跑輸出](evidence/handover-20261219.txt)
 
-**V0.1.1 更新已提交，停在試玩階段。下一步先複驗手機 Brave 斷音。** 本次只新增本頁與重跑紀錄，無草稿 PR。遊戲原始碼、網頁素材、測試、文件與離線包都已在 Git。交接前本機 HEAD 與遠端分支相同，暫存區、工作區及未追蹤檔案均無待交付改動。
+**V0.1.1 四項更新已提交，維持 Preview 試玩。手機 Brave 斷音仍待實機複驗。** 本輪只更新本頁，沒有草稿 PR。前次交接提交 `db47adc2e81a0a55cae5a7be3c790b3ce86e9203` 與本輪開始時的遠端及本機 HEAD 一致。工作區與暫存區乾淨，無未追蹤的遊戲檔案。已重新讀取下表所列總交接，文件分支與程式基準均未變更。
+
+## 12 月 20 日複核
+
+| 更新 | 本輪驗證 |
+| --- | --- |
+| 開局及結算提示 | 12 種尺寸通過，按「開始配對」進入，滑完 12 至 15 張結算，可重玩 |
+| 可開關背景音樂 | 桌面量測通過 40 秒循環，音樂與音效可分開控制 |
+| Brave 中途斷音處理 | 桌面 Brave、Chromium 各 13/13，含中斷恢復及手動重啟。手機實際斷音原因與修復效果仍為 NOT TESTED |
+| 自願匿名統計 | 本機攔截驗證預設零傳送、加入、撤回、送出失敗不阻塞。線上 POST 仍為 NOT TESTED |
+
+在前次交接提交的獨立副本依下方指令重跑。Node 9/9，10,000 局均結算。`browser.py`、`small.py`、`consent.py`、`offline.py` 及兩個瀏覽器的 `audio.py` 均以 0 結束。320×568 跑完 22 局 327 張。離線包雜湊相同，本次斷網完成 14 張並重玩。下方 12 月 19 日證據保留原樣。
+
+### 為什麼舊預覽失效
+
+[原 Vercel Preview 管理頁](https://vercel.com/giyin2005s-projects/jobus-quiz/xWDm5GRat9Qbdu9Ax7kp5VYza9Vw) 的部署 `dpl_xWDm5GRat9Qbdu9Ax7kp5VYza9Vw` 本輪查詢仍為 READY，來源是工作分支 `84eea77`。依 [原驗收紀錄](TESTS.md)，當時提供的訪客授權已於台北時間 **2026-12-18 21:09:16** 到期。GitHub 保留程式不會延長訪客權限。未提供實際失效網址，以上期限僅適用該次分享。直接檢查原部署 `/office-match/` 時，連線代理在 CONNECT 階段回 403，未取得網站 HTTP 回應。全新訪客存取仍為 BLOCKED。
+
+接手先核對失效入口。若為上述限時連結，經負責人授權後，由具 Vercel 分享權限者為已核對版本取得有效試玩連結，私下交付並記明到期時間。用全新未登入分頁確認進入遊戲、結算、重玩，再依文末流程複驗手機 Brave。若為固定好友入口，先查內測庫的期限與權限。本輪未續期、調整保護設定、手動部署、合併或發布。無線上權限時可先用下方本機方式驗收。
 
 ## 取得與核對
 
@@ -14,11 +31,12 @@ cd jobus-game03
 git status --short --branch
 git rev-parse HEAD
 git log -1 --format=%H -- office-match-ops/HANDOVER.md
+git diff --name-status db47adc2e81a0a55cae5a7be3c790b3ce86e9203 HEAD
 git diff --name-status c0a304fd1d5ad50b2f848db30c902bd24c5ef37d HEAD
 node --test --test-reporter=tap office-match-ops/tests/*.test.mjs
 ```
 
-通過條件為差異只有 `A office-match-ops/HANDOVER.md` 和 `A office-match-ops/evidence/handover-20261219.txt`，原型測試 9 過、0 敗、結束碼 0。遊戲入口在 [index.html](../Jobus_game_center/office-match/index.html)，以 HTTP 開啟才可讀取 JSON。
+相較前次交接應只有 `M office-match-ops/HANDOVER.md`。相較遊戲交付版應只有 `A office-match-ops/HANDOVER.md` 和 `A office-match-ops/evidence/handover-20261219.txt`，原型測試 9 過、0 敗、結束碼 0。遊戲入口在 [index.html](../Jobus_game_center/office-match/index.html)，以 HTTP 開啟才可讀取 JSON。
 
 | 核對點 | 完整提交 |
 | --- | --- |
@@ -26,9 +44,9 @@ node --test --test-reporter=tap office-match-ops/tests/*.test.mjs
 | `main` 與原型的共同基準 | `5ef011dfd5e18c22f447844dad87ae122de874b5` |
 | V0.1 交付 | `58bef4e553124a63f1ca853c1e57897e0807fe49` |
 | [V0.1.1 程式](https://github.com/giyin2005/jobus-quiz/commit/84eea77e8688f1efef5895468bc281057a82b0f8) | `84eea77e8688f1efef5895468bc281057a82b0f8` |
-| [V0.1.1 含驗收證據及離線包，交接前分支頂端](https://github.com/giyin2005/jobus-quiz/commit/c0a304fd1d5ad50b2f848db30c902bd24c5ef37d) | `c0a304fd1d5ad50b2f848db30c902bd24c5ef37d` |
+| [V0.1.1 含驗收證據及離線包，首次交接前分支頂端](https://github.com/giyin2005/jobus-quiz/commit/c0a304fd1d5ad50b2f848db30c902bd24c5ef37d) | `c0a304fd1d5ad50b2f848db30c902bd24c5ef37d` |
 
-交接前相較共同基準共 5 筆提交，僅新增 67 個檔案。[遊戲目錄](../Jobus_game_center/office-match/) 34 檔、[統計函式](../Jobus_game_center/api/office-match.js) 1 檔、`office-match-ops/` 32 檔。`84eea77` 至 `c0a304f` 的 `Jobus_game_center/` 零差異。這次交接未改其他分支、既有遊戲、Holiday 48 凍結版、正式站、資料庫或部署設定，未合併或發布。
+首次交接前相較共同基準共 5 筆提交，僅新增 67 個檔案。[遊戲目錄](../Jobus_game_center/office-match/) 34 檔、[統計函式](../Jobus_game_center/api/office-match.js) 1 檔、`office-match-ops/` 32 檔。`84eea77` 至 `c0a304f` 的 `Jobus_game_center/` 零差異。這次交接未改其他分支、既有遊戲、Holiday 48 凍結版、正式站、資料庫或部署設定，未合併或發布。
 
 ## 已交付的體驗
 
