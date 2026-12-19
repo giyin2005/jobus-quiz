@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>下班保衛戰 Office Match ｜ Jobus Play Lab</title>
 <meta name="description" content="工作一直來，但你不必每個都愛。下午五點，滑動卡片，守住你的下班時間！">
-<meta name="theme-color" content="#b6b4ff">
+<meta name="theme-color" content="#c4b3e1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="case.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" href="art/report.webp" as="image">
 <script type="module" src="app.mjs"></script>
 </head>
-<body>
+<body class="opening">
+<div class="window" aria-hidden="true"></div>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.8" cy="17.8" rx="3.3" ry="2.8" fill="currentColor"/><ellipse cx="17.8" cy="15.8" rx="3.3" ry="2.8" fill="currentColor"/></symbol>
@@ -34,7 +35,7 @@
 <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4.2 10a8.5 8.5 0 1 1 .5 6"/></symbol>
 </defs></svg>
 <header>
-  <div class="brand"><img alt="" src="case.svg"><h1>下班保衛戰<small>OFFICE MATCH</small></h1></div>
+  <div class="brand"><img alt="" src="case.svg"><h1>下班保衛戰<small>OFFICE MATCH</small></h1><strong>Jobus <span>Play Lab</span></strong></div>
   <nav aria-label="遊戲工具">
     <button id="music" data-audio="music" aria-label="背景音樂" hidden></button>
     <button id="audio" data-audio="effects" aria-label="音效" hidden></button>
@@ -45,31 +46,38 @@
 <main>
   <div id="loading" role="status">正在配對工作…</div>
   <section id="welcome" hidden aria-label="開始遊戲">
-    <div class="cover peach" aria-hidden="true">
-      <span class="timeBadge"><svg><use href="#timer"/></svg> 17:00</span>
-      <i class="prop love"></i><i class="prop star"></i>
-      <i class="tw one"><svg><use href="#spark"/></svg></i><i class="tw two"><svg><use href="#spark"/></svg></i>
-      <div id="cast"></div>
+    <div class="cover">
+      <div class="logotype">
+        <span lang="en">OFFICE MATCH</span>
+        <h2><em>下班</em>保衛戰</h2>
+        <p>工作一直來，但你不必每個都愛。</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <i class="prop love"></i><i class="prop star"></i>
+        <i class="tw one"><svg><use href="#spark"/></svg></i><i class="tw two"><svg><use href="#spark"/></svg></i>
+        <div id="cast"></div>
+      </div>
     </div>
     <div class="instructions">
+      <span class="timeBadge"><svg><use href="#timer"/></svg>17:00</span>
       <h2>離下班還有 <em>60</em> 分鐘！</h2>
-      <p>按下「開始配對」，滑動卡片決定接不接。</p>
+      <p>滑完 <strong>12～15 張</strong>，看看今天幾點下班。<br>接工作才扣時間，超過六點算加班。</p>
       <div class="how">
-        <div class="reject"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>左滑拒絕</div>
-        <div class="defer"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>上滑排明天</div>
-        <div class="accept"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>右滑接受</div>
+        <div class="reject"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>左滑<span>先不接</span></div>
+        <div class="defer"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>上滑<span>明天再做</span></div>
+        <div class="accept"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>右滑<span>我來做</span></div>
       </div>
-      <p>滑完 <strong>12～15 張</strong>就能看職場感情報告。<br>接工作才扣時間，超過六點算加班。</p>
       <div class="options">
         <button data-audio="music" id="startMusic" aria-label="背景音樂"></button>
         <button data-audio="effects" id="startEffects" aria-label="音效"></button>
       </div>
       <div id="consentArea"></div>
-      <button class="primary" id="start">開始配對 <span aria-hidden="true">→</span></button>
+      <button class="primary" id="start">看今天的工作 <span aria-hidden="true">→</span></button>
     </div>
   </section>
   <section id="play" aria-label="任務配對" hidden>
     <section id="stats" aria-label="工作狀態"></section>
+    <div id="mission"></div>
     <div class="deck">
       <article id="card" tabindex="0" aria-describedby="directions"></article>
       <div id="peek" aria-hidden="true" inert></div>
@@ -78,11 +86,11 @@
     <div id="controls" aria-label="滑動卡片或點選操作"></div>
     <span id="directions" class="sr">卡片向左滑拒絕，向上滑延到明天，向右滑接受。也可以使用方向鍵或下方按鈕。</span>
   </section>
-  <section id="report" aria-label="職場感情報告" hidden></section>
+  <section id="report" aria-label="今天幾點下班？" hidden></section>
   <p id="message" class="sr" aria-live="polite"></p>
 </main>
 <button id="recover" aria-live="polite" hidden>聲音中斷，點一下恢復</button>
-<div class="signature">JOBUS <b>✦</b> PLAY LAB</div>
+<div class="signature">JOBUS <b>✦</b> PLAY LAB　/　03</div>
 <dialog aria-labelledby="dialogTitle">
  <div class="panelHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="關閉"><svg><use href="#reject"/></svg></button></div>
  <div id="detail"></div>

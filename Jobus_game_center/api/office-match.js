@@ -1,4 +1,4 @@
-// V0.1 preview only. No persistent store. Only count allowlisted categories.
+// V0.2 preview only. No persistent store. Only count allowlisted categories.
 const allowed = new Set(['start','finish.angel','finish.ufo','finish.debt',
   'finish.cold','finish.love','finish.burnout','finish.keeper','finish.awkward','finish.escape'])
 
@@ -6,7 +6,7 @@ module.exports = function officeMatch(req,res) {
   res.setHeader('Cache-Control','no-store')
   const end=code=>{res.statusCode=code;res.end()}
   if(process.env.VERCEL_ENV!=='preview' ||
-     process.env.VERCEL_GIT_COMMIT_REF!=='dev/game03-office-match-prototype')return end(404)
+     process.env.VERCEL_GIT_COMMIT_REF!=='dev/game03-office-match-v02-preview')return end(404)
   if(req.method!=='POST'){
     res.setHeader('Allow','POST')
     return end(405)
@@ -18,6 +18,6 @@ module.exports = function officeMatch(req,res) {
   const body=req.body
   if(!body || body.consent!==true || Object.keys(body).length!==2 ||
      !allowed.has(body.event))return end(400)
-  console.info('office-match-v0.1.1',body.event)
+  console.info('office-match-v0.2.0',body.event)
   return end(204)
 }

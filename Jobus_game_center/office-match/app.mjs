@@ -1,14 +1,15 @@
-import {validate,begin,choose,current,result,gesture,stats,moves} from './engine.mjs'
+import {validate,newRound,challengeStatus,choose,current,result,gesture,stats,moves} from './engine.mjs'
+import {createProgress} from './progress.mjs'
 import {createSound} from './audio.mjs'
 import {createCounts} from './counts.mjs'
 import {toy,expression} from './faces.mjs'
 const el=id=>document.getElementById(id)
 const card=el('card'), dialog=document.querySelector('dialog')
 const icon=name=>`<svg aria-hidden="true"><use href="#${name}"/></svg>`
-const labels={time:'剩餘時間',energy:'精神值',boss:'主管好感',debt:'明日債務',reject:'拒絕',defer:'明天',accept:'接受'}
+const labels={time:'剩餘時間',energy:'精神值',boss:'主管好感',debt:'留到明天',reject:'先不接',defer:'明天再做',accept:'我來做'}
 const artIcon={time:'time',energy:'energy',boss:'heart',debt:'debt',reject:'reject',defer:'defer',accept:'heart'}
 const keys={ArrowLeft:'reject',ArrowUp:'defer',ArrowRight:'accept'}
-const hint={reject:'左滑拒絕',defer:'上滑延到明天',accept:'右滑接受'}
+const hint={reject:'左滑先不接',defer:'上滑明天再做',accept:'右滑我來做'}
 let data, state, busy=false, drag=null, mood='', feedbackTimer
 const counts=createCounts()
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -43,6 +44,7 @@ function syncConsent(event){
 }
 function welcome(){
   const cast=el('cast')
+  cast.replaceChildren()
   for(const id of ['tea','report','cat']){
     const actor=document.createElement('div')
     actor.innerHTML=toy(data,data.cards[id])
@@ -58,14 +60,13 @@ function welcome(){
   el('welcome').hidden=false
   el('start').onclick=()=>{
     if(state)return
-    el('welcome').hidden=true
-    el('cast').replaceChildren()
-    for(const id of ['music','audio','past'])el(id).hidden=false
-    if(counts.enabled)counts.set(el('optIn').checked)
-    start()
+    const info=wallet.get()
+    if(info.trialUsed || info.won.length) return challengeMenu(starterDeck,true)
+    start({base:starterDeck})
   }
 }
 function status(){
+  timeline()
   el('stats').innerHTML=stats.map(k=>{
     const overtime=k==='time' && state.time<0
     const pct={time:state.time/60*100,energy:state.energy,boss:state.boss,debt:state.debt/60*100}[k]
@@ -88,6 +89,9 @@ function checkArt(parent){
 function fillCard(target,index){
   const c=data.cards[state.deck[index]]
   const tag=c.urgent?'urgent':c.rare?'rare':c.kind==='連鎖'?'chain':''
+  const saving=c.id==='pitch9' && state.tool==='ppt' && !state.used
+  const short=target===card && state.tool==='tea' && !state.used && c.accept.time<=5
+  target.dataset.id=c.id
   target.className=data.art[c.art].shade
   target.innerHTML=`<div class="photo">
     <div class="tag ${tag}">${icon(c.urgent?'fire':'spark')}${escape(c.tag)}</div>
@@ -95,12 +99,14 @@ function fillCard(target,index){
     <div class="ground"></div>
     <i class="tw one">${icon('spark')}</i><i class="tw two">${icon('spark')}</i><i class="tw three">${icon('spark')}</i>
     <i class="prop love"></i><i class="prop star"></i>
+    ${c.id==='pitch9'?'<div class="papers"><i></i><i></i><i></i></div>':''}
     ${toy(data,c)}
+    ${saving || short?'<div class="perk">'+(saving?'用上次那份 PPT 改 · 省 3 分鐘':'先喝一口珍奶 · 精神再加 6')+'</div>':''}
     <div class="stamp"></div>
   </div>
   <div class="bio">
     <div class="name"><h2>${escape(c.name)}${c.urgent?icon('verified'):''}</h2>
-    <span>${icon('timer')}${c.accept.time} 分鐘</span></div>
+    <span>${icon('timer')}${saving?6:c.accept.time} 分鐘</span></div>
     <p>${escape(c.quote)}</p>
   </div>`
   if(target!==card) target.querySelector('defs').remove()
@@ -122,9 +128,9 @@ function changes(e){
 }
 function respond(e){
   const f=el('feedback')
-  f.style.top=(card.querySelector('.photo').offsetHeight-53)+'px'
+  f.style.top=(card.querySelector('.photo').offsetHeight-(card.querySelector('.perk')?87:56))+'px'
   clearTimeout(feedbackTimer)
-  f.innerHTML=`<div>${escape(e.reply)}${e.next?' <b>＋1 張</b>':''}</div><div class="changes">${changes(e)}</div>`
+  f.innerHTML=`<div>${e.tool?' <b>'+toolNote(e)+'</b><br>':''}${escape(e.reply)}${e.next?' <b>＋1 張</b>':''}</div><div class="changes">${changes(e)}</div>`
   f.hidden=false
   feedbackTimer=setTimeout(()=>{ f.hidden=true },2000)
 }
@@ -135,7 +141,10 @@ function react(move){
   if(move)card.dataset.move=move
   else card.removeAttribute('data-move')
   card.querySelector('.face').innerHTML=expression(target)
-  card.querySelector('.stamp').textContent=move?labels[move]:''
+  const stamp=card.querySelector('.stamp')
+  if(!move){stamp.replaceChildren();return}
+  const preview=choose(data,state,move).log.at(-1)
+  stamp.innerHTML=labels[move]+'<div class="changes">'+changes(preview)+'</div>'
 }
 function decide(move){
   if(!data || busy || drag || dialog.open || !current(state)) return
@@ -153,6 +162,8 @@ function decide(move){
     {transform,opacity:0,offset:1}],{duration,easing:'ease-in',fill:'forwards'})
   setTimeout(()=>{
     motion?.cancel()
+    if(current(state)==='pitch9' && move==='accept' && state.tool==='ppt' &&
+        !wallet.get().owned.includes('ppt') && !wallet.useTrial()) state={...state,tool:null}
     state=choose(data,state,move)
     const e=state.log.at(-1)
     card.style.transition=''
@@ -160,7 +171,7 @@ function decide(move){
     if(current(state)){
       showCard()
       const c=data.cards[current(state)]
-      el('message').textContent=e.reply+'。下一張，'+c.name+'，'+c.tag+'，'+c.quote+'，'+c.accept.time+' 分鐘。'
+      el('message').textContent=e.reply+'。下一張，'+c.name+'，'+c.tag+'，'+c.quote+'，'+(-choose(data,state,'accept').log.at(-1).changes.time)+' 分鐘。'
       respond(e)
     }else{
       el('peek').replaceChildren()
@@ -211,33 +222,138 @@ document.addEventListener('keydown',e=>{
   e.preventDefault()
   if(!e.repeat)decide(keys[e.key])
 })
+const starterDeck=['report','calendar','mail','bill','coffee','cake','bug','pitch','archive','tea','cat','devil']
+const wallet=createProgress()
+const gear={ppt:'用上次那份 PPT 改',tea:'先喝一口珍奶'}
+function toolNote(e){
+  return e.tool==='ppt'?'舊檔省了 3 分鐘':e.tool==='tea'?'喝珍奶，精神加 6（上限 100）':''
+}
+function timeline(){
+  const t=60-state.time
+  const now=pad(17+Math.floor(t/60))+':'+pad(t%60)
+  document.body.style.setProperty('--night',Math.min(1,Math.max(0,(t-25)/35)))
+  document.body.classList.toggle('dark',t>=46)
+  const ch=challengeStatus(data,state)
+  const tip=ch.label || (state.log.length===0?'藍勾是今天要交的急件':state.time<0?'已經加班了':state.time===0?'六點了，別再接啦！':'今天能準時走嗎？')
+  const badge=state.tool?(state.tool==='ppt'?'PPT':'珍奶')+(state.used?' ✓':''):''
+  el('mission').innerHTML=`<time>${icon('timer')} ${now}</time><span class="${ch.failed?'failed':''}">${tip}</span>${badge?'<b>'+badge+'</b>':''}`
+}
+function scene(key){
+  return `scenes/${key}.webp`
+}
+function challengeMenu(base,same){
+  const info=wallet.get()
+  const pitch=base.includes('pitch')
+  // Short follow-ups also count, provided that they can fit under the chain limit.
+  const short=base.some(id=>{
+    let c=data.cards[id]
+    for(let i=0;c && i<=3;i++,c=data.cards[c.accept.next])if(c.accept.time<=5)return true
+    return false
+  })
+  const pick=pitch && info.won.includes('urgent') && !info.won.includes('v9')?'v9':'urgent'
+  const reward=k=>info.won.includes(k)?'已領獎':'首勝 +2 點'
+  function choice(group,id,name,desc,tag,disabled=false,checked=false){
+    return `<label class="pick"><input type="radio" name="${group}" value="${id}" ${disabled?'disabled':''} ${checked?'checked':''}>
+      <span><strong>${name}</strong>${desc?'<small>'+desc+'</small>':''}</span><b>${tag}</b></label>`
+  }
+  function item(k,desc,enabled){
+    const owned=info.owned.includes(k)
+    const trial=k==='ppt' && !info.trialUsed && !owned
+    return choice('tool',k,gear[k],desc,!enabled?'這副用不到':owned?'已解鎖':trial?'免費借一次':'2 點解鎖',!enabled || (!owned && !trial && info.points<2))
+  }
+  panel(!state?'今天帶什麼？':same?'同一副牌再試':'換一副牌',`
+    <p class="balance">下班獎金 <b>${info.points} 點</b> · 每個挑戰只發一次獎金</p>
+    <fieldset><legend>這次想挑戰哪一個？</legend>
+      ${choice('challenge','urgent','急件全交，準時走','有藍勾的都要接，最晚六點做完。',reward('urgent'),false,pick==='urgent')}
+      ${choice('challenge','v9','改完還有精神','接下 V8 和 V9，結算精神至少 65。',pitch?reward('v9'):'這副沒 V8',!pitch,pick==='v9')}
+      ${choice('challenge','','自由玩','','不計獎金')}
+    </fieldset>
+    <fieldset><legend>帶一件工具，自動用一次</legend>
+      ${item('ppt','接 V9 只花 6 分鐘，省下 3 分鐘。',pitch)}
+      ${item('tea','第一次接 5 分鐘內的工作，精神再加 6。',short)}
+      ${choice('tool','','空手上班','','',false,true)}
+    </fieldset>
+    <small>${info.persistent?'解鎖後可重複帶，進度只存在這個瀏覽器。':'無法儲存，關閉或重整後進度會消失。'}</small>
+    <div class="confirm"><button class="primary" id="go"></button></div>`)
+  const select=k=>dialog.querySelector('input[name="'+k+'"]:checked').value || null
+  function update(){
+    const tool=select('tool')
+    const borrow=tool==='ppt' && !info.trialUsed && !info.owned.includes(tool)
+    const buy=tool && !info.owned.includes(tool) && !borrow
+    el('go').textContent=buy?'花 2 點解鎖，開始挑戰':borrow?'借舊檔，開始挑戰':select('challenge')?'開始挑戰':'開始這局'
+    el('go').onclick=()=>{
+      if(buy && !wallet.buy(tool) && !wallet.get().owned.includes(tool)){
+        challengeMenu(base,same)
+        return
+      }
+      const challenge=select('challenge')
+      dialog.close()
+      start({base,challenge,tool})
+    }
+  }
+  for(const input of dialog.querySelectorAll('input'))input.onchange=update
+  update()
+}
 function showReport(){
   const {title,clock,highlight}=result(data,state)
   counts.finish(title)
   const [name,line]=data.endings[title]
-  const c=data.cards[highlight.id]
-  const summary=[['接受',state.count.accept],['拒絕',state.count.reject],['延期',state.count.defer],
-    ['精神值',state.energy],['主管好感',state.boss],['明日債務',state.debt+' 分']]
+  const ch=challengeStatus(data,state)
+  const prize=ch.done?wallet.win(state.challenge):0
+  const info=wallet.get()
+  const summary=[['我來做',state.count.accept],['先不接',state.count.reject],['明天再做',state.count.defer],
+    ['精神值',state.energy],['主管好感',state.boss],['留到明天',state.debt+' 分']]
+  const missed=state.log.filter(e=>data.cards[e.id].urgent && e.move!=='accept').length
+  const canBorrow=state.base.includes('pitch') && !info.trialUsed && !info.owned.includes('ppt') && !info.won.includes('urgent')
+  const spent=state.log.find(e=>e.tool)
+  const point=data.cards[highlight.id].rare?highlight:state.log.find(e=>e.id==='pitch9') || highlight
+  const timeOff=state.time<0?'加班 '+(-state.time)+' 分鐘':'準時下班'
+  let left=60
+  const over=state.log.find(e=>(left+=e.changes.time)<0)
+  const fact=over?'接下「'+data.cards[over.id].name+'」就加班了。':missed?'有 '+missed+' 件急件沒交。':'急件全交，還剩 '+state.time+' 分鐘。'
+  const hook=canBorrow?'借你上次那份 PPT，改 V9 省 3 分鐘。急件全交又準時走，拿 2 點。':info.points?'下一局花 2 點，就能解鎖一件工具。':info.won.length===2?'兩件工具都到手了，換一副牌試試？':'換個選擇，完成挑戰拿 2 點。'
   el('play').hidden=true
   card.replaceChildren()
   const report=el('report')
   report.innerHTML=`
-    <div class="ribbon">✦　職 場 感 情 報 告　✦</div>
-    <div class="portrait ${data.art[c.art].shade}">${toy(data,c)}</div>
-    <h2 tabindex="-1">${escape(name)}</h2>
-    <p>${escape(line)}</p>
-    <div class="clock">${state.time<0?'加班 '+(-state.time)+' 分鐘':'準時下班'} <b>${clock}</b></div>
-    <div class="totals">${summary.map(([label,n])=>'<span>'+label+'<b>'+n+'</b></span>').join('')}</div>
-    <div class="highlight">今日最有戲　<b>${labels[highlight.move]}・${escape(c.name)}</b><p>${escape(highlight.reply)}</p></div>
-    <button class="primary" id="replay">${icon('again')}再玩一次</button>
-    <small>純屬娛樂，沒有心理或職涯評估效力。</small>`
-  checkArt(report)
-  el('replay').onclick=start
+    <article class="souvenir">
+      <div class="ribbon">下班保衛戰</div>
+      <h2 tabindex="-1">${escape(name)}</h2>
+      <div class="portrait ${data.art[data.cards[highlight.id].art].shade}"><img src="${scene(title)}" alt=""></div>
+      <div class="clock"><b>${clock}</b> ${timeOff}</div>
+      <p>${escape(line)}</p>
+    </article>
+    <section class="review">
+      <div class="payout"><b>${ch.done?'挑戰成功':ch.failed?'挑戰沒過':'下班獎金'} ${prize?'＋2 點':ch.done?'・已領過':'＋0 點'}</b>目前 ${info.points} 點</div>
+      <p>${ch.label || escape(fact)}${spent?' · '+toolNote(spent):''}</p>
+      <p class="hook">${hook}</p>
+      ${canBorrow?'<button id="borrow" class="primary">用舊檔再試一局 '+icon('again')+'</button>':''}
+      <div class="retries"><button id="same">同一副牌再試</button><button id="replay">換一副牌</button></div>
+      <div class="highlight">${point.id==='pitch9'?'<img src="'+scene('v9')+'" alt="">':''}<div>今日最有戲　<b>${escape(data.cards[point.id].name)}</b><p>${point.id==='pitch9'?'才交 V8，V9 又來了。':''}${escape(point.reply)}</p></div></div>
+      <div class="totals">${summary.map(([label,n])=>'<span>'+label+'<b>'+n+'</b></span>').join('')}</div>
+      <small>純屬娛樂，沒有心理或職涯評估效力。</small>
+    </section>`
+  report.querySelector('.portrait img').onerror=()=>{
+    report.querySelector('.portrait').innerHTML=toy(data,data.cards[highlight.id])
+    checkArt(report)
+  }
+  const thumb=report.querySelector('.highlight img')
+  if(thumb)thumb.onerror=()=>thumb.remove()
+  if(canBorrow)el('borrow').onclick=()=>start({base:state.base,challenge:'urgent',tool:'ppt'})
+  el('same').onclick=()=>challengeMenu(state.base,true)
+  el('replay').onclick=()=>challengeMenu(newRound(data).base,false)
   report.hidden=false
   report.querySelector('h2').focus({preventScroll:true})
   report.scrollTop=0
 }
-function start(){
+function start(config){
+  if(!state){
+    el('welcome').hidden=true
+    el('cast').replaceChildren()
+    for(const id of ['music','audio','past'])el(id).hidden=false
+    if(counts.enabled)counts.set(el('optIn').checked)
+    document.body.classList.remove('opening')
+  }
   sound.start()
   counts.begin()
   clearTimeout(feedbackTimer)
@@ -246,7 +362,7 @@ function start(){
   el('report').replaceChildren()
   el('message').textContent=''
   el('play').hidden=false
-  state=begin(data)
+  state=newRound(data,config)
   status()
   showCard()
   card.focus({preventScroll:true})
@@ -257,7 +373,7 @@ function panel(title,body){
   el('feedback').hidden=true
   el('dialogTitle').textContent=title
   el('detail').innerHTML=body
-  dialog.showModal()
+  if(!dialog.open)dialog.showModal()
   dialog.scrollTop=0
 }
 el('close').onclick=()=>dialog.close()
@@ -269,18 +385,20 @@ el('guide').onclick=()=>{
   <p class="slogan">工作一直來，但你不必每個都愛。</p>
   <p>下午五點，離下班還有 60 分鐘。滑完 12 張任務卡就能看報告，有些工作會再帶來新卡，最多加 3 張。</p>
   <div class="guideList">
-    <p class="reject">${icon('reject')}<b>左滑拒絕</b>　放過自己，小心急件。</p>
-    <p class="defer">${icon('defer')}<b>上滑到明天</b>　累積明日債務。</p>
-    <p class="accept">${icon('heart')}<b>右滑接受</b>　花掉卡上的分鐘數。</p>
+    <p class="reject">${icon('reject')}<b>左滑先不接</b>　放過自己，小心急件。</p>
+    <p class="defer">${icon('defer')}<b>上滑明天再做</b>　留到明天。</p>
+    <p class="accept">${icon('heart')}<b>右滑我來做</b>　花掉卡上的分鐘數。</p>
   </div>
   <p>慢慢讀，時間只跟著選擇走。用超過 60 分鐘就算加班。可用方向鍵或下方按鈕，隨時按 ${icon('history')} 回顧選擇。</p>
-  <p><b>挑戰「下班守門員」</b><br>準時完成所有 ${icon('verified')} 急件，保留 65 精神、80 主管好感，明日債務不超過 22 分。外星和離職邀約另有特殊結局。</p>
+  <p><b>拿到「交完就走」</b><br>準時完成所有 ${icon('verified')} 急件，保留 65 精神、80 主管好感，留到明天的工作不超過 22 分。外星和離職邀約另有特殊結局。</p>
+  <p><b>同一副牌再試</b><br>首局自由玩。結算後可重玩原本 12 張，後續工作看你怎麼選。右滑一下簡報寶寶 V8，看看誰會回來。</p>
+  <p>選挑戰才有獎金。每個挑戰第一次過關拿 2 點，換一件工具。每局能帶一件，用過下局還能帶。獎金與工具只存在此瀏覽器，借來的 PPT 在接下 V9 時用掉。</p>
   ${state && document.querySelector('nav [data-audio][aria-pressed=true]')?
     '<button id="restartSound">'+icon('again')+'重新啟動聲音</button>':''}
   ${counts.enabled?`<div class="privacy">${consentOption('guideOptIn')}
   <p>同意後，僅在這次開啟的頁面生效。中途開啟從下一局開始，關閉後立即停止後續傳送。已送出的匿名紀錄無法個別辨識或撤回。</p>
   <p>統計用於改善遊戲，事件只寫入 Vercel 短期日誌。平台可能另存 IP 等連線資料。</p></div>`:''}
-  <small>Jobus Play Lab　•　Game 03　•　V0.1.1</small>`)
+  <small>Jobus Play Lab　•　Game 03　•　V0.2 試玩版</small>`)
   if(el('restartSound'))el('restartSound').onclick=()=>{
     sound.restart()
     dialog.close()
@@ -293,9 +411,10 @@ el('guide').onclick=()=>{
 el('past').onclick=()=>panel('選擇紀錄',state.log.length?[...state.log].reverse().map((e,i)=>`
   <section class="entry"><h3>${pad(state.log.length-i)}　${escape(data.cards[e.id].name)} <b class="${e.move}">${labels[e.move]}</b></h3>
   <p>${escape(e.reply)}</p><div class="changes">${changes(e)}</div>
+  ${e.tool?'<small>'+toolNote(e)+'</small>':''}
   ${e.next?'<small>追加任務・'+escape(data.cards[e.next].name)+'</small>':''}</section>`).join(''):'<p>滑出第一張卡後，就能回來看工作們的回覆。</p>')
 el('controls').innerHTML=moves.map(k=>`<button class="${k}" aria-label="${hint[k]}" title="${hint[k]}">
-  <span>${icon(artIcon[k])}</span><b>${k==='defer'?'上滑排明天':hint[k]}</b></button>`).join('')
+  <span>${icon(artIcon[k])}</span><b>${labels[k]}</b></button>`).join('')
 moves.forEach(k=>document.querySelector('#controls .'+k).addEventListener('click',()=>decide(k)))
 async function load(){
   el('loading').textContent='正在配對工作…'

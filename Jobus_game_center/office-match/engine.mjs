@@ -8,7 +8,7 @@ const word = s => typeof s==='string' && s.trim().length>0
 const ensure = (valid, field) => { if(!valid) throw Error('內容有誤：'+field) }
 
 export function validate(data) {
-  ensure(data?.version==='0.1' && Array.isArray(data.cards),'version/cards')
+  ensure(['0.1','0.2'].includes(data?.version) && Array.isArray(data.cards),'version/cards')
   const ids = new Set()
   for(const c of data.cards){
     ensure(/^[a-z][a-z0-9]*$/.test(c.id) && !ids.has(c.id),c.id)
@@ -50,7 +50,7 @@ function shuffled(cards,random) {
   }
   return result
 }
-export function begin(data,random=Math.random){
+function dealBase(data,random){
   const pool=shuffled(data.pool.filter(c=>!c.rare),random)
   const deck=['report']
   function include(test,n) {
@@ -61,7 +61,20 @@ export function begin(data,random=Math.random){
   include(c=>c.accept.next,2)
   if(random()<.2) deck.push(random()<.5?'angel':'ufo')
   include(()=>true,baseCount-deck.length)
-  return {deck:['report',...shuffled(deck.slice(1),random)],log:[],chains:0,
+  return ['report',...shuffled(deck.slice(1),random)]
+}
+export function begin(data,random=Math.random){
+  return newRound(data,{base:dealBase(data,random)})
+}
+export function newRound(data,{base,challenge,tool}={}){
+  // Replay starts from the original 12, never from the expanded deck.
+  const order=base ?? dealBase(data,Math.random)
+  ensure(Array.isArray(order) && order.length===baseCount && new Set(order).size===baseCount &&
+    order.every(id=>data.pool.some(c=>c.id===id)), '原始牌組')
+  const hasPitch=order.includes('pitch')
+  return {base:[...order],deck:[...order],log:[],chains:0,
+    challenge:challenge==='urgent' || (challenge==='v9' && hasPitch) ? challenge : null,
+    tool:tool==='tea' || (tool==='ppt' && hasPitch) ? tool : null,used:false,
     count:{accept:0,defer:0,reject:0},time:60,energy:80,boss:60,debt:0}
 }
 export const current = state => state.deck[state.log.length]
@@ -72,12 +85,41 @@ export function choose(data,state,move) {
   const deck=[...state.deck], i=state.log.length
   const next=state.chains<maxChain ? effect.next : null
   if(next) deck.splice(i+2,0,next)
-  const after={time:state.time-effect.time,energy:clamp(state.energy+effect.energy),
+  let tool=null
+  if(move==='accept' && !state.used){
+    if(state.tool==='ppt' && id==='pitch9')tool='ppt'
+    if(state.tool==='tea' && effect.time<=5)tool='tea'
+  }
+  const minutes=tool==='ppt'?6:effect.time
+  const energy=effect.energy+(tool==='tea'?6:0)
+  const after={time:state.time-minutes,energy:clamp(state.energy+energy),
     boss:clamp(state.boss+effect.boss),debt:state.debt+effect.debt}
   const changes=Object.fromEntries(stats.map(k=>[k,after[k]-state[k]]))
-  const event={id,move,changes,reply:effect.next && !next ? effect.limitReply : effect.reply,next}
-  return {...after,deck,chains:state.chains+Number(Boolean(next)),log:[...state.log,event],
+  const event={id,move,changes,reply:effect.next && !next ? effect.limitReply : effect.reply,next,tool}
+  return {...state,...after,deck,used:state.used || !!tool,
+    chains:state.chains+Number(Boolean(next)),log:[...state.log,event],
     count:{...state.count,[move]:state.count[move]+1}}
+}
+export function challengeStatus(data,state){
+  const finished=!current(state)
+  if(state.challenge==='urgent'){
+    const total=state.base.filter(id=>data.cards[id].urgent).length
+    const played=state.log.filter(e=>data.cards[e.id].urgent)
+    const sent=played.filter(e=>e.move==='accept').length
+    const missed=sent<played.length
+    const failed=missed || state.time<0
+    const status=missed?'漏了急件':state.time<0?'已加班':'準時'
+    return {done:finished && !failed && sent===total,failed,label:`急件 ${sent}/${total}・${status}`}
+  }
+  if(state.challenge==='v9'){
+    const sent=state.log.some(e=>e.id==='pitch9' && e.move==='accept')
+    const upcoming=state.deck.slice(state.log.length)
+    const possible=upcoming.includes('pitch9') || (state.chains<maxChain && upcoming.includes('pitch'))
+    const failed=(!sent && !possible) || (finished && state.energy<65)
+    const status=sent?'已交 V9':!possible?'錯過 V9':upcoming.includes('pitch9')?'等交 V9':'先接 V8'
+    return {done:finished && sent && !failed,failed,label:`${status}・精神 ${state.energy}/65`}
+  }
+  return {done:false,failed:false,label:''}
 }
 export function result(data,state){
   if(current(state)) return null

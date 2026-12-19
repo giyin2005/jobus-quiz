@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "art": {
     "report": {
       "shade": "peach",
@@ -204,126 +204,126 @@
     {
       "id": "report",
       "name": "報表小乖",
-      "tag": "今日必交",
+      "tag": "今天要交",
       "kind": "日常",
       "mood": "joy",
-      "quote": "六點前要交給老闆，只差你簽名了。拜託別讓我過夜！",
+      "quote": "老闆六點前要看這份報表，就差你簽名了。",
       "art": "report",
       "accept": {
         "time": 8,
         "energy": -6,
         "boss": 15,
         "debt": 0,
-        "reply": "數字對上了，老闆也對你笑了。"
+        "reply": "簽好了！老闆回了一個讚。"
       },
       "reject": {
         "time": 0,
         "energy": 1,
         "boss": -26,
         "debt": 0,
-        "reply": "老闆決定親自找你對帳。"
+        "reply": "老闆說要自己找你對帳。"
       },
       "defer": {
         "time": 0,
         "energy": -3,
         "boss": -18,
         "debt": 12,
-        "reply": "明早第一場會，檢討這張表。"
+        "reply": "明早第一場會，先檢討這張表。"
       },
       "urgent": true
     },
     {
       "id": "pitch",
       "name": "簡報寶寶 V8",
-      "tag": "改到滿意",
+      "tag": "只改一頁",
       "kind": "日常",
       "mood": "baby",
-      "quote": "再改個字就好！檔名後面還有很多位置喔。",
+      "quote": "第三頁的數字幫忙改一下就好，真的。",
       "art": "pitch",
       "accept": {
         "time": 6,
         "energy": -5,
         "boss": 5,
         "debt": 0,
-        "reply": "另存新檔，成功孵出 V9！",
+        "reply": "剛存好 V8，主管又寄了 V9。",
         "next": "pitch9",
-        "limitReply": "客戶秒回「可以」，專案結案。"
+        "limitReply": "客戶回「這版可以」，收工！"
       },
       "reject": {
         "time": 0,
         "energy": 3,
         "boss": -3,
         "debt": 0,
-        "reply": "客戶突然覺得 V7 也不錯。"
+        "reply": "客戶說，那就用上一版好了。"
       },
       "defer": {
         "time": 0,
         "energy": 2,
         "boss": 0,
         "debt": 6,
-        "reply": "明天見，記得帶字型。"
+        "reply": "明天一早，第三頁等你。"
       }
     },
     {
       "id": "meeting",
       "name": "會議先生",
-      "tag": "沒有議程",
+      "tag": "臨時開會",
       "kind": "日常",
       "mood": "smug",
-      "quote": "借五分鐘對齊一下？我先訂了半小時的會議室。",
+      "quote": "借五分鐘講一下，我先訂半小時。",
       "art": "meeting",
       "accept": {
         "time": 30,
         "energy": -21,
         "boss": 6,
         "debt": 0,
-        "reply": "五分鐘自介，二十五分鐘約下次。",
+        "reply": "講了半小時，只敲定下次開會時間。",
         "next": "notes",
-        "limitReply": "會議結束，有人自願寫紀錄。"
+        "limitReply": "散會！有人自願整理紀錄。"
       },
       "reject": {
         "time": 0,
         "energy": 6,
         "boss": -3,
         "debt": 0,
-        "reply": "這場會變成了一封信。"
+        "reply": "改用寄信的，五分鐘搞定。"
       },
       "defer": {
         "time": 0,
         "energy": 0,
         "boss": 0,
         "debt": 30,
-        "reply": "明天的行事曆被咬掉一大口。"
+        "reply": "明天的行事曆又滿了。"
       }
     },
     {
       "id": "printer",
       "name": "印表機阿伯",
-      "tag": "熱心救援",
+      "tag": "又卡紙了",
       "kind": "日常",
       "mood": "stoic",
-      "quote": "又卡紙啦！上次修好我，你就成了終身保固。",
+      "quote": "你上次修好那台又卡紙了，可以來看一下嗎？",
       "art": "printer",
       "accept": {
         "time": 12,
         "energy": -11,
         "boss": 3,
         "debt": 0,
-        "reply": "機器復活，名片加印「維修部」。"
+        "reply": "修好了！整層樓都來找你。"
       },
       "reject": {
         "time": 0,
         "energy": 2,
         "boss": 0,
         "debt": 0,
-        "reply": "原廠維修終於接到電話。"
+        "reply": "總算有人打給廠商了。"
       },
       "defer": {
         "time": 0,
         "energy": 0,
         "boss": 0,
         "debt": 12,
-        "reply": "阿伯決定陪你吃明天的早餐。"
+        "reply": "阿伯明早在茶水間等你。"
       }
     },
     {
@@ -332,45 +332,45 @@
       "tag": "客戶急件",
       "kind": "日常",
       "mood": "worried",
-      "quote": "客戶等你回信才能出貨，卡車已經在樓下了。",
+      "quote": "客戶在等你回信，貨車已經在樓下了。",
       "art": "mail",
       "accept": {
         "time": 7,
         "energy": -4,
         "boss": 12,
         "debt": 0,
-        "reply": "按下寄出，卡車也開走了。"
+        "reply": "信一寄出去，貨車也開走了。"
       },
       "reject": {
         "time": 0,
         "energy": 0,
         "boss": -24,
         "debt": 0,
-        "reply": "卡車司機直接加了主管好友。"
+        "reply": "司機直接打給主管了。"
       },
       "defer": {
         "time": 0,
         "energy": -3,
         "boss": -16,
         "debt": 14,
-        "reply": "隔夜停車費記在你名下。"
+        "reply": "貨車在樓下停了一整晚。"
       },
       "urgent": true
     },
     {
       "id": "bill",
       "name": "核銷精靈",
-      "tag": "今日截止",
+      "tag": "今天截止",
       "kind": "日常",
       "mood": "worried",
-      "quote": "今天關帳，簽完名就能把出差費還給大家！",
+      "quote": "會計今天要關帳，大家的出差費等你簽。",
       "art": "bill",
       "accept": {
         "time": 11,
         "energy": -8,
         "boss": 15,
         "debt": 0,
-        "reply": "旅費到帳，全組歡呼。"
+        "reply": "旅費入帳，全組歡呼。"
       },
       "reject": {
         "time": 0,
@@ -384,7 +384,7 @@
         "energy": -2,
         "boss": -18,
         "debt": 16,
-        "reply": "下個月的你負責追款。"
+        "reply": "下個月換你去追這筆錢。"
       },
       "urgent": true
     },
@@ -394,28 +394,28 @@
       "tag": "明早再約",
       "kind": "日常",
       "mood": "joy",
-      "quote": "明早才知道誰有空，先幫我排下週的會？",
+      "quote": "明早才知道誰有空，要先約下週開會嗎？",
       "art": "calendar",
       "accept": {
         "time": 10,
         "energy": -7,
         "boss": 0,
         "debt": 0,
-        "reply": "剛排好，三個人說不行。"
+        "reply": "剛發完邀請，三個人說不行。"
       },
       "reject": {
         "time": 0,
         "energy": 0,
         "boss": -11,
         "debt": 0,
-        "reply": "你的下週被排進六場會。"
+        "reply": "下週突然多了六場會。"
       },
       "defer": {
         "time": 0,
         "energy": 4,
         "boss": 5,
         "debt": 5,
-        "reply": "等大家醒來再問，真聰明。"
+        "reply": "明早先問一圈，省得改來改去。"
       },
       "later": true
     },
@@ -425,28 +425,28 @@
       "tag": "補充精神",
       "kind": "日常",
       "mood": "joy",
-      "quote": "跟我去茶水間喘口氣，放心，我沒有要開會。",
+      "quote": "走啦，去茶水間喝杯咖啡，喘口氣。",
       "art": "coffee",
       "accept": {
         "time": 5,
         "energy": 23,
         "boss": 0,
         "debt": 0,
-        "reply": "人類重新連線，世界又有顏色了。"
+        "reply": "喝完這杯，終於看得懂那封信了。"
       },
       "reject": {
         "time": 0,
         "energy": -3,
         "boss": 0,
         "debt": 0,
-        "reply": "靈魂繼續轉圈圈。"
+        "reply": "靈魂還在轉圈圈。"
       },
       "defer": {
         "time": 0,
         "energy": 0,
         "boss": 0,
         "debt": 5,
-        "reply": "明天喝到的只有融冰。"
+        "reply": "明天只剩一杯冰水。"
       }
     },
     {
@@ -455,28 +455,28 @@
       "tag": "緊急修復",
       "kind": "日常",
       "mood": "smug",
-      "quote": "結帳按鈕消失了。你要留我過夜嗎？",
+      "quote": "客人說找不到結帳按鈕，快幫忙看一下！",
       "art": "bug",
       "accept": {
         "time": 16,
         "energy": -13,
         "boss": 18,
         "debt": 0,
-        "reply": "訂單回來了，蟲去別組了。"
+        "reply": "訂單回來了，蟲跑去隔壁組了。"
       },
       "reject": {
         "time": 0,
         "energy": -4,
         "boss": -28,
         "debt": 0,
-        "reply": "老闆剛好是下一位客人。"
+        "reply": "下一個要結帳的剛好是老闆。"
       },
       "defer": {
         "time": 0,
         "energy": -5,
         "boss": -21,
         "debt": 24,
-        "reply": "明天有一整排客訴在等你。"
+        "reply": "明早打開信箱，全是客訴。"
       },
       "urgent": true
     },
@@ -486,14 +486,14 @@
       "tag": "明天到齊",
       "kind": "日常",
       "mood": "stoic",
-      "quote": "還有兩份明早才到。要先幫我全套編號嗎？",
+      "quote": "還有兩份明早才到，要先把檔案編號嗎？",
       "art": "archive",
       "accept": {
         "time": 14,
         "energy": -9,
         "boss": 1,
         "debt": 0,
-        "reply": "漂亮！明天再重編一遍。"
+        "reply": "編好了！明天再重編一次。"
       },
       "reject": {
         "time": 0,
@@ -517,14 +517,14 @@
       "tag": "先幫忙墊",
       "kind": "浮誇",
       "mood": "joy",
-      "quote": "幫大家訂飲料嘛，三十杯而已。錢晚點給你！",
+      "quote": "幫大家訂飲料，錢晚點轉你。才三十杯啦！",
       "art": "tea",
       "accept": {
         "time": 9,
         "energy": -6,
         "boss": 3,
         "debt": 0,
-        "reply": "飲料全到了，錢少一杯。",
+        "reply": "飲料都到了，少收一杯的錢。",
         "next": "coin",
         "limitReply": "大家當場付清，奇蹟發生了。"
       },
@@ -533,46 +533,46 @@
         "energy": 4,
         "boss": 0,
         "debt": 0,
-        "reply": "珍珠自由了，錢包也是。"
+        "reply": "今天錢包平安下莊。"
       },
       "defer": {
         "time": 0,
         "energy": 1,
         "boss": -1,
         "debt": 9,
-        "reply": "明天開團，今天不用對帳。"
+        "reply": "明天再開團，今天免對帳。"
       }
     },
     {
       "id": "devil",
       "name": "甩鍋小惡魔",
-      "tag": "暫代一下",
+      "tag": "先代一下",
       "kind": "浮誇",
       "mood": "sly",
-      "quote": "幫我代班一次就好，負責人那欄先填你喔。",
+      "quote": "你先幫我代一下，負責人那欄先填你喔。",
       "art": "devil",
       "accept": {
         "time": 14,
         "energy": -13,
         "boss": 3,
         "debt": 0,
-        "reply": "恭喜轉正，永久鍋主就是你。",
+        "reply": "隔天一看，負責人還是你。",
         "next": "pan",
-        "limitReply": "鍋主請假，今天只代一次。"
+        "limitReply": "只代今天，明天換他接手。"
       },
       "reject": {
         "time": 0,
         "energy": 6,
         "boss": 1,
         "debt": 0,
-        "reply": "鍋沿著原路飛回去了。"
+        "reply": "那欄還是他自己填。"
       },
       "defer": {
         "time": 0,
         "energy": 0,
         "boss": -2,
         "debt": 19,
-        "reply": "明天要接的鍋長大了。"
+        "reply": "明天連上個月的也要接。"
       }
     },
     {
@@ -595,14 +595,14 @@
         "energy": 5,
         "boss": -2,
         "debt": 0,
-        "reply": "麥克風找到下一位受害者。"
+        "reply": "麥克風傳給下一位了。"
       },
       "defer": {
         "time": 0,
         "energy": 0,
         "boss": 0,
         "debt": 23,
-        "reply": "明天請自備喉糖。"
+        "reply": "明天記得帶喉糖。"
       }
     },
     {
@@ -611,14 +611,14 @@
       "tag": "貓事優先",
       "kind": "浮誇",
       "mood": "cat",
-      "quote": "過來，摸我。摸滿五分鐘，我就從鍵盤下來。",
+      "quote": "摸我五分鐘，我就從鍵盤上下來。",
       "art": "cat",
       "accept": {
         "time": 5,
         "energy": 15,
         "boss": 5,
         "debt": 0,
-        "reply": "獲得呼嚕聲與一封亂碼信。"
+        "reply": "聽到呼嚕聲，寄出一封亂碼信。"
       },
       "reject": {
         "time": 0,
@@ -632,7 +632,7 @@
         "energy": 1,
         "boss": 0,
         "debt": 5,
-        "reply": "明天預約一對一吸貓。"
+        "reply": "明天再來幫董事長顧貓。"
       }
     },
     {
@@ -641,21 +641,21 @@
       "tag": "壽星休假",
       "kind": "浮誇",
       "mood": "joy",
-      "quote": "壽星明天才回來，現在先寫三十張祝福卡？",
+      "quote": "壽星明天才回來，要先寫三十張卡片嗎？",
       "art": "cake",
       "accept": {
         "time": 17,
         "energy": -10,
         "boss": 1,
         "debt": 0,
-        "reply": "寫到第八張只剩身體健康。"
+        "reply": "寫到第八張只剩「身體健康」。"
       },
       "reject": {
         "time": 0,
         "energy": 2,
         "boss": -8,
         "debt": 0,
-        "reply": "全組決定在你的卡上簽名。"
+        "reply": "全組都想在你那張簽名。"
       },
       "defer": {
         "time": 0,
@@ -672,14 +672,14 @@
       "tag": "下班待命",
       "kind": "浮誇",
       "mood": "sly",
-      "quote": "手機別靜音，陪我測試晚上的群組通知好嗎？",
+      "quote": "下班先別把群組靜音，等等有事問你。",
       "art": "wifi",
       "accept": {
         "time": 25,
         "energy": -22,
         "boss": 6,
         "debt": 0,
-        "reply": "叮！你已加入另外八個群組。"
+        "reply": "叮！主管又拉你進八個群組。"
       },
       "reject": {
         "time": 0,
@@ -693,7 +693,7 @@
         "energy": 1,
         "boss": 0,
         "debt": 25,
-        "reply": "明天會有九十九則早安圖。"
+        "reply": "明早有九十九張早安圖等你。"
       }
     },
     {
@@ -702,28 +702,28 @@
       "tag": "稀有來電",
       "kind": "超現實",
       "mood": "sly",
-      "quote": "地球區業績太差。要搭飛碟去火星開發市場嗎？",
+      "quote": "地球這季業績沒達標，要去火星跑業務嗎？",
       "art": "ufo",
       "accept": {
         "time": 42,
         "energy": -18,
         "boss": 16,
         "debt": 0,
-        "reply": "恭喜外派！回程請自己想辦法。"
+        "reply": "機票公司出，回程再想辦法。"
       },
       "reject": {
         "time": 0,
         "energy": 4,
         "boss": 0,
         "debt": 0,
-        "reply": "地球暫時保有你的勞動力。"
+        "reply": "地球暫時留住你了。"
       },
       "defer": {
         "time": 0,
         "energy": 0,
         "boss": -1,
         "debt": 42,
-        "reply": "火星時差算你的。"
+        "reply": "明天開會，記得算火星時差。"
       },
       "rare": true
     },
@@ -733,28 +733,28 @@
       "tag": "請勿靠近",
       "kind": "超現實",
       "mood": "sly",
-      "quote": "讓我吸走你半小時的煩惱，連同那半小時。",
+      "quote": "我幫你把這半小時的煩惱吸走，時間也一起。",
       "art": "hole",
       "accept": {
         "time": 30,
         "energy": 12,
         "boss": -7,
         "debt": 0,
-        "reply": "煩惱沒了，時間也是。"
+        "reply": "煩惱沒了，半小時也是。"
       },
       "reject": {
         "time": 0,
         "energy": 4,
         "boss": 1,
         "debt": 0,
-        "reply": "成功逃離加班引力。"
+        "reply": "差點就要留下來加班了。"
       },
       "defer": {
         "time": 0,
         "energy": -1,
         "boss": 0,
         "debt": 30,
-        "reply": "明天的午休缺了一角。"
+        "reply": "明天午休少了半小時。"
       }
     },
     {
@@ -763,14 +763,14 @@
       "tag": "稀有邀約",
       "kind": "超現實",
       "mood": "joy",
-      "quote": "這裡有一封辭職信，簽下去就不用再配對了。",
+      "quote": "離職信幫你打好了。今天忙完，要不要寄？",
       "art": "angel",
       "accept": {
         "time": 3,
         "energy": 28,
         "boss": -30,
         "debt": 0,
-        "reply": "已送出！做完交接就各自安好。"
+        "reply": "信寄了。手邊的事做完就交接。"
       },
       "reject": {
         "time": 0,
@@ -784,17 +784,17 @@
         "energy": 2,
         "boss": 0,
         "debt": 3,
-        "reply": "明天再考慮人生大事。"
+        "reply": "明天再想想要不要寄。"
       },
       "rare": true
     },
     {
       "id": "clock",
       "name": "逆時小鬧鐘",
-      "tag": "明日限定",
+      "tag": "明天再用",
       "kind": "超現實",
       "mood": "worried",
-      "quote": "明天才能啟動時光機。要先陪我讀說明書嗎？",
+      "quote": "時光機明天才能用，今天先看說明書嗎？",
       "art": "clock",
       "accept": {
         "time": 18,
@@ -808,70 +808,70 @@
         "energy": 0,
         "boss": -7,
         "debt": 0,
-        "reply": "時間管理部對你很失望。"
+        "reply": "說明書自己翻回第一頁。"
       },
       "defer": {
         "time": 0,
         "energy": 6,
         "boss": 3,
         "debt": 4,
-        "reply": "明天回來，剛好趕上昨天。"
+        "reply": "明天再來，剛好趕上昨天。"
       },
       "later": true
     },
     {
       "id": "pitch9",
       "name": "簡報寶寶 V9",
-      "tag": "連鎖改稿",
+      "tag": "又要改稿",
       "kind": "連鎖",
       "mood": "sly",
-      "quote": "你上次改的字好美！再換個顏色就有下一版。",
+      "quote": "主管又傳了一張表，順便換一下喔。",
       "art": "pitch",
       "accept": {
         "time": 9,
         "energy": -9,
         "boss": 3,
         "debt": 0,
-        "reply": "V10 正在下載你的耐心。",
+        "reply": "V9 寄出，客戶又開了 V10。",
         "next": "pitch10",
-        "limitReply": "客戶秒回「可以」，專案結案。"
+        "limitReply": "客戶回「這版可以」，收工！"
       },
       "reject": {
         "time": 0,
         "energy": 3,
         "boss": -3,
         "debt": 0,
-        "reply": "客戶選回原本的黑色。"
+        "reply": "主管說，那張表先留著好了。"
       },
       "defer": {
         "time": 0,
         "energy": 1,
         "boss": 0,
         "debt": 9,
-        "reply": "明早看色票。"
+        "reply": "那張表，明早再換。"
       }
     },
     {
       "id": "pitch10",
       "name": "簡報寶寶 V10",
-      "tag": "最終版",
+      "tag": "最後一版",
       "kind": "連鎖",
       "mood": "worried",
-      "quote": "真的最後了，幫我改回 V8 就好。",
+      "quote": "真的最後一次了，幫我改回 V8 就好。",
       "art": "pitch",
       "accept": {
         "time": 4,
         "energy": -4,
         "boss": 6,
         "debt": 0,
-        "reply": "另存新檔：最終版_真的。"
+        "reply": "檔名改成「最終版_這次真的」。"
       },
       "reject": {
         "time": 0,
         "energy": 3,
         "boss": -4,
         "debt": 0,
-        "reply": "恭喜守住最後一點理智。"
+        "reply": "最後一版就停在 V9。"
       },
       "defer": {
         "time": 0,
@@ -883,85 +883,85 @@
     },
     {
       "id": "coin",
-      "name": "忘記付款怪",
-      "tag": "連鎖催款",
+      "name": "飲料錢還沒轉",
+      "tag": "還差一杯",
       "kind": "連鎖",
       "mood": "worried",
-      "quote": "喝了你墊的全糖珍奶。現在找我還來得及！",
+      "quote": "剛剛那杯全糖珍奶誰點的？還差六十五塊。",
       "art": "coin",
       "accept": {
         "time": 4,
         "energy": 10,
         "boss": 0,
         "debt": 0,
-        "reply": "成功討回六十五元，含珍珠。"
+        "reply": "收到了！六十五塊，含珍珠。"
       },
       "reject": {
         "time": 0,
         "energy": -9,
         "boss": 0,
         "debt": 0,
-        "reply": "你贊助了一份雙倍快樂。"
+        "reply": "今天這杯算你請的。"
       },
       "defer": {
         "time": 0,
         "energy": -2,
         "boss": 0,
         "debt": 7,
-        "reply": "明天還要再鼓起一次勇氣。"
+        "reply": "明天再鼓起勇氣問一次。"
       }
     },
     {
       "id": "pan",
-      "name": "終身平底鍋",
-      "tag": "連鎖背鍋",
+      "name": "負責人寫你",
+      "tag": "順便一下",
       "kind": "連鎖",
       "mood": "stoic",
-      "quote": "負責人你好！上季的錯，也順便認領一下？",
+      "quote": "上面寫你的名字耶，上季的也麻煩你了。",
       "art": "pan",
       "accept": {
         "time": 21,
         "energy": -18,
         "boss": -12,
         "debt": 0,
-        "reply": "鍋底刻上了你的名字。"
+        "reply": "鍋底已經刻上你的名字。"
       },
       "reject": {
         "time": 0,
         "energy": 4,
         "boss": 4,
         "debt": 0,
-        "reply": "拿出交接紀錄，完美擋鍋。"
+        "reply": "交接紀錄一拿出來，大家都安靜了。"
       },
       "defer": {
         "time": 0,
         "energy": -3,
         "boss": -3,
         "debt": 21,
-        "reply": "鍋裡正在煮明天的檢討書。"
+        "reply": "明天輪到你寫檢討報告。"
       }
     },
     {
       "id": "notes",
       "name": "會議紀錄君",
-      "tag": "連鎖追蹤",
+      "tag": "散會後補",
       "kind": "連鎖",
       "mood": "stoic",
-      "quote": "剛才沒人做筆記。趁還記得，寫下唯一的結論？",
+      "quote": "剛剛有人做筆記嗎？趁還記得，幫忙整理一下。",
       "art": "report",
       "accept": {
         "time": 5,
         "energy": -3,
         "boss": 9,
         "debt": 0,
-        "reply": "結論只有四個字：下次再議。"
+        "reply": "結論只有四個字，「下次再議」。"
       },
       "reject": {
         "time": 0,
         "energy": 0,
         "boss": -13,
         "debt": 30,
-        "reply": "大家決定明天重開一次。"
+        "reply": "大家決定明天再開一次。"
       },
       "defer": {
         "time": 0,
@@ -974,40 +974,40 @@
   ],
   "endings": {
     "angel": [
-      "與工作和平分手",
-      "你留下了交接檔，帶走了盆栽。這次是真的已讀不回。"
+      "盆栽我帶走",
+      "交接檔在共用資料夾。這盆我帶走。"
     ],
     "ufo": [
-      "跨星系社畜",
-      "打卡機顯示你已離開地球。人資正在研究光年能不能報差旅費。"
+      "火星登機證",
+      "火星出差。差旅費先墊一下。"
     ],
     "debt": [
-      "明日的我會處理",
-      "你把今天打包成禮物。明天的你已經按下拒收。"
+      "明早開箱",
+      "明天一坐下，就有東西拆。"
     ],
     "cold": [
-      "工作界海王",
-      "每份工作你都聊了兩句，沒有一份拿到你的真心。主管已取消追蹤。"
+      "勿擾模式",
+      "群組還在跳，我先走了。"
     ],
     "love": [
-      "辦公室戀愛腦",
-      "你說你跟工作只是朋友，警衛卻每天看你們一起走到深夜。"
+      "桌上有座山",
+      "每說一次「我來」，桌上就多一疊。"
     ],
     "burnout": [
-      "靈魂提早下班",
-      "椅子上還坐著一個你。真正的你早已搭上回家的捷運。"
+      "螢幕前放空",
+      "游標一直閃，我一直看。"
     ],
     "keeper": [
-      "下班守門員",
-      "急件全交、主管滿意，還留了精神過生活。六點一到，你連影子都打卡了。"
+      "交完就走",
+      "報表送出了，椅子還在轉。"
     ],
     "awkward": [
-      "與工作過度曖昧",
-      "你說再五分鐘就走。上次說這句話的時候，外面還有太陽。"
+      "最後一盞燈",
+      "再五分鐘。剛剛也是這樣說的。"
     ],
     "escape": [
-      "準點快閃族",
-      "電梯門剛好關上。你揮揮手，帶走一點明天要面對的尷尬。"
+      "電梯等等我",
+      "等一下！我也要下樓。"
     ]
   }
 }
