@@ -1,5 +1,15 @@
 # Jobus Play Lab｜接手入口
 
+## 新遊戲開發入口
+
+母藍圖維持 V1.0。設計指導藍圖 **V1.3** 共 18 章，第 01–13 章保留原指引，第 14–18 章涵蓋案例、引擎、數據、跨遊戲學習與版本治理。以 `docs/jobus-play-lab` 最新提交為準。
+
+[啟動與驗收](docs/play-lab/NEW_GAME_START.md) · [設計指導藍圖](docs/play-lab/GAME_DESIGN_BLUEPRINT.md) · [V1.3 Word](docs/play-lab/GAME_DESIGN_BLUEPRINT_V1.3.docx) · [學習紀錄](docs/play-lab/LEARNING_LOG.md) · [AI 入口](AGENTS.md)
+
+### 新對話啟動指令
+
+> 接續 Jobus Play Lab 新遊戲。先抓取 giyin2005/jobus-quiz 的 docs/jobus-play-lab 最新提交，讀取 AGENTS.md、本交接、NEW_GAME_START、GAME_DESIGN_BLUEPRINT、LEARNING_LOG 及相關 REUSE、TESTS、復盤。依啟動文件驗證 BRIEF 的版本、提交與採用依據。獨立分支製作原型及代表體驗，回歸後回寫學習紀錄，重讀遠端驗收。缺文件或無法確認來源時標 BLOCKED，不動 main、正式站、既有遊戲、凍結版及安全政策。未驗收不得宣告成功。
+
 ## 固定網址好友內測
 
 新一輪遊戲請從 [內測手冊](https://github.com/giyin2005/jobus-playtest/blob/main/README.md) 查編號、固定網址與期限，從 [Game 01、03 復盤與驗收紀錄](https://github.com/giyin2005/jobus-playtest/blob/main/docs/friends-retrospective.md) 查部署、攔截紀錄和待驗項目。兩份文件都需要內測庫讀取權限。
@@ -21,13 +31,7 @@
 | 資料庫 | Supabase `jobus-analytics` · 遷移 `20261216164920` 已套用。先讀取現況，不重建、不清資料 |
 | 正式站 | `main` · `5ef011dfd5e18c22f447844dad87ae122de874b5` · Production `dpl_GgXnbnD4N5aj8kYdsC69BaG2wPJS`，禁止改動 |
 
-## 新遊戲開發入口
-
-- 從 [新遊戲開發入口](docs/play-lab/NEW_GAME_START.md) 啟動任務，並閱讀 [遊戲設計速度與精緻度指導藍圖](docs/play-lab/GAME_DESIGN_BLUEPRINT.md)。需要 Word 時可取用 [V1.2 閱讀版](docs/play-lab/GAME_DESIGN_BLUEPRINT_V1.2.docx)。
-- 開發新作時，在 BRIEF 填寫首個操作、兩個有取捨的決策情境、玩家可讀的後果，以及適用的重玩理由。先做可玩原型，再批量製作素材。
-- 記下本次實際讀取的藍圖版本。新對話無法開啟文件分支時，附上同版本的 Markdown 或 Word。
-
-## 可直接貼到新對話
+## Holiday 48 舊版觀察指令
 
 > 請接續 Jobus Play Lab 的 Holiday 48。先讀 https://github.com/giyin2005/jobus-quiz/blob/docs/jobus-play-lab/HANDOVER.md 與其指向的規格，核對遠端凍結標籤、好友 Preview 的 SHA、分享效期及 Supabase 權限。依目前時間做唯讀觀察或七天結案分析，排除測試事件，列出查詢截止時間、分子、分母、資料限制與建議。沒有資料或授權時如實標示。除可重現的重大 Bug 或安全問題外，不改遊戲或部署。不動 main、正式站、首頁、既有 17 款遊戲及歷史資料。不貼金鑰或分享網址，不自動續期、不發邀請。若需我操作，集中說明路徑。
 

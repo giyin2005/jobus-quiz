@@ -1,11 +1,11 @@
 # Jobus Play Lab｜新遊戲開發入口
 
-本頁供 Astra 6.3 與 Codex 開始一款新遊戲時使用。先用 [專案交接入口](../../HANDOVER.md) 核對專案和分支，再讀 [遊戲設計速度與精緻度指導藍圖](GAME_DESIGN_BLUEPRINT.md)。母藍圖定義產品、技術和發布流程。本指導藍圖補充玩法深度、美術製作、開發速度與驗收。
+本頁供 Astra 6.3 與 Codex 開始一款新遊戲時使用。先用 [專案交接入口](../../HANDOVER.md) 核對專案和分支，再讀 [遊戲設計速度與精緻度指導藍圖](GAME_DESIGN_BLUEPRINT.md)。母藍圖 V1.0 定義產品、技術和發布流程。本指導藍圖 V1.3 補充玩法深度、美術製作、開發速度與驗收。
 
 ## 啟動前確認
 
 1. 確認本作的企劃來源、Game ID、名稱、目標受眾與基準提交。依已核實企劃填寫。需要使用舊作的案例、素材或數據時，記下版本與適用範圍。
-2. 在 BRIEF 記錄實際讀到的藍圖版本和連結，以及本作採用的準則。若新對話無法存取 GitHub，以同版本 Markdown 或 Word 附件提供內容，再依讀到的文件進行。
+2. 核讀 [AI 入口](../../AGENTS.md)、交接、本頁、完整藍圖、[學習紀錄](LEARNING_LOG.md)、[REUSE](../../holiday48-ops/REUSE.md)、[TESTS](../../holiday48-ops/TESTS.md)、[內測手冊](https://github.com/giyin2005/jobus-playtest/blob/main/README.md)及[復盤](https://github.com/giyin2005/jobus-playtest/blob/main/docs/friends-retrospective.md)。涉及 Game 03 再讀 [Office Match 文件](https://github.com/giyin2005/jobus-quiz/tree/dev/game03-office-match-prototype/office-match-ops)。缺件、遠端無法核對或版本不明均記 BLOCKED。附件可供預讀，不能代替遠端驗收。
 3. 在獨立開發分支做手機優先的最小可玩流程。平台、正式站及既有遊戲的發布與變更依專案交接流程處理。
 
 ## 本作 BRIEF 必填
@@ -23,3 +23,16 @@
 - **Astra** 根據企劃整理玩法取捨、風格樣張方向與場景節奏。用 Preserve、Change、Avoid、Verify 寫成可交辦的製作任務。
 - **Codex** 用最小原型驗證核心玩法，再接入代表美術。記錄首局操作、回饋、結算、重玩、手機截圖與瀏覽器測試。實機和模擬各自標示。
 - **擴充判斷** 以首次試玩者能否獨立起手、說出選擇後果、完成一局為依據。目標包含重玩時，再觀察第二局是否有不同做法。通過代表體驗後再批次製作素材。
+
+## 三次驗收
+
+在文件分支的獨立工作目錄根目錄執行 [verify_game.py](verify_game.py)（Python 3.9+、Git、origin 指向本庫）。遊戲開發文件放在獨立遊戲分支的工作目錄，以下以 `../game-ops` 代表該目錄。每次執行都會抓取遠端文件並核對 HEAD。若版本變動，重讀差異、重新評估採用內容與回歸，保留舊紀錄再更新 BRIEF。
+
+1. **動工前** 執行 `python3 docs/play-lab/verify_game.py start ../game-ops`。BRIEF.md 依上表撰寫，每個欄位各用一行 `- 欄名：內容`。欄名如下。
+
+   - 代號、作品版本、企劃與基準（名稱、來源、開發分支、起始 SHA）、母藍圖（V1.0）、指導藍圖（V1.3）、文件提交（遠端文件分支完整 SHA）、已讀（列出上述七個庫內檔名及藍圖固定連結）、復盤（手冊及復盤來源版本、適用經驗）。
+   - 痛點、採用準則、不適用理由、策略一、策略二、首個操作、重玩或分享、資料計畫、測試計畫、學習編號（唯一英數、底線或短橫線）。演練用 SIM 代號，勿占用正式編號。
+2. **交付前** 完成 SPEC.md、CHANGELOG.md、REUSE.md 和 TESTS.md。後者同格式填「採用證據」「回歸結果」「回歸證據」，逐項標記實測範圍、版本、重現步驟及未測項。把本次學習追加到文件分支的 LEARNING_LOG.md，使用 `### 學習編號`，依既有紀錄十欄填寫，來源含代號、版本等於作品版本。執行 `python3 docs/play-lab/verify_game.py finish ../game-ops`。修復失敗項後重跑，通過再同步文件。
+3. **同步後** 執行 `python3 docs/play-lab/verify_game.py published ../game-ops`，核對原提交、必讀文件與遠端回寫。若其他人同時追加紀錄，先整合並重新核對。保存各次 SHA 與結果。
+
+程式只驗證文件與指定欄位，無法判定是否理解規則或證據真偽。驗收人須對照原文、實際走局及測試輸出，核對採用、兩種策略、重玩、資料隔離與未測項。失敗記 FAIL，缺權限或來源記 BLOCKED。演練通過僅代表流程可行。未核實不得交付或發布。
