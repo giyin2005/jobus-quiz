@@ -10,6 +10,8 @@
 
 [開發與精修流程](docs/play-lab/REFINEMENT_PROTOCOL.md) · [驗收與退件標準](docs/play-lab/QUALITY_GATE.md) · [AGENTS.md](AGENTS.md)
 
+[藍圖 V1.4 升級建議（待核准）](docs/play-lab/BLUEPRINT_V1.4_PROPOSAL.md)
+
 ## 新遊戲開發入口
 
 母藍圖維持 V1.0。設計指導藍圖 **V1.3** 共 18 章，第 01–13 章保留原指引，第 14–18 章涵蓋案例、引擎、數據、跨遊戲學習與版本治理。以 `docs/jobus-play-lab` 最新提交為準。
