@@ -6,7 +6,9 @@
 
 1. 確認本作的企劃來源、Game ID、名稱、目標受眾與基準提交。依已核實企劃填寫。需要使用舊作的案例、素材或數據時，記下版本與適用範圍。
 2. 核讀 [AI 入口](../../AGENTS.md)、交接、本頁、完整藍圖、[學習紀錄](LEARNING_LOG.md)、[REUSE](../../holiday48-ops/REUSE.md)、[TESTS](../../holiday48-ops/TESTS.md)、[內測手冊](https://github.com/giyin2005/jobus-playtest/blob/main/README.md)及[復盤](https://github.com/giyin2005/jobus-playtest/blob/main/docs/friends-retrospective.md)。涉及 Game 03 再讀 [Office Match 文件](https://github.com/giyin2005/jobus-quiz/tree/dev/game03-office-match-prototype/office-match-ops)。缺件、遠端無法核對或版本不明均記 BLOCKED。附件可供預讀，不能代替遠端驗收。
-3. 在獨立開發分支做手機優先的最小可玩流程。平台、正式站及既有遊戲的發布與變更依專案交接流程處理。
+3. **開工核准。** 先提出具體玩法。須由專案負責人或其明確授權的核准人同意題材與核心玩法，才可開始實作。即使已核准技術準備、建立分支或交接，開工仍須取得玩法核准。
+4. 在獨立開發分支做手機優先的最小可玩流程。平台、正式站及既有遊戲的發布與變更依專案交接流程處理。
+5. **首次真人試玩。** 約 60% 完成度，且玩家能完整玩一局、結算並重玩時，交付真人試玩。記錄實際回饋，作為下一輪改版依據。
 
 ## 本作 BRIEF 必填
 
