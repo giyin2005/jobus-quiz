@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 game=here.parents[1]/'personnel-storm'/'index.html'
 ev=here/'evidence'
-screen=Path('/workspace/scratch/storm-r2')
+screen=Path('/workspace/scratch/storm-r3')
 screen.mkdir(exist_ok=True,parents=True)
 errs=[]
 def run(browser,width,height,allcases=False,preview=False,motion=False,record=False):
@@ -109,6 +109,10 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
         if shots:snap('real')
         click('send');reveal()
         if shots:snap('reply')
+        if i==0 and k==0:
+            click('morning');reveal()
+            if shots:snap('morning')
+            assert '能像平常一樣說聲早安' in txt()
         click('end')
         if shots:snap('end',1000)
         assert '換一個職位' in txt()

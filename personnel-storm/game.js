@@ -124,7 +124,7 @@ function scrollToScene(){
   if(root.getBoundingClientRect().top < -80)root.scrollIntoView({block:'start',behavior:'instant'});
 }
 function show(view,html,light='study',song='night'){
-  clearTimeout(clock);reel=null;closeDialog();
+  clearTimeout(clock);sound.stopGreeting();reel=null;closeDialog();
   page=view;root.dataset.view=view;root.dataset.light=light;
   const help=$('#help');
   help.hidden=!r;
@@ -137,7 +137,7 @@ function show(view,html,light='study',song='night'){
 function home(){
   r=s=d=plan=null;folded=false;
   show('home','<div class="lobby">'+chip('職 場 狼 人 殺')+
-    '<h1>人事風暴</h1><p>點一張職務卡，開始你的故事。</p><div class="deck">'+
+    '<h1>人事風暴</h1><p>兩次查證，你會替誰說話？</p><div class="deck">'+
     stories.map((c,i)=>btn('open:'+i,
     '<span class="coverArt c'+i+'"><i>'+['壹','貳','參'][i]+'</i></span><span class="coverText">'+
     '<span class="job">'+c.suit+' '+c.role+' <small>'+c.en+'</small></span><strong>'+c.title+'</strong>'+
@@ -148,7 +148,7 @@ function home(){
 }
 function welcome(){
   const v=sound.state;
-  if($('#welcomeSound'))$('#welcomeSound').textContent='單人推理  ·  2–3 分鐘  ·  '+(v.wantFx||v.wantMusic?'點卡有聲開始':'已選擇靜音');
+  if($('#welcomeSound'))$('#welcomeSound').textContent='點一張職務卡  ·  2–3 分鐘  ·  '+(v.wantFx||v.wantMusic?'點卡有聲開始':'已選擇靜音');
 }
 function start(id,g=0,replay=false){
   s=stories[id];d=scenes[id];r=newRound(id,g);plan=null;folded=false;
@@ -173,13 +173,17 @@ function addBeat(silent=false){
   const node=reel.lines[reel.at++];
   if(node.pic!==undefined&&$('.stage'))$('.stage').innerHTML=pos(node.pic);
   if(node.actor!==undefined&&$('.duo'))$('.duo').dataset.talk=node.actor;
-  if(page==='resolve'){
+  if(page==='resolve'&&!isTomorrow()){
     const panel=$('.duo i');
     panel.classList.toggle('sealText',node.actor===0);
     panel.innerHTML=node.actor===0?(route().pair?'准':'查'):'對<br>質';
   }
+  if(node.draw)node.draw();
   $('.beats').insertAdjacentHTML('beforeend',node.html);
-  if(!silent)sound.cue(node.sound||'ping');
+  if(!silent){
+    if(node.voice!==undefined)sound.greet(node.voice);
+    else if(node.sound!=='')sound.cue(node.sound||'ping');
+  }
   controls();schedule();
 }
 function sequence(lines,act,cta){
@@ -437,6 +441,7 @@ function confirmRoute(){
     link(rt.pair?'present':'meeting',rt.pair?'換證據':'換個說法'),'result'),'study','debate');
 }
 function resolve(){
+  if(isTomorrow())return hearingWin();
   const rt=route();
   show('resolve',strip(rt.location||s.meeting)+duo(rt.pair?7:6,ancient(rt.pair?4:3),'react')+
     '<div class="theatre stampShow">'+reelArea+'</div>','study','debate');
@@ -444,22 +449,25 @@ function resolve(){
     {html:line(s.speaker,rt.answer,false,rt.pair?7:6),actor:0,sound:'seal'}],'epilogue','看看會後');
 }
 function epilogue(){
+  if(isTomorrow())return thankYou();
   const happy=r.claim!==2,hero=ancient(happy?5:3),ally=r.id?2:8;
   show('epilogue',strip(['吏部 · 廊下','散會後 · 商號','散朝後 · 工部'][r.id])+
     duo(ally,hero,'parting')+'<div class="theatre">'+reelArea+'</div>','study','dawn');
   sequence(d.after[r.claim].map((t,i)=>({html:line(i===1?d.alias:['值班書吏','資深夥計','資深匠師'][r.id],t,i===1,i===1?hero:ally),actor:i===1?1:0,sound:i===1?'me':'ping'})),'return','回到現代');
 }
 function reality(){
+  if(isTomorrow())return correctReport();
   const [question,memo,action]=d.modern[r.claim];
   show('return',strip(['週一 23:01','月會前 08:55','檢討會前'][r.id]+'　／　回到現代')+
    stage(rolePic(),'mini wake')+box(chip(['人資系統','公司信箱','專案紀錄'][r.id])+title('這一次，由你回覆')+
    '<p>'+question+'</p><blockquote>'+memo+'</blockquote>'+btn('send',action+icon('arrow')),'memo'),'city','city');
 }
 function reply(){
+  if(isTomorrow())return groupChat();
   const rt=route();
   show('reply',strip(rt.when+'　／　'+rt.result)+'<div class="thread"><div class="update">'+rt.after+'</div>'+reelArea+'</div>','sun','dawn');
   sequence(rt.chat.map((t,i)=>({html:line(i%2?'我':rt.contact||s.contact,t,i%2===1,i%2?rolePic():r.id===2?1:2),sound:i%2?'me':'ping'})),
-    'end',!r.id&&!r.claim?'週三，接起電話':'看看後續');
+    'end','看看後續');
 }
 function end(){
   played.add(r.id);
@@ -473,9 +481,10 @@ function end(){
   }
   const evaluation='<div class="evaluation"><b>本局目標'+outcome+'</b><span>'+goal()+'</span>'+
     (explanation?'<p>'+explanation+'</p>':'')+'</div>';
+  if(isTomorrow())return storyResult(win,evaluation,nextRoute);
   const [when,name,quote,story]=d.final?.[r.claim]||[rt.when,rt.result,rt.chat.at(-1),rt.after];
-  const motif=!r.id?['phone','cup','date'][r.claim]:'job';
-  const prop=motif==='phone'?icon('phone')+' 通話中':motif==='cup'?'<i class="tea"></i>半糖少冰':motif==='date'?'週五 · 補件':s.suit+' '+s.role;
+  const motif=!r.id?(r.claim===1?'cup':'date'):'job';
+  const prop=motif==='cup'?'<i class="tea"></i>半糖少冰':motif==='date'?'週五 · 補件':s.suit+' '+s.role;
   show('end',strip(when)+
     '<div class="finale '+motif+'"><div class="sunsplash"></div>'+pos(r.id?rolePic():r.claim===2?0:2)+'<div class="prop">'+prop+'</div></div>'+
     box(chip(rt.name)+title(name)+
@@ -488,6 +497,8 @@ function desk(){folded=false;plan=null;searchDesk()}
 function act(action){
   const [key,arg]=action.split(':'),i=Number(arg);
   switch(key){
+    case 'lines':return reviewLines();
+    case 'morning':return morning();
     case 'help':return guide();
     case 'sound':return soundMenu();
     case 'retryAudio':sound.toggle('retry');welcome();return closeDialog(true);
@@ -503,8 +514,9 @@ function act(action){
     case 'draw':return start(randomCase(played,stories.length));
     case 'retry':return start(r.id,r.goal===r.claim?1-r.goal:r.goal,true);
     case 'pause':reel.paused=!reel.paused;controls();return schedule();
-    case 'rewind':clearTimeout(clock);$('.beats').innerHTML='';reel.at=0;reel.paused=false;return addBeat();
+    case 'rewind':sound.stopGreeting();clearTimeout(clock);$('.beats').innerHTML='';reel.at=0;reel.paused=false;return addBeat();
     case 'skip':
+      sound.stopGreeting();
       while(reel.at<reel.lines.length)addBeat(true);
       sound.cue('select');return;
     case 'step':return addBeat();
@@ -560,24 +572,24 @@ function act(action){
     case 'epilogue':return epilogue();
     case 'return':sound.cue('portal');return reality();
     case 'send':sound.cue('seal');return reply();
-    case 'end':sound.cue(r.claim===2?'pending':r.claim?'sealed':r.id?'resolve':'call');return end();
+    case 'end':sound.cue(r.claim===2?'pending':r.claim?'sealed':'resolve');return end();
   }
 }
 // Host progress is optional. A file opened locally never needs storage or a connection.
 function persist(){
   if(!window.openai?.setWidgetState)return;
   const {wantMusic,wantFx}=sound.state;
-  const snap={ver:'storm-r2',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
+  const snap={ver:'storm-r3',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
   lastState=JSON.stringify(snap);
   try{window.openai.setWidgetState({modelContent:null,privateContent:snap}).catch(()=>{})}catch{}
 }
 function restore(state){
   const snap=state?.privateContent;
-  if(!snap||!['storm-r1','storm-r2'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
+  if(!snap||!['storm-r1','storm-r2','storm-r3'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
   const valid=i=>Number.isInteger(i)&&i>=0&&i<3;
   if(!Array.isArray(snap.played)||!snap.played.every(valid))return;
   const q=snap.round,view=snap.page;
-  const screens={intro,thought,goals,arrive,office:desk,meeting,present,cross,confirm:confirmRoute,resolve,epilogue,return:reality,reply,end};
+  const screens={intro,thought,goals,arrive,office:desk,meeting,present,cross,confirm:confirmRoute,resolve,epilogue,return:reality,reply,morning,end};
   if(view!=='home'){
     if(!Object.hasOwn(screens,view)||!valid(q?.id)||![0,1].includes(q.goal)||!Array.isArray(q.cards))return;
     const c=stories[q.id],draft=newRound(q.id,q.goal);
@@ -585,7 +597,8 @@ function restore(state){
     if(![null,0,1,2,3].includes(q.claim))return;
     for(const name of ['selected','sealed'])if(!Array.isArray(q[name])||!q[name].every(i=>q.cards.includes(i)))return;
     if(['present','cross'].includes(view)&&![0,1,3].includes(q.claim))return;
-    if(['cross','confirm','resolve','epilogue','return','reply','end'].includes(view)){
+    if(view==='morning' && (q.id!==0||q.claim!==0))return;
+    if(['cross','confirm','resolve','epilogue','return','reply','morning','end'].includes(view)){
       if(q.claim===null||objection(c,q)||(view!=='cross'&&q.claim!==2&&!q.inference))return;
     }
   }

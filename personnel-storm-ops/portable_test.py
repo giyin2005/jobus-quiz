@@ -6,7 +6,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'personnel-storm'
-out=Path(__file__).resolve().parent/'guide'/'evidence'
+out=Path(__file__).resolve().parent/'r3'/'evidence'
 out.mkdir(exist_ok=True,parents=True)
 paths=[
  (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'多了一道會簽'),(0,0,'02',2,'週五前補件'),
@@ -29,7 +29,7 @@ def verify(b,url,w,h,mode):
     assert p.locator('main .case:visible' if mode=='off' else 'main .cover:visible').count()==3
     p.screenshot(path=out/f'{w}-{mode}.png')
     if mode!='off':
-        for action in 'open:0 skip thought skip goals goal:0 enter skip desk fold source:1 take:1 desk source:2 take:2 desk preview meeting claim:0 pick:1 pick:2 submit answer:1 resolve skip epilogue skip return send skip end retry'.split():
+        for action in 'open:0 skip thought skip goals goal:0 enter skip desk fold source:1 take:1 desk source:2 take:2 desk preview meeting claim:0 pick:1 pick:2 submit answer:1 resolve skip epilogue skip return send skip morning skip end retry'.split():
             p.wait_for_timeout(255)
             p.locator('[data-act="'+action+'"]:visible').last.tap()
         assert p.locator('#storm-r1').get_attribute('data-view')=='intro'
@@ -64,8 +64,10 @@ def verify(b,url,w,h,mode):
                 assert '紙條僅私交御史台' in p.locator('.leaf:visible').inner_text()
             go(prefix+'confirm'+str(end))
             go(prefix+'reply'+str(end))
+            if i==0 and end==0:
+                for phase in ['return','chat','morning']:go(prefix+phase)
             go(prefix+'end'+str(end))
-            assert expected in p.locator('.leaf:visible').inner_text()
+            assert ('三個人的明天' if i==0 and end==0 else expected) in p.locator('.leaf:visible').inner_text()
             go('home')
         print('PASS',w,mode,'9/9 endings, 1 disclosure interception and 1 fixed recipient and return')
     assert not errors,errors

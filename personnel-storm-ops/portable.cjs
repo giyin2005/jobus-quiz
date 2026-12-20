@@ -1,4 +1,5 @@
 // Precompute a linked edition for readers without scripting, using the live case rules.
+const hr = require('../personnel-storm/scenes.json')[0];
 const cases = require('../personnel-storm/cases.json');
 const {newRound, source, available, firstCost, deadline, objection, missing} = require('../personnel-storm/rules.js');
 const scenes = [];
@@ -83,10 +84,23 @@ cases.forEach((s,id)=>{
       const next=s.routes[success?1-goal:goal];
       add(prefix+'confirm'+i,id,'確認處置',rt.name,[rt.link||rt.reply,rt.risk],
         [[prefix+'reply'+i,i===2 && id===0?'確認暫緩，之後補查':'確認'+rt.name]]);
-      add(prefix+'reply'+i,id,s.speaker,rt.name,['「'+rt.answer+'」'],[[prefix+'end'+i,'回到現代，查看後續']]);
-      add(prefix+'end'+i,id,rt.when,rt.result,
-        [rt.after,...rt.chat.map((line,n)=>(n%2?'你':rt.contact||s.contact)+'　'+line),'本局目標'+(success?'已達成':'未達成')+' · '+aim,'下一局 · '+next.goal+'　'+next.tip],
-        [[entry,'同案再玩，重選目標'],['home','換一個職位']]);
+      if(id===0 && i===0){
+        const t=hr.tomorrow;
+        const dialogue=part=>part.map(([who,text])=>who?who+'　'+text:text);
+        add(prefix+'reply0',id,s.speaker,rt.name,[...dialogue(t.court),'退回重擬・三人留任','吏部　／　廊下',...dialogue(t.hall)],
+          [[prefix+'return','回到現代']]);
+        add(prefix+'return',id,'週一 23:01　／　人資系統','這一次，由你回覆',[hr.modern[0][0],hr.modern[0][1]],
+          [[prefix+'chat',hr.modern[0][2]]]);
+        add(prefix+'chat',id,rt.when,rt.result,[rt.after,...dialogue(t.chat)],[[prefix+'morning','週三早晨，走進辦公室']]);
+        add(prefix+'morning',id,'週三 08:58','三張座位',[...dialogue(t.morning.slice(0,5)),'週三 09:00',...dialogue(t.morning.slice(5))],[[prefix+'end0','看看三人的明天']]);
+        add(prefix+'end0',id,'週三 09:00',hr.final[0][1],[hr.final[0][2],hr.final[0][3],'本局目標'+(success?'已達成':'未達成')+' · '+aim,t.unknown,'下一局 · '+next.goal+'　'+t.again],
+          [[entry,'同案再玩，重選目標'],['home','換一個職位']]);
+      }else{
+        add(prefix+'reply'+i,id,s.speaker,rt.name,['「'+rt.answer+'」'],[[prefix+'end'+i,'回到現代，查看後續']]);
+        add(prefix+'end'+i,id,rt.when,rt.result,
+          [rt.after,...rt.chat.map((line,n)=>(n%2?'你':rt.contact||s.contact)+'　'+line),'本局目標'+(success?'已達成':'未達成')+' · '+aim,'下一局 · '+next.goal+'　'+next.tip],
+          [[entry,'同案再玩，重選目標'],['home','換一個職位']]);
+      }
     });
   }
 });
@@ -96,7 +110,7 @@ if(process.argv.includes('--json'))process.stdout.write(JSON.stringify(scenes));
 else{
   const tag=(key,content)=>'<section class="leaf" id="'+key+'">'+content+'</section>';
   const cards=cases.map((s,i)=>`<a class="case c${i}" href="#case${i}"><span class="art"><span class="portrait p${i}"></span><span class="number">${'壹貳參'[i]}</span></span><span class="paper"><span class="role"><b>${s.suit} ${s.role}</b><small>${s.en}</small></span><strong>${s.title}</strong><span class="hook">${s.hook}</span><span class="open">${s.time}　查看訊息 →</span></span></a>`).join('');
-  const home=`<div class="lobby"><div class="title"><div class="ornament"><i></i>職 場 狼 人 殺<i></i></div><h1>人事風暴</h1><p>點一張職務卡，開始你的故事。</p></div><div class="deck">${cards}</div><small>翻頁版　·　靜態閱讀，不含配樂及動畫</small></div>`;
+  const home=`<div class="lobby"><div class="title"><div class="ornament"><i></i>職 場 狼 人 殺<i></i></div><h1>人事風暴</h1><p>兩次查證，你會替誰說話？</p></div><div class="deck">${cards}</div><small>翻頁版　·　靜態閱讀，不含配樂及動畫</small></div>`;
   const brand='<a class="readerHome" href="#home" aria-label="職 Jobus Play Lab，回到選案首頁">職 Jobus Play Lab</a>';
   process.stdout.write(brand+scenes.slice(1).map(({key,role,label,title,paragraphs,links})=>
     tag(key,`<div class="sheet"><div class="scene"><span class="portrait p${role}"></span><div><small>${label}</small><h2>${title}</h2></div></div><div class="inside">

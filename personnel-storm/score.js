@@ -4,6 +4,26 @@ function createScore(changed) {
   let ctx, music, fx, echo, task, guard, step=0, next=0, scene='quiet', role=0;
   let enabled=false, away=document.hidden, problem=false, generation=0;
   let wantMusic=true,wantFx=true;
+  // Only the three in-game greetings are voiced. No external services at play time.
+  const greetings=/*GREETINGS*/;
+  let clips=[], talking=null;
+  function stopGreeting(){
+    if(!talking)return;
+    talking.stop();talking=null;
+  }
+  function greet(index){
+    stopGreeting();
+    if(!active()||!wantFx||!ctx||ctx.state!=='running')return;
+    if(!clips[index])return cue(['helloA','helloB','helloC'][index]);
+    const src=ctx.createBufferSource();
+    src.buffer=clips[index];
+    src.connect(fx);
+    src.onended=()=>{src.disconnect();if(talking===src)talking=null};
+    talking=src;
+    const t=ctx.currentTime;
+    if(wantMusic){volume(music,.27,t,.018);volume(music,1,t+src.buffer.duration,.16)}
+    src.start(t+.04);
+  }
   const notes=[64,67,69,0,71,69,67,62, 64,0,59,62,64,0,0,0,
     60,64,67,69,0,67,64,62, 59,0,62,66,67,0,0,0,
     64,67,69,71,74,0,71,69, 67,64,62,0,64,0,0,0,
@@ -87,6 +107,15 @@ function createScore(changed) {
     const wet=ctx.createGain();wet.gain.value=.16;
     music.connect(echo);echo.connect(wet);wet.connect(limiter);
     const current=ctx;
+    clips=[];
+    greetings.forEach((data,i)=>{
+      try{
+        const bytes=Uint8Array.from(atob(data), c=>c.charCodeAt(0));
+        current.decodeAudioData(bytes.buffer,clip=>{
+          if(ctx===current)clips[i]=clip;
+        },()=>{})?.catch(()=>{});
+      }catch{} // Text and the three-note fallback remain available.
+    });
     ctx.onstatechange=()=>{
       if(ctx!==current)return;
       if(ctx.state==='running')awake();
@@ -108,8 +137,9 @@ function createScore(changed) {
   }
   function toggle(type) {
     if(type==='music')wantMusic=!wantMusic;
-    if(type==='fx')wantFx=!wantFx;
+    if(type==='fx'){wantFx=!wantFx;if(!wantFx)stopGreeting()}
     if(type==='retry'){
+      stopGreeting();
       generation++;stop();
       if(ctx){const old=ctx;old.onstatechange=null;old.close().catch(()=>{});ctx=music=fx=null}
       if(!wantFx&&!wantMusic)wantFx=wantMusic=true;
@@ -124,6 +154,7 @@ function createScore(changed) {
     tick();
   }
   const effects={
+    helloA:[60,64],helloB:[64,67],helloC:[67,72],tick:[83,88],thanks:[64,67,72],
     ping:[76,83],me:[72,76],think:[67,71],seal:[45,52,64],open:[67,74,79],
     portal:[52,64,69,71,76],card:[69,76],select:[79],error:[61,54],
     hit:[55,62,74],call:[81,83,88,83],resolve:[60,64,67,72],secret:[57,64],
@@ -150,12 +181,12 @@ function createScore(changed) {
   }
   function background(flag){
     if(away===flag)return;away=flag;
-    if(flag){generation++;stop();sync();if(ctx&&ctx.state!=='closed')ctx.suspend().catch(()=>{})}
+    if(flag){stopGreeting();generation++;stop();sync();if(ctx&&ctx.state!=='closed')ctx.suspend().catch(()=>{})}
     else if(enabled)open();
   }
   document.addEventListener('visibilitychange',()=>background(document.hidden));
   window.addEventListener('pagehide',()=>background(true));
   window.addEventListener('pageshow',()=>background(document.hidden));
-  return {open,toggle,cue,theme,get state(){return {wantFx,wantMusic,problem,enabled}},
+  return {open,toggle,cue,theme,greet,stopGreeting,get state(){return {wantFx,wantMusic,problem,enabled}},
     restore(m,f){wantMusic=m;wantFx=f;sync()}};
 }

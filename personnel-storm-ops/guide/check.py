@@ -4,8 +4,8 @@ from playwright.sync_api import sync_playwright
 import sys,hashlib
 
 here=Path(__file__).resolve().parent
-out=here/'evidence'
-screen=Path('/workspace/scratch/storm-r2')
+out=here.parent/'r3'/'evidence'
+screen=Path('/workspace/scratch/storm-r3')
 game=here.parents[1]/'personnel-storm/index.html'
 titles=['明日早朝','年關前夕','試用期最後一週']
 criteria=[

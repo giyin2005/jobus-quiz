@@ -63,5 +63,12 @@ def check_scenes(scenes, cases):
         assert all(len(x)==3 for x in scene['modern'])
         assert all(2<=len(x)<=3 for x in scene['after'])
         if index==0:
+            t=scene['tomorrow']
+            for part in ('court','hall','chat','morning'):
+                assert all(len(row)==3 and row[1] and row[2]>0 for row in t[part])
+            assert [name for name,line,_ in t['morning'][1:4]]==['志明','阿晴','小真']
+            assert [line for _,line,_ in t['morning'][1:4]]==['早啊！','早安！','早安！']
+            assert all('明天見' in row[1] for row in t['chat'][-3:])
+            assert '早餐' not in str(t) and '手搖' not in str(t)
             assert len(scene['final'])==3 and all(len(x)==4 for x in scene['final'])
         assert not any(t in json.dumps(scene,ensure_ascii=False) for t in ['<','>','木案'])
