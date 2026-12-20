@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 here=Path(__file__).resolve().parent
 game=here.parents[1]/'personnel-storm'/'index.html'
 ev=here/'evidence'
-screen=Path('/workspace/scratch/storm-review')
+screen=Path('/workspace/scratch/storm-r2')
 screen.mkdir(exist_ok=True,parents=True)
 errs=[]
 def run(browser,width,height,allcases=False,preview=False,motion=False,record=False):
@@ -64,7 +64,7 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
         if acts('arrive'):click('arrive')
         skip('desk')
         if shots:snap('desk')
-        assert '2 點' in txt()
+        assert '2 個查證點' in txt()
     def source(n,act):
         if not acts('source:'+n):click('fold')
         click('source:'+n+' '+act+':'+n)
@@ -77,10 +77,10 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
             else:
                 source(n,'take')
                 if shots:snap('record'+str(pos))
-                assert '剩 '+str(1-pos)+' 點' in txt()
+                assert '剩 '+str(1-pos)+' 個查證點' in txt()
                 click('desk')
         if shots:snap('spent')
-        if ace:assert '已使用' in txt() and '0 點' in txt()
+        if ace:assert '已使用' in txt() and '0 個查證點' in txt()
         click('preview dismiss preview meeting')
         if shots:snap('meeting')
         if k!=2:
@@ -91,13 +91,13 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
             click('claim:'+str(k)+' '+' '.join('pick:'+n for n in cards))
             if shots:snap('present')
             click('submit')
-            if k==1 and i!=1:
+            if k==1 and i==2:
                 assert '不能公開' in txt(),txt()
                 click('dismiss private:0 submit')
             if shots:snap('cross')
             corr=[[1,0],[0,1],[1,0]][i][k]
             click('answer:'+str(1-corr))
-            assert '可以改口' in txt()
+            assert '可以修正' in txt()
             click('dismiss answer:'+str(corr))
         else:click('claim:2')
         if shots:snap('proof',1450)
@@ -120,7 +120,7 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
         assert result in txt(),txt()
         click('retry')
         assert '公司訊息' in txt()
-        click('#brand')
+        click('#brand home')
         print('PASS',width,'embed' if preview else 'game',result)
     if allcases:
         for j,(i,cards,k,result) in enumerate(jobs):
@@ -133,11 +133,11 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
         click('ace fold source:1 queue:1')
         assert not acts('source:0')
         click('source:2 cancelPlan')
-        assert '2 點' in txt()
+        assert '2 個查證點' in txt()
         click('fold source:1 dismiss source:1 take:1 desk')
-        assert not acts('ace') and '1 點' in txt()
+        assert not acts('ace') and '1 個查證點' in txt()
         click('source:1 desk preview dismiss')
-        assert '1 點' in txt()
+        assert '1 個查證點' in txt()
         click('preview meeting claim:2 resolve'); skip('epilogue');skip('return');click('send');skip('end')
         click('retry');skip('thought');skip('goals');click('enter');skip('desk')
         decide(0,'',2)
@@ -156,20 +156,20 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
             skip('desk')
             click('source:0')
             root.locator('[data-act="take:0"]').evaluate("b=>{b.click();b.click()}")
-            assert "剩 1 點" in txt()
+            assert "剩 1 個查證點" in txt()
             click('desk')
             p.evaluate("window.bookmark=structuredClone(saved)")
             click('source:1 take:1 desk')
-            assert '0 點' in txt()
+            assert '0 個查證點' in txt()
             p.evaluate("""() => {
               const invalid=structuredClone(bookmark);
               invalid.privateContent.round.cards=[1,0];
               window.loadGame=s=>window.dispatchEvent(new CustomEvent('openai:set_globals',{detail:{globals:{widgetState:s}}}));
               window.loadGame(invalid)
             }""")
-            assert '0 點' in txt()
+            assert '0 個查證點' in txt()
             p.evaluate("loadGame(bookmark)")
-            assert '1 點' in txt() and acts('source:1')
+            assert '1 個查證點' in txt() and acts('source:1')
             print('PASS pause, step, rewind, double confirmation, legal resume and invalid resume')
     if preview:
         print('Offline test, host frame attempts',network)

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "JobUs 人事風暴 · 原型劇本 v1",
+  "title": "Jobus 人事風暴 · 原型劇本 v1",
   "type": "array",
   "minItems": 3,
   "maxItems": 3,

@@ -24,7 +24,6 @@ header{width:100%;height:60px;justify-content:space-between;padding:6px 18px;col
 #brand{font:700 21px Georgia,serif;text-shadow:0 2px 4px #231308;gap:8px;white-space:nowrap}
 #brand span{display:grid;place-items:center;font:900 19px var(--serif);width:31px;height:31px;background:#8a2a1b;box-shadow:0 0 0 2px #692111,0 0 0 3px #dea85899;border:1.5px solid #edbc69;border-radius:7px;transform:rotate(-9deg)}
 nav button,.glass,.transport .bare,.ribbon,.faded,#audioIssue{background:#111821ca;border:1px solid #edbc708f;color:#ffedcb;font-size:15px;font-weight:600;border-radius:24px;padding:7px 14px}
-#help{width:44px;padding:0}
 #audioIssue{display:flex;margin:0 auto 5px;background:#852517}
 #audioIssue[hidden]{display:none}
 main{width:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:6px 14px 24px;min-height:488px}
@@ -267,6 +266,65 @@ header{padding-inline:10px}
 @keyframes storm-give{0%,100%{transform:rotate(0deg)}50%{transform:translateX(-8px) rotate(-5deg)}}
 @keyframes storm-hello{from{transform:translateY(70px);opacity:0}70%{transform:translateY(-6px) rotate(-4deg)}to{transform:none;opacity:1}}
 @keyframes storm-ring{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+#help{width:auto;padding:6px 12px;white-space:nowrap}
+nav button{min-width:44px}
+button:disabled{cursor:default;filter:saturate(.35);background:#454d4c;color:#fff5da;border-color:#b4a58f;box-shadow:none}
+.navHint{color:#ffdf9f;font-size:14px;text-align:center;background:#091b2acc;border-radius:12px;padding:5px 8px}
+.playcard small,.quote,.filter,.letter p,.speech p{text-wrap:balance}
+.instructions,.hearingSteps{padding:0;margin:0;list-style:none}
+.instructions{display:grid;gap:10px;counter-reset:step;font-size:15px}
+.instructions li{position:relative;padding-left:36px;counter-increment:step}
+.instructions li:before,.hearingSteps b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--teal);color:#fff6d9;font:700 14px var(--sans)}
+.instructions li:before{content:counter(step);position:absolute;left:1px;top:0}
+.instructions b{display:block;color:var(--teal);font-size:17px}
+.advanced{font-size:15px}
+.advanced summary{line-height:44px;color:var(--teal);font-weight:700}
+&[data-view=goals] .caption{text-align:center;font-size:20px}
+&[data-view=goals] .hint,&[data-view=meeting] #app>.hint{background:#0c1c2cca;padding:8px 12px;border-radius:12px;text-wrap:pretty}
+&[data-view=goals] .playcard b{font-size:clamp(16px,4.3vw,21px);text-wrap:balance}
+&[data-view=goals] .stage .actor{width:min(43%,155px)}
+.budget span{display:flex;align-items:center;gap:4px;font-size:15px}
+.budget svg{width:16px}
+.limitTag{display:block;text-wrap:balance;border-top:1px solid #ffdb847d;margin-top:5px;padding-top:4px;font-size:13px;color:#ffe49c;font-weight:700}
+.records button{line-height:1.5;padding:8px 6px}
+.records svg{width:17px}
+.ace{font-size:15px;padding:10px 7px;gap:5px}
+.hearingSteps{display:flex;align-items:center;justify-content:space-between;gap:3px;border-radius:32px;border:1px solid #d6ab6fa6;background:#0c1c27ed;padding:5px}
+.hearingSteps li{display:flex;align-items:center;gap:5px;padding:5px;font:600 14px var(--sans);color:#eadcc8;white-space:nowrap}
+.hearingSteps b{background:#344955;width:22px;height:22px;font-size:13px}
+.hearingSteps [aria-current]{background:#ffdf9d;color:#642717;border-radius:23px;padding-right:9px}
+.hearingSteps [aria-current] b{background:#8d301c}
+.evidenceForm{gap:9px}
+.evidenceForm .quote{font-size:17px}
+.record .recipient{display:flex;align-items:center;gap:5px;color:#66421c;font-size:14px}
+.record .sealed{font-weight:750;color:#87271d}
+.sealed svg{height:16px;width:16px}
+.record summary{min-height:40px}
+.choiceLinks{display:flex;justify-content:space-around;gap:8px}
+.evaluation{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;border-block:1px solid #c6a371;padding:9px 1px;font-size:14px;text-align:left}
+.evaluation b{color:var(--teal)}
+.evaluation p{width:100%;color:#78441f}
+.letter{font-size:16px}
+.finale .actor{width:min(205px,62%)}
+@media(max-width:425px){
+nav{gap:6px}
+nav button,#help{padding:5px 10px;gap:5px}
+.hearingSteps li{font-size:13px}
+&[data-view=goals] .playcard b{font-size:17px}
+}
+@media(max-width:365px){
+.hearingSteps li{font-size:12px;gap:3px;padding:4px 2px}
+.hearingSteps b{width:18px;height:18px;font-size:12px}
+.hearingSteps [aria-current]{padding:4px}
+#brand{font-size:18px}
+nav button,#help{padding:5px 9px;font-size:14px}
+.ace{font-size:13px}
+.limitTag{font-size:12px}
+.budget svg{display:none}
+&[data-view=goals] .playcard b{font-size:16px}
+&[data-view=goals] .caption{font-size:18px}
+.record{padding:7px 9px}
+}
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation:none!important;transition:none!important}
 }

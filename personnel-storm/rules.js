@@ -15,6 +15,19 @@ function source(story, round, i) {
   const card = story.sources[i];
   return card.alternate && round.cards[0] === card.alternate.after ? { ...card, ...card.alternate } : card;
 }
+// Show the consequence while the first source can still be changed.
+function firstCost(story, round, index, ace=false) {
+  const item=story.sources[index];
+  if(round.id===0 && item.first && round.goal===0){
+    const choice=ace?'留住書吏會占一輪，':'留住書吏後只剩 1 個查證點，';
+    return choice+'今晚無法把兩份公卷都查完。'+item.cost;
+  }
+  if(!item.first && story.sources.some(card=>card.first)){
+    const loss=round.id===0?'確認後書吏就會交班，這局無法再問他。':story.later[1];
+    return item.cost+' '+loss;
+  }
+  return item.cost;
+}
 function deadline(story, round) {
   if (!round.cards.length) return story.stakes;
   return story.later[round.cards.includes(story.deadlineSource) ? 0 : 1];
@@ -56,4 +69,4 @@ function spendAce(story, round, order) {
   round.cards = draft.cards;
   return true;
 }
-if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,deadline,missing,objection,randomCase,spendAce};
+if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce};

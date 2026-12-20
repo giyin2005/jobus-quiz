@@ -1,9 +1,14 @@
 #storm-r1 header{padding-right:94px}
-@media(max-width:365px){
-#storm-r1 #brand{font-size:17px}
-#storm-r1 #sound{padding:4px 8px}
-#storm-r1 nav,#storm-r1 header{gap:4px}
+@media(max-width:411px){
+#storm-r1 #sound{padding:0;width:44px}
+#storm-r1 #sound span{display:none}
+#storm-r1 #help{padding-inline:9px}
+#storm-r1 header,#storm-r1 nav{gap:4px}
 }
-@media(max-width:341px){
-#storm-r1 #brand span{display:none}
+@media(max-width:360px){
+#storm-r1 header{padding-left:9px;padding-right:90px}
+#storm-r1 #brand{font-size:17px;gap:6px}
+#storm-r1 #brand span{width:25px;height:26px;font-size:16px}
+#storm-r1 #help{padding-inline:8px}
+#storm-r1 #help svg{display:none}
 }
