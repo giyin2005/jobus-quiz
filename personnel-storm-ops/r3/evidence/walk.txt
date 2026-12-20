@@ -1,0 +1,17 @@
+sha256 e81a9b1182df378c4bfd97645f3449c775d3a316f4d3cc780d97c9811f53219b
+Chromium 156.0.8078.79 390 x 844 touch, animated
+START 明天會後更正名單 三個人的明天
+3 in-game greetings (duration, RMS, context, FX gain) [[0.7043990929705215, 0.14155084300996196, 'running', 1], [0.5334013605442177, 0.1965892727039993, 'running', 1], [0.6388208616780046, 0.16908671381026888, 'running', 1]]
+PASS 三個人的明天 達成 下一局 保密追查交辦
+START 保密追查交辦 守口如瓶
+PASS 守口如瓶 達成 下一局 明天會後更正名單
+START 明天會後更正名單 還沒蓋下的章
+PASS 還沒蓋下的章 未達成 下一局 明天會後更正名單
+START 明天會後更正名單 守口如瓶
+PASS 守口如瓶 未達成 下一局 明天會後更正名單
+Fifth route re-run on same build with --public-cross (see walk-initial.txt and public-cross.txt)
+sha256 e81a9b1182df378c4bfd97645f3449c775d3a316f4d3cc780d97c9811f53219b
+Chromium 156.0.8078.79 390 x 844 touch, animated
+START 保密追查交辦 三個人的明天
+PASS 三個人的明天 未達成 下一局 保密追查交辦
+PASS public ending with privacy objective JS errors []

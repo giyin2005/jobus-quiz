@@ -1,5 +1,6 @@
 """Rehearse the three approved first-play routes by tapping the delivered R3 game."""
 import hashlib
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -187,6 +188,9 @@ def walk(browser, outcome, target, shots=True):
             tap('dismiss rewind')
             check('08:58')
             assert not root.locator('.arrived').count()
+        else:
+            finish_dialogue('morning')
+            check('08:58', '早晨的辦公室')
         finish_dialogue('end')
         check('昨天的一句明天見','三聲早安','當初是誰交代','早上九點')
         assert '半糖少冰' not in root.inner_text()
@@ -223,9 +227,11 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path='/usr/bin/chromium')
         print('Chromium',browser.version,'390 x 844 touch, animated')
-        for end,target in [(0,0),(1,1),(2,0)]:
-            walk(browser,end,target)
-        walk(browser,1,0,False)
+        crossed_only='--public-cross' in sys.argv
+        if not crossed_only:
+            for end,target in [(0,0),(1,1),(2,0)]:
+                walk(browser,end,target)
+            walk(browser,1,0,False)
         walk(browser,0,1,False)
         browser.close()
-    print('PASS three endings plus both crossed objectives, replay, exit and private recipient. JS errors',errors)
+    print('PASS', 'public ending with privacy objective' if crossed_only else 'three endings plus both crossed objectives, replay, exit and private recipient', 'JS errors',errors)

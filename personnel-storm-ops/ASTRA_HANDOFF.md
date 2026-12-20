@@ -1,3 +1,15 @@
+# Astra 交接更新 · V0.2.3-R3
+
+遊戲 ecca469dbb866c559abe45a02635447fa49a4928。指導藍圖 V1.3 @ 9b9d634339487ddad46315a1fa5d131c1b09e06a。先讀 [BRIEF](BRIEF.md)、[核准條件](r3/PLAN.md)、[自查](r3/REVIEW.md)、[測試](TESTS.md) 與 [下輪試玩](PLAYTEST.md)。學習紀錄 personnel-storm-three-mornings-04 僅在本機。歷史交接稿保留作參考。
+
+單人穿越推理。先挑職務、選目標，用 2 點查證、出牌、回答最後一問。兩份公卷當日更正，書吏再加受理簿可密呈，證據不足可補查。三個結局皆能重玩。首案改用三位書吏與客服三人的古今呼應，無早餐。保留「兩次查證，你會替誰說話？」、職字印章、Jobus Play Lab、選角後才出現的個別說明。人資當日更正與保密追查不能同時達成。
+
+在專案根目錄執行 `python3 -B personnel-storm-ops/build.py` 產生單檔。場次資料在 personnel-storm/scenes.json。檢視 tomorrow.js、tomorrow.css、score.js、game.js、portable.cjs。三句中文問早使用 MeloTTS 合成，模型來自 @3sln/donki-lle-voice-zh 0.1.1，以 sherpa-onnx 2.0.4 本地產出後處理，僅封裝音檔，授權副本在 audio/LICENSE-MeloTTS.txt。遊戲播放時不需遠端服務。其餘對話以字幕呈現。
+
+下一步為實機音訊測試及自願首玩，未對外發送。上一版直接開檔受管理瀏覽器封鎖。本次僅確認對話框架、瀏覽器內容載入與本機 HTTP。發行、外部邀請與同步遠端尚未執行。
+
+---
+
 # Astra 交接更新 · V0.2.2
 
 請優先讀 [本輪](guide/PLAN.md)、[BRIEF](BRIEF.md)、[驗收](TESTS.md)。保留人資、業務與工程共用的三步，策略提示在 scenes.json 中逐案定義。首頁不顯示玩法，左上「職 Jobus Play Lab」回到選案。指導藍圖 V1.3 @ 9b9d634339487ddad46315a1fa5d131c1b09e06a。歷史版本的截圖與品牌不作新基準。

@@ -1,8 +1,26 @@
+# V0.2.3-R3《明日早朝》本機查核
+
+- 採用證據：負責人比較兩個結局後核准三位同事親自回應、三聲早安、不含早餐及首頁問句。[開工條件](r3/PLAN.md) · [修改前回歸](r3/evidence/before.txt) · [自查](r3/REVIEW.md)
+- 回歸結果：PASS
+- 回歸證據：[五局](r3/evidence/walk.txt) · [三句語音](r3/evidence/voices.txt) · [音樂](r3/evidence/audio.txt) · [單檔](r3/evidence/standalone.txt) · [對話版](r3/evidence/inline.txt) · [HTTP 及翻頁](r3/evidence/http.txt) · [規則](r3/evidence/rules.txt) · [資料](r3/evidence/schema.txt) · [角色引導](r3/evidence/guide.txt) · [對話框架](r3/evidence/frame-guide.txt)
+
+遊戲提交 ecca469dbb866c559abe45a02635447fa49a4928。[單檔、對話版及實錄校驗值](r3/evidence/artifacts.txt)。動畫單檔 SHA-256 e81a9b1182df378c4bfd97645f3449c775d3a316f4d3cc780d97c9811f53219b。對話版採用精簡圖像與相同判定。以 Linux Chromium 156 模擬手機。
+
+1. 執行 r3/walk.py，在 390×844 觸控模式逐局從選案開始。保留動畫，依路徑可略過對話。測到 [三位書吏致謝](r3/evidence/bow.png)、[群組](r3/evidence/tomorrow.png)、[空椅](r3/evidence/empty.png)、[志明](r3/evidence/hi0.png)、[阿晴](r3/evidence/hi1.png)、[小真](r3/evidence/hi2.png)、[道謝](r3/evidence/thanks.png) 與 [回電](r3/evidence/phone.png)。檢查重播、重答、取消離局、回看、返回首頁、先選目標再查證。
+2. [三個人的明天](r3/evidence/end-0.png) 當天處理。[守口如瓶](r3/evidence/end-1.png) 延遲重審及手搖飲。[還沒蓋下的章](r3/evidence/end-2.png) 先補件。兩種反向目標都可走到另一方案，但均未達原目標。第五局測試最初沿用第一局的限時提示，且快轉漏按「週三早晨」。更正測試預期與點擊順序後，用 r3/walk.py --public-cross 重走第五局。[初測](r3/evidence/walk-initial.txt) · [重測](r3/evidence/public-cross.txt)。兩次皆用同一遊戲檔案。
+3. 三案在單檔及對話版各跑九路一般、九路王牌及少查、重看、重玩。另測 320、736 寬。guide/check.py 每版另測 17 種寬度及個案說明。104 組主張判定、27 組滿點王牌及 27 組未滿點。另驗證資料格式與錯誤攔截。對話框架外部圖示請求被離線測試阻擋，遊戲照常運作。
+4. r3/voices.py 在單檔及模擬對話框架實測三段音效訊號，停用操作音效後無語音，無 Web Audio 時三人及字幕皆在。另驗證還原、語音重播和音樂循環、單軌與雙軌靜音、切回重試。[錄製紀錄](r3/evidence/demo.txt) 為 129.75 秒，含操作等待，無法代表真人首玩時長。
+5. portable_test.py 經本機 HTTP 檢查回傳成品雜湊、停用腳本後的九條翻頁路徑及 320、390 寬一般遊戲重玩。翻頁模式缺少配樂、動畫、王牌和完整問答。前版受管理 Chromium 封鎖 file://，本版未重測直接開檔。手機附件預覽、iOS、Android 外放及真人反應未測。
+
+本地測試限定上述範圍。未推送、邀請或部署。母藍圖原件、固定網址相關手冊、復盤及數字編號仍受阻。以下為歷史結果。
+
+---
+
 # V0.2.2 三案引導及品牌
 
-- 採用證據：負責人回報首頁說明只適用《明日早朝》，提出選角後顯示和 Jobus Play Lab 品牌調整。[驗收條件](guide/PLAN.md) · [修改前遊戲回歸](guide/evidence/r2-play.txt)
-- 回歸結果：PASS
-- 回歸證據：[角色與返回](guide/evidence/guide.txt) · [對話內](guide/evidence/frame-guide.txt) · [還原](guide/evidence/restore.txt) · [人資觸控](guide/evidence/walk.txt) · [單檔](guide/evidence/game.txt) · [對話版](guide/evidence/inline.txt) · [HTTP](guide/evidence/http.txt) · [規則](guide/evidence/rules.txt) · [資料](guide/evidence/schema.txt)
+- V0.2.2 採用證據：負責人回報首頁說明只適用《明日早朝》，提出選角後顯示和 Jobus Play Lab 品牌調整。[驗收條件](guide/PLAN.md) · [修改前遊戲回歸](guide/evidence/r2-play.txt)
+- V0.2.2 回歸結果：PASS
+- V0.2.2 回歸證據：[角色與返回](guide/evidence/guide.txt) · [對話內](guide/evidence/frame-guide.txt) · [還原](guide/evidence/restore.txt) · [人資觸控](guide/evidence/walk.txt) · [單檔](guide/evidence/game.txt) · [對話版](guide/evidence/inline.txt) · [HTTP](guide/evidence/http.txt) · [規則](guide/evidence/rules.txt) · [資料](guide/evidence/schema.txt)
 
 程式 86c70f7c6988c46c2a4ae7fc1d176bafc9430067。單檔 SHA-256 cf3f9aa53dc9e03fe85aa961adddd67fcafdbd9398987e8b79d0d1db051a6cbd。對話版 b828432a49f7675e7b3dd871465a21e70d8b3c1e5fa59e8b5ffbd6e2b708579a。Chromium 156 手機模擬。沿用原三案普通與王牌各 9 路。人資 4 局含未趕上期限的密呈。工程與業務進度、首頁還原後的說明已核對。
 

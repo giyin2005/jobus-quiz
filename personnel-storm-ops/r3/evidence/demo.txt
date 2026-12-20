@@ -1,0 +1,34 @@
+single file e81a9b1182df378c4bfd97645f3449c775d3a316f4d3cc780d97c9811f53219b
+open:0 71
+thought 147
+goals 205
+goal:0 225
+enter 299
+desk 362
+fold 411
+source:1 431
+take:1 444
+desk 457
+source:2 470
+take:2 483
+desk 496
+preview 507
+meeting 584
+claim:0 640
+pick:1 670
+pick:2 705
+submit 772
+answer:1 884
+resolve 1133
+epilogue 1519
+return 1618
+send 1776
+morning 1895
+end 2100
+retry 2116
+offset 1.804826021194458 video length 129.74292612075806
+PASS MP4 129.75 s
+stream|codec_name=h264|width=390|height=844|duration=129.750000
+stream|codec_name=aac|duration=127.901833
+[Parsed_volumedetect_0 @ 0x7fd364002400] mean_volume: -24.5 dB
+[Parsed_volumedetect_0 @ 0x7fd364002400] max_volume: -2.6 dB
