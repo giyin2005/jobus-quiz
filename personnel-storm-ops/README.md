@@ -1,3 +1,9 @@
+# Jobus Play Lab《人事風暴》V0.2.2
+
+從相鄰的 personnel-storm/index.html 選任一角色。看訊息時，右上「怎麼玩」會顯示本案提示，左上「職 Jobus Play Lab」可返回選案。若裝置只提供靜態翻頁或限制開檔，可直接使用對話中的遊戲。查閱本輪 [驗收條件](guide/PLAN.md) 和 [實測](TESTS.md)。以下是先前版本。
+
+---
+
 # Jobus《人事風暴》明日早朝 R2
 
 請以瀏覽器開啟相鄰 personnel-storm 內的 index.html，點人資專員卡。右上可看「怎麼玩」或調整聲音。左上「職 Jobus」回選案。若只有翻頁版，請將檔案存到本機後改用允許 JavaScript 的瀏覽器開啟。

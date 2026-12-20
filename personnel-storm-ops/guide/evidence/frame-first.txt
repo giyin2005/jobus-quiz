@@ -1,0 +1,12 @@
+Chromium 156.0.8078.79 cf3f9aa53dc9e03fe85aa961adddd67fcafdbd9398987e8b79d0d1db051a6cbd
+Traceback (most recent call last):
+  File "/workspace/jobus-quiz/personnel-storm-ops/guide/check.py", line 122, in <module>
+    verify(browser,'embed' in sys.argv)
+  File "/workspace/jobus-quiz/personnel-storm-ops/guide/check.py", line 69, in verify
+    sizes(True)
+  File "/workspace/jobus-quiz/personnel-storm-ops/guide/check.py", line 58, in sizes
+    fit(home)
+  File "/workspace/jobus-quiz/personnel-storm-ops/guide/check.py", line 50, in fit
+    assert not missed,(pre,home,p.viewport_size,missed)
+           ^^^^^^^^^^
+AssertionError: ('frame', True, {'width': 320, 'height': 844}, [['sound', 42, 42, 288, 201.78125]])

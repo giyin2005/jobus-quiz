@@ -1,0 +1,2 @@
+PASS 26 paths, 104 claim combinations, privacy, re-use, S17, draw
+PASS 27 full ace pairs (14 legal, 13 rejected), 27 partial-hand attempts rejected

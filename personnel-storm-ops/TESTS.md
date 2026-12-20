@@ -1,8 +1,24 @@
+# V0.2.2 三案引導及品牌
+
+- 採用證據：負責人回報首頁說明只適用《明日早朝》，提出選角後顯示和 Jobus Play Lab 品牌調整。[驗收條件](guide/PLAN.md) · [修改前遊戲回歸](guide/evidence/r2-play.txt)
+- 回歸結果：PASS
+- 回歸證據：[角色與返回](guide/evidence/guide.txt) · [對話內](guide/evidence/frame-guide.txt) · [還原](guide/evidence/restore.txt) · [人資觸控](guide/evidence/walk.txt) · [單檔](guide/evidence/game.txt) · [對話版](guide/evidence/inline.txt) · [HTTP](guide/evidence/http.txt) · [規則](guide/evidence/rules.txt) · [資料](guide/evidence/schema.txt)
+
+程式 86c70f7c6988c46c2a4ae7fc1d176bafc9430067。單檔 SHA-256 cf3f9aa53dc9e03fe85aa961adddd67fcafdbd9398987e8b79d0d1db051a6cbd。對話版 b828432a49f7675e7b3dd871465a21e70d8b3c1e5fa59e8b5ffbd6e2b708579a。Chromium 156 手機模擬。沿用原三案普通與王牌各 9 路。人資 4 局含未趕上期限的密呈。工程與業務進度、首頁還原後的說明已核對。
+
+新增 guide/check.py，驗證三位角色、隨機抽案、普通查證及王牌確認前後、入會及回選案。由業務轉工程再轉人資，確認說明中沒有其他案件的限定詞。單檔和對話版各測 17 種外部頁寬，320 至 736 像素。檢視 [首頁](guide/evidence/game-home.png)、[人資](guide/evidence/game-help-0.png)、[業務](guide/evidence/game-help-1.png)、[工程](guide/evidence/game-help-2.png) 與 [極窄版](guide/evidence/frame-320-guide.png)。
+
+[對話版初測](guide/evidence/frame-first.txt) 發現最窄螢幕實際內容寬 288，音量按鈕超過框架預留邊界。已縮短按鈕間距並改用兩行品牌字樣，17 種寬度重測均通過。[HTTP 首次回歸](guide/evidence/http-first.txt) 在平行測試時載入超過 3.5 秒。沿用相同程式及時限以較少並行測試重跑通過。此為功能驗收，載入速度待實機測試。
+
+限制沿用 R2。直接開檔受測試環境政策限制。新版真人 0 人、實機 0 台，未推送、部署或外發。下方測試記錄屬於各自的版本。
+
+---
+
 # 《明日早朝》V0.2.1-R2 本機驗收
 
-- 採用證據：負責人確認七項修改、左上「職 Jobus」回選案與首局引導，要求三結局實走和自查。詳見 [開工條件](r2/PLAN.md)、[自查表](r2/REVIEW.md) 及 [BRIEF](BRIEF.md)。
-- 回歸結果：PASS
-- 回歸證據：[觸控四局](r2/evidence/walk.txt)、[單檔](r2/evidence/standalone.txt)、[對話版](r2/evidence/inline.txt)、[規則](r2/evidence/rules.txt)、[資料驗證](r2/evidence/schema.txt)、[音訊](r2/evidence/audio.txt)、[對話版音訊](r2/evidence/frame-audio.txt)、[本機 HTTP 及停用 JS](r2/evidence/http.txt)。
+- R2 採用證據：負責人確認七項修改、左上「職 Jobus」回選案與首局引導，要求三結局實走和自查。詳見 [開工條件](r2/PLAN.md)、[自查表](r2/REVIEW.md) 及 [BRIEF](BRIEF.md)。
+- R2 回歸結果：PASS
+- R2 回歸證據：[觸控四局](r2/evidence/walk.txt)、[單檔](r2/evidence/standalone.txt)、[對話版](r2/evidence/inline.txt)、[規則](r2/evidence/rules.txt)、[資料驗證](r2/evidence/schema.txt)、[音訊](r2/evidence/audio.txt)、[對話版音訊](r2/evidence/frame-audio.txt)、[本機 HTTP 及停用 JS](r2/evidence/http.txt)。
 
 遊戲提交 7e054999d5c3c5abdda2a5cf10fe6f0bc54b2262。單檔 SHA-256 b32e337ef16c166b8189fd557ac6517a4f4baf2a5f2920a89e280e6d0730200f。初版檢查 [R1](r2/evidence/r1-baseline.txt) 後確認原有風險，再以本次開工條件檢查 R2。演出和出牌規則共用。對話版只在支援的環境暫存，遊戲不送出統計。單檔與對話版的外框及備援不同。
 
