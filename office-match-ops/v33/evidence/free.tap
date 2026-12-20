@@ -1,0 +1,189 @@
+TAP version 13
+# Subtest: urgent preview includes the current card and deducts it only in projected results
+ok 1 - urgent preview includes the current card and deducts it only in projected results
+  ---
+  duration_ms: 1.869821
+  type: 'test'
+  ...
+# Subtest: starter deck warns on card six, with 12 minutes to do 16 minutes of urgent work
+ok 2 - starter deck warns on card six, with 12 minutes to do 16 minutes of urgent work
+  ---
+  duration_ms: 0.511088
+  type: 'test'
+  ...
+# Subtest: budget turns red before overtime only when required minutes exceed the remaining time
+ok 3 - budget turns red before overtime only when required minutes exceed the remaining time
+  ---
+  duration_ms: 0.329676
+  type: 'test'
+  ...
+# Subtest: the 42-minute alien assignment rules out even the 26-minute urgent set
+ok 4 - the 42-minute alien assignment rules out even the 26-minute urgent set
+  ---
+  duration_ms: 0.407032
+  type: 'test'
+  ...
+# Subtest: skipped V8 or V9 is irreversible, but a queued V9 survives the third insertion
+ok 5 - skipped V8 or V9 is irreversible, but a queued V9 survives the third insertion
+  ---
+  duration_ms: 0.234763
+  type: 'test'
+  ...
+# Subtest: a third unrelated insertion blocks V9 before V8 appears
+ok 6 - a third unrelated insertion blocks V9 before V8 appears
+  ---
+  duration_ms: 0.236576
+  type: 'test'
+  ...
+# Subtest: low energy remains recoverable through the final decision, including tea and PPT previews
+ok 7 - low energy remains recoverable through the final decision, including tea and PPT previews
+  ---
+  duration_ms: 1.055086
+  type: 'test'
+  ...
+# Subtest: Preview-only endpoint, opt-in, strict schema, no raw request logging
+ok 8 - Preview-only endpoint, opt-in, strict schema, no raw request logging
+  ---
+  duration_ms: 3.771461
+  type: 'test'
+  ...
+# Subtest: no pre-consent POST, cancellation and no late finish after revocation
+ok 9 - no pre-consent POST, cancellation and no late finish after revocation
+  ---
+  duration_ms: 0.959663
+  type: 'test'
+  ...
+# {"strategy":"reject","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"cold":2000}}
+# {"strategy":"defer","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"debt":2000}}
+# {"strategy":"accept","n":2000,"onTime":0,"length":{"14":538,"15":1462},"rare":{"ufo":200,"angel":200},"counts":{"love":1600,"ufo":200,"angel":200}}
+# {"strategy":"mixed","n":2000,"onTime":2000,"length":{"12":2000},"rare":{"ufo":200,"angel":200},"counts":{"keeper":1948,"escape":52}}
+# {"strategy":"random","n":2000,"onTime":1085,"length":{"12":776,"13":776,"14":342,"15":106},"rare":{"ufo":200,"angel":200},"counts":{"escape":148,"debt":959,"awkward":210,"cold":456,"angel":66,"love":23,"burnout":71,"ufo":66,"keeper":1}}
+# Subtest: 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+ok 10 - 20 characters, 10/6/4 split, 5 follow-ups, two rare encounters, all art exists
+  ---
+  duration_ms: 1.958505
+  type: 'test'
+  ...
+# Subtest: reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+ok 11 - reject malformed cards, broken references, duplicate IDs, cycles, missing endings
+  ---
+  duration_ms: 3.344799
+  type: 'test'
+  ...
+# Subtest: dominant axis with diagonal, short and downward dead zones
+ok 12 - dominant axis with diagonal, short and downward dead zones
+  ---
+  duration_ms: 0.288404
+  type: 'test'
+  ...
+# Subtest: every chain changes the deck only if accepted, even on the last card
+ok 13 - every chain changes the deck only if accepted, even on the last card
+  ---
+  duration_ms: 1.688168
+  type: 'test'
+  ...
+# Subtest: choice changes actual state, including reported cap and overtime
+ok 14 - choice changes actual state, including reported cap and overtime
+  ---
+  duration_ms: 0.436726
+  type: 'test'
+  ...
+# Subtest: ending boundaries and priority
+ok 15 - ending boundaries and priority
+  ---
+  duration_ms: 0.566522
+  type: 'test'
+  ...
+# Subtest: seeded strategy runs terminate, preserve invariants, reach every ending
+ok 16 - seeded strategy runs terminate, preserve invariants, reach every ending
+  ---
+  duration_ms: 196.077818
+  type: 'test'
+  ...
+# Subtest: same 12 cards: all left → trial PPT → earned tea, every round starts clean
+ok 17 - same 12 cards: all left → trial PPT → earned tea, every round starts clean
+  ---
+  duration_ms: 3.426542
+  type: 'test'
+  ...
+# Subtest: all left cannot earn either challenge, impossible V9 cannot be selected
+ok 18 - all left cannot earn either challenge, impossible V9 cannot be selected
+  ---
+  duration_ms: 0.797359
+  type: 'test'
+  ...
+# Subtest: winning the spirit challenge can depend on a late five-minute task
+ok 19 - winning the spirit challenge can depend on a late five-minute task
+  ---
+  duration_ms: 0.53888
+  type: 'test'
+  ...
+# Subtest: challenge completion requires final card, accepted V9, and precise thresholds
+ok 20 - challenge completion requires final card, accepted V9, and precise thresholds
+  ---
+  duration_ms: 1.797262
+  type: 'test'
+  ...
+# Subtest: previews are pure, tools apply only on the first eligible acceptance
+ok 21 - previews are pure, tools apply only on the first eligible acceptance
+  ---
+  duration_ms: 0.281974
+  type: 'test'
+  ...
+# Subtest: reopening and stale tabs cannot collect or spend the same reward twice
+ok 22 - reopening and stale tabs cannot collect or spend the same reward twice
+  ---
+  duration_ms: 0.216305
+  type: 'test'
+  ...
+# Subtest: unavailable storage keeps progress in memory and preserves previously earned points
+ok 23 - unavailable storage keeps progress in memory and preserves previously earned points
+  ---
+  duration_ms: 0.178268
+  type: 'test'
+  ...
+# Subtest: all urgent cards on time can still mean 電梯等等我 with a shortfall in energy
+ok 24 - all urgent cards on time can still mean 電梯等等我 with a shortfall in energy
+  ---
+  duration_ms: 3.539933
+  type: 'test'
+  ...
+# Subtest: V9 with exactly 65 energy earns the challenge but overtime explains 最後一盞燈
+ok 25 - V9 with exactly 65 energy earns the challenge but overtime explains 最後一盞燈
+  ---
+  duration_ms: 0.597078
+  type: 'test'
+  ...
+# Subtest: rare accepted offers outrank a full tomorrow, low approval and overtime
+ok 26 - rare accepted offers outrank a full tomorrow, low approval and overtime
+  ---
+  duration_ms: 1.281517
+  type: 'test'
+  ...
+# Subtest: 明早開箱 and 勿擾模式 show the actual matching branch even if both apply
+ok 27 - 明早開箱 and 勿擾模式 show the actual matching branch even if both apply
+  ---
+  duration_ms: 2.524586
+  type: 'test'
+  ...
+# Subtest: nine jobs outrank low energy and overtime, and remaining titles use actual data
+ok 28 - nine jobs outrank low energy and overtime, and remaining titles use actual data
+  ---
+  duration_ms: 0.955877
+  type: 'test'
+  ...
+# Subtest: 電梯等等我 names an actual unmet 交完就走 requirement
+ok 29 - 電梯等等我 names an actual unmet 交完就走 requirement
+  ---
+  duration_ms: 0.916639
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 265.190478

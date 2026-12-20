@@ -1,0 +1,833 @@
+[
+  {
+    "tool": 0,
+    "checkpoints": [
+      {
+        "d": {
+          "id": 0,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "coffee",
+        "legal": "2220002002121",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 216,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            1,
+            0,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "coffee",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 36,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            1,
+            0,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cat",
+        "legal": "2220002002121",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 180,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cat",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 1800,
+          "s": 1,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            2,
+            0,
+            1
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 135,
+          "k": 1
+        },
+        "name": "calendar",
+        "legal": "2220022002101",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 180,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "calendar",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 1836,
+          "s": 1,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            3,
+            0,
+            1
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 135,
+          "k": 1
+        },
+        "name": "cake",
+        "legal": "2220022002101",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 186,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            3
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cake",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 38592,
+          "s": 3,
+          "f": 2,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            4
+          ],
+          "routes": [
+            0,
+            0,
+            3
+          ],
+          "w": 480,
+          "k": 1
+        },
+        "name": "host",
+        "legal": "2220020022201",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 12,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            4
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "host",
+        "legal": "2220002002121",
+        "noSolution": "must accept"
+      }
+    ],
+    "split": {
+      "A丙": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "A丁": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "B丙": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "B丁": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      }
+    }
+  },
+  {
+    "tool": 1,
+    "checkpoints": [
+      {
+        "d": {
+          "id": 0,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "coffee",
+        "legal": "2220002002121",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 720,
+          "s": 0,
+          "f": 2,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            2,
+            0
+          ],
+          "w": 2880,
+          "k": 2
+        },
+        "name": "coffee",
+        "legal": "2220000201221",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 36,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            1,
+            0,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cat",
+        "legal": "2220002002121",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 728,
+          "s": 0,
+          "f": 2,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            1,
+            0,
+            2
+          ],
+          "routes": [
+            1,
+            2,
+            0
+          ],
+          "w": 2880,
+          "k": 2
+        },
+        "name": "cat",
+        "legal": "2220000201221",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 1800,
+          "s": 1,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            2,
+            0,
+            1
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 135,
+          "k": 1
+        },
+        "name": "calendar",
+        "legal": "2220022002101",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 180,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "calendar",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 1836,
+          "s": 1,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            3,
+            0,
+            1
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 135,
+          "k": 1
+        },
+        "name": "cake",
+        "legal": "2220022002101",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 186,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            3
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cake",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 38592,
+          "s": 3,
+          "f": 2,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            4
+          ],
+          "routes": [
+            0,
+            0,
+            3
+          ],
+          "w": 480,
+          "k": 1
+        },
+        "name": "host",
+        "legal": "2220020022201",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 12,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            4
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "host",
+        "legal": "2220002002121",
+        "noSolution": "must accept"
+      }
+    ],
+    "split": {
+      "A丙": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "A丁": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "B丙": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "B丁": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      }
+    }
+  },
+  {
+    "tool": 2,
+    "checkpoints": [
+      {
+        "d": {
+          "id": 0,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "coffee",
+        "legal": "2220002002121",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 216,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            1,
+            0,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "coffee",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 36,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            1,
+            0,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cat",
+        "legal": "2220002002121",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 180,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cat",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 1800,
+          "s": 1,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            2,
+            0,
+            1
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 135,
+          "k": 1
+        },
+        "name": "calendar",
+        "legal": "2220022002101",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 180,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            2
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "calendar",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 1836,
+          "s": 1,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            3,
+            0,
+            1
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 135,
+          "k": 1
+        },
+        "name": "cake",
+        "legal": "2220022002101",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 186,
+          "s": 0,
+          "f": 0,
+          "v": 9,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            3
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "cake",
+        "legal": "22202020020121",
+        "noSolution": "must accept"
+      },
+      {
+        "d": {
+          "id": 38592,
+          "s": 3,
+          "f": 2,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            4
+          ],
+          "routes": [
+            0,
+            0,
+            3
+          ],
+          "w": 480,
+          "k": 1
+        },
+        "name": "host",
+        "legal": "2220020022201",
+        "noSolution": "cannot accept"
+      },
+      {
+        "d": {
+          "id": 12,
+          "s": 0,
+          "f": 0,
+          "v": 8,
+          "order": 0,
+          "info": 0,
+          "roles": [
+            0,
+            1,
+            4
+          ],
+          "routes": [
+            1,
+            0,
+            0
+          ],
+          "w": 270,
+          "k": 1
+        },
+        "name": "host",
+        "legal": "2220002002121",
+        "noSolution": "must accept"
+      }
+    ],
+    "split": {
+      "A丙": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "A丁": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "B丙": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      },
+      "B丁": {
+        "total": 414720,
+        "mustSkip": 207360,
+        "mustTake": 207360
+      }
+    }
+  }
+]

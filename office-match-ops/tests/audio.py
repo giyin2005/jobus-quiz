@@ -4,6 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3703/'
+proposal="/office-match/proposal/" in base
 instrument="""
 window.contexts=[]
 window.AudioContext=class TracedAudio extends AudioContext {
@@ -61,6 +62,7 @@ with sync_playwright() as pw:
     tap('#startEffects')
     assert p.evaluate('contexts.length')==0
     tap('#start')
+    if proposal:tap('#go')
     music()
     muted(1)
     step('no autoplay, music only after Start')
@@ -139,12 +141,13 @@ with sync_playwright() as pw:
         p.wait_for_function("n=>!document.querySelector('#report').hidden || +document.querySelector('.number b').textContent!==n",arg=n)
     p.wait_for_selector('#report')
     music()
-    tap('#replay');tap('#go')
+    tap('#next' if proposal else '#replay');tap('#go')
     music()
     assert p.evaluate('contexts.length')==4
     step('full round and replay, no extra context')
     tap('#guide')
     tap('#restartSound')
+    if proposal:tap('#close')
     music()
     assert p.evaluate("contexts.length===5 && contexts[3].state==='closed'")
     assert p.locator('#card .number b').inner_text()=='01'
@@ -162,4 +165,4 @@ with sync_playwright() as pw:
                 method='Web Audio AnalyserNode on both buses, synthetic lifecycle events',
                 checks=timed,pageErrors=errors)
     b.close()
-(Path(__file__).resolve().parents[1]/'evidence'/'v02'/('audio-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
+(Path(__file__).resolve().parents[1]/('v33/evidence' if proposal else 'evidence/v02')/('audio-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')

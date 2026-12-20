@@ -1,0 +1,1084 @@
+{
+  "decks": 42624,
+  "starts": 127872,
+  "games": 1918080,
+  "steps": 25510464,
+  "summary": [
+    {
+      "t": 0,
+      "totals": {
+        "den": 6220800,
+        "noHelpers": 1244160,
+        "role": 777600,
+        "scene": 1587600,
+        "version": 3032640,
+        "masked": 5158800,
+        "online": 6220800,
+        "unread": 5598720,
+        "memory": 6220800,
+        "full": 6220800,
+        "first": 4718592,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "percent": {
+        "noHelpers": 20,
+        "role": 12.5,
+        "scene": 25.520833333333332,
+        "version": 48.75,
+        "masked": 82.92824074074075,
+        "online": 100,
+        "unread": 90,
+        "memory": 100,
+        "full": 100,
+        "first": 75.85185185185185
+      },
+      "gainPoints": [
+        13.020833333333334,
+        23.229166666666668
+      ],
+      "influence": [
+        {
+          "necessary": 1088640,
+          "harmful": 973664,
+          "seen": 4142016,
+          "necessaryExample": 0,
+          "harmfulExample": 216,
+          "necessaryPct": 17.5,
+          "harmfulPct": 15.651748971193415
+        },
+        {
+          "necessary": 1088640,
+          "harmful": 973664,
+          "seen": 4142016,
+          "necessaryExample": 36,
+          "harmfulExample": 180,
+          "necessaryPct": 17.5,
+          "harmfulPct": 15.651748971193415
+        },
+        {
+          "necessary": 518400,
+          "harmful": 1015888,
+          "seen": 3442176,
+          "necessaryExample": 1800,
+          "harmfulExample": 180,
+          "necessaryPct": 8.333333333333334,
+          "harmfulPct": 16.330504115226336
+        },
+        {
+          "necessary": 518400,
+          "harmful": 1015888,
+          "seen": 3442176,
+          "necessaryExample": 1836,
+          "harmfulExample": 186,
+          "necessaryPct": 8.333333333333334,
+          "harmfulPct": 16.330504115226336
+        },
+        {
+          "necessary": 1244160,
+          "harmful": 1422048,
+          "seen": 3494016,
+          "necessaryExample": 38592,
+          "harmfulExample": 12,
+          "necessaryPct": 20,
+          "harmfulPct": 22.859567901234566
+        }
+      ],
+      "pairs": [
+        {
+          "den": 829440,
+          "literal": 414720,
+          "firstIsBatch": 414720,
+          "rejectFirstCostsWin": 414720
+        },
+        {
+          "den": 829440,
+          "literal": 414720,
+          "firstIsBatch": 414720,
+          "rejectFirstCostsWin": 414720
+        }
+      ],
+      "tables": {
+        "stats": [
+          777600,
+          1587600,
+          3032640
+        ],
+        "g2": {
+          "v": 8,
+          "w": 777600,
+          "action": [
+            0,
+            1,
+            1,
+            3
+          ]
+        },
+        "g3": [
+          {
+            "s": 0,
+            "v": 8,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 1,
+            "v": 8,
+            "w": 187920,
+            "action": [
+              1,
+              1,
+              1,
+              13
+            ]
+          },
+          {
+            "s": 2,
+            "v": 8,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 3,
+            "v": 8,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 4,
+            "v": 8,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          }
+        ],
+        "g4": [
+          {
+            "s": 0,
+            "v": 8,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 0,
+            "v": 9,
+            "w": 168480,
+            "action": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "s": 1,
+            "v": 8,
+            "w": 187920,
+            "action": [
+              1,
+              1,
+              1,
+              13
+            ]
+          },
+          {
+            "s": 1,
+            "v": 9,
+            "w": 84240,
+            "action": [
+              1,
+              0,
+              1,
+              4
+            ]
+          },
+          {
+            "s": 2,
+            "v": 8,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 2,
+            "v": 9,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 3,
+            "v": 8,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 3,
+            "v": 9,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 4,
+            "v": 8,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 4,
+            "v": 9,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "totals": {
+        "den": 6220800,
+        "noHelpers": 1244160,
+        "role": 777600,
+        "scene": 1587600,
+        "version": 3134160,
+        "masked": 5335200,
+        "online": 6220800,
+        "unread": 5598720,
+        "memory": 6220800,
+        "full": 6220800,
+        "first": 4746240,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "percent": {
+        "noHelpers": 20,
+        "role": 12.5,
+        "scene": 25.520833333333332,
+        "version": 50.38194444444444,
+        "masked": 85.76388888888889,
+        "online": 100,
+        "unread": 90,
+        "memory": 100,
+        "full": 100,
+        "first": 76.29629629629629
+      },
+      "gainPoints": [
+        13.020833333333334,
+        24.86111111111111
+      ],
+      "influence": [
+        {
+          "necessary": 1088640,
+          "harmful": 637920,
+          "seen": 4142016,
+          "necessaryExample": 0,
+          "harmfulExample": 720,
+          "necessaryPct": 17.5,
+          "harmfulPct": 10.25462962962963
+        },
+        {
+          "necessary": 1088640,
+          "harmful": 637920,
+          "seen": 4142016,
+          "necessaryExample": 36,
+          "harmfulExample": 728,
+          "necessaryPct": 17.5,
+          "harmfulPct": 10.25462962962963
+        },
+        {
+          "necessary": 518400,
+          "harmful": 523936,
+          "seen": 3442176,
+          "necessaryExample": 1800,
+          "harmfulExample": 180,
+          "necessaryPct": 8.333333333333334,
+          "harmfulPct": 8.422325102880658
+        },
+        {
+          "necessary": 518400,
+          "harmful": 523936,
+          "seen": 3442176,
+          "necessaryExample": 1836,
+          "harmfulExample": 186,
+          "necessaryPct": 8.333333333333334,
+          "harmfulPct": 8.422325102880658
+        },
+        {
+          "necessary": 1244160,
+          "harmful": 1422048,
+          "seen": 3494016,
+          "necessaryExample": 38592,
+          "harmfulExample": 12,
+          "necessaryPct": 20,
+          "harmfulPct": 22.859567901234566
+        }
+      ],
+      "pairs": [
+        {
+          "den": 829440,
+          "literal": 414720,
+          "firstIsBatch": 414720,
+          "rejectFirstCostsWin": 414720
+        },
+        {
+          "den": 829440,
+          "literal": 414720,
+          "firstIsBatch": 414720,
+          "rejectFirstCostsWin": 414720
+        }
+      ],
+      "tables": {
+        "stats": [
+          777600,
+          1587600,
+          3134160
+        ],
+        "g2": {
+          "v": 8,
+          "w": 777600,
+          "action": [
+            0,
+            1,
+            1,
+            3
+          ]
+        },
+        "g3": [
+          {
+            "s": 0,
+            "v": 8,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 1,
+            "v": 8,
+            "w": 187920,
+            "action": [
+              1,
+              1,
+              1,
+              13
+            ]
+          },
+          {
+            "s": 2,
+            "v": 8,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 3,
+            "v": 8,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 4,
+            "v": 8,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          }
+        ],
+        "g4": [
+          {
+            "s": 0,
+            "v": 8,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 0,
+            "v": 9,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 1,
+            "v": 8,
+            "w": 187920,
+            "action": [
+              1,
+              1,
+              1,
+              13
+            ]
+          },
+          {
+            "s": 1,
+            "v": 9,
+            "w": 146880,
+            "action": [
+              1,
+              1,
+              1,
+              5
+            ]
+          },
+          {
+            "s": 2,
+            "v": 8,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 2,
+            "v": 9,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 3,
+            "v": 8,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 3,
+            "v": 9,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 4,
+            "v": 8,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 4,
+            "v": 9,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "totals": {
+        "den": 6220800,
+        "noHelpers": 1244160,
+        "role": 777600,
+        "scene": 1587600,
+        "version": 3032640,
+        "masked": 5158800,
+        "online": 6220800,
+        "unread": 5598720,
+        "memory": 6220800,
+        "full": 6220800,
+        "first": 4718592,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "percent": {
+        "noHelpers": 20,
+        "role": 12.5,
+        "scene": 25.520833333333332,
+        "version": 48.75,
+        "masked": 82.92824074074075,
+        "online": 100,
+        "unread": 90,
+        "memory": 100,
+        "full": 100,
+        "first": 75.85185185185185
+      },
+      "gainPoints": [
+        13.020833333333334,
+        23.229166666666668
+      ],
+      "influence": [
+        {
+          "necessary": 1088640,
+          "harmful": 973664,
+          "seen": 4142016,
+          "necessaryExample": 0,
+          "harmfulExample": 216,
+          "necessaryPct": 17.5,
+          "harmfulPct": 15.651748971193415
+        },
+        {
+          "necessary": 1088640,
+          "harmful": 973664,
+          "seen": 4142016,
+          "necessaryExample": 36,
+          "harmfulExample": 180,
+          "necessaryPct": 17.5,
+          "harmfulPct": 15.651748971193415
+        },
+        {
+          "necessary": 518400,
+          "harmful": 1015888,
+          "seen": 3442176,
+          "necessaryExample": 1800,
+          "harmfulExample": 180,
+          "necessaryPct": 8.333333333333334,
+          "harmfulPct": 16.330504115226336
+        },
+        {
+          "necessary": 518400,
+          "harmful": 1015888,
+          "seen": 3442176,
+          "necessaryExample": 1836,
+          "harmfulExample": 186,
+          "necessaryPct": 8.333333333333334,
+          "harmfulPct": 16.330504115226336
+        },
+        {
+          "necessary": 1244160,
+          "harmful": 1422048,
+          "seen": 3494016,
+          "necessaryExample": 38592,
+          "harmfulExample": 12,
+          "necessaryPct": 20,
+          "harmfulPct": 22.859567901234566
+        }
+      ],
+      "pairs": [
+        {
+          "den": 829440,
+          "literal": 414720,
+          "firstIsBatch": 414720,
+          "rejectFirstCostsWin": 414720
+        },
+        {
+          "den": 829440,
+          "literal": 414720,
+          "firstIsBatch": 414720,
+          "rejectFirstCostsWin": 414720
+        }
+      ],
+      "tables": {
+        "stats": [
+          777600,
+          1587600,
+          3032640
+        ],
+        "g2": {
+          "v": 8,
+          "w": 777600,
+          "action": [
+            0,
+            1,
+            1,
+            3
+          ]
+        },
+        "g3": [
+          {
+            "s": 0,
+            "v": 8,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 1,
+            "v": 8,
+            "w": 187920,
+            "action": [
+              1,
+              1,
+              1,
+              13
+            ]
+          },
+          {
+            "s": 2,
+            "v": 8,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 3,
+            "v": 8,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 4,
+            "v": 8,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          }
+        ],
+        "g4": [
+          {
+            "s": 0,
+            "v": 8,
+            "w": 207360,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 0,
+            "v": 9,
+            "w": 168480,
+            "action": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "s": 1,
+            "v": 8,
+            "w": 187920,
+            "action": [
+              1,
+              1,
+              1,
+              13
+            ]
+          },
+          {
+            "s": 1,
+            "v": 9,
+            "w": 84240,
+            "action": [
+              1,
+              0,
+              1,
+              4
+            ]
+          },
+          {
+            "s": 2,
+            "v": 8,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 2,
+            "v": 9,
+            "w": 414720,
+            "action": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "s": 3,
+            "v": 8,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 3,
+            "v": 9,
+            "w": 622080,
+            "action": [
+              1,
+              0,
+              3,
+              16
+            ]
+          },
+          {
+            "s": 4,
+            "v": 8,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "s": 4,
+            "v": 9,
+            "w": 155520,
+            "action": [
+              0,
+              1,
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "split": {
+    "0": {
+      "A丙": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 0,
+        "version": 0,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "A丁": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 103680,
+        "scene": 103680,
+        "version": 207360,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "B丙": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 0,
+        "version": 0,
+        "masked": 184320,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "B丁": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 103680,
+        "version": 155520,
+        "masked": 184320,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      }
+    },
+    "1": {
+      "A丙": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 0,
+        "version": 0,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "A丁": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 103680,
+        "scene": 103680,
+        "version": 207360,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "B丙": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 0,
+        "version": 0,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "B丁": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 103680,
+        "version": 190080,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      }
+    },
+    "2": {
+      "A丙": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 0,
+        "version": 0,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "A丁": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 103680,
+        "scene": 103680,
+        "version": 207360,
+        "masked": 207360,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "B丙": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 0,
+        "version": 0,
+        "masked": 184320,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      },
+      "B丁": {
+        "den": 414720,
+        "noHelpers": 0,
+        "role": 0,
+        "scene": 103680,
+        "version": 155520,
+        "masked": 184320,
+        "online": 414720,
+        "unread": 414720,
+        "memory": 414720,
+        "full": 414720,
+        "first": 207360,
+        "reject": 0,
+        "accept": 0,
+        "defer": 0,
+        "blueOnly": 0,
+        "pitchAndQuote": 0
+      }
+    }
+  }
+}

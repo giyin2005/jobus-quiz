@@ -1,0 +1,14 @@
+{
+  "physicalDevice": false,
+  "cases": {},
+  "passes": [
+    "observer pair 1",
+    "observer pair 2",
+    "observer pair 3",
+    "observer pair 4"
+  ],
+  "layoutChecks": 0,
+  "errors": [],
+  "events": [],
+  "version": "156.0.8078.79"
+}

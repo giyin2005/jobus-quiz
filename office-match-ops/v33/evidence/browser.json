@@ -1,0 +1,153 @@
+{
+  "physicalDevice": false,
+  "cases": {
+    "A_wrong_first_t0": [
+      false,
+      0,
+      30,
+      "電梯等等我"
+    ],
+    "A_skip_first_t1": [
+      true,
+      4,
+      22,
+      "交完就走"
+    ],
+    "A_exact": [
+      true,
+      0,
+      22,
+      "交完就走"
+    ],
+    "A_no_coffee": [
+      false,
+      -14,
+      20,
+      "最後一盞燈"
+    ],
+    "A_skip_first_t0": [
+      true,
+      1,
+      22,
+      "交完就走"
+    ],
+    "A_swap_accept_first_t0": [
+      true,
+      0,
+      22,
+      "交完就走"
+    ],
+    "A_wrong_first_t1": [
+      false,
+      3,
+      30,
+      "電梯等等我"
+    ],
+    "A_swap_accept_first_t1": [
+      true,
+      3,
+      22,
+      "交完就走"
+    ],
+    "C_first_but_self_original": [
+      false,
+      -1,
+      14,
+      "最後一盞燈"
+    ],
+    "C_first_but_defer_original": [
+      false,
+      15,
+      30,
+      "電梯等等我"
+    ],
+    "C_wait_and_deliver_original": [
+      true,
+      1,
+      20,
+      "電梯等等我"
+    ],
+    "D_first_wrong": [
+      false,
+      -13,
+      22,
+      "桌上有座山"
+    ],
+    "D_wait_for_host": [
+      true,
+      3,
+      22,
+      "螢幕前放空"
+    ],
+    "E_read_office": [
+      true,
+      18,
+      22,
+      "交完就走"
+    ],
+    "E_read_meeting": [
+      true,
+      4,
+      10,
+      "電梯等等我"
+    ],
+    "E_unread_wrong": [
+      false,
+      -22,
+      10,
+      "螢幕前放空"
+    ],
+    "A_24_from_postpone_mail": [
+      false,
+      1,
+      24,
+      "電梯等等我"
+    ],
+    "C_23_from_postpone_cat": [
+      false,
+      8,
+      23,
+      "電梯等等我"
+    ]
+  },
+  "passes": [
+    "touch cancel short, down, diagonal, pull back",
+    "A_wrong_first_t0",
+    "A_skip_first_t1",
+    "same day, tool change, different opening next day",
+    "A_exact",
+    "A_no_coffee",
+    "A_wrong_first_t0",
+    "A_skip_first_t0",
+    "A_swap_accept_first_t0",
+    "A_wrong_first_t1",
+    "A_skip_first_t1",
+    "A_swap_accept_first_t1",
+    "C_first_but_self_original",
+    "C_first_but_defer_original",
+    "C_wait_and_deliver_original",
+    "D_first_wrong",
+    "D_wait_for_host",
+    "E_read_office",
+    "E_read_meeting",
+    "E_unread_wrong",
+    "A_24_from_postpone_mail",
+    "C_23_from_postpone_cat",
+    "A_swap_accept_first_t0",
+    "double click once, details, files, history",
+    "nine viewport sizes at offer",
+    "all reject and no opt-in, zero writes",
+    "missing images, consent, failed API",
+    "observer pair 1",
+    "observer pair 2",
+    "observer pair 3",
+    "observer pair 4"
+  ],
+  "layoutChecks": 302,
+  "errors": [],
+  "events": [
+    "start",
+    "finish.cold"
+  ],
+  "version": "156.0.8078.79"
+}

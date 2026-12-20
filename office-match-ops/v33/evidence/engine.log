@@ -1,0 +1,55 @@
+PASS 0 {
+  den: 6220800,
+  noHelpers: 1244160,
+  role: 777600,
+  scene: 1587600,
+  version: 3032640,
+  masked: 5158800,
+  online: 6220800,
+  unread: 5598720,
+  memory: 6220800,
+  full: 6220800,
+  first: 4718592,
+  reject: 0,
+  accept: 0,
+  defer: 0,
+  blueOnly: 0,
+  pitchAndQuote: 0
+}
+PASS 1 {
+  den: 6220800,
+  noHelpers: 1244160,
+  role: 777600,
+  scene: 1587600,
+  version: 3134160,
+  masked: 5335200,
+  online: 6220800,
+  unread: 5598720,
+  memory: 6220800,
+  full: 6220800,
+  first: 4746240,
+  reject: 0,
+  accept: 0,
+  defer: 0,
+  blueOnly: 0,
+  pitchAndQuote: 0
+}
+PASS 2 {
+  den: 6220800,
+  noHelpers: 1244160,
+  role: 777600,
+  scene: 1587600,
+  version: 3032640,
+  masked: 5158800,
+  online: 6220800,
+  unread: 5598720,
+  memory: 6220800,
+  full: 6220800,
+  first: 4718592,
+  reject: 0,
+  accept: 0,
+  defer: 0,
+  blueOnly: 0,
+  pitchAndQuote: 0
+}
+PASS 1918080 games 25510464 steps

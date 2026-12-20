@@ -1,0 +1,228 @@
+{
+  "status": "READY",
+  "environment": "preview",
+  "target": null,
+  "deployment": "dpl_2anKctY4Wv5w2GkLeSsBXLF4dyp1",
+  "url": "https://jobus-quiz-mkg242mut-giyin2005s-projects.vercel.app/office-match/proposal/",
+  "sha": "55d2cf9cbf149176b4b5b2f649b45176cbb45451",
+  "branch": "dev/game03-office-match-v33-preview",
+  "createdUtc": "2026-12-20T19:24:19.124Z",
+  "checkedUtc": "2026-12-20 19:29:47 UTC",
+  "method": "Authenticated Vercel fetch. Compare text to checked-out commit. Inspect WebP signatures only for images.",
+  "files": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "length": 6785,
+      "source": 6785,
+      "same": true
+    },
+    {
+      "file": "app.mjs",
+      "status": 200,
+      "length": 16341,
+      "source": 16341,
+      "same": true
+    },
+    {
+      "file": "rules.mjs",
+      "status": 200,
+      "length": 17348,
+      "source": 17348,
+      "same": true
+    },
+    {
+      "file": "story.mjs",
+      "status": 200,
+      "length": 4724,
+      "source": 4724,
+      "same": true
+    },
+    {
+      "file": "proposal.css",
+      "status": 200,
+      "length": 4595,
+      "source": 4595,
+      "same": true
+    },
+    {
+      "file": "../style.css",
+      "status": 200,
+      "length": 32843,
+      "source": 32843,
+      "same": true
+    },
+    {
+      "file": "../content.json",
+      "status": 200,
+      "length": 18643,
+      "source": 18643,
+      "same": true
+    },
+    {
+      "file": "../audio.mjs",
+      "status": 200,
+      "length": 7247,
+      "source": 7247,
+      "same": true
+    },
+    {
+      "file": "../faces.mjs",
+      "status": 200,
+      "length": 2567,
+      "source": 2567,
+      "same": true
+    },
+    {
+      "file": "../engine.mjs",
+      "status": 200,
+      "length": 9401,
+      "source": 9401,
+      "same": true
+    },
+    {
+      "file": "../counts.mjs",
+      "status": 200,
+      "length": 1233,
+      "source": 1233,
+      "same": true
+    }
+  ],
+  "images": [
+    {
+      "path": "art/coffee.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/cat.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/calendar.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/cake.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/mic.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/report.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/bill.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/meeting.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/mail.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/pitch.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/archive.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/printer.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/coin.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/wifi.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/star.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "art/love.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/day.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/night.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/cold.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/escape.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/keeper.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/debt.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/burnout.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/love.webp",
+      "status": 200,
+      "webp": true
+    },
+    {
+      "path": "scenes/awkward.webp",
+      "status": 200,
+      "webp": true
+    }
+  ],
+  "chromium": {
+    "host": "jobus-quiz-mkg242mut-giyin2005s-projects.vercel.app",
+    "responses": [],
+    "errors": [
+      "net::ERR_TUNNEL_CONNECTION_FAILED"
+    ],
+    "writesBlocked": 0,
+    "completed": false,
+    "attempts": 2
+  }
+}

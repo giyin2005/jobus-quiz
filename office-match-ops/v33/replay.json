@@ -1,0 +1,6498 @@
+{
+  "report": [
+    {
+      "target": 0,
+      "keys": [
+        777600,
+        1587600,
+        3032640,
+        5158800,
+        6220800,
+        0
+      ],
+      "routeCounts": {
+        "all": 42624,
+        "reject": 0,
+        "defer": 0,
+        "accept": 0,
+        "urgentOnly": 0,
+        "justPitchAndQuote": 0
+      },
+      "pairedWeight": [
+        829440,
+        829440
+      ],
+      "pairedWin": [
+        414720,
+        414720
+      ],
+      "pairedMasked": [
+        414720,
+        368640
+      ]
+    },
+    {
+      "target": 1,
+      "keys": [
+        777600,
+        1587600,
+        3134160,
+        5335200,
+        6220800,
+        0
+      ],
+      "routeCounts": {
+        "all": 42624,
+        "reject": 0,
+        "defer": 0,
+        "accept": 0,
+        "urgentOnly": 0,
+        "justPitchAndQuote": 0
+      },
+      "pairedWeight": [
+        829440,
+        829440
+      ],
+      "pairedWin": [
+        414720,
+        414720
+      ],
+      "pairedMasked": [
+        414720,
+        414720
+      ]
+    },
+    {
+      "target": 2,
+      "keys": [
+        777600,
+        1587600,
+        3032640,
+        5158800,
+        6220800,
+        0
+      ],
+      "routeCounts": {
+        "all": 42624,
+        "reject": 0,
+        "defer": 0,
+        "accept": 0,
+        "urgentOnly": 0,
+        "justPitchAndQuote": 0
+      },
+      "pairedWeight": [
+        829440,
+        829440
+      ],
+      "pairedWin": [
+        414720,
+        414720
+      ],
+      "pairedMasked": [
+        414720,
+        368640
+      ]
+    }
+  ],
+  "examples": {
+    "A_exact": {
+      "d": {
+        "id": 186,
+        "s": 0,
+        "f": 0,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          1,
+          0,
+          0
+        ],
+        "w": 270,
+        "k": 1
+      },
+      "rs": {
+        "win": true,
+        "time": 0,
+        "spirit": 83,
+        "boss": 86,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 5,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 3,
+            "spirit": 82,
+            "boss": 84,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 82,
+            "boss": 87,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 3,
+            "spirit": 85,
+            "boss": 83,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 3,
+            "spirit": 85,
+            "boss": 83,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 0,
+            "spirit": 83,
+            "boss": 86,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 0,
+            "spirit": 83,
+            "boss": 86,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "A_no_coffee": {
+      "d": {
+        "id": 186,
+        "s": 0,
+        "f": 0,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          1,
+          0,
+          0
+        ],
+        "w": 270,
+        "k": 1
+      },
+      "rs": {
+        "win": false,
+        "time": -14,
+        "spirit": 45,
+        "boss": 86,
+        "debt": 20,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          6,
+          2,
+          6
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 5,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 5,
+            "spirit": 55,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 54,
+            "boss": 92,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 5,
+            "spirit": 56,
+            "boss": 84,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              16,
+              -12,
+              3,
+              0
+            ],
+            "time": -11,
+            "spirit": 44,
+            "boss": 87,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": -11,
+            "spirit": 47,
+            "boss": 83,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": -11,
+            "spirit": 47,
+            "boss": 83,
+            "debt": 8,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": -14,
+            "spirit": 45,
+            "boss": 86,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": -14,
+            "spirit": 45,
+            "boss": 86,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "A_wrong_first_t0": {
+      "d": {
+        "id": 792,
+        "s": 0,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "routes": [
+          1,
+          2,
+          0
+        ],
+        "w": 2880,
+        "k": 2
+      },
+      "rs": {
+        "win": false,
+        "time": 0,
+        "spirit": 81,
+        "boss": 83,
+        "debt": 30,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 5,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 84,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 3,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              16
+            ],
+            "time": 3,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 18,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 0,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 18,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 0,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 30,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "A_skip_first_t0": {
+      "d": {
+        "id": 792,
+        "s": 0,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "routes": [
+          1,
+          2,
+          0
+        ],
+        "w": 2880,
+        "k": 2
+      },
+      "rs": {
+        "win": true,
+        "time": 1,
+        "spirit": 71,
+        "boss": 91,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 5,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 5,
+            "spirit": 55,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "→",
+            "delta": [
+              1,
+              15,
+              5,
+              2
+            ],
+            "time": 4,
+            "spirit": 70,
+            "boss": 100,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 4,
+            "spirit": 70,
+            "boss": 89,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 4,
+            "spirit": 70,
+            "boss": 89,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 4,
+            "spirit": 73,
+            "boss": 85,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 4,
+            "spirit": 73,
+            "boss": 88,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 1,
+            "spirit": 71,
+            "boss": 91,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 1,
+            "spirit": 71,
+            "boss": 91,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "A_swap_accept_first_t0": {
+      "d": {
+        "id": 798,
+        "s": 0,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "routes": [
+          2,
+          1,
+          0
+        ],
+        "w": 2880,
+        "k": 2
+      },
+      "rs": {
+        "win": true,
+        "time": 0,
+        "spirit": 81,
+        "boss": 83,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 5,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 3,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 3,
+            "spirit": 83,
+            "boss": 77,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 0,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 0,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "A_wrong_first_t1": {
+      "d": {
+        "id": 792,
+        "s": 0,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "routes": [
+          1,
+          2,
+          0
+        ],
+        "w": 2880,
+        "k": 2
+      },
+      "rs": {
+        "win": false,
+        "time": 3,
+        "spirit": 81,
+        "boss": 83,
+        "debt": 30,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              6,
+              -9,
+              3,
+              0
+            ],
+            "time": 8,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 8,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 6,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 6,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 6,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 6,
+            "spirit": 80,
+            "boss": 84,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 6,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              16
+            ],
+            "time": 6,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 18,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 18,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 30,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": true
+      },
+      "tool": 1
+    },
+    "A_skip_first_t1": {
+      "d": {
+        "id": 792,
+        "s": 0,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "routes": [
+          1,
+          2,
+          0
+        ],
+        "w": 2880,
+        "k": 2
+      },
+      "rs": {
+        "win": true,
+        "time": 4,
+        "spirit": 71,
+        "boss": 91,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              6,
+              -9,
+              3,
+              0
+            ],
+            "time": 8,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 8,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 8,
+            "spirit": 55,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "→",
+            "delta": [
+              1,
+              15,
+              5,
+              2
+            ],
+            "time": 7,
+            "spirit": 70,
+            "boss": 100,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 7,
+            "spirit": 70,
+            "boss": 89,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 7,
+            "spirit": 70,
+            "boss": 89,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 7,
+            "spirit": 73,
+            "boss": 85,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 7,
+            "spirit": 73,
+            "boss": 88,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 4,
+            "spirit": 71,
+            "boss": 91,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 4,
+            "spirit": 71,
+            "boss": 91,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": true
+      },
+      "tool": 1
+    },
+    "A_swap_accept_first_t1": {
+      "d": {
+        "id": 798,
+        "s": 0,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "routes": [
+          2,
+          1,
+          0
+        ],
+        "w": 2880,
+        "k": 2
+      },
+      "rs": {
+        "win": true,
+        "time": 3,
+        "spirit": 81,
+        "boss": 83,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              6,
+              -9,
+              3,
+              0
+            ],
+            "time": 8,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 8,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 6,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 6,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 6,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 6,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 6,
+            "spirit": 83,
+            "boss": 77,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 6,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 3,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": true
+      },
+      "tool": 1
+    },
+    "C_first_but_self_original": {
+      "d": {
+        "id": 20619,
+        "s": 2,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          1,
+          0,
+          0
+        ],
+        "w": 32,
+        "k": 1
+      },
+      "rs": {
+        "win": false,
+        "time": -1,
+        "spirit": 71,
+        "boss": 89,
+        "debt": 14,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          1,
+          8
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 35,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 20,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 20,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 18,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 18,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 18,
+            "spirit": 82,
+            "boss": 84,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 18,
+            "spirit": 82,
+            "boss": 87,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 18,
+            "spirit": 85,
+            "boss": 83,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              16,
+              -12,
+              3,
+              0
+            ],
+            "time": 2,
+            "spirit": 73,
+            "boss": 86,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": -1,
+            "spirit": 71,
+            "boss": 89,
+            "debt": 2,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": -1,
+            "spirit": 71,
+            "boss": 89,
+            "debt": 14,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "C_first_but_defer_original": {
+      "d": {
+        "id": 20619,
+        "s": 2,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          1,
+          0,
+          0
+        ],
+        "w": 32,
+        "k": 1
+      },
+      "rs": {
+        "win": false,
+        "time": 15,
+        "spirit": 83,
+        "boss": 86,
+        "debt": 30,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 35,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 20,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 20,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 18,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 18,
+            "spirit": 80,
+            "boss": 92,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 18,
+            "spirit": 82,
+            "boss": 84,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 18,
+            "spirit": 82,
+            "boss": 87,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 18,
+            "spirit": 85,
+            "boss": 83,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              16
+            ],
+            "time": 18,
+            "spirit": 85,
+            "boss": 83,
+            "debt": 18,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 15,
+            "spirit": 83,
+            "boss": 86,
+            "debt": 18,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 15,
+            "spirit": 83,
+            "boss": 86,
+            "debt": 30,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "C_wait_and_deliver_original": {
+      "d": {
+        "id": 20619,
+        "s": 2,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          1,
+          0,
+          0
+        ],
+        "w": 32,
+        "k": 1
+      },
+      "rs": {
+        "win": true,
+        "time": 1,
+        "spirit": 45,
+        "boss": 86,
+        "debt": 20,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          6,
+          2,
+          6
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 35,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 20,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 20,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 20,
+            "spirit": 55,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 20,
+            "spirit": 54,
+            "boss": 92,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 20,
+            "spirit": 56,
+            "boss": 84,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 20,
+            "spirit": 56,
+            "boss": 84,
+            "debt": 8,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 20,
+            "spirit": 59,
+            "boss": 80,
+            "debt": 8,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              16,
+              -12,
+              3,
+              0
+            ],
+            "time": 4,
+            "spirit": 47,
+            "boss": 83,
+            "debt": 8,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 1,
+            "spirit": 45,
+            "boss": 86,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 1,
+            "spirit": 45,
+            "boss": 86,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "D_first_wrong": {
+      "d": {
+        "id": 39407,
+        "s": 3,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          1,
+          2,
+          4
+        ],
+        "routes": [
+          1,
+          2,
+          3
+        ],
+        "w": 480,
+        "k": 3
+      },
+      "rs": {
+        "win": false,
+        "time": -13,
+        "spirit": 52,
+        "boss": 91,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          0,
+          9
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 50,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 20,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 45,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 20,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 39,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 20,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 39,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 20,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 30,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 20,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "→",
+            "delta": [
+              15,
+              -12,
+              6,
+              0
+            ],
+            "time": 15,
+            "spirit": 40,
+            "boss": 100,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "→",
+            "delta": [
+              2,
+              15,
+              5,
+              2
+            ],
+            "time": 13,
+            "spirit": 55,
+            "boss": 100,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 13,
+            "spirit": 55,
+            "boss": 89,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "host",
+            "action": "←",
+            "delta": [
+              0,
+              5,
+              -2,
+              0
+            ],
+            "time": 13,
+            "spirit": 60,
+            "boss": 87,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 13,
+            "spirit": 60,
+            "boss": 90,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 13,
+            "spirit": 63,
+            "boss": 86,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              24,
+              -12,
+              3,
+              0
+            ],
+            "time": -11,
+            "spirit": 51,
+            "boss": 89,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "time": -11,
+            "spirit": 53,
+            "boss": 89,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "→",
+            "delta": [
+              2,
+              -1,
+              2,
+              0
+            ],
+            "time": -13,
+            "spirit": 52,
+            "boss": 91,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "D_wait_for_host": {
+      "d": {
+        "id": 39407,
+        "s": 3,
+        "f": 2,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          1,
+          2,
+          4
+        ],
+        "routes": [
+          1,
+          2,
+          3
+        ],
+        "w": 480,
+        "k": 3
+      },
+      "rs": {
+        "win": true,
+        "time": 3,
+        "spirit": 29,
+        "boss": 95,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          1,
+          8
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 50,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 20,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 45,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 20,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 39,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 20,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 39,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 20,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 30,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 20,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "→",
+            "delta": [
+              15,
+              -12,
+              6,
+              0
+            ],
+            "time": 15,
+            "spirit": 40,
+            "boss": 100,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 15,
+            "spirit": 39,
+            "boss": 97,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 15,
+            "spirit": 39,
+            "boss": 86,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "host",
+            "action": "→",
+            "delta": [
+              12,
+              -15,
+              7,
+              0
+            ],
+            "time": 3,
+            "spirit": 24,
+            "boss": 93,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 3,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 24,
+            "boss": 96,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 3,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 3,
+            "spirit": 27,
+            "boss": 92,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 3,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 3,
+            "spirit": 27,
+            "boss": 95,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 3,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "time": 3,
+            "spirit": 29,
+            "boss": 95,
+            "debt": 20,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 3,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "time": 3,
+            "spirit": 29,
+            "boss": 95,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 3,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "E_read_office": {
+      "d": {
+        "id": 41545,
+        "s": 4,
+        "f": 4,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          2,
+          1
+        ],
+        "routes": [
+          2,
+          0,
+          0
+        ],
+        "w": 810,
+        "k": 1
+      },
+      "rs": {
+        "win": true,
+        "time": 18,
+        "spirit": 81,
+        "boss": 83,
+        "debt": 22,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          4,
+          2,
+          8
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 45,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 34,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "→",
+            "delta": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "time": 32,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 23,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 23,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "→",
+            "delta": [
+              2,
+              23,
+              0,
+              2
+            ],
+            "time": 21,
+            "spirit": 81,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 21,
+            "spirit": 81,
+            "boss": 84,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 21,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 21,
+            "spirit": 80,
+            "boss": 81,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 21,
+            "spirit": 83,
+            "boss": 77,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 21,
+            "spirit": 83,
+            "boss": 80,
+            "debt": 10,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 18,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 18,
+            "spirit": 81,
+            "boss": 83,
+            "debt": 22,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "E_read_meeting": {
+      "d": {
+        "id": 41636,
+        "s": 4,
+        "f": 4,
+        "v": 9,
+        "order": 0,
+        "info": 1,
+        "roles": [
+          0,
+          2,
+          1
+        ],
+        "routes": [
+          0,
+          2,
+          0
+        ],
+        "w": 810,
+        "k": 1
+      },
+      "rs": {
+        "win": true,
+        "time": 4,
+        "spirit": 34,
+        "boss": 96,
+        "debt": 10,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          4,
+          2,
+          8
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 45,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 34,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "→",
+            "delta": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "time": 32,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 23,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "→",
+            "delta": [
+              15,
+              -12,
+              6,
+              0
+            ],
+            "time": 8,
+            "spirit": 40,
+            "boss": 100,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 8,
+            "spirit": 37,
+            "boss": 100,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "→",
+            "delta": [
+              4,
+              -7,
+              0,
+              0
+            ],
+            "time": 4,
+            "spirit": 30,
+            "boss": 100,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 4,
+            "spirit": 29,
+            "boss": 97,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 4,
+            "spirit": 29,
+            "boss": 97,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 4,
+            "spirit": 32,
+            "boss": 93,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 4,
+            "spirit": 32,
+            "boss": 96,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "time": 4,
+            "spirit": 34,
+            "boss": 96,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "time": 4,
+            "spirit": 34,
+            "boss": 96,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 2,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "E_unread_wrong": {
+      "d": {
+        "id": 41545,
+        "s": 4,
+        "f": 4,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          2,
+          1
+        ],
+        "routes": [
+          2,
+          0,
+          0
+        ],
+        "w": 810,
+        "k": 1
+      },
+      "rs": {
+        "win": false,
+        "time": -22,
+        "spirit": 29,
+        "boss": 85,
+        "debt": 10,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          6,
+          2,
+          6
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 45,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 34,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 34,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 25,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 0,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "→",
+            "delta": [
+              15,
+              -12,
+              6,
+              0
+            ],
+            "time": 10,
+            "spirit": 40,
+            "boss": 100,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 10,
+            "spirit": 37,
+            "boss": 100,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "calendar",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              -11,
+              0
+            ],
+            "time": 10,
+            "spirit": 37,
+            "boss": 89,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "←",
+            "delta": [
+              0,
+              -1,
+              -3,
+              0
+            ],
+            "time": 10,
+            "spirit": 36,
+            "boss": 86,
+            "debt": 0,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 10,
+            "spirit": 36,
+            "boss": 86,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 10,
+            "spirit": 39,
+            "boss": 82,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              32,
+              -12,
+              3,
+              0
+            ],
+            "time": -22,
+            "spirit": 27,
+            "boss": 85,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "time": -22,
+            "spirit": 29,
+            "boss": 85,
+            "debt": 8,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "time": -22,
+            "spirit": 29,
+            "boss": 85,
+            "debt": 10,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "A_24_from_postpone_mail": {
+      "d": {
+        "id": 224,
+        "s": 0,
+        "f": 0,
+        "v": 9,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          0,
+          1,
+          0
+        ],
+        "w": 270,
+        "k": 1
+      },
+      "rs": {
+        "win": false,
+        "time": 1,
+        "spirit": 73,
+        "boss": 94,
+        "debt": 24,
+        "quoted": true,
+        "slide": 9,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          4,
+          3,
+          7
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 25,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 20,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "time": 14,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 2,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "→",
+            "delta": [
+              9,
+              -9,
+              3,
+              0
+            ],
+            "time": 5,
+            "spirit": 52,
+            "boss": 98,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 5,
+            "spirit": 58,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 5,
+            "spirit": 55,
+            "boss": 95,
+            "debt": 2,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "→",
+            "delta": [
+              1,
+              15,
+              5,
+              2
+            ],
+            "time": 4,
+            "spirit": 70,
+            "boss": 100,
+            "debt": 4,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 4,
+            "spirit": 72,
+            "boss": 92,
+            "debt": 4,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "→",
+            "delta": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "time": 4,
+            "spirit": 72,
+            "boss": 95,
+            "debt": 4,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide10",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -4,
+              0
+            ],
+            "time": 4,
+            "spirit": 75,
+            "boss": 91,
+            "debt": 4,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 4,
+            "spirit": 75,
+            "boss": 91,
+            "debt": 12,
+            "slide": 9,
+            "quoted": false,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 1,
+            "spirit": 73,
+            "boss": 94,
+            "debt": 12,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "time": 1,
+            "spirit": 73,
+            "boss": 94,
+            "debt": 24,
+            "slide": 9,
+            "quoted": true,
+            "reserved": 1,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    },
+    "C_23_from_postpone_cat": {
+      "d": {
+        "id": 18027,
+        "s": 2,
+        "f": 2,
+        "v": 8,
+        "order": 0,
+        "info": 0,
+        "roles": [
+          0,
+          1,
+          3
+        ],
+        "routes": [
+          1,
+          0,
+          0
+        ],
+        "w": 32,
+        "k": 1
+      },
+      "rs": {
+        "win": false,
+        "time": 8,
+        "spirit": 55,
+        "boss": 89,
+        "debt": 23,
+        "quoted": true,
+        "slide": 8,
+        "data": [
+          "ok",
+          "ok"
+        ],
+        "count": [
+          5,
+          2,
+          6
+        ],
+        "t": [
+          {
+            "card": "report",
+            "action": "→",
+            "delta": [
+              5,
+              -6,
+              15,
+              0
+            ],
+            "time": 40,
+            "spirit": 74,
+            "boss": 75,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              ""
+            ]
+          },
+          {
+            "card": "bill",
+            "action": "→",
+            "delta": [
+              5,
+              -8,
+              15,
+              0
+            ],
+            "time": 35,
+            "spirit": 66,
+            "boss": 90,
+            "debt": 0,
+            "slide": 0,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide8",
+            "action": "→",
+            "delta": [
+              6,
+              -5,
+              5,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "mail",
+            "action": "←",
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "time": 29,
+            "spirit": 61,
+            "boss": 95,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "slide9",
+            "action": "←",
+            "delta": [
+              0,
+              3,
+              -3,
+              0
+            ],
+            "time": 29,
+            "spirit": 64,
+            "boss": 92,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "meeting",
+            "action": "←",
+            "delta": [
+              0,
+              6,
+              -3,
+              0
+            ],
+            "time": 29,
+            "spirit": 70,
+            "boss": 89,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "coffee",
+            "action": "←",
+            "delta": [
+              0,
+              -3,
+              0,
+              0
+            ],
+            "time": 29,
+            "spirit": 67,
+            "boss": 89,
+            "debt": 0,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cat",
+            "action": "↑",
+            "delta": [
+              0,
+              1,
+              0,
+              5
+            ],
+            "time": 29,
+            "spirit": 68,
+            "boss": 89,
+            "debt": 5,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "cake",
+            "action": "←",
+            "delta": [
+              0,
+              2,
+              -8,
+              0
+            ],
+            "time": 29,
+            "spirit": 70,
+            "boss": 81,
+            "debt": 5,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "contract",
+            "action": "↑",
+            "delta": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "time": 29,
+            "spirit": 70,
+            "boss": 81,
+            "debt": 13,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "original",
+            "action": "→",
+            "delta": [
+              16,
+              -12,
+              3,
+              0
+            ],
+            "time": 13,
+            "spirit": 58,
+            "boss": 84,
+            "debt": 13,
+            "slide": 8,
+            "quoted": false,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "a-zhe",
+            "action": "→",
+            "delta": [
+              3,
+              -2,
+              3,
+              0
+            ],
+            "time": 10,
+            "spirit": 56,
+            "boss": 87,
+            "debt": 13,
+            "slide": 8,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          },
+          {
+            "card": "notes",
+            "action": "→",
+            "delta": [
+              2,
+              -1,
+              2,
+              10
+            ],
+            "time": 8,
+            "spirit": 55,
+            "boss": 89,
+            "debt": 23,
+            "slide": 8,
+            "quoted": true,
+            "reserved": 0,
+            "data": [
+              "ok",
+              "ok"
+            ]
+          }
+        ],
+        "used": false
+      },
+      "tool": 0
+    }
+  },
+  "maxLength": {
+    "win": false,
+    "time": -4,
+    "spirit": 85,
+    "boss": 11,
+    "debt": 22,
+    "quoted": true,
+    "slide": 9,
+    "data": [
+      "ok",
+      "ok"
+    ],
+    "count": [
+      7,
+      2,
+      6
+    ],
+    "t": [
+      {
+        "card": "report",
+        "action": "←",
+        "delta": [
+          0,
+          1,
+          -26,
+          0
+        ],
+        "time": 30,
+        "spirit": 81,
+        "boss": 34,
+        "debt": 0,
+        "slide": 0,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "pending",
+          ""
+        ]
+      },
+      {
+        "card": "bill",
+        "action": "←",
+        "delta": [
+          0,
+          -3,
+          -25,
+          0
+        ],
+        "time": 30,
+        "spirit": 78,
+        "boss": 9,
+        "debt": 0,
+        "slide": 0,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "card": "finance",
+        "action": "→",
+        "delta": [
+          14,
+          -10,
+          6,
+          0
+        ],
+        "time": 16,
+        "spirit": 68,
+        "boss": 15,
+        "debt": 0,
+        "slide": 0,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "slide8",
+        "action": "→",
+        "delta": [
+          6,
+          -5,
+          5,
+          0
+        ],
+        "time": 10,
+        "spirit": 63,
+        "boss": 20,
+        "debt": 0,
+        "slide": 8,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "mail",
+        "action": "←",
+        "delta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "time": 10,
+        "spirit": 63,
+        "boss": 20,
+        "debt": 0,
+        "slide": 8,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "slide9",
+        "action": "→",
+        "delta": [
+          9,
+          -9,
+          3,
+          0
+        ],
+        "time": 1,
+        "spirit": 54,
+        "boss": 23,
+        "debt": 0,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "meeting",
+        "action": "←",
+        "delta": [
+          0,
+          6,
+          -3,
+          0
+        ],
+        "time": 1,
+        "spirit": 60,
+        "boss": 20,
+        "debt": 0,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 0,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "coffee",
+        "action": "→",
+        "delta": [
+          2,
+          23,
+          0,
+          2
+        ],
+        "time": -1,
+        "spirit": 83,
+        "boss": 20,
+        "debt": 2,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "cat",
+        "action": "←",
+        "delta": [
+          0,
+          -1,
+          -3,
+          0
+        ],
+        "time": -1,
+        "spirit": 82,
+        "boss": 17,
+        "debt": 2,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "cake",
+        "action": "←",
+        "delta": [
+          0,
+          2,
+          -8,
+          0
+        ],
+        "time": -1,
+        "spirit": 84,
+        "boss": 9,
+        "debt": 2,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "contract",
+        "action": "→",
+        "delta": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "time": -1,
+        "spirit": 84,
+        "boss": 12,
+        "debt": 2,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "slide10",
+        "action": "←",
+        "delta": [
+          0,
+          3,
+          -4,
+          0
+        ],
+        "time": -1,
+        "spirit": 87,
+        "boss": 8,
+        "debt": 2,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "original",
+        "action": "↑",
+        "delta": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "time": -1,
+        "spirit": 87,
+        "boss": 8,
+        "debt": 10,
+        "slide": 9,
+        "quoted": false,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "a-zhe",
+        "action": "→",
+        "delta": [
+          3,
+          -2,
+          3,
+          0
+        ],
+        "time": -4,
+        "spirit": 85,
+        "boss": 11,
+        "debt": 10,
+        "slide": 9,
+        "quoted": true,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "card": "notes",
+        "action": "↑",
+        "delta": [
+          0,
+          0,
+          0,
+          12
+        ],
+        "time": -4,
+        "spirit": 85,
+        "boss": 11,
+        "debt": 22,
+        "slide": 9,
+        "quoted": true,
+        "reserved": 1,
+        "data": [
+          "ok",
+          "ok"
+        ]
+      }
+    ],
+    "used": false
+  }
+}
