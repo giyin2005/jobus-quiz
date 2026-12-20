@@ -64,3 +64,9 @@
 4. 跨帳號、對話或 Codex 任務時，一起帶這份交接稿、BRIEF、核准提案 V0.2.1，以及藍圖 V1.3 的固定版本與缺件狀態。
 
 [指導藍圖 V1.3](https://github.com/giyin2005/jobus-quiz/blob/9b9d634339487ddad46315a1fa5d131c1b09e06a/docs/play-lab/GAME_DESIGN_BLUEPRINT.md) · [驗收與退件標準](https://github.com/giyin2005/jobus-quiz/blob/9b9d634339487ddad46315a1fa5d131c1b09e06a/docs/play-lab/QUALITY_GATE.md)
+
+## V0.1.0 接手狀態更新
+
+上方是核准時的製作指令。Codex 已完成首輪本地候選 32d3855e086ced764eb7f69ca939b15596743653，請先開啟 [單檔原型](../personnel-storm/index.html)，沿 [驗收摘要](人事風暴_首輪驗收摘要.pdf) 對照，再看 [TESTS](TESTS.md) 和 [真人試玩表](PLAYTEST.md)。勿重建已有三案。首輪待負責人看角色樣張及穿越體驗，真人觀察完成後再選改動。角色貼圖、表情與辦公室分別為 cast.webp（1536×1024）、mood.webp（1774×887）、study.webp（1672×941）。編輯 CSS 可調整卡框與裁切位置，原始點陣稿放在交接包 artwork 資料夾，沒有分層繪圖檔。
+
+本地 start 和 finish 文件檢核通過。published 讀回結果為 BLOCKED，遠端未追加紀錄。文件分支現有部署紀錄，本次未推送、未建立預覽或更改部署設定。learning.patch 只包含新增的一筆跨作學習。獲准同步時先重新比對文件分支與藍圖，避免重複套用。正式數字編號、內測文件與母藍圖原件仍待核實。實機、臺灣首次玩家、正式網址訪客尚未實測。接手者應保留各項證據狀態。

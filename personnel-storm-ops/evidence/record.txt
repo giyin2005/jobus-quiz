@@ -1,0 +1,4 @@
+HTML SHA-256 9e76995720dd0d6229db5b2d5fa5909aea733eccb2652ebf63f2e8166b1b6751
+PASS transition skip, duplicate confirmation charged once, exit and return
+PASS full animated route, modern return, replay, captured frames 256
+MP4 28.125 s

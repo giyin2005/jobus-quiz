@@ -1,0 +1,42 @@
+HTML SHA-256 433bdf3acaa8e2196aa1d1ae165e7d5580833e1b7d575192b38cabe8fd1cda0a
+Chromium 156.0.8078.79
+320x568 touch=True no-art/audio=False, set_content to DOM visible 1120 ms
+PASS 320 0 12 三人移出名單
+PASS 320 0 01 多了一道會簽
+PASS 320 0 02 週五前補件
+PASS 320 1 20 獎金悄悄改回
+PASS 320 1 01 更正寫進紀錄
+PASS 320 1 21 一筆獎金待確認
+PASS 320 2 12 紀錄補上 70 分鐘
+PASS 320 2 02 前輩出面說明
+PASS 320 2 01 書面說明已收件
+PASS 6 early exits 320
+PASS voluntary deferral + alternate-goal mismatch 320
+390x844 touch=True no-art/audio=False, set_content to DOM visible 930 ms
+PASS 390 0 12 三人移出名單
+PASS 390 0 01 多了一道會簽
+PASS 390 0 02 週五前補件
+PASS 390 1 20 獎金悄悄改回
+PASS 390 1 01 更正寫進紀錄
+PASS 390 1 21 一筆獎金待確認
+PASS 390 2 12 紀錄補上 70 分鐘
+PASS 390 2 02 前輩出面說明
+PASS 390 2 01 書面說明已收件
+PASS 6 early exits 390
+PASS voluntary deferral + alternate-goal mismatch 390
+1280x720 touch=False no-art/audio=False, set_content to DOM visible 880 ms
+PASS 1280 0 12 三人移出名單
+PASS 1280 0 01 多了一道會簽
+PASS 1280 0 02 週五前補件
+PASS 1280 1 20 獎金悄悄改回
+PASS 1280 1 01 更正寫進紀錄
+PASS 1280 1 21 一筆獎金待確認
+PASS 1280 2 12 紀錄補上 70 分鐘
+PASS 1280 2 02 前輩出面說明
+PASS 1280 2 01 書面說明已收件
+PASS 6 early exits 1280
+PASS voluntary deferral + alternate-goal mismatch 1280
+390x844 touch=True no-art/audio=True, set_content to DOM visible 384 ms
+PASS 390 0 12 三人移出名單
+PASS 27 full paths, 18 early exits, 3 voluntary deferrals, 3 goal mismatches, 1 fallback replay, 0 requests, 0 page errors
+

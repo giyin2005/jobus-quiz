@@ -65,6 +65,6 @@
 | 《AI × HTML5 遊戲開發設計藍圖 V1.0》原件 | **BLOCKED**。版本可由交接核對，本輪按核查母清單列出的 M 章要求填寫。待原件可取後補核適用條文。 |
 | 固定網址手冊與復盤 | **BLOCKED**。jobus-playtest 回傳 403，正式編號、固定入口與好友內測程序待核對。 |
 | 在地原話、資遣用語 | 依來源劇本採「登入人資系統」「案件」「統計條件」「人資專員」。待臺灣玩家驗證自然度。涉及資遣的表述在上架審查時核對。 |
-| 開發驗收 | **NOT TESTED**。五項是提案核准。Gate 0 僅涵蓋首輪開發。後續驗收以 TESTS.md 與各次驗證輸出為準。 |
+| 開發驗收 | V0.1.0 已完成本機原型回歸，真人和實機未測，詳見 [TESTS](TESTS.md)。 |
 
 [專案交接](https://github.com/giyin2005/jobus-quiz/blob/9b9d634339487ddad46315a1fa5d131c1b09e06a/HANDOVER.md) · [新遊戲開發入口](https://github.com/giyin2005/jobus-quiz/blob/9b9d634339487ddad46315a1fa5d131c1b09e06a/docs/play-lab/NEW_GAME_START.md) · [Astra 交接稿](ASTRA_HANDOFF.md)

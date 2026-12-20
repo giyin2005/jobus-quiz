@@ -1,0 +1,2 @@
+BLOCKED 遠端未追加紀錄
+Local learning log only. No remote push or deployment. Document sync verification is still pending.

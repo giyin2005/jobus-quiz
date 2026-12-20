@@ -1,0 +1,48 @@
+HTML SHA-256 17c6faae55a609845011eec46d9f08af69dd90c6db1bfbac6652d6c899eb9c42
+Chromium 156.0.8078.79
+320x568 touch=True no-art/audio=False, set_content to DOM visible 1665 ms
+Traceback (most recent call last):
+  File "/workspace/jobus-quiz/personnel-storm-ops/browser.py", line 137, in <module>
+    run(b,*row)
+  File "/workspace/jobus-quiz/personnel-storm-ops/browser.py", line 59, in run
+    many('preview dismiss goals goal:1 goals goal:0 source:1 dismiss')
+  File "/workspace/jobus-quiz/personnel-storm-ops/browser.py", line 33, in many
+    for a in actions.split():tap(a)
+                             ^^^^^^
+  File "/workspace/jobus-quiz/personnel-storm-ops/browser.py", line 29, in tap
+    if touch:el.tap()
+             ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 20248, in tap
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 676, in tap
+    return await self._frame.tap(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 625, in tap
+    await self._channel.send("tap", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.tap: Timeout 3800ms exceeded.
+Call log:
+  - waiting for locator("[data-act=\"dismiss\"]")
+    - locator resolved to <button class="primary" data-act="dismiss">知道了</button>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+      - waiting 100ms
+    7 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+      - waiting 500ms
+
+

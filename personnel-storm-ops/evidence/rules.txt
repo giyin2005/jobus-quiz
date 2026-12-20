@@ -1,0 +1,1 @@
+PASS 26 paths, 104 claim combinations, privacy, re-use, S17, draw
