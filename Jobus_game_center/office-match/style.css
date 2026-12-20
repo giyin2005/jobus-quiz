@@ -425,7 +425,18 @@ nav [aria-pressed=false]{color:#756890;background:#ffffff9c}
 #mission{display:flex;align-items:center;justify-content:center;gap:10px;background:#39234dea;color:white;line-height:1.25;
   font-size:14px;font-weight:700;border-radius:30px;padding:7px 16px;margin:calc(-1 * clamp(7px,1.3vh,13px)) auto;flex:none}
 #mission time{font:800 16px Arial;color:#ffe690}
-#mission .failed{color:#ffbdbe}
+#mission{max-width:100%;min-width:0;text-align:center}
+#mission time,#mission b{white-space:nowrap}
+#mission.projected{background:#45358e}
+#mission.warning{background:#902943}
+#mission.warning span{color:#fff8dc}
+#mission.projected time{font-family:inherit;font-size:inherit}
+#mission.warning.projected{box-shadow:0 0 0 2px #ffcf94}
+@media(max-width:360px),(max-height:535px) and (orientation:landscape){
+  #play #mission{padding-inline:8px;gap:5px;font-size:12px}
+  #mission time svg{display:none}
+}
+.perk.expired{color:#812337;background:#ffe9c7;font-size:13px;padding-inline:6px}
 #mission b{color:#bbfaf2}
 #controls b{text-shadow:0 1px 4px #3c1d32,0 1px 6px #3c1d32}
 .stamp{font-size:23px;line-height:1.5;text-align:center;padding:2px 10px 7px;box-shadow:0 5px 9px #67416636}

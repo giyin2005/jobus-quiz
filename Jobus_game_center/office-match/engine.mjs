@@ -100,24 +100,48 @@ export function choose(data,state,move) {
     chains:state.chains+Number(Boolean(next)),log:[...state.log,event],
     count:{...state.count,[move]:state.count[move]+1}}
 }
+// Preview with the same costs, tool effects and chain limits as a real swipe.
+export function challengeDetails(data,state,move=null){
+  const projected=move ? choose(data,state,move) : state
+  const {base,deck,time,log,energy,chains}=projected
+  const upcoming=deck.slice(log.length)
+  const urgentTotal=base.filter(id=>data.cards[id].urgent).length
+  const played=log.filter(e=>data.cards[e.id].urgent)
+  const urgentSent=played.filter(e=>e.move==='accept').length
+  const missedUrgent=urgentSent<played.length
+  const urgentMinutes=upcoming.reduce((sum,id)=>{
+    const card=data.cards[id]
+    return sum+(card.urgent ? card.accept.time : 0)
+  },0)
+  const tooLate=time<urgentMinutes
+
+  const threshold=65
+  const v8=log.find(e=>e.id==='pitch')
+  const v9=log.find(e=>e.id==='pitch9')
+  const v9Accepted=v9?.move==='accept'
+  const v9Pending=upcoming.includes('pitch9')
+  let v9Failure=null
+  if(v8 && v8.move!=='accept') v9Failure='missed-v8'
+  else if(v9 && !v9Accepted) v9Failure='missed-v9'
+  // V9 can take the final chain slot. Low energy can recover until the last card.
+  else if(!v9 && !v9Pending && chains>=maxChain && base.includes('pitch')) v9Failure='chain-limit'
+  else if(v9Accepted && !current(projected) && energy<threshold) v9Failure='energy'
+  return {time,urgentTotal,urgentSent,urgentMinutes,missedUrgent,tooLate,
+    energy,threshold,v9Accepted,v9Pending,v9Failure}
+}
 export function challengeStatus(data,state){
   const finished=!current(state)
   if(state.challenge==='urgent'){
-    const total=state.base.filter(id=>data.cards[id].urgent).length
-    const played=state.log.filter(e=>data.cards[e.id].urgent)
-    const sent=played.filter(e=>e.move==='accept').length
-    const missed=sent<played.length
-    const failed=missed || state.time<0
-    const status=missed?'漏了急件':state.time<0?'已加班':'準時'
-    return {done:finished && !failed && sent===total,failed,label:`急件 ${sent}/${total}・${status}`}
+    const {urgentTotal,urgentSent,missedUrgent,tooLate}=challengeDetails(data,state)
+    const failed=missedUrgent || tooLate
+    const status=missedUrgent?'漏了急件':state.time<0?'已加班':tooLate?'時間不足':'準時'
+    return {done:finished && !failed && urgentSent===urgentTotal,failed,label:`急件 ${urgentSent}/${urgentTotal}・${status}`}
   }
   if(state.challenge==='v9'){
-    const sent=state.log.some(e=>e.id==='pitch9' && e.move==='accept')
-    const upcoming=state.deck.slice(state.log.length)
-    const possible=upcoming.includes('pitch9') || (state.chains<maxChain && upcoming.includes('pitch'))
-    const failed=(!sent && !possible) || (finished && state.energy<65)
-    const status=sent?'已交 V9':!possible?'錯過 V9':upcoming.includes('pitch9')?'等交 V9':'先接 V8'
-    return {done:finished && sent && !failed,failed,label:`${status}・精神 ${state.energy}/65`}
+    const {v9Accepted,v9Pending,v9Failure,energy,threshold}=challengeDetails(data,state)
+    const failed=!!v9Failure
+    const status=v9Accepted?'已交 V9':failed?'錯過 V9':v9Pending?'等交 V9':'先接 V8'
+    return {done:finished && v9Accepted && !failed,failed,label:`${status}・精神 ${energy}/${threshold}`}
   }
   return {done:false,failed:false,label:''}
 }

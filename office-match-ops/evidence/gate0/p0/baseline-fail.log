@@ -1,0 +1,31 @@
+{
+  "skip": " 17:00 急件 0/4・準時 PPT",
+  "preview": " 17:31 急件 3/4・準時 PPT",
+  "cancel": " 17:31 急件 3/4・準時 PPT",
+  "sent": " 17:48 急件 3/4・準時 PPT",
+  "skipV8": " 17:42 先接 V8・精神 50/65",
+  "skipV9": " 17:48 等交 V9・精神 46/65",
+  "missedV9": " 17:48 錯過 V9・精神 49/65",
+  "before": [
+    "pitch9",
+    "10\n / 13",
+    "7分",
+    "78",
+    "100",
+    "19分"
+  ],
+  "after": [
+    "tea",
+    "11\n / 14",
+    "2分",
+    "69",
+    "100",
+    "19分"
+  ],
+  "message": "V9 寄出，客戶又開了 V10。。下一張，手搖飲公主，先幫忙墊，幫大家訂飲料，錢晚點轉你。才三十杯啦！，9 分鐘。"
+}
+Traceback (most recent call last):
+  File "/workspace/jobus-quiz/office-match-ops/tests/gate0.py", line 101, in <module>
+    assert observed['after']==before and '9 分鐘' in a.locator('#card .name span').inner_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

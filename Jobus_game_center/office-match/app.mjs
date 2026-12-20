@@ -1,4 +1,4 @@
-import {validate,newRound,challengeStatus,choose,current,result,gesture,stats,moves} from './engine.mjs'
+import {validate,newRound,challengeStatus,challengeDetails,choose,current,result,gesture,stats,moves} from './engine.mjs'
 import {createProgress} from './progress.mjs'
 import {createSound} from './audio.mjs'
 import {createCounts} from './counts.mjs'
@@ -142,14 +142,37 @@ function react(move){
   else card.removeAttribute('data-move')
   card.querySelector('.face').innerHTML=expression(target)
   const stamp=card.querySelector('.stamp')
+  const projected=move?choose(data,state,move):state
+  if(state.challenge)mission(projected)
   if(!move){stamp.replaceChildren();return}
-  const preview=choose(data,state,move).log.at(-1)
-  stamp.innerHTML=labels[move]+'<div class="changes">'+changes(preview)+'</div>'
+  stamp.innerHTML=labels[move]+'<div class="changes">'+changes(projected.log.at(-1))+'</div>'
 }
-function decide(move){
+// Recheck the displayed trial price before the card moves or an effect plays.
+// Serialize simultaneous claims on browsers that support same-origin Web Locks.
+async function claimPpt(){
+  const claim=()=>wallet.get().owned.includes('ppt') || wallet.useTrial()
+  if(!navigator.locks?.request)return claim()
+  try{return await navigator.locks.request('jobus.office-match.v02.trial',claim)}
+  catch{return claim()}
+}
+async function decide(move){
   if(!data || busy || drag || dialog.open || !current(state)) return
   busy=true
   el('feedback').hidden=true
+  if(move==='accept' && current(state)==='pitch9' && state.tool==='ppt' && !state.used && !await claimPpt()){
+    state={...state,tool:null}
+    card.classList.remove('dragging')
+    card.classList.add('returning')
+    status()
+    showCard()
+    const notice=document.createElement('div')
+    notice.className='perk expired'
+    notice.textContent='另一個分頁已借過 PPT，請重新選擇'
+    card.querySelector('.photo').append(notice)
+    el('message').textContent=notice.textContent+'。接下 V9 要 '+data.cards.pitch9.accept.time+' 分鐘，這次沒有扣時間。'
+    busy=false
+    return
+  }
   react(move)
   sound.cue(move)
   const x=move==='reject'?-1:move==='accept'?1:0
@@ -162,8 +185,6 @@ function decide(move){
     {transform,opacity:0,offset:1}],{duration,easing:'ease-in',fill:'forwards'})
   setTimeout(()=>{
     motion?.cancel()
-    if(current(state)==='pitch9' && move==='accept' && state.tool==='ppt' &&
-        !wallet.get().owned.includes('ppt') && !wallet.useTrial()) state={...state,tool:null}
     state=choose(data,state,move)
     const e=state.log.at(-1)
     card.style.transition=''
@@ -233,10 +254,36 @@ function timeline(){
   const now=pad(17+Math.floor(t/60))+':'+pad(t%60)
   document.body.style.setProperty('--night',Math.min(1,Math.max(0,(t-25)/35)))
   document.body.classList.toggle('dark',t>=46)
-  const ch=challengeStatus(data,state)
-  const tip=ch.label || (state.log.length===0?'藍勾是今天要交的急件':state.time<0?'已經加班了':state.time===0?'六點了，別再接啦！':'今天能準時走嗎？')
-  const badge=state.tool?(state.tool==='ppt'?'PPT':'珍奶')+(state.used?' ✓':''):''
-  el('mission').innerHTML=`<time>${icon('timer')} ${now}</time><span class="${ch.failed?'failed':''}">${tip}</span>${badge?'<b>'+badge+'</b>':''}`
+  mission(state,now)
+}
+function mission(view,now){
+  const preview=view!==state
+  const bar=el('mission')
+  const clock=preview?'放開後':now || bar.dataset.now
+  if(now)bar.dataset.now=now
+  let failed=false, tip
+  if(view.challenge){
+    const d=challengeDetails(data,view)
+    if(view.challenge==='urgent'){
+      failed=d.missedUrgent || d.tooLate
+      const budget=d.time<0?'加班 '+(-d.time)+' 分':'剩 '+d.time+' 分'
+      const need=d.urgentMinutes?'急件 '+d.urgentSent+'/'+d.urgentTotal+' 需 '+d.urgentMinutes+' 分':'急件全交'
+      tip=d.missedUrgent?'漏了急件・挑戰沒過':d.tooLate?
+        (d.time<0?budget+'・挑戰沒過':'時間不足・'+budget+'／需 '+d.urgentMinutes+' 分'):
+        budget+'・'+need
+    }else{
+      failed=!!d.v9Failure
+      const reason={'missed-v8':'錯過 V8','missed-v9':'錯過 V9','chain-limit':'追加已滿，沒 V9','energy':'精神不足'}
+      const step=reason[d.v9Failure] || (d.v9Accepted?'已交 V9':d.v9Pending?'等交 V9':'先接 V8')
+      tip=step+'・精神 '+d.energy+'/'+d.threshold
+    }
+  }else{
+    tip=state.log.length===0?'藍勾是今天要交的急件':state.time<0?'已經加班了':state.time===0?'六點了，別再接啦！':'今天能準時走嗎？'
+  }
+  const badge=view.tool?(view.tool==='ppt'?'PPT':'珍奶')+(view.used?' ✓':''):''
+  bar.classList.toggle('warning',failed)
+  bar.classList.toggle('projected',preview)
+  bar.innerHTML=`<time>${preview?'':icon('timer')} ${clock}</time><span>${tip}</span>${badge?'<b>'+badge+'</b>':''}`
 }
 function scene(key){
   return `scenes/${key}.webp`
