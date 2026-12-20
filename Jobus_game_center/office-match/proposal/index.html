@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>客戶提案日 · 下班保衛戰 V3.3 ｜ Jobus Play Lab</title>
+<meta name="description" content="工作一直來，但你不必每個都愛。六點前，把客戶指定的那一版寄出去。">
+<meta name="theme-color" content="#c4b3e1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/office-match/case.svg">
+<link rel="stylesheet" href="/office-match/style.css">
+<link rel="preload" href="/office-match/art/pitch.webp" as="image">
+<link rel="stylesheet" href="/office-match/proposal/proposal.css">
+<script type="module" src="/office-match/proposal/app.mjs"></script>
+</head>
+<body class="opening">
+<div class="window" aria-hidden="true"></div>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.8" cy="17.8" rx="3.3" ry="2.8" fill="currentColor"/><ellipse cx="17.8" cy="15.8" rx="3.3" ry="2.8" fill="currentColor"/></symbol>
+<symbol id="silentNote" viewBox="0 0 24 24"><path d="M9 17V9m0-4 12-2v12M3 2l18 20"/><ellipse cx="5.8" cy="17.8" rx="3.3" ry="2.8" fill="currentColor"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q3 4 0 8m3-11q5 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7 8a5 4.6 0 1 1 7 4c-2 1-2 1.7-2 3" stroke-width="3"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5M3.4 10a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#8870ef" stroke="none"/><path d="M12 5.8V12l4 2.2" stroke="white" stroke-width="2.35"/></symbol>
+<symbol id="energy" viewBox="0 0 24 24"><path d="M14 2 4 13h7l-1 9L21 10h-8Z" fill="#ffbb29" stroke="#ffb122" stroke-width="2.15"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.55C10.7 21.4 1 15 1 8A5.9 5.9 0 0 1 12 5a5.9 5.9 0 0 1 11 3c0 7-9.7 13.4-11 13.55" fill="currentColor" stroke="none"/></symbol>
+<symbol id="debt" viewBox="0 0 24 24"><rect x="1.7" y="4" width="20.6" height="18" rx="4" fill="#519efb" stroke="none"/><path d="M7 2v4m10-4v4" stroke="#519efb" stroke-width="3.5"/><path d="M6 10h12m-7.5 4H14l-2 4" stroke="white"/></symbol>
+<symbol id="fire" viewBox="0 0 24 24"><path d="M11 1c0 6-7.5 9-7.5 14A8.5 8.5 0 1 0 20 12l-3-5-1 4C16 6 13 3 11 1" stroke="none" fill="currentColor"/><path d="M12 13q-2 3-3 4.5a3.2 3.2 0 1 0 6 0z" stroke="none" fill="#ffda8b"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0Q14 10 24 12Q14 14 12 24Q10 14 0 12Q10 10 12 0" stroke="none" fill="currentColor"/></symbol>
+<symbol id="verified" viewBox="0 0 24 24"><path d="M8.8 3.7Q12-.7 15.2 3.7Q21 3 20.3 8.8Q25 12 20.3 15.2Q21 21 15.2 20.3Q12 25 8.8 20.3Q3 21 3.7 15.2Q-1 12 3.7 8.8Q3 3 8.8 3.7" fill="#5aabff" stroke="none"/><path d="m8 12 3 3 5-6" stroke="white" stroke-width="2.4"/></symbol>
+<symbol id="reject" viewBox="0 0 24 24"><path d="M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" stroke-width="4.8"/></symbol>
+<symbol id="defer" viewBox="0 0 24 24"><path d="M4.8 11 12 3.8 19.2 11M12 5v15" stroke-width="4.4"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4.2 10a8.5 8.5 0 1 1 .5 6"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><img alt="" src="/office-match/case.svg"><h1>下班保衛戰<small>OFFICE MATCH</small></h1><strong>Jobus <span>Play Lab</span></strong></div>
+  <nav aria-label="遊戲工具">
+    <button id="music" data-audio="music" aria-label="背景音樂" hidden></button>
+    <button id="audio" data-audio="effects" aria-label="音效" hidden></button>
+    <button id="past" aria-label="選擇紀錄" title="選擇紀錄" hidden><svg><use href="#history"/></svg></button>
+    <button id="guide" aria-label="玩法說明" title="玩法說明"><svg><use href="#help"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div id="loading" role="status">正在配對工作…</div>
+  <section id="welcome" hidden aria-label="開始遊戲">
+    <div class="cover">
+      <div class="logotype">
+        <span lang="en">OFFICE MATCH</span>
+        <h2><em>下班</em>保衛戰</h2>
+        <p>工作一直來，但你不必每個都愛。</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <i class="prop love"></i><i class="prop star"></i>
+        <i class="tw one"><svg><use href="#spark"/></svg></i><i class="tw two"><svg><use href="#spark"/></svg></i>
+        <div id="cast"></div>
+      </div>
+    </div>
+    <div class="instructions">
+      <span class="timeBadge"><svg><use href="#timer"/></svg>18:00 前送出</span>
+      <h2>客戶提案日</h2>
+      <p>滑完 <strong>12～15 張</strong>，把對的簡報寄出去。<br>同事順路能幫忙，但你只能約一位。</p>
+      <div class="how">
+        <div class="reject"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>左滑<span>先不接</span></div>
+        <div class="defer"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>上滑<span>明天再做</span></div>
+        <div class="accept"><b aria-hidden="true"><svg><use href="#defer"/></svg></b>右滑<span>我來做</span></div>
+      </div>
+      <div class="options">
+        <button data-audio="music" id="startMusic" aria-label="背景音樂"></button>
+        <button data-audio="effects" id="startEffects" aria-label="音效"></button>
+      </div>
+      <div id="consentArea"></div>
+      <button class="primary" id="start">看今天的任務 <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="play" aria-label="任務配對" hidden>
+    <section id="stats" aria-label="工作狀態"></section>
+    <div id="brief">
+      <button id="mission" aria-label="查看今日任務與規則"></button>
+      <button id="files" aria-label="查看兩份文件與交接規則"></button>
+      <div id="failure" role="status" hidden></div>
+    </div>
+    <div class="deck">
+      <article id="card" tabindex="0" aria-describedby="directions"></article>
+      <div id="peek" aria-hidden="true" inert><div class="backLogo">OFFICE MATCH</div></div>
+      <div id="feedback" hidden></div>
+    </div>
+    <div id="controls" aria-label="滑動卡片或點選操作"></div>
+    <span id="directions" class="sr">卡片向左滑拒絕，向上滑延到明天，向右滑接受。也可以使用方向鍵或下方按鈕。</span>
+  </section>
+  <section id="report" aria-label="今天幾點下班？" hidden></section>
+  <p id="message" class="sr" aria-live="polite"></p>
+</main>
+<button id="recover" aria-live="polite" hidden>聲音中斷，點一下恢復</button>
+<div class="signature">JOBUS <b>✦</b> PLAY LAB　/　03　·　V3.3</div>
+<dialog aria-labelledby="dialogTitle">
+ <div class="panelHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="關閉"><svg><use href="#reject"/></svg></button></div>
+ <div id="detail"></div>
+</dialog>
+<noscript>請啟用 JavaScript 來玩下班保衛戰。</noscript>
+</body>
+</html>
