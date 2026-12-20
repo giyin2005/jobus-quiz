@@ -28,7 +28,7 @@
 | [同牌改等貓的秘書](evidence/A_skip_first_t1-7.jpg) | 約送整批正本，合約上滑、正本右滑 | 29／26 | 22 | [完成](evidence/A_skip_first_t1-report.jpg) |
 | [只交換兩人目的地](evidence/A_swap_accept_first_t0-6.jpg) | 先接小拿鐵送正本，合約上滑、正本右滑 | 30／27 | 22 | [完成](evidence/A_swap_accept_first_t0-report.jpg) |
 
-[逐張帳目](replay.json)包含反例、鏡像、三局對帳、加班、23 分與 24 分等 17 組及一局 15 張追加上限。一般受測者走 [新手流程](PLAYTEST.md)，勿先看表格。
+[逐張帳目](replay.json)包含反例、鏡像、三局對帳、加班、23 分與 24 分等 18 組及一局 15 張追加上限。一般受測者走 [新手流程](PLAYTEST.md)，勿先看表格。
 
 ## 實際引擎重放
 
@@ -68,7 +68,7 @@
 
 [開場](evidence/welcome.jpg) · [桌面](evidence/desktop.jpg) · [瀏覽器回歸](evidence/browser.json) · [桌面 Chromium](evidence/audio-chromium.json) · [桌面 Brave](evidence/audio-brave.json)
 
-- 本機 Chromium 手機觸控模擬與桌面。17 個對帳例在 320×568 完整操作，另測九種視窗的第一個邀約，共 302 次版面檢查。左右上滑、短滑、斜滑、下滑、拉回、連點只計一次、重選工具、換一天、同牌、圖片和統計服務失敗均已驗。未同意零次送出，勾選測試攔下開局和結局兩次請求，均未送到伺服器。
+- 本機 Chromium 手機觸控模擬與桌面。18 個對帳例在 320×568 完整操作，另測九種視窗的第一個邀約，共 302 次版面檢查。左右上滑、短滑、斜滑、下滑、拉回、連點只計一次、重選工具、換一天、同牌、圖片和統計服務失敗均已驗。未同意零次送出，勾選測試攔下開局和結局兩次請求，均未送到伺服器。
 - 測試曾錯把不同元素的換行當數字差異，並在下一題渲染前讀舊卡，改成讀數值與等待新問題。另發現回到遊戲的按鈕識別碼與 SVG 重複，已改為獨立識別碼。四種分組重驗到返回開場均通過。
 - 桌面 Chromium 與桌面 Brave 各 13 項 Web Audio 檢查通過，含循環、兩路音量、模擬中斷、拒絕恢復與手動重啟。手機實測仍待完成。雲端 Chromium 兩次直接開啟訪客網址都在連線前遇到 ERR_TUNNEL_CONNECTION_FAILED，沒有收到網頁回應。詳見[線上資源查驗](evidence/vercel.json)。
 
