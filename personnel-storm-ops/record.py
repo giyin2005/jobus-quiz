@@ -64,4 +64,3 @@ for i,(t,frame) in enumerate(frames):
 proc.stdin.close()
 assert proc.wait()==0
 print('MP4', emitted/24,'s')
-

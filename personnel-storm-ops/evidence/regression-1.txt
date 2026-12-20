@@ -45,4 +45,3 @@ Call log:
     - retrying tap action
       - waiting 500ms
 
-

@@ -138,4 +138,3 @@ with sync_playwright() as pw:
     b.close()
 assert not errors and not requests,(errors,requests)
 print('PASS 27 full paths, 18 early exits, 3 voluntary deferrals, 3 goal mismatches, 1 fallback replay, 0 requests, 0 page errors')
-

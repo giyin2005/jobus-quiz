@@ -39,4 +39,3 @@ PASS voluntary deferral + alternate-goal mismatch 1280
 390x844 touch=True no-art/audio=True, set_content to DOM visible 384 ms
 PASS 390 0 12 三人移出名單
 PASS 27 full paths, 18 early exits, 3 voluntary deferrals, 3 goal mismatches, 1 fallback replay, 0 requests, 0 page errors
-

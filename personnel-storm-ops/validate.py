@@ -43,4 +43,3 @@ if __name__=='__main__':
             continue
         raise AssertionError('invalid case accepted')
     print('PASS v1.0 original and reordered cases. Rejected missing field, unsupported version, bad reference, timing conflict and duplicate pair.')
-
