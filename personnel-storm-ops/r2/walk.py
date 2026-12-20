@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 here = Path(__file__).resolve().parent
 game = here.parents[1] / 'personnel-storm' / 'index.html'
-evidence = here / 'evidence'
+evidence = here.parent / 'guide' / 'evidence'
 errors = []
 goals = ['明天會後更正名單', '保密追查交辦']
 titles = ['三個人的明天', '守口如瓶', '還沒蓋下的章']
@@ -38,9 +38,10 @@ def walk(browser, outcome, target, shots=True):
             page.wait_for_timeout(760)
             page.screenshot(path=evidence/f'{screenshot}.png',full_page=True)
     print('START',goals[target],titles[outcome])
-    check('職','Jobus','怎麼玩','點一張職務卡，開始你的故事。',screenshot='home' if outcome==0 else None)
+    assert not button('help').count()
+    check('職','Jobus Play Lab','點一張職務卡，開始你的故事。',screenshot='home' if outcome==0 else None)
     tap('open:0')
-    check('點左上「職 Jobus」可回到選案首頁')
+    check('點左上「職 Jobus Play Lab」回選案','怎麼玩')
     if outcome==0:
         tap('brand')
         check('會清除這一局的進度')

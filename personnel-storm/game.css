@@ -21,7 +21,9 @@ b,strong{font-weight:750}
 &[data-view=home] .backdrop:after{background:linear-gradient(#10090960,#2c080008 60%,#170c09b0)}
 header,nav,#brand,.row,.budget,.mission,.records,.transport,.order,.locked,.recipients{display:flex;align-items:center;gap:8px}
 header{width:100%;height:60px;justify-content:space-between;padding:6px 18px;color:var(--ivory)}
-#brand{font:700 21px Georgia,serif;text-shadow:0 2px 4px #231308;gap:8px;white-space:nowrap}
+#brand{font:700 21px/1.06 Arial,Helvetica,var(--sans);text-shadow:0 2px 4px #231308;gap:9px;white-space:nowrap;text-align:left;letter-spacing:-.025em;flex:none}
+#brand b{font:inherit}
+nav{flex:none}
 #brand span{display:grid;place-items:center;font:900 19px var(--serif);width:31px;height:31px;background:#8a2a1b;box-shadow:0 0 0 2px #692111,0 0 0 3px #dea85899;border:1.5px solid #edbc69;border-radius:7px;transform:rotate(-9deg)}
 nav button,.glass,.transport .bare,.ribbon,.faded,#audioIssue{background:#111821ca;border:1px solid #edbc708f;color:#ffedcb;font-size:15px;font-weight:600;border-radius:24px;padding:7px 14px}
 #audioIssue{display:flex;margin:0 auto 5px;background:#852517}
@@ -276,7 +278,11 @@ button:disabled{cursor:default;filter:saturate(.35);background:#454d4c;color:#ff
 .instructions li{position:relative;padding-left:36px;counter-increment:step}
 .instructions li:before,.hearingSteps b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--teal);color:#fff6d9;font:700 14px var(--sans)}
 .instructions li:before{content:counter(step);position:absolute;left:1px;top:0}
-.instructions b{display:block;color:var(--teal);font-size:17px}
+.instructions b{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:17px}
+.instructions span{display:block;color:#64462d;font-size:14px}
+.instructions em{font:700 12px/1.5 var(--sans);background:#91301d;color:#fff9e5;border-radius:5px;padding:0 6px}
+.instructions [aria-current]:before{background:#91301d}
+.instructions li{text-wrap:pretty}
 .advanced{font-size:15px}
 .advanced summary{line-height:44px;color:var(--teal);font-weight:700}
 &[data-view=goals] .caption{text-align:center;font-size:20px}
@@ -306,17 +312,26 @@ button:disabled{cursor:default;filter:saturate(.35);background:#454d4c;color:#ff
 .evaluation p{width:100%;color:#78441f}
 .letter{font-size:16px}
 .finale .actor{width:min(205px,62%)}
-@media(max-width:425px){
-nav{gap:6px}
+@media(max-width:450px){
+#brand{font-size:18px;gap:7px}
+header{padding-inline:12px}
+nav{gap:5px}
 nav button,#help{padding:5px 10px;gap:5px}
 .hearingSteps li{font-size:13px}
 &[data-view=goals] .playcard b{font-size:17px}
+}
+@media(max-width:409px){
+&:not([data-view=home]) #sound{padding-inline:0;width:44px}
+&:not([data-view=home]) #sound span{display:none}
 }
 @media(max-width:365px){
 .hearingSteps li{font-size:12px;gap:3px;padding:4px 2px}
 .hearingSteps b{width:18px;height:18px;font-size:12px}
 .hearingSteps [aria-current]{padding:4px}
-#brand{font-size:18px}
+#brand{font-size:16px}
+#brand span{width:26px;height:26px;font-size:17px}
+#help svg{display:none}
+header{padding-inline:10px;gap:4px}
 nav button,#help{padding:5px 9px;font-size:14px}
 .ace{font-size:13px}
 .limitTag{font-size:12px}

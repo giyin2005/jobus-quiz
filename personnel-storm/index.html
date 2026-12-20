@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102529">
 <link rel="icon" href="data:,">
-<title>人事風暴 ︱ Jobus 職客卡牌</title>
+<title>人事風暴 ︱ Jobus Play Lab</title>
 <style>body{background:#101721;margin:0}#storm-r1{min-height:100svh;max-width:1060px;margin:auto}#storm-r1:not([data-ready]) {padding:16px;background:#193936}
+#storm-r1 .readerHome{display:inline-flex;align-items:center;min-height:44px;font:bold 18px Arial,sans-serif;color:#fff3d5;text-decoration:none;justify-self:start}
 #storm-r1 .leaf{display:none;margin:auto;width:min(440px,100%);line-height:1.55;color:#ffefd8}
 #storm-r1 .leaf:last-child,#storm-r1 .leaf:target{display:block}
 #storm-r1 .leaf:target~.leaf{display:none}
@@ -43,7 +44,9 @@
 #storm-r1[data-view=home] .backdrop:after{background:linear-gradient(#10090960,#2c080008 60%,#170c09b0)}
 #storm-r1 header,#storm-r1 nav,#storm-r1 #brand,#storm-r1 .row,#storm-r1 .budget,#storm-r1 .mission,#storm-r1 .records,#storm-r1 .transport,#storm-r1 .order,#storm-r1 .locked,#storm-r1 .recipients{display:flex;align-items:center;gap:8px}
 #storm-r1 header{width:100%;height:60px;justify-content:space-between;padding:6px 18px;color:var(--ivory)}
-#storm-r1 #brand{font:700 21px Georgia,serif;text-shadow:0 2px 4px #231308;gap:8px;white-space:nowrap}
+#storm-r1 #brand{font:700 21px/1.06 Arial,Helvetica,var(--sans);text-shadow:0 2px 4px #231308;gap:9px;white-space:nowrap;text-align:left;letter-spacing:-.025em;flex:none}
+#storm-r1 #brand b{font:inherit}
+#storm-r1 nav{flex:none}
 #storm-r1 #brand span{display:grid;place-items:center;font:900 19px var(--serif);width:31px;height:31px;background:#8a2a1b;box-shadow:0 0 0 2px #692111,0 0 0 3px #dea85899;border:1.5px solid #edbc69;border-radius:7px;transform:rotate(-9deg)}
 #storm-r1 nav button,#storm-r1 .glass,#storm-r1 .transport .bare,#storm-r1 .ribbon,#storm-r1 .faded,#storm-r1 #audioIssue{background:#111821ca;border:1px solid #edbc708f;color:#ffedcb;font-size:15px;font-weight:600;border-radius:24px;padding:7px 14px}
 #storm-r1 #audioIssue{display:flex;margin:0 auto 5px;background:#852517}
@@ -298,7 +301,11 @@
 #storm-r1 .instructions li{position:relative;padding-left:36px;counter-increment:step}
 #storm-r1 .instructions li:before,#storm-r1 .hearingSteps b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--teal);color:#fff6d9;font:700 14px var(--sans)}
 #storm-r1 .instructions li:before{content:counter(step);position:absolute;left:1px;top:0}
-#storm-r1 .instructions b{display:block;color:var(--teal);font-size:17px}
+#storm-r1 .instructions b{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:17px}
+#storm-r1 .instructions span{display:block;color:#64462d;font-size:14px}
+#storm-r1 .instructions em{font:700 12px/1.5 var(--sans);background:#91301d;color:#fff9e5;border-radius:5px;padding:0 6px}
+#storm-r1 .instructions [aria-current]:before{background:#91301d}
+#storm-r1 .instructions li{text-wrap:pretty}
 #storm-r1 .advanced{font-size:15px}
 #storm-r1 .advanced summary{line-height:44px;color:var(--teal);font-weight:700}
 #storm-r1[data-view=goals] .caption{text-align:center;font-size:20px}
@@ -328,17 +335,26 @@
 #storm-r1 .evaluation p{width:100%;color:#78441f}
 #storm-r1 .letter{font-size:16px}
 #storm-r1 .finale .actor{width:min(205px,62%)}
-@media(max-width:425px){
-#storm-r1 nav{gap:6px}
+@media(max-width:450px){
+#storm-r1 #brand{font-size:18px;gap:7px}
+#storm-r1 header{padding-inline:12px}
+#storm-r1 nav{gap:5px}
 #storm-r1 nav button,#storm-r1 #help{padding:5px 10px;gap:5px}
 #storm-r1 .hearingSteps li{font-size:13px}
 #storm-r1[data-view=goals] .playcard b{font-size:17px}
+}
+@media(max-width:409px){
+#storm-r1:not([data-view=home]) #sound{padding-inline:0;width:44px}
+#storm-r1:not([data-view=home]) #sound span{display:none}
 }
 @media(max-width:365px){
 #storm-r1 .hearingSteps li{font-size:12px;gap:3px;padding:4px 2px}
 #storm-r1 .hearingSteps b{width:18px;height:18px;font-size:12px}
 #storm-r1 .hearingSteps [aria-current]{padding:4px}
-#storm-r1 #brand{font-size:18px}
+#storm-r1 #brand{font-size:16px}
+#storm-r1 #brand span{width:26px;height:26px;font-size:17px}
+#storm-r1 #help svg{display:none}
+#storm-r1 header{padding-inline:10px;gap:4px}
 #storm-r1 nav button,#storm-r1 #help{padding:5px 9px;font-size:14px}
 #storm-r1 .ace{font-size:13px}
 #storm-r1 .limitTag{font-size:12px}
@@ -352,15 +368,15 @@
 }</style>
 <div class="backdrop" aria-hidden="true"></div>
 <header hidden>
-<button id="brand" aria-label="職 Jobus，回到選案首頁"><span>職</span> Jobus</button>
+<button id="brand" aria-label="職 Jobus Play Lab，回到選案首頁"><span>職</span> <b>Jobus <wbr>Play Lab</b></button>
 <nav aria-label="遊戲設定">
 <button id="sound" aria-label="聲音設定"></button>
-<button id="help" aria-label="怎麼玩"></button>
+<button id="help" hidden>怎麼玩</button>
 </nav>
 </header>
 <button id="audioIssue" data-act="retryAudio" hidden>聲音未啟動 · 點一下重試</button>
 <main aria-live="polite">
-<div id="app"><section class="leaf" id="case0"><div class="sheet"><div class="scene"><span class="portrait p0"></span><div><small>23:00　人資主管</small><h2>明日早朝</h2></div></div><div class="inside">
+<div id="app"><a class="readerHome" href="#home" aria-label="職 Jobus Play Lab，回到選案首頁">職 Jobus Play Lab</a><section class="leaf" id="case0"><div class="sheet"><div class="scene"><span class="portrait p0"></span><div><small>23:00　人資主管</small><h2>明日早朝</h2></div></div><div class="inside">
     <p>「調整名單送簽了，明早九點開會。你再幫我看一下。」</p><p>週一深夜，登入人資系統，三位客服的本月處理量都是零。小真下午才說週三還要回電。名單在眼前化成了吏部的裁撤名冊。</p><p>書吏快交班了。想問交辦經過，就得現在留人。</p><p>先選本局目標。你有 2 個查證點，確認查證才花 1 個。</p>
     <div class="choices"><a href="#case0g0" class="say"><span><b>明天會後更正名單</b></span>→</a><a href="#case0g1" class="say"><span><b>保密追查交辦</b></span>→</a><a href="#home" class="link"><span><b>重新選案</b></span>→</a></div></div></div></section><section class="leaf" id="case0g0q0"><div class="sheet"><div class="scene"><span class="portrait p0"></span><div><small>翻牌前 · 剩 2 個查證點</small><h2>留住書吏</h2></div></div><div class="inside">
     <p>留住書吏後只剩 1 個查證點，今晚無法把兩份公卷都查完。你得答應替書吏保密。拿到的紙條僅私交御史台。</p><p>確認後剩 1 個查證點。</p>
@@ -1448,7 +1464,7 @@
 const root=document.getElementById('storm-r1');
 if(!root||root.dataset.ready)return;
 const stories=[{"title":"明日早朝","role":"人資專員","en":"HR Specialist","time":"23:00","from":"人資主管","contact":"客服小真","suit":"♦","hook":"三個人，怎麼全掛零？","message":"調整名單送簽了，明早九點開會。你再幫我看一下。","story":"週一深夜，登入人資系統，三位客服的本月處理量都是零。小真下午才說週三還要回電。名單在眼前化成了吏部的裁撤名冊。","stakes":"書吏快交班了。想問交辦經過，就得現在留人。","later":["書吏已交班。紙條僅私交御史台。","書吏已交班，今晚問不到他了。"],"office":"吏部","meeting":"翌日 · 早朝","speaker":"吏部尚書","challenge":"這三人本月一件也沒辦。名冊有何不妥？","sources":[{"name":"留住書吏","hint":"私下追問交辦","first":true,"private":"御史台","cost":"你得答應替書吏保密。拿到的紙條僅私交御史台。","label":"書吏的紙條","fact":"「未結案的先別列」","detail":"紙條寫著「未結案的先別列，明日就用這版。」書吏壓低聲音。「只許交御史台，莫在朝上提我。」","limit":"紙條是線索，還不知牽涉幾件訴狀。","need":"少了書吏的交辦線索，光看呈報人無法查明誰下令。"},{"name":"查受理簿","hint":"三人到底辦了幾件？","cost":"能看辦案進度，看不到名冊怎麼計算。","label":"受理簿 · 本月","fact":"辦理中 18 件","detail":"三人名下各有 8、6、4 件不同訴狀。本月都有處理紀錄，全都還在辦。","limit":"能證明有辦案。為何名冊寫零，還得查呈報條件。","need":"三人到底辦了幾件？還缺受理簿。","afterCost":{"0":"能補上件數，但不會知道底稿怎麼算。","2":"對照名冊上的三人與同月實際辦案進度。"}},{"name":"查呈報底稿","hint":"這個零怎麼算的？","cost":"能查入冊條件與具印人，查不到誰下令。","label":"呈報底稿 · 本月","fact":"已結案 0 件","detail":"欄名是「本月辦理數」，入冊條件只勾了「已結案」。三人都是零，底下蓋著尚書的印。","limit":"這是呈報的印。誰指定這樣統計，仍不清楚。","need":"名冊怎麼算出零？還得看呈報底稿的入冊條件。","afterCost":{"0":"你會知道怎麼統計，卻缺三人實際辦案數。只能請求補查。"}}],"trap":"大人蓋的印，自然是大人下的令。","rebuke":"這枚印能證明是我呈的。哪一行寫著，是我叫人這樣算的？","routes":[{"goal":"明天會後更正名單","name":"退回重擬","reply":"大人，這是辦理數，還是結案數？","pair":[1,2],"link":"同月、同三人。18 件都在辦，已結案才是 0。名冊把「沒結案」寫成了「沒辦案」。","risk":"當朝請求重算。今天能處理名冊，誰下的令仍待查。","answer":"且慢。先撤下這三個名字，午後重擬。","when":"週二 15:00","result":"三人移出名單","after":"補正後的報表分列處理中和已結案。三人都從這次名單移除。誰指定這樣算，沒人再提。","chat":["那我明早照常來？","照常。還有人等你的電話。"],"tip":"比對同一批案件的辦理紀錄和名冊的計算方式。"},{"goal":"保密追查交辦","name":"密呈御史台","reply":"堂上只報件數，交辦另請密查。","pair":[1,0],"link":"受理簿能證明三人在辦案。紙條只交御史台，核對交辦者，不在朝上指名。","risk":"只呈件數。須多等一個工作日，紙條交御史台覆核。","answer":"名冊暫緩。交辦一事，交御史台核實。","when":"隔一個工作日","result":"多了一道會簽","after":"稽核室私下核對了交辦。重審後三人移出名單，往後同類名單要再由另一位主管會簽。","chat":["你有在會上講是我嗎？","會上只講數字，訊息只給稽核室。","欠你一杯手搖。"],"tip":"先留住快交班的書吏，問清楚他收到了什麼交代。"},{"name":"先不下結論","reply":"請暫列待查，容我補齊卷宗。","risk":"不公開資料。名冊暫緩，還得補查。","answer":"准。待卷宗齊全，再議去留。","when":"週二 10:15","result":"週五前補件","after":"三人暫列待查，今天沒有定案。你得在週五前補齊資料，再回去說明。","chat":["明天還照原本的班表嗎？","照舊。這次先暫緩，週五我再跟你說。"]}],"version":"1.0","art":0,"deadlineSource":0,"confront":"質疑具印人"},{"title":"年關前夕","role":"業務助理","en":"Sales Assistant","time":"17:45","from":"業務協理","contact":"怡君","suit":"♥","hook":"這筆獎金到底算誰的？","message":"我等一下要寄給全組，這份可以嗎？","story":"你第一次核對年終業績。大客戶 S17 簽回的報價單寫著怡君，排行草稿卻把整筆業績算給阿傑。怡君掉到倒數，獎金也跟著縮水。","stakes":"草稿即將寄出。要讓全組暫時看不到 S17，得先標待確認。","later":["草稿已寄全組，略過 S17。只能私下核對這筆。","全組都收到含 S17 的草稿了，來不及暫緩寄出。"],"office":"商號帳房","meeting":"隔天 08:55 · 月會前","speaker":"業務協理","challenge":"報價單寫誰，不代表業績就一定算他的。你確定這一筆算錯了？","sources":[{"name":"查業績分配紀錄","hint":"確認核准比例","cost":"可核對最後一次核准的分配，無法得知哪個版本寄給了全組。","label":"核准分配表 · S17","fact":"怡君 100%","detail":"上月的分配表已核准，業績全額歸怡君。要改比例必須重新送簽，目前沒有其他核准版本。","limit":"報價單只寫服務窗口，核准分配表才決定誰能領。","need":"哪份文件核准這筆獎金給誰？還缺 S17 核准分配表。"},{"name":"核對排行版本","hint":"追查草稿的版本","cost":"若草稿已寄出，可核對全組收到的內容。若已暫緩，只能查到內部改檔時間。","label":"全組郵件 · S17","fact":"阿傑 100%","detail":"當期排行草稿寄給了全組。S17 整筆列在阿傑名下，寄件人是協理。","limit":"寄件紀錄能證明大家看見了什麼，無法確認由誰改檔。","need":"要公開更正，得先核對全組實際收到的 S17 草稿。","alternate":{"label":"內部改檔紀錄","fact":"17:42 儲存草稿","detail":"系統只留下最後儲存時間。寄出的排行略過了 S17，沒有對外公布這筆業績。","limit":"看不到核准比例，也無法用改檔時間證明業績屬於誰。","after":2,"need":"全組收到的草稿略過 S17，沒有可公開更正的這一筆。"},"afterCost":{"2":"只能查到內部改檔時間。用完最後一次，就查不到核准分配。"}},{"name":"先標待確認","hint":"讓草稿略過 S17","first":true,"cost":"用掉一次查證。全組還是會收到其他人的排行，這一筆只能先私下核對。","label":"暫緩通知 · S17","fact":"原列阿傑，暫不公布","detail":"系統已將 S17 標為待確認。協理會前可以調整這筆，其他業績照常公布。","limit":"替你爭取到時間，仍需查明核准歸屬。","need":"全組已看到這筆，無法再搶在公布前私下改回。得在第一步標待確認。"}],"trap":"寄這封信的人就是改業績的人。","rebuke":"寄信的人未必是改檔的人。寄件人和儲存時間都不能證明誰改了數字。","routes":[{"goal":"公布前私下改回這筆業績","name":"會前私下核對","reply":"先別公布這筆，我們私下對一次。","pair":[2,0],"link":"S17 暫緩通知顯示原列阿傑。核准分配表寫怡君全額，趁全組還沒看到，能先私下改回。","risk":"只給協理看。月會先略過這筆，不會留下公開更正的原因。","answer":"好，我再看一下。月會我先說這筆下午補。","when":"月會後 14:30","result":"獎金悄悄改回","after":"月會上，協理照約定略過 S17。下午業績改回怡君，會議紀錄沒留下原因。","chat":["謝啦。下次我是不是得自己再對一次？","我們之後一起對核准的那份。"],"tip":"先標待確認，替自己留出核對分配表的時間。","audience":"私交協理","location":"月會前 · 協理辦公室"},{"goal":"讓更正留在月會紀錄","name":"月會公開更正","reply":"全組拿到的版本跟核准的不同。","pair":[0,1],"link":"同一筆 S17，核准的是怡君 100%，寄給全組的卻是阿傑 100%。兩個版本有落差。","risk":"等月會開始，當著全組要求更正並記錄。協理會知道是你提的。","answer":"可能是公式跑掉了。先改回來，這筆寫進紀錄。你會後留一下。","when":"月會後 10:00","result":"更正寫進紀錄","after":"怡君的排名恢復了。會議紀錄列明 S17 的歸屬，協理還在會議室等你。","chat":["你很敢欸。","同一筆業績，兩份表總得對得起來。"],"tip":"先查核准分配，等草稿寄出，再對照大家收到的版本。"},{"name":"暫緩核定","reply":"先把 S17 留下來，其他人照常。","risk":"暫不認定歸屬。只有這筆獎金會晚一週確認。","answer":"這筆下週再對，其他人的獎金照常。","when":"月會後 10:10","result":"一筆獎金待確認","after":"月會只核定了其他人的獎金。S17 延後一週，怡君還得再等。","chat":["那我下週再問你？","我會追這一筆。"]}],"version":"1.0","art":1,"deadlineSource":2,"confront":"追問改檔的人"},{"title":"試用期最後一週","role":"新進工程師","en":"Software Engineer","time":"18:05","from":"專案經理","contact":"專案經理","suit":"♣","hook":"上線出包，要我一個人扛？","message":"明早九點開檢討會，先把昨天那版的紀錄整理一下。","story":"試用期第 80 天。昨晚八點上線後，客戶資料顯示錯誤。你記得主管傍晚才臨時請你改 R32，他卻說一切照流程。下週就要評核。","stakes":"你能找人核對交辦，也能用版本和單據還原先後順序。","later":["前輩願意說明，原訊息限專案經理私下核實。","確認手上的紀錄還缺哪一段，明早就要開會了。"],"office":"工部","meeting":"隔天 09:00 · 檢討會","speaker":"研發主管","challenge":"我們都是先開單才改程式。R32 這張單，上線前就開好了吧？","sources":[{"name":"問當班前輩","hint":"找當時的交辦原話","private":"專案經理","cost":"前輩只願私下說明。你要在修改紀錄和變更單之間再選一份。","label":"前輩轉述 · R32","fact":"17:40 臨時交辦","detail":"前輩找到主管的訊息「先請新人照這版改，單子我晚點補。」他說「我可以私下跟專案經理講，別貼到群組。」","limit":"有了交辦線索，還要查單子是不是後來才開。","need":"有誰能私下核對交辦的原話？還缺當班前輩的說明。","afterCost":{"1":"只剩一次。前輩只願私下說明，這樣會少了開單時間。","2":"前輩只願私下說明，無法在群組公開他的訊息。"}},{"name":"查程式碼提交紀錄","hint":"比對上線版本","cost":"能核對修改是否跟著上線。這份紀錄沒有開單時間。","label":"上線版本 · R32","fact":"20:00 上線","detail":"昨晚 18:15，你提交 R32 的修改。版本清單確認這次修改包含在 20:00 上線的版本。","limit":"能證明哪一版上線，仍無法判定錯誤原因。","need":"哪一版真的上線？還缺包含 R32 的上線版本紀錄。"},{"name":"查需求變更單","hint":"確認首次開單時間","cost":"能核對建立時間和開單人。要證明先後，還得有另一份帶時間的紀錄。","label":"需求變更單 · R32","fact":"21:10 首次開單","detail":"系統顯示主管昨晚 21:10 建立了 R32。這是第一次建立的時間，之後沒有修改。","limit":"開單時間能用來核對流程。無法單憑這張單判定事故責任。","need":"哪時才有這張單？還缺 R32 首次建立時間。"}],"trap":"只要補過單，就證明是主管害系統出錯。","rebuke":"補單只能解釋流程。要找出客戶資料顯示錯誤的原因，還要查錯誤紀錄和重現問題。","routes":[{"goal":"把補單時間寫進會議紀錄","name":"提出時間軸","reply":"請把上線和開單的時間並排看。","pair":[1,2],"link":"同一晚、同一筆 R32。20:00 上線，21:10 才開單，相隔 70 分鐘。這能釐清先後，事故原因仍要查。","risk":"會上公開時間，要求修正會議紀錄。試用評核照常進行。","answer":"那就記上線後補單。下次臨時改需求，誰該先確認？","when":"會後隔天","result":"紀錄補上 70 分鐘","after":"會議紀錄改為「上線後補單，事故原因待查」。你的試用評核照常，專案經理寄來新版確認流程。","chat":["下次臨時變更，也要先留紀錄。","收到，我會先確認有單再改。"],"tip":"先翻上線版本，找出同一筆 R32 的首次開單時間。"},{"goal":"請前輩私下釐清交辦","name":"私下核實交辦","reply":"開單時間有疑問，交辦請另外核實。","pair":[2,0],"link":"前輩轉述的交辦在 17:40，主管到 21:10 才開同一筆單。能請專案經理私下核實「先改後補」。","risk":"會上只提出開單時間。請專案經理私下找前輩，評核可能延期。","answer":"我對這個說法有意見。先讓專案經理查清楚，評核往後排。","when":"會後 16:20","result":"前輩出面說明","after":"主管提出異議，評核暫緩。專案經理私下找前輩核對當天的交辦，群組裡沒出現他的訊息。","contact":"當班前輩","chat":["他剛剛找我，我把當天的事講清楚了。","謝謝你。原訊息沒有貼到群組。"],"tip":"找前輩核實交辦，再對照主管建立的變更單。"},{"name":"先不下結論","reply":"我有參與修改，會後再補書面說明。","risk":"先不判定責任。原紀錄待覆核，你得向人資補一份說明。","answer":"好，先留原紀錄。你把記得的經過寫給人資。","when":"會後 14:10","result":"書面說明已收件","after":"你寫下自己參與修改的經過。人資將附件放進評核資料，會議紀錄仍待覆核。","contact":"人資專員","chat":["附件收到了，評核前會一起看。","謝謝，請把我的說明跟原紀錄放在一起。"]}],"version":"1.0","art":2,"deadlineSource":0,"confront":"追究事故責任"}];
-const scenes=[{"night":"週一 晚上","alias":"吏部官員","actor":"人資專員","setting":"吏部 · 深夜","intro":[["manager","人資主管","明早九點要開會。裁撤名單已經送簽了，請你再看一次。"],["me","我","收到。等等……客服這三位，這個月都掛零？"],["system","登入人資系統  ▸  組織調整名單","本月處理量"],["friend","客服小真  ·  下午的交接訊息","這件我還在追。我答應她，週三早上九點回電。"]],"thought":["她還在追這件事……","那這個零，算的是什麼？"],"goals":[["明天會後更正名單","先讓三人移出名單"],["保密追查交辦","保護同事，請稽核查明"]],"arrival":["等等，我剛剛不是還在公司嗎？","明日早朝，這三個名字就呈上去。","這三名書吏……是客服組的同事！"],"fork":[0,"調閱公卷","受理簿／呈報底稿"],"ace":{"01":"分清楚。什麼能在堂上說，什麼只許私下交？","02":"這兩份裡，哪一份能數出三人辦過幾件？","12":"名冊的表頭，和勾選的條件問的是同一件事嗎？"},"test":[["三人明明有在辦案，名冊為什麼寫 0 件？","具印人是尚書","只計已結案",1,"這枚印能證明誰呈報，哪裡寫著誰下令？再看入冊條件。"],["要守住承諾，你能在朝上公開什麼？","三人辦案的件數","轉交紙條的人",0,"書吏只准你密呈。當朝說出姓名就違背承諾。"]],"duel":["大人，沒結案，怎能說他們一件也沒辦？","十八件仍在辦。至於口諭，請准密查。","卷宗尚待查明，請先留下三人。"],"after":[["大人……明早，我還能來嗎？","照舊。那件訴狀，還有人等你回話。"],["大人沒提我的名字吧？","只報件數。紙條只交了御史台。","那我可欠大人一壺酒了！"],["我們的值牌，還得交回去嗎？","先收好。還要補查，我會再來找你。"]],"modern":[["同一批案件還在處理。送簽附件卻只計已結案。","請分列處理中與已結案，重新核對這三位同事的資料。","核對系統紀錄，退回補正"],["小真回覆「只給稽核室看，開會別提我。」","會上只報件數。原訊息依小真同意的範圍私交稽核室。","核對授權，私交稽核室"],["這三個名字仍在名單上。我可以先要求補資料。","請暫列待查，週五前補件，期間維持原班表。","送出補件要求"]],"final":[["週三 09:00","三個人的明天","您好，我是跟您約好的小真。","你讓三人當天就移出名單。週三早上，小真準時回了那通電話。"],["重審後的午後","守口如瓶","說好欠你一杯，半糖少冰對吧？","你守住同事的身分。多等一個工作日，三人經重審移出名單，也多了一道會簽。"],["週二 10:15","還沒蓋下的章","我先把這幾天的紀錄留好，等你消息。","你爭取到補查時間，三人暫時照常上班。你在週五那一格畫了一個圈。"]]},{"night":"月會前夕","alias":"帳房學徒","actor":"業務助理","setting":"商號 · 掌燈時分","intro":[["manager","業務協理","年終排行要寄給全組了，這份可以嗎？"],["me","我","等一下，S17 怎麼全掛在阿傑名下？"],["friend","資深業務・怡君","客戶簽回的報價單我寄你了。年終就看這一筆了。"]],"thought":["報價單上明明是怡君。","可業績最後核給誰了？"],"goals":[["先攔下公布","爭取私下更正"],["公開更正","讓更正留在月會紀錄"]],"arrival":["這身衣服……我是帳房學徒？","功勞簿就要傳閱，這筆賞銀沒問題吧？","得在論功會前對清楚。"],"fork":[2,"先核對資料","草稿就會寄出"],"ace":{"01":"把兩份相同案號的歸屬並排看。哪份有核准？","02":"有核准依據。全組看過這筆了嗎？","12":"存檔時間能證明誰應該領獎金嗎？"},"test":[["這筆能私下處理，關鍵在哪？","全組尚未看到 S17","協理願意認錯",0,"不能代協理承諾。請核對暫緩通知。"],["誰能領這筆獎金，該看哪份？","報價單窗口","核准分配表",1,"報價單只代表服務窗口。"]],"duel":["此筆賞銀尚未公示，請依核准的分配更正。","功勞簿與核准的分配不符。","先擱下這筆，其他人照常領。"],"after":[["總管事悄悄把名字改回來了。","我會把核准的那份收好。"],["敢在論功會上提這事，真有膽量。","至少大家都看見改正了。"],["還要等多久？","先保留這一筆，過七日再核。"]],"modern":[["核准分配表在手，S17 尚未公布。","請在公布前改回怡君，其他筆照常。","私下核對 S17"],["全組手上的草稿與核准分配表不符。","請更正 S17，並將結果列入會議紀錄。","在月會提出更正"],["先保留爭議這一筆。","S17 暫緩一週核定，其他人照常。","標為待確認"]]},{"night":"試用期第 80 天","alias":"見習匠師","actor":"新進工程師","setting":"工部 · 閘房","intro":[["manager","專案經理","昨晚上線後，客戶資料顯示錯誤。明早九點檢討。"],["manager","研發主管","R32 是你改的吧？這段你自己說明。"],["me","我","我會整理昨天的紀錄。"]],"thought":["當時是主管臨時叫我改的……","下週就要評核，怎麼說才有用？"],"goals":[["攤開時間軸","讓補單時間寫進紀錄"],["核實交辦","請前輩私下說明"]],"arrival":["怎麼成了見習匠師？水閘還潰堤了！","明日問責朝會，你自己交代。","先查開閘日誌，還是問昨夜值班的前輩？"],"fork":[0,"調閱紀錄","查版本或變更單"],"ace":{"01":"有交辦和修改時間，還缺哪個流程的時間？","02":"分清私下交辦與能公開的開單時間。","12":"同一筆 R32，哪個時間在前？先後能證明原因嗎？"},"test":[["這兩個時間能證明什麼？","主管導致事故","上線後才開單",1,"要還原事故，還要查錯誤紀錄。時間只能證明先後。"],["前輩同意把原訊息給誰？","私下交專案經理","整個群組",0,"前輩只願私下說明。"]],"duel":["請看開閘與立單的先後，另查潰堤緣由。","口諭與立單時辰有別，請私下核實。","我確曾經手修改，容我會後書面補述。"],"after":[["時序清楚了。潰堤原因，還得另查。","日後臨時改動，也要先備文書。"],["我願作證，別當眾提我。","放心，交辦的事另行核對。"],["文書收到了，尚待覆核。","請將這份說明與原紀錄一併留存。"]],"modern":[["版本清單與 R32 變更單顯示了先後。","紀錄請列明上線後補單，事故原因另查。","送出時間軸"],["前輩同意私下核實，原訊息不貼群組。","請專案經理私下核對當天的交辦。","私下請求核實"],["我有經手修改，責任還要查清楚。","請將我的書面說明併入評核資料。","送交人資覆核"]]}];
+const scenes=[{"guide":{"goal":"三名客服都掛零。你想讓名單明天就改，還是保密追查誰交辦的？","check":"書吏快交班了。「留住書吏」只能在第一輪選。","play":"選到書吏的紙條時，會自動封存，只交給御史台。"},"night":"週一 晚上","alias":"吏部官員","actor":"人資專員","setting":"吏部 · 深夜","intro":[["manager","人資主管","明早九點要開會。裁撤名單已經送簽了，請你再看一次。"],["me","我","收到。等等……客服這三位，這個月都掛零？"],["system","登入人資系統  ▸  組織調整名單","本月處理量"],["friend","客服小真  ·  下午的交接訊息","這件我還在追。我答應她，週三早上九點回電。"]],"thought":["她還在追這件事……","那這個零，算的是什麼？"],"goals":[["明天會後更正名單","先讓三人移出名單"],["保密追查交辦","保護同事，請稽核查明"]],"arrival":["等等，我剛剛不是還在公司嗎？","明日早朝，這三個名字就呈上去。","這三名書吏……是客服組的同事！"],"fork":[0,"調閱公卷","受理簿／呈報底稿"],"ace":{"01":"分清楚。什麼能在堂上說，什麼只許私下交？","02":"這兩份裡，哪一份能數出三人辦過幾件？","12":"名冊的表頭，和勾選的條件問的是同一件事嗎？"},"test":[["三人明明有在辦案，名冊為什麼寫 0 件？","具印人是尚書","只計已結案",1,"這枚印能證明誰呈報，哪裡寫著誰下令？再看入冊條件。"],["要守住承諾，你能在朝上公開什麼？","三人辦案的件數","轉交紙條的人",0,"書吏只准你密呈。當朝說出姓名就違背承諾。"]],"duel":["大人，沒結案，怎能說他們一件也沒辦？","十八件仍在辦。至於口諭，請准密查。","卷宗尚待查明，請先留下三人。"],"after":[["大人……明早，我還能來嗎？","照舊。那件訴狀，還有人等你回話。"],["大人沒提我的名字吧？","只報件數。紙條只交了御史台。","那我可欠大人一壺酒了！"],["我們的值牌，還得交回去嗎？","先收好。還要補查，我會再來找你。"]],"modern":[["同一批案件還在處理。送簽附件卻只計已結案。","請分列處理中與已結案，重新核對這三位同事的資料。","核對系統紀錄，退回補正"],["小真回覆「只給稽核室看，開會別提我。」","會上只報件數。原訊息依小真同意的範圍私交稽核室。","核對授權，私交稽核室"],["這三個名字仍在名單上。我可以先要求補資料。","請暫列待查，週五前補件，期間維持原班表。","送出補件要求"]],"final":[["週三 09:00","三個人的明天","您好，我是跟您約好的小真。","你讓三人當天就移出名單。週三早上，小真準時回了那通電話。"],["重審後的午後","守口如瓶","說好欠你一杯，半糖少冰對吧？","你守住同事的身分。多等一個工作日，三人經重審移出名單，也多了一道會簽。"],["週二 10:15","還沒蓋下的章","我先把這幾天的紀錄留好，等你消息。","你爭取到補查時間，三人暫時照常上班。你在週五那一格畫了一個圈。"]]},{"guide":{"goal":"S17 這筆獎金該算誰的？你想在公布前私下核對，還是在月會公開更正？","check":"第一輪可以「先標待確認」。若先查資料，含 S17 的草稿就會寄給全組。","play":"想想看，哪份資料記著誰拿獎金？同事已經看到哪一版？"},"night":"月會前夕","alias":"帳房學徒","actor":"業務助理","setting":"商號 · 掌燈時分","intro":[["manager","業務協理","年終排行要寄給全組了，這份可以嗎？"],["me","我","等一下，S17 怎麼全掛在阿傑名下？"],["friend","資深業務・怡君","客戶簽回的報價單我寄你了。年終就看這一筆了。"]],"thought":["報價單上明明是怡君。","可業績最後核給誰了？"],"goals":[["先攔下公布","爭取私下更正"],["公開更正","讓更正留在月會紀錄"]],"arrival":["這身衣服……我是帳房學徒？","功勞簿就要傳閱，這筆賞銀沒問題吧？","得在論功會前對清楚。"],"fork":[2,"先核對資料","草稿就會寄出"],"ace":{"01":"把兩份相同案號的歸屬並排看。哪份有核准？","02":"有核准依據。全組看過這筆了嗎？","12":"存檔時間能證明誰應該領獎金嗎？"},"test":[["這筆能私下處理，關鍵在哪？","全組尚未看到 S17","協理願意認錯",0,"不能代協理承諾。請核對暫緩通知。"],["誰能領這筆獎金，該看哪份？","報價單窗口","核准分配表",1,"報價單只代表服務窗口。"]],"duel":["此筆賞銀尚未公示，請依核准的分配更正。","功勞簿與核准的分配不符。","先擱下這筆，其他人照常領。"],"after":[["總管事悄悄把名字改回來了。","我會把核准的那份收好。"],["敢在論功會上提這事，真有膽量。","至少大家都看見改正了。"],["還要等多久？","先保留這一筆，過七日再核。"]],"modern":[["核准分配表在手，S17 尚未公布。","請在公布前改回怡君，其他筆照常。","私下核對 S17"],["全組手上的草稿與核准分配表不符。","請更正 S17，並將結果列入會議紀錄。","在月會提出更正"],["先保留爭議這一筆。","S17 暫緩一週核定，其他人照常。","標為待確認"]]},{"guide":{"goal":"R32 上線後出了錯。你想還原上線和開單的先後，還是私下釐清誰交辦的？","check":"可以先查紀錄，也可以先問前輩。兩輪順序不限，每份資料只能查一次。","play":"如果引用前輩的訊息，記得選「私交專案經理」。"},"night":"試用期第 80 天","alias":"見習匠師","actor":"新進工程師","setting":"工部 · 閘房","intro":[["manager","專案經理","昨晚上線後，客戶資料顯示錯誤。明早九點檢討。"],["manager","研發主管","R32 是你改的吧？這段你自己說明。"],["me","我","我會整理昨天的紀錄。"]],"thought":["當時是主管臨時叫我改的……","下週就要評核，怎麼說才有用？"],"goals":[["攤開時間軸","讓補單時間寫進紀錄"],["核實交辦","請前輩私下說明"]],"arrival":["怎麼成了見習匠師？水閘還潰堤了！","明日問責朝會，你自己交代。","先查開閘日誌，還是問昨夜值班的前輩？"],"fork":[0,"調閱紀錄","查版本或變更單"],"ace":{"01":"有交辦和修改時間，還缺哪個流程的時間？","02":"分清私下交辦與能公開的開單時間。","12":"同一筆 R32，哪個時間在前？先後能證明原因嗎？"},"test":[["這兩個時間能證明什麼？","主管導致事故","上線後才開單",1,"要還原事故，還要查錯誤紀錄。時間只能證明先後。"],["前輩同意把原訊息給誰？","私下交專案經理","整個群組",0,"前輩只願私下說明。"]],"duel":["請看開閘與立單的先後，另查潰堤緣由。","口諭與立單時辰有別，請私下核實。","我確曾經手修改，容我會後書面補述。"],"after":[["時序清楚了。潰堤原因，還得另查。","日後臨時改動，也要先備文書。"],["我願作證，別當眾提我。","放心，交辦的事另行核對。"],["文書收到了，尚待覆核。","請將這份說明與原紀錄一併留存。"]],"modern":[["版本清單與 R32 變更單顯示了先後。","紀錄請列明上線後補單，事故原因另查。","送出時間軸"],["前輩同意私下核實，原訊息不貼群組。","請專案經理私下核對當天的交辦。","私下請求核實"],["我有經手修改，責任還要查清楚。","請將我的書面說明併入評核資料。","送交人資覆核"]]}];
 // The case files use source indexes. Slot order is chosen by the player.
 function newRound(id, goal = 0) {
   return { id, goal, cards: [], selected: [], sealed: [], claim: null };
@@ -1750,28 +1766,30 @@ function soundMenu(){
     btn('dismiss','回到遊戲')+link('retryAudio','重新啟動聲音'));
 }
 function firstVisit(){
-  return r?.id===0 && !played.has(0);
+  return !!r && !played.has(r.id);
 }
 function guide(){
-  const hr=!r || r.id===0;
-  const task=hr
-    ? '明天早朝，三人可能被裁撤。你能在天亮前找到證據，說服尚書嗎？'
-    : '查清資料，在會上用證據支持你的選擇。';
-  const timeLimit=hr ? '「留住書吏」只在第一輪出現。' : '留意卡上的限時線索。';
-  const privacy=hr ? '紙條僅私交御史台。' : '私密證據要交給指定的人。';
+  if(!r)return;
+  const g=d.guide;
+  const step=['intro','thought','goals'].includes(page)?0
+    : ['travel','arrive','office'].includes(page)?1
+    : ['meeting','present','cross','confirm'].includes(page)?2:-1;
   const steps=[
-    ['選本局目標','確認第一份證據前可以換目標。結算時會告訴你是否達成。'],
-    ['查證兩輪','共有 2 個查證點。點卡先看，確認才花 1 個。重看免費。'+timeLimit],
-    ['出牌對質','選開場說法、選兩份證據，再回答最後一問。'+privacy+'遇到反問可換個說法。']
+    ['選本局目標',g.goal,'確認第一份證據前可以換目標。'],
+    ['查證兩輪',g.check,'共 2 個查證點。點卡先看，確認才花 1 點，重看免費。'],
+    ['出牌對質',g.play,'選開場說法、選兩份證據，再回答最後一問。']
   ];
-  const tips=steps.map(([name,description])=>
-    '<li><b>'+name+'</b>'+description+'</li>').join('');
-  dialog('help','Jobus · '+(s?.title||'人事風暴'),'怎麼玩？',
-    '<p>'+task+'</p><ol class="instructions">'+tips+'</ol>'+
-    '<p class="hint">提早入會會放棄剩餘查證點。也可以選「'+(s?.routes[2].name||'先不下結論')+'」，看完故事再試。</p>'+
+  const tips=steps.map(([name,tip,rule],i)=>{
+    const here=i===step;
+    const label=here?'<em>'+(['intro','thought','arrive'].includes(page)?'接下來':'目前步驟')+'</em>':'';
+    return '<li'+(here?' aria-current="step"':'')+'><b>'+name+label+'</b>'+tip+'<span>'+rule+'</span></li>';
+  }).join('');
+  dialog('help',s.role+' · '+s.title,'怎麼玩？',
+    '<ol class="instructions">'+tips+'</ol>'+
+    '<p class="hint">提早入會會放棄剩餘查證點。證據不足時，可以選「'+s.routes[2].name+'」。</p>'+
     '<details class="advanced"><summary>提示王牌怎麼用？</summary>剩 2 個查證點時，自己排好兩份證據。確認前可免費取消，確認後一次扣完，得到一條提示。</details>'+
-    '<small>點左上「職 Jobus」回到選案首頁。</small>',
-    btn('dismiss',r?'繼續這一局':'回到選案'));
+    '<small>點左上「職 Jobus Play Lab」回到選案首頁。</small>',
+    btn('dismiss',page==='end'?'回到結局':'繼續這一局'));
 }
 function closeDialog(resume=false){
   if(resume && coveredDialog){
@@ -1809,6 +1827,10 @@ function scrollToScene(){
 function show(view,html,light='study',song='night'){
   clearTimeout(clock);reel=null;closeDialog();
   page=view;root.dataset.view=view;root.dataset.light=light;
+  const help=$('#help');
+  help.hidden=!r;
+  if(r)help.setAttribute('aria-label','怎麼玩 · '+s.title);
+  else help.removeAttribute('aria-label');
   app.innerHTML=html;
   sound.theme(song,r?.id||0);
   scrollToScene();
@@ -1867,7 +1889,7 @@ function sequence(lines,act,cta){
 }
 const reelArea='<div class="beats"></div><div class="transport"></div>';
 function intro(){
-  const navigation=firstVisit()?'<p class="navHint">點左上「職 Jobus」可回到選案首頁</p>':'';
+  const navigation=firstVisit()?'<p class="navHint">點左上「職 Jobus Play Lab」回選案</p>':'';
   show('intro',strip(d.night+'　·　'+s.time)+navigation+
   '<div class="thread"><div class="threadTitle">'+icon('msg')+' 公司訊息　/　'+s.role+'</div>'+reelArea+'</div>','city','city');
   sequence(d.intro.map(([kind,who,t])=>kind==='system'?{
@@ -1881,7 +1903,7 @@ function thought(){
 }
 function goals(){
   const message=firstVisit() && !r.entered
-    ? '今晚最多查兩份資料。明早，你要用證據說服尚書。'
+    ? (r.id===0?'今晚最多查兩份資料。明早，你要用證據說服尚書。':'最多查兩份資料。確認第一份證據前，可以換目標。')
     : '確認第一份證據前，可以更換目標。';
   const choices=d.goals.map(([name,desc],i)=>{
     const chosen=r.goalChosen && r.goal===i;
@@ -1956,7 +1978,7 @@ function searchDesk(){
   if(plan){
     info=count?'已排「'+s.sources[order[0]].name+'」。再選一份，確認前可重排。':
       '自己排好兩份，確認後一次花完 2 個查證點，獲得一條提示。';
-  }else if(!count && firstVisit()){
+  }else if(!count && firstVisit() && r.id===0){
     info=folded?'先看兩份公卷的用途。確認查公卷後，書吏就會交班。':
       '點卡先看，確認查證才花 1 個查證點。書吏只在第一輪等你。';
   }else if(count===2){

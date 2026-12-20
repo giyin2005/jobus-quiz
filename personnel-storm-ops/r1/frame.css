@@ -1,14 +1,31 @@
 #storm-r1 header{padding-right:94px}
-@media(max-width:411px){
-#storm-r1 #sound{padding:0;width:44px}
-#storm-r1 #sound span{display:none}
-#storm-r1 #help{padding-inline:9px}
+@media(max-width:539px){
+#storm-r1 header{padding-left:12px;padding-right:92px}
+#storm-r1 #brand{font-size:18px;gap:7px}
+#storm-r1 #help,#storm-r1 #sound{padding-inline:9px}
 #storm-r1 header,#storm-r1 nav{gap:4px}
 }
-@media(max-width:360px){
-#storm-r1 header{padding-left:9px;padding-right:90px}
-#storm-r1 #brand{font-size:17px;gap:6px}
-#storm-r1 #brand span{width:25px;height:26px;font-size:16px}
-#storm-r1 #help{padding-inline:8px}
+@media(max-width:467px){
+#storm-r1:not([data-view=home]) #sound{padding:0;width:44px}
+#storm-r1:not([data-view=home]) #sound span{display:none}
+}
+@media(max-width:422px){
+#storm-r1 header{padding-left:10px;padding-right:90px}
+#storm-r1 #brand{font-size:16px;gap:6px}
+#storm-r1 #brand span{width:26px;height:26px;font-size:16px}
+#storm-r1 #help{padding-inline:8px;font-size:14px}
 #storm-r1 #help svg{display:none}
+}
+@media(max-width:368px){
+#storm-r1:not([data-view=home]) #brand b{white-space:normal;width:68px}
+#storm-r1 #sound{padding:0;width:44px}
+#storm-r1 #sound span{display:none}
+}
+@media(max-width:319px){
+#storm-r1 header{padding-left:8px;gap:3px}
+#storm-r1 #brand{font-size:14px;gap:5px}
+#storm-r1 #brand span{width:23px;height:24px;font-size:15px}
+#storm-r1:not([data-view=home]) #brand b{width:56px}
+#storm-r1 #help{padding-inline:5px;font-size:13px}
+#storm-r1 nav{gap:3px}
 }

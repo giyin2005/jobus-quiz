@@ -6,7 +6,7 @@ function add(key, role, label, title, paragraphs, links) {
   if (key !== 'home' && !links.some(x=>x[0]==='home')) links.push(['home','重新選案']);
   scenes.push({key,role,label,title,paragraphs,links});
 }
-add('home',-1,'Jobus　職客卡牌','人事風暴',['選一則訊息，揭開明天會議的真相。'],cases.map((s,id)=>['case'+id,s.title,s.hook]));
+add('home',-1,'Jobus Play Lab','人事風暴',['選一則訊息，揭開明天會議的真相。'],cases.map((s,id)=>['case'+id,s.title,s.hook]));
 cases.forEach((s,id)=>{
   const entry='case'+id;
   add(entry,id,s.time+'　'+s.from,s.title,['「'+s.message+'」',s.story,s.stakes,'先選本局目標。你有 2 個查證點，確認查證才花 1 個。'],
@@ -97,7 +97,8 @@ else{
   const tag=(key,content)=>'<section class="leaf" id="'+key+'">'+content+'</section>';
   const cards=cases.map((s,i)=>`<a class="case c${i}" href="#case${i}"><span class="art"><span class="portrait p${i}"></span><span class="number">${'壹貳參'[i]}</span></span><span class="paper"><span class="role"><b>${s.suit} ${s.role}</b><small>${s.en}</small></span><strong>${s.title}</strong><span class="hook">${s.hook}</span><span class="open">${s.time}　查看訊息 →</span></span></a>`).join('');
   const home=`<div class="lobby"><div class="title"><div class="ornament"><i></i>職 場 狼 人 殺<i></i></div><h1>人事風暴</h1><p>點一張職務卡，開始你的故事。</p></div><div class="deck">${cards}</div><small>翻頁版　·　靜態閱讀，不含配樂及動畫</small></div>`;
-  process.stdout.write(scenes.slice(1).map(({key,role,label,title,paragraphs,links})=>
+  const brand='<a class="readerHome" href="#home" aria-label="職 Jobus Play Lab，回到選案首頁">職 Jobus Play Lab</a>';
+  process.stdout.write(brand+scenes.slice(1).map(({key,role,label,title,paragraphs,links})=>
     tag(key,`<div class="sheet"><div class="scene"><span class="portrait p${role}"></span><div><small>${label}</small><h2>${title}</h2></div></div><div class="inside">
     ${paragraphs.map(t=>'<p>'+t+'</p>').join('')}
     <div class="choices">${links.map(([dest,name,hint])=>`<a href="#${dest}" class="${dest==='home'?'link':'say'}"><span><b>${name}</b>${hint||''}</span>→</a>`).join('')}</div></div></div>`)).join('')+tag('home',home));

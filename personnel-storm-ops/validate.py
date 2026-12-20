@@ -49,6 +49,8 @@ def check_scenes(scenes, cases):
     for index,scene in enumerate(scenes):
         case=cases[index]
         assert scene['actor']==case['role']
+        for key in ('goal','check','play'):
+            assert isinstance(scene['guide'][key],str) and scene['guide'][key].strip()
         for key in ('night','alias','setting','actor'):
             assert scene[key]
         for key,size in [('thought',2),('goals',2),('arrival',3),('fork',3),('test',2),('duel',3),('after',3),('modern',3)]:

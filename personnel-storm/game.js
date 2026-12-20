@@ -65,28 +65,30 @@ function soundMenu(){
     btn('dismiss','回到遊戲')+link('retryAudio','重新啟動聲音'));
 }
 function firstVisit(){
-  return r?.id===0 && !played.has(0);
+  return !!r && !played.has(r.id);
 }
 function guide(){
-  const hr=!r || r.id===0;
-  const task=hr
-    ? '明天早朝，三人可能被裁撤。你能在天亮前找到證據，說服尚書嗎？'
-    : '查清資料，在會上用證據支持你的選擇。';
-  const timeLimit=hr ? '「留住書吏」只在第一輪出現。' : '留意卡上的限時線索。';
-  const privacy=hr ? '紙條僅私交御史台。' : '私密證據要交給指定的人。';
+  if(!r)return;
+  const g=d.guide;
+  const step=['intro','thought','goals'].includes(page)?0
+    : ['travel','arrive','office'].includes(page)?1
+    : ['meeting','present','cross','confirm'].includes(page)?2:-1;
   const steps=[
-    ['選本局目標','確認第一份證據前可以換目標。結算時會告訴你是否達成。'],
-    ['查證兩輪','共有 2 個查證點。點卡先看，確認才花 1 個。重看免費。'+timeLimit],
-    ['出牌對質','選開場說法、選兩份證據，再回答最後一問。'+privacy+'遇到反問可換個說法。']
+    ['選本局目標',g.goal,'確認第一份證據前可以換目標。'],
+    ['查證兩輪',g.check,'共 2 個查證點。點卡先看，確認才花 1 點，重看免費。'],
+    ['出牌對質',g.play,'選開場說法、選兩份證據，再回答最後一問。']
   ];
-  const tips=steps.map(([name,description])=>
-    '<li><b>'+name+'</b>'+description+'</li>').join('');
-  dialog('help','Jobus · '+(s?.title||'人事風暴'),'怎麼玩？',
-    '<p>'+task+'</p><ol class="instructions">'+tips+'</ol>'+
-    '<p class="hint">提早入會會放棄剩餘查證點。也可以選「'+(s?.routes[2].name||'先不下結論')+'」，看完故事再試。</p>'+
+  const tips=steps.map(([name,tip,rule],i)=>{
+    const here=i===step;
+    const label=here?'<em>'+(['intro','thought','arrive'].includes(page)?'接下來':'目前步驟')+'</em>':'';
+    return '<li'+(here?' aria-current="step"':'')+'><b>'+name+label+'</b>'+tip+'<span>'+rule+'</span></li>';
+  }).join('');
+  dialog('help',s.role+' · '+s.title,'怎麼玩？',
+    '<ol class="instructions">'+tips+'</ol>'+
+    '<p class="hint">提早入會會放棄剩餘查證點。證據不足時，可以選「'+s.routes[2].name+'」。</p>'+
     '<details class="advanced"><summary>提示王牌怎麼用？</summary>剩 2 個查證點時，自己排好兩份證據。確認前可免費取消，確認後一次扣完，得到一條提示。</details>'+
-    '<small>點左上「職 Jobus」回到選案首頁。</small>',
-    btn('dismiss',r?'繼續這一局':'回到選案'));
+    '<small>點左上「職 Jobus Play Lab」回到選案首頁。</small>',
+    btn('dismiss',page==='end'?'回到結局':'繼續這一局'));
 }
 function closeDialog(resume=false){
   if(resume && coveredDialog){
@@ -124,6 +126,10 @@ function scrollToScene(){
 function show(view,html,light='study',song='night'){
   clearTimeout(clock);reel=null;closeDialog();
   page=view;root.dataset.view=view;root.dataset.light=light;
+  const help=$('#help');
+  help.hidden=!r;
+  if(r)help.setAttribute('aria-label','怎麼玩 · '+s.title);
+  else help.removeAttribute('aria-label');
   app.innerHTML=html;
   sound.theme(song,r?.id||0);
   scrollToScene();
@@ -182,7 +188,7 @@ function sequence(lines,act,cta){
 }
 const reelArea='<div class="beats"></div><div class="transport"></div>';
 function intro(){
-  const navigation=firstVisit()?'<p class="navHint">點左上「職 Jobus」可回到選案首頁</p>':'';
+  const navigation=firstVisit()?'<p class="navHint">點左上「職 Jobus Play Lab」回選案</p>':'';
   show('intro',strip(d.night+'　·　'+s.time)+navigation+
   '<div class="thread"><div class="threadTitle">'+icon('msg')+' 公司訊息　/　'+s.role+'</div>'+reelArea+'</div>','city','city');
   sequence(d.intro.map(([kind,who,t])=>kind==='system'?{
@@ -196,7 +202,7 @@ function thought(){
 }
 function goals(){
   const message=firstVisit() && !r.entered
-    ? '今晚最多查兩份資料。明早，你要用證據說服尚書。'
+    ? (r.id===0?'今晚最多查兩份資料。明早，你要用證據說服尚書。':'最多查兩份資料。確認第一份證據前，可以換目標。')
     : '確認第一份證據前，可以更換目標。';
   const choices=d.goals.map(([name,desc],i)=>{
     const chosen=r.goalChosen && r.goal===i;
@@ -271,7 +277,7 @@ function searchDesk(){
   if(plan){
     info=count?'已排「'+s.sources[order[0]].name+'」。再選一份，確認前可重排。':
       '自己排好兩份，確認後一次花完 2 個查證點，獲得一條提示。';
-  }else if(!count && firstVisit()){
+  }else if(!count && firstVisit() && r.id===0){
     info=folded?'先看兩份公卷的用途。確認查公卷後，書吏就會交班。':
       '點卡先看，確認查證才花 1 個查證點。書吏只在第一輪等你。';
   }else if(count===2){
