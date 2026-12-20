@@ -14,10 +14,14 @@ with sync_playwright() as pw:
  for w,h in sizes:
     p.set_viewport_size(dict(width=w,height=h))
     assert p.locator('#start').evaluate("e=>e.getBoundingClientRect().bottom<=innerHeight"),w
+ def play(k):
+    # PPT can wait for a Web Lock. Read the next card before issuing another key.
+    n=p.locator('#card .number b').inner_text()
+    p.keyboard.press(dict(a='ArrowRight',d='ArrowUp',r='ArrowLeft')[k])
+    p.wait_for_function("n=>!document.querySelector('#report').hidden || n!==document.querySelector('#card .number b').textContent",arg=n)
  p.locator('#start').tap()
  for i in range(12):
-    p.keyboard.press('ArrowLeft')
-    p.wait_for_timeout(30)
+    play('r')
  p.wait_for_selector('#report')
  for w,h in sizes:
     p.set_viewport_size(dict(width=w,height=h))
@@ -31,8 +35,7 @@ with sync_playwright() as pw:
     p.locator('#close').tap()
  p.locator('#borrow').tap()
  for k in "adaaadaadarrrr":
-    p.keyboard.press(dict(a='ArrowRight',d='ArrowUp',r='ArrowLeft')[k])
-    p.wait_for_timeout(30)
+    play(k)
  assert '＋2 點' in p.locator('.payout').inner_text()
  p.locator('#same').tap()
  p.locator('input[value="tea"]').tap()

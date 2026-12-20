@@ -1,4 +1,4 @@
-import {validate,newRound,challengeStatus,challengeDetails,choose,current,result,gesture,stats,moves} from './engine.mjs'
+import {validate,newRound,challengeStatus,challengeDetails,choose,current,result,gesture,stats,moves,endings,titleReason} from './engine.mjs'
 import {createProgress} from './progress.mjs'
 import {createSound} from './audio.mjs'
 import {createCounts} from './counts.mjs'
@@ -105,7 +105,7 @@ function fillCard(target,index){
     <div class="stamp"></div>
   </div>
   <div class="bio">
-    <div class="name"><h2>${escape(c.name)}${c.urgent?icon('verified'):''}</h2>
+    <div class="name"><h2>${escape(c.name)}${c.urgent?'<svg role="img" aria-label="急件"><use href="#verified"/></svg>':''}</h2>
     <span>${icon('timer')}${saving?6:c.accept.time} 分鐘</span></div>
     <p>${escape(c.quote)}</p>
   </div>`
@@ -143,7 +143,7 @@ function react(move){
   card.querySelector('.face').innerHTML=expression(target)
   const stamp=card.querySelector('.stamp')
   const projected=move?choose(data,state,move):state
-  if(state.challenge)mission(projected)
+  if(state.challenge && (drag || !move))mission(projected)
   if(!move){stamp.replaceChildren();return}
   stamp.innerHTML=labels[move]+'<div class="changes">'+changes(projected.log.at(-1))+'</div>'
 }
@@ -245,6 +245,7 @@ document.addEventListener('keydown',e=>{
 })
 const starterDeck=['report','calendar','mail','bill','coffee','cake','bug','pitch','archive','tea','cat','devil']
 const wallet=createProgress()
+const targets={urgent:'急件全交，準時走',v9:'改完還有精神'}
 const gear={ppt:'用上次那份 PPT 改',tea:'先喝一口珍奶'}
 function toolNote(e){
   return e.tool==='ppt'?'舊檔省了 3 分鐘':e.tool==='tea'?'喝珍奶，精神加 6（上限 100）':''
@@ -278,7 +279,7 @@ function mission(view,now){
       tip=step+'・精神 '+d.energy+'/'+d.threshold
     }
   }else{
-    tip=state.log.length===0?'藍勾是今天要交的急件':state.time<0?'已經加班了':state.time===0?'六點了，別再接啦！':'今天能準時走嗎？'
+    tip=state.log.length===0?'名字旁有藍勾，今天就要交':state.time<0?'已經加班了':state.time===0?'六點了，別再接啦！':'今天能準時走嗎？'
   }
   const badge=view.tool?(view.tool==='ppt'?'PPT':'珍奶')+(view.used?' ✓':''):''
   bar.classList.toggle('warning',failed)
@@ -298,7 +299,7 @@ function challengeMenu(base,same){
     return false
   })
   const pick=pitch && info.won.includes('urgent') && !info.won.includes('v9')?'v9':'urgent'
-  const reward=k=>info.won.includes(k)?'已領獎':'首勝 +2 點'
+  const reward=k=>info.won.includes(k)?'已領獎':'首次成功 +2 點'
   function choice(group,id,name,desc,tag,disabled=false,checked=false){
     return `<label class="pick"><input type="radio" name="${group}" value="${id}" ${disabled?'disabled':''} ${checked?'checked':''}>
       <span><strong>${name}</strong>${desc?'<small>'+desc+'</small>':''}</span><b>${tag}</b></label>`
@@ -306,18 +307,21 @@ function challengeMenu(base,same){
   function item(k,desc,enabled){
     const owned=info.owned.includes(k)
     const trial=k==='ppt' && !info.trialUsed && !owned
-    return choice('tool',k,gear[k],desc,!enabled?'這副用不到':owned?'已解鎖':trial?'免費借一次':'2 點解鎖',!enabled || (!owned && !trial && info.points<2))
+    const unavailable=k==='ppt'?'這副沒 V8':'沒有 5 分鐘內的工作'
+    const locked=!owned && !trial && info.points<2
+    const tag=!enabled?unavailable:owned?'已解鎖':trial?'免費借一次':locked?'還差 2 點':'2 點解鎖'
+    return choice('tool',k,gear[k],desc,tag,!enabled || locked)
   }
   panel(!state?'今天帶什麼？':same?'同一副牌再試':'換一副牌',`
-    <p class="balance">下班獎金 <b>${info.points} 點</b> · 每個挑戰只發一次獎金</p>
+    <p class="balance">下班獎金 <b>${info.points} 點</b> · 每個挑戰只發一次</p>
     <fieldset><legend>這次想挑戰哪一個？</legend>
-      ${choice('challenge','urgent','急件全交，準時走','有藍勾的都要接，最晚六點做完。',reward('urgent'),false,pick==='urgent')}
-      ${choice('challenge','v9','改完還有精神','接下 V8 和 V9，結算精神至少 65。',pitch?reward('v9'):'這副沒 V8',!pitch,pick==='v9')}
-      ${choice('challenge','','自由玩','','不計獎金')}
+      ${choice('challenge','urgent',targets.urgent,'有藍勾的都要接，最晚六點做完。',reward('urgent'),false,pick==='urgent')}
+      ${choice('challenge','v9',targets.v9,'接 V8、V9，結算精神值至少 65。',pitch?reward('v9'):'這副沒 V8',!pitch,pick==='v9')}
+      ${choice('challenge','','自由玩','','不發下班獎金')}
     </fieldset>
-    <fieldset><legend>帶一件工具，自動用一次</legend>
-      ${item('ppt','接 V9 只花 6 分鐘，省下 3 分鐘。',pitch)}
-      ${item('tea','第一次接 5 分鐘內的工作，精神再加 6。',short)}
+    <fieldset><legend>最多帶一件工具，自動用一次</legend>
+      ${item('ppt','接 V9 花 6 分鐘，接了才算用過。',pitch)}
+      ${item('tea','第一次接 5 分鐘內的工作，精神值多 6。',short)}
       ${choice('tool','','空手上班','','',false,true)}
     </fieldset>
     <small>${info.persistent?'解鎖後可重複帶，進度只存在這個瀏覽器。':'無法儲存，關閉或重整後進度會消失。'}</small>
@@ -327,7 +331,8 @@ function challengeMenu(base,same){
     const tool=select('tool')
     const borrow=tool==='ppt' && !info.trialUsed && !info.owned.includes(tool)
     const buy=tool && !info.owned.includes(tool) && !borrow
-    el('go').textContent=buy?'花 2 點解鎖，開始挑戰':borrow?'借舊檔，開始挑戰':select('challenge')?'開始挑戰':'開始這局'
+    const action=select('challenge')?'開始挑戰':'開始這局'
+    el('go').textContent=(buy?'花 2 點解鎖，':borrow?'借舊檔，':'')+action
     el('go').onclick=()=>{
       if(buy && !wallet.buy(tool) && !wallet.get().owned.includes(tool)){
         challengeMenu(base,same)
@@ -340,6 +345,27 @@ function challengeMenu(base,same){
   }
   for(const input of dialog.querySelectorAll('input'))input.onchange=update
   update()
+}
+function replayTip(info,canBorrow,missed){
+  if(canBorrow){
+    const goal=missed?'先接藍勾急件':'留時間給急件'
+    return goal+'，準時交齊拿 2 點。借上次那份 PPT，改 V9 省 3 分鐘。'
+  }
+  if(!info.won.includes('urgent')){
+    if(missed)return '同一副牌再試，先把名字旁有藍勾的 '+state.base.filter(id=>data.cards[id].urgent).length+' 件工作接下來。'
+    if(state.time<0)return '同一副牌再試，先交急件，其他工作少接至少 '+(-state.time)+' 分鐘。'
+    return '同一副牌再試，選「急件全交，準時走」拚 2 點。'
+  }
+  if(!info.won.includes('v9')){
+    if(!state.base.includes('pitch'))return '換一副牌找簡報寶寶 V8，才有機會挑戰「改完還有精神」。'
+    const d=challengeDetails(data,state)
+    if(d.v9Failure==='chain-limit')return '同一副牌再試，少接一件會追加的工作，留個位置給 V9。'
+    if(d.v9Failure==='missed-v9')return '同一副牌再試，這次接下 V9，結算時留住 65 精神值。'
+    if(!info.owned.includes('tea') && info.points>=2 && state.base.some(id=>data.cards[id].accept.time<=5))
+      return '同一副牌再試，花 2 點解鎖「先喝一口珍奶」，拚「改完還有精神」。'
+    return '同一副牌再試，接下 V8 和 V9，結算時留住 65 精神值。'
+  }
+  return state.time<0?'同一副牌再試，看看能不能把下班時間拉回六點。':'換一副牌，偶爾會接到離職或外星邀約。'
 }
 function showReport(){
   const {title,clock,highlight}=result(data,state)
@@ -355,10 +381,11 @@ function showReport(){
   const spent=state.log.find(e=>e.tool)
   const point=data.cards[highlight.id].rare?highlight:state.log.find(e=>e.id==='pitch9') || highlight
   const timeOff=state.time<0?'加班 '+(-state.time)+' 分鐘':'準時下班'
-  let left=60
-  const over=state.log.find(e=>(left+=e.changes.time)<0)
-  const fact=over?'接下「'+data.cards[over.id].name+'」就加班了。':missed?'有 '+missed+' 件急件沒交。':'急件全交，還剩 '+state.time+' 分鐘。'
-  const hook=canBorrow?'借你上次那份 PPT，改 V9 省 3 分鐘。急件全交又準時走，拿 2 點。':info.points?'下一局花 2 點，就能解鎖一件工具。':info.won.length===2?'兩件工具都到手了，換一副牌試試？':'換個選擇，完成挑戰拿 2 點。'
+  const reason=titleReason(data,state,title)
+  const hook=replayTip(info,canBorrow,missed)
+  const outcome=ch.done?'挑戰成功':state.challenge?'挑戰沒過':'自由玩'
+  const award=prize?'＋2 點':ch.done?'已領過':'＋0 點'
+  const goal=state.challenge?targets[state.challenge]+' · '+ch.label:''
   el('play').hidden=true
   card.replaceChildren()
   const report=el('report')
@@ -371,10 +398,11 @@ function showReport(){
       <p>${escape(line)}</p>
     </article>
     <section class="review">
-      <div class="payout"><b>${ch.done?'挑戰成功':ch.failed?'挑戰沒過':'下班獎金'} ${prize?'＋2 點':ch.done?'・已領過':'＋0 點'}</b>目前 ${info.points} 點</div>
-      <p>${ch.label || escape(fact)}${spent?' · '+toolNote(spent):''}</p>
+      <p class="why"><b>稱號由來</b>${escape(reason)}</p>
+      <div class="payout"><b>${outcome} · ${award}</b><span>下班獎金　目前 ${info.points} 點</span></div>
+      ${goal || spent?'<p class="goal">'+[goal,spent?toolNote(spent):''].filter(Boolean).join(' · ')+'</p>':''}
       <p class="hook">${hook}</p>
-      ${canBorrow?'<button id="borrow" class="primary">用舊檔再試一局 '+icon('again')+'</button>':''}
+      ${canBorrow?'<button id="borrow" class="primary">借 PPT 拚急件全交、準時走 '+icon('again')+'</button>':''}
       <div class="retries"><button id="same">同一副牌再試</button><button id="replay">換一副牌</button></div>
       <div class="highlight">${point.id==='pitch9'?'<img src="'+scene('v9')+'" alt="">':''}<div>今日最有戲　<b>${escape(data.cards[point.id].name)}</b><p>${point.id==='pitch9'?'才交 V8，V9 又來了。':''}${escape(point.reply)}</p></div></div>
       <div class="totals">${summary.map(([label,n])=>'<span>'+label+'<b>'+n+'</b></span>').join('')}</div>
@@ -426,6 +454,14 @@ function panel(title,body){
 el('close').onclick=()=>dialog.close()
 el('guide').disabled=true
 dialog.onclick=e=>{if(e.target===dialog && (e.clientX<dialog.getBoundingClientRect().left || e.clientX>dialog.getBoundingClientRect().right || e.clientY<dialog.getBoundingClientRect().top || e.clientY>dialog.getBoundingClientRect().bottom))dialog.close()}
+const titleRules=[
+  '接下離職小天使的邀約。','接下外星總部特派員的任務。',
+  '留到明天至少 60 分，或選「明天再做」至少 7 次。',
+  '主管好感低於 35，或選「先不接」至少 10 次。',
+  '選「我來做」至少 9 次。','精神值低於 30。',
+  '急件全交、準時下班，主管好感至少 80，精神值至少 65，留到明天最多 22 分。',
+  '加班。','其餘準時下班的情況。'
+]
 el('guide').onclick=()=>{
   if(busy)return
   panel('怎麼守住下班時間？',`
@@ -436,16 +472,25 @@ el('guide').onclick=()=>{
     <p class="defer">${icon('defer')}<b>上滑明天再做</b>　留到明天。</p>
     <p class="accept">${icon('heart')}<b>右滑我來做</b>　花掉卡上的分鐘數。</p>
   </div>
-  <p>慢慢讀，時間只跟著選擇走。用超過 60 分鐘就算加班。可用方向鍵或下方按鈕，隨時按 ${icon('history')} 回顧選擇。</p>
-  <p><b>拿到「交完就走」</b><br>準時完成所有 ${icon('verified')} 急件，保留 65 精神、80 主管好感，留到明天的工作不超過 22 分。外星和離職邀約另有特殊結局。</p>
-  <p><b>同一副牌再試</b><br>首局自由玩。結算後可重玩原本 12 張，後續工作看你怎麼選。右滑一下簡報寶寶 V8，看看誰會回來。</p>
-  <p>選挑戰才有獎金。每個挑戰第一次過關拿 2 點，換一件工具。每局能帶一件，用過下局還能帶。獎金與工具只存在此瀏覽器，借來的 PPT 在接下 V9 時用掉。</p>
+  <p>名字旁有 ${icon('verified')} 藍勾的是急件。拖曳看變化，放開前拉回就能取消。方向鍵或按鈕會直接送出。按 ${icon('history')} 能看紀錄，送出後不能改。</p>
+  <p>只有接工作才扣時間。17:00 開始，最早 18:00 下班，剩 0 分也算準時。加班照樣玩到最後一張。</p>
+  <details class="rules"><summary>《交完就走》等九種稱號怎麼拿？</summary>
+    <p>每局只拿一個，從上往下看，先符合的算。挑戰成功也可能拿到不同稱號。</p>
+    <ol>${endings.map((key,i)=>'<li><b>'+escape(data.endings[key][0])+'</b>　'+titleRules[i]+'</li>').join('')}</ol>
+    <p>固定牌組沒有稀有邀約。「換一副牌」有兩成機會遇到一張，離職與外星各占一半。</p>
+  </details>
+  <details class="rules"><summary>怎麼重玩、拿下班獎金？</summary>
+    <p>第一次先自由玩。結算後選「同一副牌再試」或「換一副牌」，就能選挑戰和工具。領過下班獎金或用過試借的舊檔，重開後也能選。</p>
+    <p>「同一副牌再試」保留原本 12 張的順序。接下 V8 會追加 V9，最多只能追加 3 張，額滿就不會再來。</p>
+    <p>急件全接、準時走，或接 V8、V9 並在結算時保有至少 65 精神值。每次只選一個挑戰，第一次成功拿 2 點。自由玩不發下班獎金。</p>
+    <p>花 2 點解鎖一件工具，以後每局可選一件。免費借用「用上次那份 PPT 改」，接 V9 才用掉。進度只存在這個瀏覽器，重整會中斷這局。</p>
+  </details>
   ${state && document.querySelector('nav [data-audio][aria-pressed=true]')?
     '<button id="restartSound">'+icon('again')+'重新啟動聲音</button>':''}
   ${counts.enabled?`<div class="privacy">${consentOption('guideOptIn')}
   <p>同意後，僅在這次開啟的頁面生效。中途開啟從下一局開始，關閉後立即停止後續傳送。已送出的匿名紀錄無法個別辨識或撤回。</p>
   <p>統計用於改善遊戲，事件只寫入 Vercel 短期日誌。平台可能另存 IP 等連線資料。</p></div>`:''}
-  <small>Jobus Play Lab　•　Game 03　•　V0.2 試玩版</small>`)
+  <small>Jobus Play Lab　•　Game 03　•　V0.2 精修試玩版</small>`)
   if(el('restartSound'))el('restartSound').onclick=()=>{
     sound.restart()
     dialog.close()
@@ -475,7 +520,7 @@ async function load(){
   }catch{
     el('welcome').hidden=true
     el('play').hidden=true
-    el('loading').innerHTML='工作卡片暫時連不上，請再試一次。<button class="primary">重新載入</button>'
+    el('loading').innerHTML='工作卡片載入失敗。確認網路連線後再試。<button class="primary">重新載入</button>'
     el('loading').querySelector('button').onclick=load
   }
 }

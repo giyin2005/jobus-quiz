@@ -548,3 +548,28 @@ legend{font-size:16px;font-weight:800;padding:0 0 4px}
   .review>p{font-size:13px;line-height:1.36}
   #borrow{margin-top:6px;min-height:40px;font-size:16px}
 }
+
+/* Keep the postcard intact. Explain the outcome beneath the picture. */
+.review .why{margin:0 0 7px;display:flex;align-items:baseline;gap:8px;color:var(--ink)}
+.why b{background:#efe7fc;color:#5c3893;padding:2px 7px;border-radius:8px;font-size:12px;flex:none}
+.payout span{font-size:12px;color:#665775}
+.review .goal{font-size:13px}
+.review .hook{border-top:1px dashed #dfcee8;padding-top:7px;margin-top:7px}
+.rules{border-top:1px solid #ece3f5;padding:8px 0;line-height:1.6;font-size:14px}
+.rules summary{cursor:pointer;color:#60369c;font-weight:800;padding:4px 0;font-size:16px}
+.rules ol{padding-left:1.6em}
+.rules li{margin:6px 0}
+.pick:has(input:disabled) b{color:#6b4b53}
+.pick:has(input:disabled) small,.pick:has(input:disabled) strong{color:#676071}
+@media(max-width:934px) and (orientation:portrait){
+  .review{padding-top:13px}
+  .review .why{margin-bottom:4px}
+  .review .hook{margin-top:4px;padding-top:4px}
+  #borrow{margin-top:7px}
+}
+@media(max-width:360px),(max-height:535px) and (orientation:landscape){
+  .payout b{font-size:15px}
+  .payout span{font-size:12px}
+  .review .why{font-size:13px}
+  .review .hook{font-size:13px}
+}

@@ -177,3 +177,32 @@ export function gesture(x,y,width){
   if(-y>=threshold && -y>Math.abs(x)*1.28) return 'defer'
   return null
 }
+
+// Explain the title already selected by result, independently of the challenge.
+export function titleReason(data,state,title){
+  const {count,boss,energy,debt,time,log}=state
+  switch(title){
+    case 'angel': return '你聽了離職小天使的話，寄出離職信'
+    case 'ufo': return '你答應外星總部，去火星跑業務'
+    case 'debt':
+      if(count.defer<7) return `留到明天的工作累積了 ${debt} 分鐘`
+      if(debt<60) return `你選了 ${count.defer} 次「明天再做」`
+      return `${count.defer} 次「明天再做」，留到明天 ${debt} 分鐘`
+    case 'cold':
+      if(count.reject<10) return `主管好感剩 ${boss}，低於 35`
+      if(boss>=35) return `你說了 ${count.reject} 次「先不接」`
+      return `${count.reject} 次「先不接」，主管好感剩 ${boss}`
+    case 'love': return `你說了 ${count.accept} 次「我來做」`
+    case 'burnout': return `精神值只剩 ${energy}，低於 30`
+    case 'keeper': return `急件全交，準時下班，主管好感 ${boss}`
+    case 'awkward': return `工作花了 ${60-time} 分鐘，加班 ${-time} 分鐘`
+    case 'escape': {
+      const missed=log.filter(e=>data.cards[e.id].urgent && e.move!=='accept').length
+      if(missed) return `準時下班，還有 ${missed} 件急件沒交`
+      if(boss<80) return `準時下班，主管好感 ${boss}，未滿 80`
+      if(energy<65) return `準時下班，精神值 ${energy}，未滿 65`
+      return `留到明天 ${debt} 分鐘，超過 22 分鐘`
+    }
+    default: return ''
+  }
+}
