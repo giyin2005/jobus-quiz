@@ -1,8 +1,26 @@
+# 《明日早朝》V0.2.1-R2 本機驗收
+
+- 採用證據：負責人確認七項修改、左上「職 Jobus」回選案與首局引導，要求三結局實走和自查。詳見 [開工條件](r2/PLAN.md)、[自查表](r2/REVIEW.md) 及 [BRIEF](BRIEF.md)。
+- 回歸結果：PASS
+- 回歸證據：[觸控四局](r2/evidence/walk.txt)、[單檔](r2/evidence/standalone.txt)、[對話版](r2/evidence/inline.txt)、[規則](r2/evidence/rules.txt)、[資料驗證](r2/evidence/schema.txt)、[音訊](r2/evidence/audio.txt)、[對話版音訊](r2/evidence/frame-audio.txt)、[本機 HTTP 及停用 JS](r2/evidence/http.txt)。
+
+遊戲提交 7e054999d5c3c5abdda2a5cf10fe6f0bc54b2262。單檔 SHA-256 b32e337ef16c166b8189fd557ac6517a4f4baf2a5f2920a89e280e6d0730200f。初版檢查 [R1](r2/evidence/r1-baseline.txt) 後確認原有風險，再以本次開工條件檢查 R2。演出和出牌規則共用。對話版只在支援的環境暫存，遊戲不送出統計。單檔與對話版的外框及備援不同。
+
+1. 用 r2/walk.py 在 390×844、繁體中文的 Chromium 啟用動畫與觸控。四局各開新頁，從選案首頁依序點到現代回覆、結局與返回。點按可略過的對話，不以耗時推估首玩節奏。只讀畫面斷言，未寫入局內變數。另測選目標前鎖定、說明後回到扣點確認、取消返回、放棄剩餘點數、重答與同案重玩。
+2. [首局](r2/evidence/home.png) · [玩法](r2/evidence/help.png) · [目標](r2/evidence/goal.png) · [查證](r2/evidence/desk.png) · [風險](r2/evidence/cost.png) · [提示王牌](r2/evidence/ace.png) · [早朝三步](r2/evidence/meeting.png) · [密件](r2/evidence/sealed.png) · [最後一問](r2/evidence/question.png)。結局為 [三個人的明天](r2/evidence/end-0.png)、[守口如瓶](r2/evidence/end-1.png)、[還沒蓋下的章](r2/evidence/end-2.png)。另驗第 4 局選「明天會後更正名單」走密呈，人物獲救但時限目標未達。
+3. 執行 validate.py、build.py、check.cjs。26 種路徑共 104 組主張。27 種滿點排法中 14 種合法，13 種拒絕。27 種非滿點嘗試皆拒絕。以 r1/check.py 跑單檔與對話版，每種各跑三案九路普通、九路王牌及零、一證據各一局。320×568 及 736×844 另驗人資公開路。觸控四局與一般回歸分列。對話版外層工具嘗試載入圖示，已用離線模式驗證遊戲無須依賴該請求。
+4. portable_test.py 以本機回環 HTTP 讀取同一成品，驗證停用 JS 時的 9 條翻頁路徑、工程保密攔截、人資固定收件人以及開啟 JS 後的 320、390 寬重玩。翻頁模式無音樂、動畫、王牌或完整問答。
+5. r1/audio.py 和 r1/frame_audio.py 測音樂、音效。單檔首觸兩軌 RMS 峰值 0.09035 及 0.06366。對話版約 0.09784 及 0.05972。通過循環、單軌靜音、全部靜音、切回、重試及無音訊支援時繼續遊戲的測試。
+
+R2 首次真人 0 人、實體手機 0 台。未測 LINE 附件瀏覽器、手機檔案權限、揚聲器、真人首局理解或重玩率。沒有部署、推送或邀請。母藍圖原件、內測手冊、復盤與正式編號受阻。以下為歷史紀錄。
+
+---
+
 # 人事風暴 V0.2.0-R1 本機驗收
 
-- 採用證據：負責人同意 R1 提案並明確回覆「同意一階段精修建議，可執行」。[開工前規格](r1/PLAN.md)、[BRIEF](BRIEF.md)、[開發後 23 項自查](r1/REVIEW.md)。
-- 回歸結果：PASS
-- 回歸證據：[規則](r1/evidence/rules.txt)、[資料](r1/evidence/schema.txt)、[互動](r1/evidence/chromium.txt)、[HTTP](r1/evidence/http.txt)、[分軌](r1/evidence/audio.txt)、[對話版聲音](r1/evidence/frame-audio.txt)、[影片](r1/evidence/mp4.txt)。僅限以下技術項目。
+- R1 採用證據：負責人同意 R1 提案並明確回覆「同意一階段精修建議，可執行」。[開工前規格](r1/PLAN.md)、[BRIEF](BRIEF.md)、[開發後 23 項自查](r1/REVIEW.md)。
+- R1 回歸結果：PASS
+- R1 回歸證據：[規則](r1/evidence/rules.txt)、[資料](r1/evidence/schema.txt)、[互動](r1/evidence/chromium.txt)、[HTTP](r1/evidence/http.txt)、[分軌](r1/evidence/audio.txt)、[對話版聲音](r1/evidence/frame-audio.txt)、[影片](r1/evidence/mp4.txt)。僅限以下技術項目。
 
 dev/personnel-storm-r1-drama。程式 0892765dcf732c35497f46128674c98b0ef821d2。單檔 d668b22f0246b87d0fb49a202a13a30ea9eeee2401db4685d3e51a154a4b3a44。R1 之前的版本為 cae6f21。兩個版本並存，未推送或上線。
 

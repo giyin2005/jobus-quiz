@@ -1,0 +1,20 @@
+gesture music 0.09035 fx 0.06366 delay 0.01586
+loop 0 music 0.11076 fx 0.00000 delay 0.01765
+loop 1 music 0.11303 fx 0.00000 delay 0.01840
+loop 2 music 0.10468 fx 0.00000 delay 0.01720
+loop 3 music 0.11086 fx 0.00000 delay 0.01804
+loop 4 music 0.10899 fx 0.00000 delay 0.01776
+loop 5 music 0.11115 fx 0.00000 delay 0.01712
+loop 6 music 0.11257 fx 0.00000 delay 0.01779
+loop 7 music 0.10642 fx 0.00000 delay 0.01665
+loop 8 music 0.11069 fx 0.00000 delay 0.01696
+loop 9 music 0.11045 fx 0.00000 delay 0.01799
+music off music 0.00000 fx 0.00000 delay 0.00000
+fx only music 0.00000 fx 0.07441 delay 0.00000
+both off music 0.00000 fx 0.00000 delay 0.00000
+music only music 0.11077 fx 0.00000 delay 0.01774
+fx muted music 0.11077 fx 0.00000 delay 0.01774
+resume music 0.10455 fx 0.00000 delay 0.01731
+retry music 0.10455 fx 0.07610 delay 0.01731
+PASS pagehide / pageshow & retry without overlap
+PASS Web Audio unavailable, game continues, JS errors []

@@ -1,3 +1,9 @@
+# Astra 交接更新 · V0.2.1-R2
+
+入口為 personnel-storm/index.html。選第一張《明日早朝》。左上「職 Jobus」可回選案。首局透過職場訊息、選目標、2 點查證、出牌與重玩逐步引導。原核准單人雙證據玩法及古今穿越演出保留。沿用 [BRIEF](BRIEF.md) 所列 V1.3，文件提交 9b9d634339487ddad46315a1fa5d131c1b09e06a，遊戲 7e054999d5c3c5abdda2a5cf10fe6f0bc54b2262。核准內容見 [七項條件](r2/PLAN.md)，實測見 [自查](r2/REVIEW.md) 與 [TESTS](TESTS.md)。人資案不再手選紙條收件人。保留延遲更正的反例。下輪依 [試玩](PLAYTEST.md) 觀察首局。文件只在本地追加，未上線。以下為歷史設計。
+
+---
+
 # Astra 交接更新 · V0.2.0-R1
 
 請帶同 BRIEF、r1/PLAN、TESTS、兩份 r1 核准依據與可還原的遊戲原始檔。文件分支 docs/jobus-play-lab 採 V1.3 @ 9b9d634339487ddad46315a1fa5d131c1b09e06a。開工前先重新讀遠端 HANDOVER 及新遊戲開發入口，核對當時生效的版本。
