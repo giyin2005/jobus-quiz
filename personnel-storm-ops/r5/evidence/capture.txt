@@ -1,0 +1,14 @@
+SHA-256 8b836ecd4dc4eb2c1192d2258a234ff62b5707d3731ad78a4d5d5b21de671cef
+sales-desk {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+sales-proof {'before': 26, 'actors': 416, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+sales-now {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+sales-time {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+sales-echo {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+sales-end {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-desk {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-proof {'before': 26, 'actors': 416, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-now {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-reply {'before': 11, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-private {'before': 26, 'actors': 416, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-send {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}
+engineer-end {'before': 0, 'actors': None, 'buttonEdge': 378, 'settled': 0, 'right': 378, 'width': 390}

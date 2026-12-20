@@ -1,0 +1,4 @@
+8b836ecd4dc4eb2c1192d2258a234ff62b5707d3731ad78a4d5d5b21de671cef  personnel-storm/index.html
+8b836ecd4dc4eb2c1192d2258a234ff62b5707d3731ad78a4d5d5b21de671cef  ../shared/storm-R5.html
+c52bd591cbb065a714eeeb13283112462b644c5350aa491833b07edfcd4ed32e  ../work/jobus-storm-five.html
+6cbc9967dbf08a84763f1a95952eec5260815a95e5ffd462c91857f56caef792  ../scratch/storm-r5/preview.html

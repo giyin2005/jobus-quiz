@@ -1,0 +1,35 @@
+index.html 8b836ecd4dc4eb2c1192d2258a234ff62b5707d3731ad78a4d5d5b21de671cef ['390', 'touch']
+PASS 0 A 0 12 0 normal 三個人的明天
+PASS 0 A 1 01 1 normal 守口如瓶
+PASS 0 A 0 02 2 normal 還沒蓋下的章
+TOTAL 0 3 [2, 0, 1]
+職
+Jobus Play Lab
+怎麼玩
+商號 · 論功堂　／　最後一問
+對
+質
+緩
+暫緩印條
+城南暫緩
+核
+核章分功頁
+資深夥計獨得全功
+哪裡看得出還來得及改，又該改給誰？
+印條說尚未傳出，分功頁核給資深夥計。
+印條證明功勞歸年輕夥計。
+
+答錯可以再試，不扣點。 []
+Traceback (most recent call last):
+  File "/workspace/jobus-quiz/personnel-storm-ops/r5/walk.py", line 194, in <module>
+    try:run()
+        ^^^^^
+  File "/workspace/jobus-quiz/personnel-storm-ops/r5/walk.py", line 180, in run
+    walk(i,o,g,cards,k,len(cards)==2 and bool(o))
+  File "/workspace/jobus-quiz/personnel-storm-ops/r5/walk.py", line 104, in walk
+    if not matrix:shot('proof')
+                  ^^^^^^^^^^^^^
+  File "/workspace/jobus-quiz/personnel-storm-ops/r5/walk.py", line 50, in shot
+    assert root.evaluate('e=>e.scrollWidth-e.clientWidth')<=3,name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: proof

@@ -1,3 +1,13 @@
+# 《人事風暴》本機開發交接 V1.2-R5
+
+**PS-R5-20261221-071500-TPE**　2026-12-21 07:15:00 台北時間登記。遊戲 e85ac38362207dc5bc151cd11bdd97ca862c5ba3。本機 dev/personnel-storm-v12，GitHub 已確認的 [R4 基準](https://github.com/giyin2005/jobus-quiz/commit/afc62447bb41c07e8af874e0a4d2c5370dbd8046) 為 afc62447bb41c07e8af874e0a4d2c5370dbd8046。R5 尚未推送、合併或發布。不要用遠端 R4 冒充本機 R5。
+
+先讀 [BRIEF](BRIEF.md)、[分場核准稿](era-handoff/PROPOSAL.md)、[SPEC](SPEC.md)、[本版自查](r5/REVIEW.md)、[測試](TESTS.md) 和 [學習紀錄](LEARNING_LOG.md)。藍圖沿用 [V1.3](https://github.com/giyin2005/jobus-quiz/blob/9b9d634339487ddad46315a1fa5d131c1b09e06a/docs/play-lab/GAME_DESIGN_BLUEPRINT.md)。同一案的兩種開場、古代推論、回公司選說法及人物回應均已實作。人資保留三次入座及早安文字，禁止任何人聲。
+
+下一步在實體 iOS Safari 和 Android Chrome 檢查兩案的窄螢幕、首觸、隱私與重播。照 [觀察表](PLAYTEST.md) 找 5–8 位新手。記錄首次混淆的畫面，尤其是從卷宗切回公司紀錄，以及送出後的古代回望。未經另行授權不合併、不發布、不更新遠端文件或寄發試玩邀請。只讀試玩不需 GitHub。另帳號要重建 Git 歷史，需讀取 R4 的權限。日後推送需該工作分支寫入權及核准。
+
+---
+
 # Astra 交接　Jobus Play Lab《人事風暴》V1.2-R4
 
 本地分支 dev/personnel-storm-v12，程式 6e7383ad0e62a38c38b80f08992e757c7070b351，回復點 b8f2369885e19f3805024747b5d1b8498bf43d7b。未發布。跨帳號請帶 BRIEF、v12/PLAN、v12/GATE0、v12/REVIEW、SPEC、TESTS、LEARNING_LOG 與指導藍圖 V1.3，來源提交 9b9d634339487ddad46315a1fa5d131c1b09e06a。母藍圖等受阻來源見 GATE0。

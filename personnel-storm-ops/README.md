@@ -1,4 +1,12 @@
-# 目前試玩版 V1.2-R4
+# 《人事風暴》V1.2-R5 本機試玩
+
+開啟 [單檔遊戲](../personnel-storm/index.html)。選業務或工程，先在古代查證，回到公司再決定怎麼說。結局可以換開場或換策略。《明日早朝》維持既有流程。三案都無人聲。
+
+[23 項自查](r5/REVIEW.md) · [交接](ASTRA_HANDOFF.md) · [核准稿](era-handoff/PROPOSAL.md) · [實作規格](SPEC.md) · [重跑測試](TESTS.md)。下方為舊版紀錄。
+
+---
+
+# 歷史試玩版 V1.2-R4
 
 直接開啟 personnel-storm/index.html。全三案只有器樂配樂與操作音效。閱讀 [交接](ASTRA_HANDOFF.md)、[自查](v12/REVIEW.md)、[核准範圍](v12/PLAN.md) 與 [測試](TESTS.md)。下面內容為舊版本紀錄。
 

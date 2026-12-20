@@ -1,0 +1,21 @@
+diff --git a/docs/play-lab/LEARNING_LOG.md b/docs/play-lab/LEARNING_LOG.md
+index 28b15aa..59df5a6 100644
+--- a/docs/play-lab/LEARNING_LOG.md
++++ b/docs/play-lab/LEARNING_LOG.md
+@@ -42,3 +42,16 @@
+ - 決策：測試不得沿著既有錯誤畫面定義預期；已核准共用精修制度，藍圖升版另待核准
+ - 下一步：確認精修設計後，複核同一路徑及完整週末，再取得無提示試玩證據
+ - 狀態：試驗（原候選 FAIL，修正方案待確認）
++
++### personnel-storm-era-06
++
++- 來源：personnel-storm《人事風暴》，R4 試玩回報及核准的兩案古今分場稿，遊戲 e85ac38362207dc5bc151cd11bdd97ca862c5ba3
++- 版本：V1.2-R5
++- 假設：古代先查能證明的事，回到現代再選對誰說，首次玩家能分清兩個時代的責任與證據範圍
++- 改動：依時代及手牌更換目標、說明、卷宗、推論與錯答，回現代才選說法，私訊限收件人，送出才看古代回望與人物回應
++- 證據：personnel-storm-ops/r5/ACCEPTANCE.md、REVIEW.md 與 evidence/full.txt、package.txt、iframe.txt、edge.txt。保留 R4 反例和 R5 截圖
++- 分母：業務 44 組、工程 56 組。兩種成品各跑同一批 15 條主線，含人資 3 條。真人 0
++- 限制：關鍵詞掃描及模擬操作不能判斷理解、感動與自發重玩。未做實機或公開入口驗證
++- 決策：下一版沿用分場反例與少牌測試。通關本身不足以證明時代一致。暫不推廣為其他遊戲的定案
++- 下一步：觀察 5–8 人能否說明哪一份證據改變決定、回公司對誰說了什麼，及自發改策略或換開場的情形
++- 狀態：試驗

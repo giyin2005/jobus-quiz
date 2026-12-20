@@ -1,8 +1,51 @@
+# V1.2-R5　離線試玩驗收
+
+- 採用證據：負責人核准[古今分場稿](era-handoff/PROPOSAL.md)後，指示「已經核准，繼續開發」。[R4 已知失敗及本輪預期](r5/ACCEPTANCE.md)。
+- 回歸結果：PASS
+- 回歸證據：[遊戲及交付檔雜湊](r5/evidence/artifacts.txt) · [15 局](r5/evidence/package.txt) · [嵌入版 15 局](r5/evidence/iframe.txt) · [額外手牌](r5/evidence/inline.txt) · [100 組](r5/evidence/full.txt) · [音效與邊界](r5/evidence/edge.txt) · [畫面](r5/evidence/capture.txt) · [自查](r5/REVIEW.md)
+
+**範圍**　PASS 僅涵蓋本機功能回歸。R5 遊戲提交 e85ac38362207dc5bc151cd11bdd97ca862c5ba3。Chromium 模擬手機。320 px 單檔與嵌入版各跑人資 3 局、業務 6 局、工程 6 局。另在短螢幕測過不同順序和提前入會。[HTTP 及閱讀版](r5/evidence/portable.txt)測 320、390 px 動畫版人資重玩與停用腳本時九個結局。雲端 Chrome 直接開 file:// 遭 ERR_BLOCKED_BY_ADMINISTRATOR。離線測試直接載入成品內容，另經本機 HTTP 核對回傳雜湊。未測實體手機、真人或公開站。
+
+**分母**　360 px 點擊可見按鈕，無注入答案。業務 8 種手牌順序皆可暫緩，3 種另有可行處置。工程 10 種皆可保留，4 種另有可行處置。各乘 2 目標與 A/B 開場。業務 44 組中原目標／另一個成立的處置／保留為 6／6／32，工程 56 組為 8／8／40。一般及王牌不重計。每列依序是案號、開場、目標、取牌順序、處置、查法及結局。空手以短橫線表示。額外重測及人資 3 局均未併入 100 組。此為規則覆蓋，不能推算真人選擇比例。
+
+**失敗追蹤**　R4 的時代錯置在[商號](r5/evidence/390-100-desk.png)及[工部](r5/evidence/390-200-meeting.png)可重現。R5 第一次觸控測試在人物進場時[寬度檢查失敗](r5/evidence/touch_initial.txt)。分開量測人物和按鈕，390 px 下最右按鈕邊界 378 px，人物從 416 px 入場。13 個場面入場結束後寬差均 0。[重驗四條私送](r5/evidence/touch_focus.txt)。保留這個反例和修正後的斷言。
+
+390 × 844 px 保留動畫分案模擬觸控。[人資](r5/evidence/touch0.txt) 3 局、[業務](r5/evidence/touch1.txt)及[工程](r5/evidence/touch2.txt)各 6 局。另比對 [walk.py 的 100 組](r5/evidence/matrix.txt)與 verify.cjs 的 100 組，路徑與結局一致。嵌入版三角色情境的[音樂開關與首觸](r5/evidence/frame_audio.txt)皆有音訊訊號。控制台查閱舊檔名一度出錯，保留原始測試檔，依逐列比對與三案獨立執行結果確認。
+
+## 重跑
+
+從儲存庫根目錄執行。需 Python 3、jsonschema、Playwright、/usr/bin/chromium 與 Node.js。輸出見 r5/evidence。畫面測試會重寫截圖。
+
+```sh
+python3 -B personnel-storm-ops/validate.py
+node personnel-storm-ops/check.cjs
+python3 -B personnel-storm-ops/build.py
+python3 -B personnel-storm-ops/r5/package_test.py 320
+python3 -B personnel-storm-ops/r5/package_test.py 360 matrix
+python3 -B personnel-storm-ops/r5/walk.py 390 touch
+python3 -B personnel-storm-ops/r5/walk.py 360 matrix
+python3 -B personnel-storm-ops/r5/edges.py
+python3 -B personnel-storm-ops/r5/capture.py
+python3 -B personnel-storm-ops/r1/audio.py
+python3 -B personnel-storm-ops/portable_test.py
+```
+
+嵌入測試需同一版的外框 HTML。指定 STORM_PREVIEW 為外框檔的絕對路徑，外框由測試環境提供。可用 build.py --preview 產生遊戲片段，經環境的 render.py 渲染為 preview.html 後測試 iframe。
+
+```sh
+export STORM_PREVIEW="$PWD/preview.html"
+python3 -B personnel-storm-ops/r5/package_test.py 320 inline
+python3 -B personnel-storm-ops/r5/walk.py 320 inline
+python3 -B personnel-storm-ops/r5/frame_audio.py
+```
+
+---
+
 # V1.2-R4 測試紀錄
 
-- 採用證據：負責人明確核准 V1.2、兩句路徑用語及母清單 23 項。三案不用人聲，人資保留問早文字與入座聲。見 [PLAN](v12/PLAN.md) 與 [GATE0](v12/GATE0.md)。
-- 回歸結果：PASS
-- 回歸證據：[業務](v12/evidence/touch1.txt) · [工程](v12/evidence/touch2.txt) · [明日早朝](v12/evidence/touch0.txt) · [100 組](v12/evidence/matrix.txt) · [聲音與操作](v12/evidence/edge.txt) · [單檔](v12/evidence/package.txt) · [對話版](v12/evidence/inline.txt) · [23 項自查](v12/REVIEW.md)
+- R4 採用證據：負責人明確核准 V1.2、兩句路徑用語及母清單 23 項。三案不用人聲，人資保留問早文字與入座聲。見 [PLAN](v12/PLAN.md) 與 [GATE0](v12/GATE0.md)。
+- R4 回歸結果：PASS
+- R4 回歸證據：[業務](v12/evidence/touch1.txt) · [工程](v12/evidence/touch2.txt) · [明日早朝](v12/evidence/touch0.txt) · [100 組](v12/evidence/matrix.txt) · [聲音與操作](v12/evidence/edge.txt) · [單檔](v12/evidence/package.txt) · [對話版](v12/evidence/inline.txt) · [23 項自查](v12/REVIEW.md)
 
 1. 以 Chromium 390 px 觸控跑完 12+3 組，兩案先從 A 開始，換開場後走 B。兩張皆可取得時含錯答重試與收件人攔截。360 px 用畫面按鈕逐一走完合法組合，業務 6/6/32，工程 8/8/40。另各有一次零手牌到結算以切換開場，不重複計入分母。一般與王牌不重計。明細為案號、開場、原目標、依序取得的來源索引、查法、結局。
 2. 首次測試遇進場動畫尚在移動、平行載入逾 3.3 秒、切換 B 後又按換開場、單句對白無快轉按鈕、舊獎金標題等測試設定問題。調整取樣、等待及預期後重跑。翻頁測試期間改字造成檔案雜湊變更，凍結成品後完整重驗。詳 [翻頁](v12/evidence/portable.txt)。
