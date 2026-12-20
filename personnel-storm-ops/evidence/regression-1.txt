@@ -44,4 +44,3 @@ Call log:
       - element is not visible
     - retrying tap action
       - waiting 500ms
-
