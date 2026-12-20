@@ -15,13 +15,10 @@ if args.preview:
     html=html.split('<!-- BEGIN PLAY -->')[1].split('<!-- END PLAY -->')[0].strip()
 else:
     html=html.replace('/*BOOK*/',(root/'book.css').read_text())
-for key,name in [('STYLE','game.css'),('DATA','cases.json'),('SCENES','scenes.json'),('RULES','rules.js'),('SCORE','score.js'),('TOMORROW','tomorrow.js'),('GAME','game.js')]:
+for key,name in [('STYLE','game.css'),('DATA','cases.json'),('SCENES','scenes.json'),('RULES','rules.js'),('SCORE','score.js'),('TOMORROW','tomorrow.js'),('CHAPTERS','chapters.js'),('GAME','game.js')]:
     value=(root/name).read_text()
-    if key=='SCORE':
-        voices=[b64encode((root/'audio'/f'hello{i}.mp3').read_bytes()).decode() for i in range(3)]
-        value=value.replace('/*GREETINGS*/',json.dumps(voices))
     if key=='STYLE':
-        value=value.replace('@media(prefers-reduced-motion:reduce){',(root/'tomorrow.css').read_text()+'\n@media(prefers-reduced-motion:reduce){')
+        value=value.replace('@media(prefers-reduced-motion:reduce){',(root/'tomorrow.css').read_text()+'\n'+(root/'chapters.css').read_text()+'\n@media(prefers-reduced-motion:reduce){')
         scoped=[]
         for line in value.splitlines():
             if line and line[0] not in '@}':

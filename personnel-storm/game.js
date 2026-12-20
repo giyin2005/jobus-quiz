@@ -76,7 +76,7 @@ function guide(){
   const steps=[
     ['選本局目標',g.goal,'確認第一份證據前可以換目標。'],
     ['查證兩輪',g.check,'共 2 個查證點。點卡先看，確認才花 1 點，重看免費。'],
-    ['出牌對質',g.play,'選開場說法、選兩份證據，再回答最後一問。']
+    ['出牌對質',g.play,r.id?'選擇處置，放入兩張證據，再回答最後一問。':'選開場說法、選兩份證據，再回答最後一問。']
   ];
   const tips=steps.map(([name,tip,rule],i)=>{
     const here=i===step;
@@ -124,7 +124,7 @@ function scrollToScene(){
   if(root.getBoundingClientRect().top < -80)root.scrollIntoView({block:'start',behavior:'instant'});
 }
 function show(view,html,light='study',song='night'){
-  clearTimeout(clock);sound.stopGreeting();reel=null;closeDialog();
+  clearTimeout(clock);reel=null;closeDialog();
   page=view;root.dataset.view=view;root.dataset.light=light;
   const help=$('#help');
   help.hidden=!r;
@@ -150,9 +150,9 @@ function welcome(){
   const v=sound.state;
   if($('#welcomeSound'))$('#welcomeSound').textContent='點一張職務卡  ·  2–3 分鐘  ·  '+(v.wantFx||v.wantMusic?'點卡有聲開始':'已選擇靜音');
 }
-function start(id,g=0,replay=false){
+function start(id,g=0,replay=false,opening=0){
   s=stories[id];d=scenes[id];r=newRound(id,g);plan=null;folded=false;
-  r.goalChosen=replay || id!==0;
+  r.goalChosen=replay;r.opening=opening;
   sound.open();intro();
 }
 // Scroll-free cue sequence. Players can see previous messages, stop, or reveal all.
@@ -173,7 +173,7 @@ function addBeat(silent=false){
   const node=reel.lines[reel.at++];
   if(node.pic!==undefined&&$('.stage'))$('.stage').innerHTML=pos(node.pic);
   if(node.actor!==undefined&&$('.duo'))$('.duo').dataset.talk=node.actor;
-  if(page==='resolve'&&!isTomorrow()){
+  if(page==='resolve'&&!r.id&&!isTomorrow()){
     const panel=$('.duo i');
     panel.classList.toggle('sealText',node.actor===0);
     panel.innerHTML=node.actor===0?(route().pair?'准':'查'):'對<br>質';
@@ -181,8 +181,7 @@ function addBeat(silent=false){
   if(node.draw)node.draw();
   $('.beats').insertAdjacentHTML('beforeend',node.html);
   if(!silent){
-    if(node.voice!==undefined)sound.greet(node.voice);
-    else if(node.sound!=='')sound.cue(node.sound||'ping');
+    if(node.sound!=='')sound.cue(node.sound||'ping');
   }
   controls();schedule();
 }
@@ -192,6 +191,7 @@ function sequence(lines,act,cta){
 }
 const reelArea='<div class="beats"></div><div class="transport"></div>';
 function intro(){
+  if(r.id)return openChapter();
   const navigation=firstVisit()?'<p class="navHint">點左上「職 Jobus Play Lab」回選案</p>':'';
   show('intro',strip(d.night+'　·　'+s.time)+navigation+
   '<div class="thread"><div class="threadTitle">'+icon('msg')+' 公司訊息　/　'+s.role+'</div>'+reelArea+'</div>','city','city');
@@ -200,6 +200,7 @@ function intro(){
   }:{html:line(who,t,kind==='me',kind==='me'?rolePic():kind==='manager'?1:2),sound:kind==='me'?'me':'ping'}),'thought','看看疑點');
 }
 function thought(){
+  if(r.id)return inspectChapter();
   show('thought',strip(s.role+'　·　心聲')+stage(rolePic(),'ponder')+
    '<div class="cloud">'+reelArea+'</div>','city','city');
   sequence(d.thought.map(t=>({html:'<div class="thought">'+t+'</div>',sound:'think'})),'goals','決定目標');
@@ -216,7 +217,7 @@ function goals(){
   const label=r.entered?'回到本案':'翻開職務卡，穿越查證';
   show('goals',strip(s.title+'　·　本局目標')+stage(rolePic(),'ponder mini')+
     '<div class="caption">這次，你想先做到哪件事？</div>'+
-    hint(message)+pair(...choices)+
+    hint(r.id?"選一個目標。你有 2 個查證點。帶支持你說法的證據去開會。":message)+pair(...choices)+
     btn(action,r.goalChosen?label+icon('arrow'):'先點一張目標卡','primary',r.goalChosen?'':'disabled'),
     'city','city');
 }
@@ -241,6 +242,7 @@ function travel(){
   clock=setTimeout(()=>{arrive();persist()},1240);
 }
 function arrive(){
+  if(r.id)return arriveChapter();
   show('arrive',strip(d.setting)+stage(ancient(),'big')+'<div class="theatre">'+reelArea+'</div>');
   sequence(d.arrival.map((t,i)=>({html:line(i===1?(r.id?['','總管事','工部上司'][r.id]:s.speaker):d.alias,t,i!==1,i===1?6:ancient()),
     pic:i===1?6:ancient(),sound:i===1?'seal':'me'})),'desk','開始查證');
@@ -249,7 +251,7 @@ function sourceCard(i){
   const item=source(s,{...r,cards:plan||r.cards},i);
   const pic=[['people','ledger','stamp'],['ledger','mail','stamp'],['people','ledger','stamp']][r.id][i];
   const tag=item.first?'<span class="limitTag">限時線索 · 限第一輪</span>':'';
-  return card('source:'+i,pic,item.name,item.hint+tag);
+  return card('source:'+i,pic,item.name,(item.after===2?'只能查內部儲存時間':item.hint)+tag);
 }
 function collection(){
   return '<div class="records">'+r.cards.map(i=>{
@@ -287,7 +289,7 @@ function searchDesk(){
   }else if(count===2){
     info='已取得兩份證據。點證據可免費重看，準備好就去'+(r.id===0?'早朝':'會議')+'。';
   }
-  const goalBar='<div class="mission">'+badge(ancient())+'<div><small>本局目標</small><b>'+goal()+'</b></div>'+
+  const goalBar='<div class="mission">'+badge(ancient())+'<div><small>本局目標</small><b>'+goal()+'</b>'+officeStatus()+'</div>'+
     (!count && !plan?link('goals','更換'):icon('lock'))+'</div>';
   let tools='';
   if(plan){
@@ -303,7 +305,7 @@ function searchDesk(){
     tools=collection()+tools+btn('preview',previewLabel+icon('arrow'),left?'glass':'gold');
   }
   show('office',strip(plan?'提示王牌 · 安排查證順序':d.setting+'　／　夜間查證')+
-    goalBar+box(budget+'<p>'+info+'</p>','short')+
+    goalBar+mailStatus()+box(budget+'<p>'+info+'</p>','short')+
     (count<2?cardChoices(order):'')+
     (folded?link('unfold',icon('back')+'回到查證選項'):'')+tools);
 }
@@ -316,21 +318,21 @@ function chooseSrc(i){
     const first=s.sources[plan[0]];
     dialog('commitAce','提示王牌 · 最後確認','要一起查這兩份嗎？',
       '<div class="order">'+first.name+icon('arrow')+x.name+'</div>'+
-      '<p>'+firstCost(s,r,plan[0],true)+'</p><p>'+(x.afterCost?.[plan[0]]||x.cost)+'</p>'+
+      goalWarning([...plan,i])+'<p>'+(r.id?first.cost:firstCost(s,r,plan[0],true))+'</p><p>'+(x.afterCost?.[plan[0]]||x.cost)+'</p>'+
       hint('確認後剩 0 個查證點，途中不能改查。你會得到一條提示，仍要自己出牌。'),
       btn('spend:'+i,'花 2 個查證點，翻開兩份')+link('dismiss','重選最後一輪')+link('cancelPlan','取消提示王牌'));
     return;
   }
-  const cost=order.length?(x.afterCost?.[order[0]]||x.cost):firstCost(s,r,i,!!plan);
+  const cost=order.length?(x.afterCost?.[order[0]]||x.cost):r.id?x.cost:firstCost(s,r,i,!!plan);
   const notice=plan?'先排好兩份證據，確認前不扣點。':'確認後剩 '+(remaining()-1)+' 個查證點，無法撤銷。';
   dialog('cost',plan?'提示王牌 · 第一輪查證':'查證前 · 剩 '+remaining()+' 個查證點',x.name,
-    '<p>'+cost+'</p>'+hint(notice)+
+    '<p>'+cost+'</p>'+(plan?'':goalWarning([...order,i]))+hint(notice)+
     (!order.length && !plan?'<small>確認後，本局目標也會鎖定。</small>':''),
     btn((plan?'queue:':'take:')+i,plan?'排在第一輪':'確認查證，花 1 個查證點')+link('dismiss','再想想'));
 }
 function read(i,firstAce=false){
   const x=source(s,r,i),priv=!!x.private;
-  const witness=priv?stage(r.id===0?8:ancient(),'mini'):r.id===0&&i===1?counts():'';
+  const witness=priv?stage(r.id===0?8:staffPic(6),'mini'):r.id===0&&i===1?counts():'';
   const privacy=priv?'<b class="locked">'+icon('lock')+' 僅私交'+x.private+'</b>':'';
   dialog('read',x.label+'　·　剩 '+remaining()+' 個查證點',x.fact,
     witness+'<p>'+x.detail+'</p>'+privacy+hint(x.limit),
@@ -342,20 +344,21 @@ function preview(){
   const cost=n?'會放棄剩下的 '+n+' 個查證點。':'查證點已用完。';
   const tip=n?'<p>手上少於兩份證據，入會後只能選「'+s.routes[2].name+'」。</p>':'';
   dialog('preview',s.meeting,'現在入會？',
-    '<p>手上證據　'+hand+'</p>'+tip+hint(cost+'正式入會後無法再查。'),
+    '<p>手上證據　'+hand+'</p>'+tip+earlyWarning()+hint(cost+'正式入會後無法再查。'),
     btn('meeting',n?'放棄 '+n+' 個查證點，確認入會':'確認入會')+link('dismiss','回到本案'));
 }
 function duo(boss=6,me=ancient(4),cls=''){
   return '<div class="duo '+cls+'"><div class="side">'+pos(boss)+'</div><i>對<br>質</i><div class="side">'+pos(me)+'</div></div>';
 }
 function hearingSteps(current){
-  const stages=['選開場說法','選證據','回答最後一問'];
+  const stages=[r.id?'選擇處置':'選開場說法','選證據','回答最後一問'];
   return '<ol class="hearingSteps" aria-label="對質進度">'+stages.map((name,n)=>
     '<li'+(current===n?' aria-current="step"':'')+'><b>'+(current>n?'✓':n+1)+'</b>'+name+'</li>'
   ).join('')+'</ol>';
 }
 function meeting(){
   r.claim=null;r.selected=[];r.sealed=[];r.inference=false;
+  if(r.id)return choosePosition();
   const tip=r.cards.length<2
     ? (r.cards.length?'手上只有一份證據。':'手上還沒有證據。')+'可以選「'+s.routes[2].name+'」。'
     : '先挑一句你能用證據支持的開場說法。';
@@ -371,7 +374,7 @@ function recipientLabel(x,picked,sealed,i){
     return '<small class="recipient sealed">'+icon('lock')+'僅私交御史台'+(picked?' · 已封存':'')+'</small>';
   }
   if(picked && x.private){
-    return '<div class="recipients">'+btn('public:'+i,'會上公開','','aria-pressed="'+!sealed+'"')+
+    return '<div class="recipients">'+btn('public:'+i,'會上公開','','aria-pressed="false"')+
       btn('private:'+i,'私交'+x.private,'','aria-pressed="'+sealed+'"')+'</div>';
   }
   return '<small class="recipient">'+(x.private?'僅私交'+x.private:route()?.audience||'會上公開')+'</small>';
@@ -381,7 +384,7 @@ function present(){
   const fields=r.cards.map(i=>{
     const x=source(s,r,i),picked=r.selected.includes(i),sealed=r.sealed.includes(i);
     return '<div class="record '+(picked?'on':'')+'">'+btn('pick:'+i,
-      '<span><small>'+x.label+'</small><b>'+x.fact+'</b></span>'+icon(picked?'check':'ledger'),
+      '<span><small>'+(r.id&&x.private&&sealed?'僅你可見 · 原訊息':x.label)+'</small><b>'+(r.id&&x.private&&sealed?'密件已封存':x.fact)+'</b></span>'+icon(picked?'check':'ledger'),
       'pick','aria-pressed="'+picked+'"')+
       recipientLabel(x,picked,sealed,i)+
       '<details><summary>查看原始內容</summary>'+x.detail+'</details></div>';
@@ -393,7 +396,7 @@ function present(){
     r.selected.length===2?'':'disabled');
   show('present',hearingSteps(1)+duo(6,ancient(4),'small')+
     box('<p class="quote">「'+(rt?.reply||s.trap)+'」</p>'+
-      hint(guidance)+fields.join('')+submit+
+      proofSlots()+hint(guidance)+fields.join('')+submit+
       '<div class="choiceLinks">'+link('meeting','換個說法')+link('claim:2',s.routes[2].name)+'</div>',
       'evidenceForm'),'study','debate');
 }
@@ -406,6 +409,7 @@ function objectionUI(msg,back){
 }
 function evidence(){
   const rt=route();
+  if(r.id===2)return proofSlots();
   return '<div class="compare">'+rt.pair.map(i=>{
     const x=source(s,r,i);
     return '<div><small>'+x.label+'</small><strong>'+(x.private?'密件已封存':x.fact)+'</strong><em>'+
@@ -437,10 +441,11 @@ function confirmRoute(){
     hint(gap.every(Boolean)?'還欠哪一步？'+gap[r.goal]:'資料足夠，仍可自己決定先不提出。');
   show('confirm',strip(rt.pair?'兩份證據 · 對照結果':'會議決定 · 不公開證據')+
     duo(rt.pair?7:6,ancient(rt.pair?4:3),'react small')+
-    box(title(rt.name)+block+hint(rt.risk)+btn('resolve',rt.pair || r.id!==0?'確認'+rt.name:'確認暫緩，之後補查')+
+    box(title(rt.name)+block+hint(rt.risk)+(r.id&&r.claim===2&&goalOpen(s,r,r.cards)&&r.cards.length===2?'<p class="warning">仍可達成本局目標。先保留判斷，這局就不會完成「'+goal()+'」。</p>':'')+btn('resolve',rt.pair || r.id!==0?'確認'+rt.name:'確認暫緩，之後補查')+
     link(rt.pair?'present':'meeting',rt.pair?'換證據':'換個說法'),'result'),'study','debate');
 }
 function resolve(){
+  if(r.id)return newHearing();
   if(isTomorrow())return hearingWin();
   const rt=route();
   show('resolve',strip(rt.location||s.meeting)+duo(rt.pair?7:6,ancient(rt.pair?4:3),'react')+
@@ -449,6 +454,7 @@ function resolve(){
     {html:line(s.speaker,rt.answer,false,rt.pair?7:6),actor:0,sound:'seal'}],'epilogue','看看會後');
 }
 function epilogue(){
+  if(r.id)return returnChapter();
   if(isTomorrow())return thankYou();
   const happy=r.claim!==2,hero=ancient(happy?5:3),ally=r.id?2:8;
   show('epilogue',strip(['吏部 · 廊下','散會後 · 商號','散朝後 · 工部'][r.id])+
@@ -456,6 +462,7 @@ function epilogue(){
   sequence(d.after[r.claim].map((t,i)=>({html:line(i===1?d.alias:['值班書吏','資深夥計','資深匠師'][r.id],t,i===1,i===1?hero:ally),actor:i===1?1:0,sound:i===1?'me':'ping'})),'return','回到現代');
 }
 function reality(){
+  if(r.id)return returnChapter();
   if(isTomorrow())return correctReport();
   const [question,memo,action]=d.modern[r.claim];
   show('return',strip(['週一 23:01','月會前 08:55','檢討會前'][r.id]+'　／　回到現代')+
@@ -463,6 +470,7 @@ function reality(){
    '<p>'+question+'</p><blockquote>'+memo+'</blockquote>'+btn('send',action+icon('arrow')),'memo'),'city','city');
 }
 function reply(){
+  if(r.id)return answerChapter();
   if(isTomorrow())return groupChat();
   const rt=route();
   show('reply',strip(rt.when+'　／　'+rt.result)+'<div class="thread"><div class="update">'+rt.after+'</div>'+reelArea+'</div>','sun','dawn');
@@ -472,6 +480,7 @@ function reply(){
 function end(){
   played.add(r.id);
   const rt=route(),win=r.goal===r.claim,nextRoute=s.routes[win?1-r.goal:r.goal];
+  if(r.id)return roleEnding(win,nextRoute);
   const outcome=win?'已達成':'未達成';
   let explanation='';
   if(r.id===0 && !win){
@@ -512,11 +521,11 @@ function act(action){
     case 'dismiss':return closeDialog(true);
     case 'open':return start(i);
     case 'draw':return start(randomCase(played,stories.length));
-    case 'retry':return start(r.id,r.goal===r.claim?1-r.goal:r.goal,true);
+    case 'retry':return start(r.id,r.goal===r.claim?1-r.goal:r.goal,true,r.opening);
+    case 'swap':return start(r.id,r.goal,true,1-r.opening);
     case 'pause':reel.paused=!reel.paused;controls();return schedule();
-    case 'rewind':sound.stopGreeting();clearTimeout(clock);$('.beats').innerHTML='';reel.at=0;reel.paused=false;return addBeat();
+    case 'rewind':clearTimeout(clock);$('.beats').innerHTML='';reel.at=0;reel.paused=false;return addBeat();
     case 'skip':
-      sound.stopGreeting();
       while(reel.at<reel.lines.length)addBeat(true);
       sound.cue('select');return;
     case 'step':return addBeat();
@@ -544,6 +553,7 @@ function act(action){
     case 'preview':return preview();
     case 'meeting':sound.cue('seal');return meeting();
     case 'claim':
+      if(r.id&&(i===3||i!==2&&missing(s,r,s.routes[i])))return;
       r.claim=i;r.selected=[];r.sealed=[];r.inference=false;
       sound.cue('select');return i===2?confirmRoute():present();
     case 'pick':
@@ -551,11 +561,12 @@ function act(action){
       r.selected=r.selected.includes(i)?r.selected.filter(x=>x!==i):[...r.selected,i];
       r.sealed=r.id===0?r.selected.filter(n=>s.sources[n].private):
         r.sealed.filter(x=>r.selected.includes(x));
-      sound.cue('card');return present();
+      sound.cue(r.id===2&&i?'slot':'card');return present();
     case 'public':case 'private':
       if(r.id===0 || !r.selected.includes(i) || !s.sources[i].private)return;
       r.sealed=r.sealed.filter(x=>x!==i);
-      if(key==='private'){r.sealed.push(i);sound.cue('secret')}
+      if(key==='public'){present();return objectionUI('密件不能公開。請改選「私交專案經理」，原訊息會留在密件中。','present')}
+      r.sealed.push(i);sound.cue('envelope');
       return present();
     case 'present':r.inference=false;return present();
     case 'submit':{
@@ -579,22 +590,25 @@ function act(action){
 function persist(){
   if(!window.openai?.setWidgetState)return;
   const {wantMusic,wantFx}=sound.state;
-  const snap={ver:'storm-r3',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
+  const snap={ver:'storm-r4',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
   lastState=JSON.stringify(snap);
   try{window.openai.setWidgetState({modelContent:null,privateContent:snap}).catch(()=>{})}catch{}
 }
 function restore(state){
   const snap=state?.privateContent;
-  if(!snap||!['storm-r1','storm-r2','storm-r3'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
+  if(!snap||!['storm-r1','storm-r2','storm-r3','storm-r4'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
   const valid=i=>Number.isInteger(i)&&i>=0&&i<3;
   if(!Array.isArray(snap.played)||!snap.played.every(valid))return;
   const q=snap.round,view=snap.page;
   const screens={intro,thought,goals,arrive,office:desk,meeting,present,cross,confirm:confirmRoute,resolve,epilogue,return:reality,reply,morning,end};
   if(view!=='home'){
     if(!Object.hasOwn(screens,view)||!valid(q?.id)||![0,1].includes(q.goal)||!Array.isArray(q.cards))return;
+    if(q.opening!==undefined&&![0,1].includes(q.opening))return;
     const c=stories[q.id],draft=newRound(q.id,q.goal);
     if(!q.cards.every(i=>valid(i)&&uncover(c,draft,i))||(q.ace&&q.cards.length!==2))return;
     if(![null,0,1,2,3].includes(q.claim))return;
+    if(q.id&&q.claim===3&&view!=='present')return;
+    if(q.cards.length&&['intro','thought','goals','arrive'].includes(view))return;
     for(const name of ['selected','sealed'])if(!Array.isArray(q[name])||!q[name].every(i=>q.cards.includes(i)))return;
     if(['present','cross'].includes(view)&&![0,1,3].includes(q.claim))return;
     if(view==='morning' && (q.id!==0||q.claim!==0))return;
@@ -607,6 +621,8 @@ function restore(state){
   sound.restore(snap.wantMusic!==false,snap.wantFx!==false);
   if(view==='home')return home();
   r=JSON.parse(JSON.stringify(q));s=stories[r.id];d=scenes[r.id];plan=null;folded=false;
+  r.opening??=0;
+  if(r.id&&view==='present'&&(r.claim===3||missing(s,r,route())))return meeting();
   if(r.goalChosen===undefined)r.goalChosen=true;
   if(r.id===0)r.sealed=r.selected.filter(i=>s.sources[i].private);
   screens[view]();

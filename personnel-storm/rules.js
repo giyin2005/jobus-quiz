@@ -69,4 +69,42 @@ function spendAce(story, round, order) {
   round.cards = draft.cards;
   return true;
 }
-if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce};
+// Use the same valid evidence orders for one-at-a-time and ace previews.
+function goalOpen(story, round, cards) {
+  const pair=story.routes[round.goal].pair;
+  return cards.every(i=>pair.includes(i)) &&
+    (!cards.length || !pair.some(i=>story.sources[i].first && i!==cards[0]));
+}
+function goalLoss(story, round, cards) {
+  if(!round.id || goalOpen(story,round,cards))return '';
+  if(round.id===1){
+    if(round.goal===1)return '全組將收到略過 S17 的版本。本局沒有已公布的 S17 可公開更正。';
+    if(cards[0]===2)return '你只會看到儲存時間。查完這張，就沒有點數查核准分配。';
+    return '查這張會讓含 S17 的草稿寄出。本局將錯過公布前更正。';
+  }
+  return round.goal===0
+    ? '原話只供私下核實。花這 1 點後，點數不夠查齊兩張公開時間證據。'
+    : '這張能證明何時上線。選下去後，點數不夠同時查到交辦原話與變更單。';
+}
+// All conversations are copied before applying facts specific to this playthrough.
+function chapterText(scene, round) {
+  const {id,claim,cards,opening}=round;
+  const {ancient,modern}=JSON.parse(JSON.stringify(scene.endings[claim]));
+  if(id===1){
+    if(!opening && claim===0)modern.pop();
+    if(opening && claim===1)modern[0][1]=modern[0][1].replace('怡君早就想跟大家分享這筆，','');
+    if(claim===2){
+      const both=cards.includes(0)&&cards.includes(1);
+      if(!both)ancient[3][1]='我先把複核日期記在這裡。到時一起看。';
+      if(cards.includes(0)&&cards.length===2){
+        ancient[0][1]='這一筆我想再核對一次。請留到七日後，先別定案。';
+        modern[1][1]='對。我把複核日期留好了，下週我們一起再對一次。';
+      }else if(!both)modern[1][1]='對。手上的資料還不夠。我把複核日期留好了，下週我們一起對。';
+    }
+  }else if(!opening){
+    if(claim===0)modern.splice(2,2,['我','R32 是我改的，當時我在週二 18:15 提交修改。20:00 上線，21:10 才開單。事故原因還在查。']);
+    if(claim===2)modern.splice(2);
+  }
+  return {ancient,modern};
+}
+if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText};

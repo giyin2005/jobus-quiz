@@ -1,0 +1,41 @@
+.players{display:flex;align-items:end;justify-content:center;gap:12%;position:relative;isolation:isolate}
+.players>div{width:min(36%,148px);transition:filter .32s,transform .32s}
+.players:before{content:"";position:absolute;inset:8% 5% 0;background:radial-gradient(ellipse,#f9c27752,transparent 68%);border-bottom:1px solid #ffe3ab99;z-index:-1}
+.players[data-side=right] .guest,.players[data-side=left] .hero{filter:saturate(.67) brightness(.81);transform:scale(.86) translateY(7%)}
+.players i{position:absolute;left:50%;bottom:20%;transform:translateX(-50%) rotate(-7deg);border:1px solid #ffcd76;color:#ffdc93;background:#5b2118;width:34px;height:34px;line-height:32px;border-radius:9px;text-align:center;font-size:22px;box-shadow:0 0 0 3px #1c151b66}
+.players .guest .actor{animation:storm-left .43s both}
+.players .hero .actor{animation:storm-breathe 3s infinite}
+.players.speak .guest{transform:scale(1.08) translateX(10%)}
+.players.closed:after{content:"偏室 · 私下說明";position:absolute;bottom:0;padding:5px 14px;font-size:14px;color:#ffe1af;border:1px solid #ffc46d;border-radius:20px;background:#192a35;animation:storm-rise .4s both}
+.folio{position:relative;display:grid;gap:3px;color:#522711;background:linear-gradient(105deg,#f6d497,#fff6d9 50%,#f8dfa6);border:1px solid #b37b42;outline:1px solid #f3d896;box-shadow:inset 0 0 0 4px #ffefbf,inset 0 0 0 5px #b4763690,0 6px 18px #21101a55;text-align:center;padding:12px 14px;border-radius:7px;animation:storm-unfurl .43s both}
+.folio small,.folio span{font-size:14px;line-height:1.4}
+.folio strong{font:900 19px/1.4 var(--serif);color:#8e2b1d}
+.folio.indigo{color:#e2f2ff;background:linear-gradient(145deg,#132336,#033c49);box-shadow:inset 0 0 0 4px #15485d,inset 0 0 0 5px #afebef80,0 6px 18px #21101a55;border-color:#183a4b;outline-color:#bfe7e7}
+.folio.indigo strong{color:#ffe1a2}
+.folio.filed span{display:none}
+.folio.filed:after{content:"草稿已刪除";font-size:14px;animation:storm-rise .5s both}
+.folio.filed strong{animation:storm-hello .45s both}
+.drama{min-height:310px}
+.drama .bubbleRow p{font-size:16px}
+.drama .bubbleRow b{color:#fff3dc}
+.warning{background:#fff2d5;border:1px solid #b04b27;padding:10px;border-radius:8px;color:#983619;font-weight:700}
+.lost{color:#ffca89;font-size:14px}
+.sent,.interval{text-align:center;color:#d8ffec;background:#12483fef;border:1px solid #ffde93;border-radius:10px;padding:7px;font-weight:bold}
+.expired{color:#f6f0db;background:#424447}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots>div{border:1px dashed #347977;background:#f4efdf;display:grid;gap:5px;align-content:center;padding:9px;text-align:center;border-radius:9px;color:#2f5357;font-weight:750}
+.slots .filled{color:#e9ffff;background:linear-gradient(145deg,#21425b,#095558);border:1px solid #286967;animation:storm-rise .3s both}
+.slots small{font-size:14px}
+.slots .filled small{color:#ffe4ac}
+.argument .emblem{width:48px;height:48px}
+.argument .reason{display:block;border-top:1px solid #edd3a788;margin-top:6px;padding-top:6px;font-size:14px;line-height:1.36}
+.argument:disabled .emblem{display:none}
+.argument:disabled{filter:none;background:linear-gradient(160deg,#35444c,#1c2731);border-color:#c3b594}
+.argument:disabled small,.argument:disabled b{color:#ede6d3}
+.argument:disabled .reason{color:#fbd399}
+@media(max-height:750px){
+.players>div{max-width:114px}
+.drama{min-height:264px}
+.drama .bubbleRow p{font-size:15px;padding:7px 10px}
+.folio{padding:9px 10px}
+}

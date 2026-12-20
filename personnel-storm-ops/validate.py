@@ -53,15 +53,29 @@ def check_scenes(scenes, cases):
             assert isinstance(scene['guide'][key],str) and scene['guide'][key].strip()
         for key in ('night','alias','setting','actor'):
             assert scene[key]
-        for key,size in [('thought',2),('goals',2),('arrival',3),('fork',3),('test',2),('duel',3),('after',3),('modern',3)]:
+        for key,size in [('goals',2),('fork',3),('test',2)]:
             assert len(scene[key])==size
-        assert all(len(x)==3 and x[0] in ['manager','me','friend','system'] for x in scene['intro'])
-        assert len(scene['intro'])>=2
+        if index:
+            assert len(scene['openings'])==2 and len(scene['endings'])==3
+            assert all(set(part)=={'chat','think','ancient'} for part in scene['openings'])
+            assert all(set(part)=={'ancient','modern'} for part in scene['endings'])
+            minimum={1:[(4,4),(3,5),(4,3)],2:[(3,4),(3,6),(2,4)]}
+            for chapter,(a,m) in zip(scene['endings'],minimum[index]):
+                assert len(chapter['ancient'])==a and len(chapter['modern'])==m
+            for phase in scene['openings']+scene['endings']:
+                for lines in phase.values():
+                    assert all(who and text for who,text in lines)
+                assert phase['ancient'] and (phase.get('chat') or phase.get('modern'))
+            assert all(scene['goals'][i][0]==case['routes'][i]['goal'] for i in (0,1))
+        for key,size in ([] if index else [('thought',2),('arrival',3),('duel',3),('after',3),('modern',3)]):
+            assert len(scene[key])==size
+        if not index: assert all(len(x)==3 and x[0] in ['manager','me','friend','system'] for x in scene['intro'])
+        if not index: assert len(scene['intro'])>=2
         assert all(len(x)==5 and x[3] in (0,1) for x in scene['test'])
         assert set(scene['ace'])=={'01','02','12'}
         assert scene['fork'][0] in range(3)
-        assert all(len(x)==3 for x in scene['modern'])
-        assert all(2<=len(x)<=3 for x in scene['after'])
+        if not index: assert all(len(x)==3 for x in scene['modern'])
+        if not index: assert all(2<=len(x)<=3 for x in scene['after'])
         if index==0:
             t=scene['tomorrow']
             for part in ('court','hall','chat','morning'):
@@ -72,3 +86,15 @@ def check_scenes(scenes, cases):
             assert '早餐' not in str(t) and '手搖' not in str(t)
             assert len(scene['final'])==3 and all(len(x)==4 for x in scene['final'])
         assert not any(t in json.dumps(scene,ensure_ascii=False) for t in ['<','>','木案'])
+
+
+if __name__=='__main__':
+    scenes=json.loads((root/'scenes.json').read_text())
+    check_scenes(scenes,data)
+    for mutate in [lambda d:d[2]['openings'].pop(),lambda d:d[1]['endings'][1]['modern'].pop(),lambda d:d[2]['goals'][1].pop(0),lambda d:d[1]['endings'][0].pop('ancient')]:
+        bad=deepcopy(scenes)
+        mutate(bad)
+        try:check_scenes(bad,data)
+        except AssertionError:continue
+        raise AssertionError('invalid chapter accepted')
+    print('PASS four openings, six outcomes, HR greetings and four malformed chapter rejections')

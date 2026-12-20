@@ -1,29 +1,9 @@
-// Original score: 九點的約定. Sixteen bars, three instrumental voices and percussion.
+// Original score: 九點的約定. Sixteen bars, three instrumental lines and percussion.
 // One audio graph per game. Musical time runs on the audio clock, not the animation clock.
 function createScore(changed) {
   let ctx, music, fx, echo, task, guard, step=0, next=0, scene='quiet', role=0;
   let enabled=false, away=document.hidden, problem=false, generation=0;
   let wantMusic=true,wantFx=true;
-  // Only the three in-game greetings are voiced. No external services at play time.
-  const greetings=/*GREETINGS*/;
-  let clips=[], talking=null;
-  function stopGreeting(){
-    if(!talking)return;
-    talking.stop();talking=null;
-  }
-  function greet(index){
-    stopGreeting();
-    if(!active()||!wantFx||!ctx||ctx.state!=='running')return;
-    if(!clips[index])return cue(['helloA','helloB','helloC'][index]);
-    const src=ctx.createBufferSource();
-    src.buffer=clips[index];
-    src.connect(fx);
-    src.onended=()=>{src.disconnect();if(talking===src)talking=null};
-    talking=src;
-    const t=ctx.currentTime;
-    if(wantMusic){volume(music,.27,t,.018);volume(music,1,t+src.buffer.duration,.16)}
-    src.start(t+.04);
-  }
   const notes=[64,67,69,0,71,69,67,62, 64,0,59,62,64,0,0,0,
     60,64,67,69,0,67,64,62, 59,0,62,66,67,0,0,0,
     64,67,69,71,74,0,71,69, 67,64,62,0,64,0,0,0,
@@ -44,7 +24,7 @@ function createScore(changed) {
     }
     changed();
   }
-  function voice(bus,frequency,t,len,vol,kind='sine',attack=.012,drop=1) {
+  function tone(bus,frequency,t,len,vol,kind='sine',attack=.012,drop=1) {
     const o=ctx.createOscillator(), env=ctx.createGain();
     o.type=kind;
     o.frequency.setValueAtTime(frequency,t);
@@ -57,19 +37,19 @@ function createScore(changed) {
   }
   function key(m,t,duration,amp,pluck=false) {
     const f=hz(m);
-    voice(music,f,t,duration,amp,'sine',pluck?.004:.016);
-    voice(music,2.003*f,t,duration*.54,amp*.33,'sine',.005);
-    voice(music,3*f,t,pluck?.24:.37,amp*.13,'triangle',.004);
-    if(pluck)voice(music,4.02*f,t,.12,amp*.1);
+    tone(music,f,t,duration,amp,'sine',pluck?.004:.016);
+    tone(music,2.003*f,t,duration*.54,amp*.33,'sine',.005);
+    tone(music,3*f,t,pluck?.24:.37,amp*.13,'triangle',.004);
+    if(pluck)tone(music,4.02*f,t,.12,amp*.1);
   }
   function playStep(i,t,beat) {
     const bar=Math.floor(i/8), k=i%8, intense=scene==='debate', warm=scene==='dawn', investig=scene==='night';
     const shift=(role===1?2:role===2?-2:0)+(warm?3:0);
     const chord=chords[(bar+(warm?1:0))%8];
-    if(!k||k===4)voice(music,hz(chord[0]+shift+(k?7:0)),t,beat*7,.113,'triangle',.042);
+    if(!k||k===4)tone(music,hz(chord[0]+shift+(k?7:0)),t,beat*7,.113,'triangle',.042);
     if(intense&&(k===0||k===3||k===6)) {
-      voice(music,128,t,.39,k?.13:.23,'sine',.006,.34);
-      voice(music,240,t,.15,.043,'triangle',.008,.26);
+      tone(music,128,t,.39,k?.13:.23,'sine',.006,.34);
+      tone(music,240,t,.15,.043,'triangle',.008,.26);
     }
     if(!(k%2)||investig||intense) {
       let index=(intense?[1,2,3,2,4,2,3,2]:[1,3,2,4,3,2,4,3])[k];
@@ -79,7 +59,7 @@ function createScore(changed) {
     if(n && (!intense||k%2===0)){
       const melody=n+shift+(bar>=8&&k<4&&warm?12:0);
       key(melody,t+.02,beat*(notes[(i+1)%64]?3.3:6.2),.123,investig);
-      if(investig||warm)voice(music,hz(melody+12)*1.001,t+.04,beat*3,.033,'sine',.1);
+      if(investig||warm)tone(music,hz(melody+12)*1.001,t+.04,beat*3,.033,'sine',.1);
     }
   }
   function tick(){
@@ -107,15 +87,6 @@ function createScore(changed) {
     const wet=ctx.createGain();wet.gain.value=.16;
     music.connect(echo);echo.connect(wet);wet.connect(limiter);
     const current=ctx;
-    clips=[];
-    greetings.forEach((data,i)=>{
-      try{
-        const bytes=Uint8Array.from(atob(data), c=>c.charCodeAt(0));
-        current.decodeAudioData(bytes.buffer,clip=>{
-          if(ctx===current)clips[i]=clip;
-        },()=>{})?.catch(()=>{});
-      }catch{} // Text and the three-note fallback remain available.
-    });
     ctx.onstatechange=()=>{
       if(ctx!==current)return;
       if(ctx.state==='running')awake();
@@ -137,9 +108,8 @@ function createScore(changed) {
   }
   function toggle(type) {
     if(type==='music')wantMusic=!wantMusic;
-    if(type==='fx'){wantFx=!wantFx;if(!wantFx)stopGreeting()}
+    if(type==='fx'){wantFx=!wantFx}
     if(type==='retry'){
-      stopGreeting();
       generation++;stop();
       if(ctx){const old=ctx;old.onstatechange=null;old.close().catch(()=>{});ctx=music=fx=null}
       if(!wantFx&&!wantMusic)wantFx=wantMusic=true;
@@ -154,7 +124,7 @@ function createScore(changed) {
     tick();
   }
   const effects={
-    helloA:[60,64],helloB:[64,67],helloC:[67,72],tick:[83,88],thanks:[64,67,72],
+    seatA:[60],seatB:[64],seatC:[67],slot:[74,81],receipt:[72,79],stamp:[45,52],envelope:[67,60],tick:[83,88],thanks:[64,67,72],
     ping:[76,83],me:[72,76],think:[67,71],seal:[45,52,64],open:[67,74,79],
     portal:[52,64,69,71,76],card:[69,76],select:[79],error:[61,54],
     hit:[55,62,74],call:[81,83,88,83],resolve:[60,64,67,72],secret:[57,64],
@@ -163,11 +133,16 @@ function createScore(changed) {
   function cue(name){
     if(!active()||!wantFx||!ctx||ctx.state==='closed')return;
     const now=ctx.currentTime, bell=['portal','resolve','pending','sealed'].includes(name);
-    if(['hit','seal','error'].includes(name)){
-      voice(fx,178,now,.42,.28,'sine',.004,.22);
-      if(wantMusic){volume(music,.04);volume(music,1,now+.48,.25)}
+    if(name.startsWith('seat')){
+      // Chair reaches the desk, then a short wood tap.
+      tone(fx,198,now,.17,.17,'triangle',.006,.41);
+      tone(fx,122,now+.09,.13,.15,'sine',.005,.62);
     }
-    if(name==='card'||name==='seal'||name==='portal'){
+    if(['hit','seal','error','stamp'].includes(name)){
+      tone(fx,178,now,.42,.28,'sine',.004,.22);
+      if(wantMusic){volume(music,.04);volume(music,1,now+(name==='stamp'?.74:.48),.25)}
+    }
+    if(['card','seal','portal','envelope'].includes(name)){
       const size=Math.ceil(ctx.sampleRate*.29), b=ctx.createBuffer(1,size,ctx.sampleRate);
       const a=b.getChannelData(0);let v=0;
       for(let j=0;j<size;j++){v=.72*v+.28*(Math.random()*2-1);a[j]=v*.18*Math.sin(j/size*Math.PI)**3}
@@ -175,18 +150,18 @@ function createScore(changed) {
     }
     (effects[name]||[]).forEach((m,i)=>{
       const t=now+i*(bell?.13:.073)+(name==='sealed'&&i===2?.38:0);
-      voice(fx,hz(m),t,bell?1.6:.54,.144);
-      if(bell)voice(fx,hz(m)*2.68,t,.69,.032);
+      tone(fx,hz(m),t,bell?1.6:.54,.144);
+      if(bell)tone(fx,hz(m)*2.68,t,.69,.032);
     });
   }
   function background(flag){
     if(away===flag)return;away=flag;
-    if(flag){stopGreeting();generation++;stop();sync();if(ctx&&ctx.state!=='closed')ctx.suspend().catch(()=>{})}
+    if(flag){generation++;stop();sync();if(ctx&&ctx.state!=='closed')ctx.suspend().catch(()=>{})}
     else if(enabled)open();
   }
   document.addEventListener('visibilitychange',()=>background(document.hidden));
   window.addEventListener('pagehide',()=>background(true));
   window.addEventListener('pageshow',()=>background(document.hidden));
-  return {open,toggle,cue,theme,greet,stopGreeting,get state(){return {wantFx,wantMusic,problem,enabled}},
+  return {open,toggle,cue,theme,get state(){return {wantFx,wantMusic,problem,enabled}},
     restore(m,f){wantMusic=m;wantFx=f;sync()}};
 }

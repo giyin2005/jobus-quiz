@@ -26,7 +26,7 @@ function reviewLines(){
   if(!reel?.lines[0]?.text)return;
   const entries=reel.lines.slice(0,reel.at).map(n=>
     '<p>'+(n.who?'<b>'+n.who+'</b>　':'')+n.text+'</p>').join('');
-  dialog('transcript','明日早朝','回看對話','<div class="readback">'+entries+'</div>',btn('dismiss','繼續這一幕'));
+  dialog('transcript',s.title,'回看對話','<div class="readback">'+entries+'</div>',btn('dismiss','繼續這一幕'));
 }
 function hearingWin(){
   show('resolve',strip('吏部大堂　／　早朝')+duo(6,ancient(4),'react small')+
@@ -94,8 +94,7 @@ function morning(){
   tomorrowPanel(d.tomorrow.morning,(who,text,i)=>({
     html:!i?'<p class="openDoor">'+text+'</p>':
       line(who,text,i===6,i===6?'smile':staffPic(i<4?5+i:8)),
-    voice:i>=1&&i<=3?i-1:undefined,
-    sound:['open','','','','me','tick','thanks'][i],
+    sound:['open','seatA','seatB','seatC','me','tick','thanks'][i],
     draw:()=>{
       $('.ribbon').textContent=i<5?'週三 08:58　／　客服部':'週三 09:00　／　客服部';
       $('.chapterTitle b').textContent=i<5?'早晨的辦公室':i===5?'小真正在回電':'九點的約定';

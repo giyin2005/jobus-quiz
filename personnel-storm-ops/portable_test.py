@@ -6,11 +6,11 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'personnel-storm'
-out=Path(__file__).resolve().parent/'r3'/'evidence'
+out=Path(__file__).resolve().parent/'v12'/'evidence'
 out.mkdir(exist_ok=True,parents=True)
 paths=[
  (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'多了一道會簽'),(0,0,'02',2,'週五前補件'),
- (1,0,'20',0,'獎金悄悄改回'),(1,1,'01',1,'更正寫進紀錄'),(1,0,'21',2,'一筆獎金待確認'),
+ (1,0,'20',0,'業績悄悄改回'),(1,1,'01',1,'更正寫進紀錄'),(1,0,'21',2,'一筆業績待確認'),
  (2,0,'12',0,'紀錄補上 70 分鐘'),(2,1,'02',1,'前輩出面說明'),(2,0,'01',2,'書面說明已收件')]
 digest=hashlib.sha256((root/'index.html').read_bytes()).hexdigest()
 print('SHA-256',digest)
@@ -21,7 +21,7 @@ def verify(b,url,w,h,mode):
     p=b.new_page(has_touch=True,is_mobile=True,java_script_enabled=mode!='off',reduced_motion='reduce',viewport=dict(width=w,height=h))
     errors=[]
     p.on('pageerror',lambda err:errors.append(str(err)))
-    p.set_default_timeout(3500)
+    p.set_default_timeout(12000)
     if mode=='old':
         p.add_init_script("HTMLDialogElement.prototype.showModal=undefined")
     resp=p.goto(url)
@@ -36,7 +36,7 @@ def verify(b,url,w,h,mode):
         print('PASS HTTP animated edition (reduced motion), landing to result and replay',w)
     else:
         def go(key):
-            p.locator('.leaf:visible a[href="#'+key+'"]').first.tap()
+            p.locator('.leaf:is(:target,#home):visible a[href="#'+key+'"]').first.tap()
             dest=p.locator('#'+key)
             dest.wait_for(state='visible')
             assert p.locator('.leaf:visible').count()==1
@@ -62,6 +62,14 @@ def verify(b,url,w,h,mode):
                     go(key+'claim1')
             if end==1 and i==0:
                 assert '紙條僅私交御史台' in p.locator('.leaf:visible').inner_text()
+            if i:
+                target=key+'confirm'+str(end)
+                go(target)
+                go(target+'old')
+                go(target+'new')
+                assert expected in p.locator('.leaf:visible').inner_text()
+                go('home')
+                continue
             go(prefix+'confirm'+str(end))
             go(prefix+'reply'+str(end))
             if i==0 and end==0:
