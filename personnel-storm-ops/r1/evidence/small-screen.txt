@@ -1,0 +1,3 @@
+PASS 320 embed 三個人的明天
+Offline test, host frame attempts ['https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js']
+JS errors []

@@ -1,0 +1,9 @@
+#storm-r1 header{padding-right:94px}
+@media(max-width:365px){
+#storm-r1 #brand{font-size:17px}
+#storm-r1 #sound{padding:4px 8px}
+#storm-r1 nav,#storm-r1 header{gap:4px}
+}
+@media(max-width:341px){
+#storm-r1 #brand span{display:none}
+}

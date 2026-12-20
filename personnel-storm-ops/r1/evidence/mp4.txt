@@ -1,0 +1,15 @@
+[STREAM]
+codec_name=h264
+width=390
+height=844
+start_time=0.000000
+duration=77.458333
+[/STREAM]
+[STREAM]
+codec_name=aac
+sample_rate=48000
+start_time=1.803000
+duration=75.659333
+[/STREAM]
+[Parsed_volumedetect_0 @ 0x7f5fa80026c0] mean_volume: -25.2 dB
+[Parsed_volumedetect_0 @ 0x7f5fa80026c0] max_volume: -7.4 dB

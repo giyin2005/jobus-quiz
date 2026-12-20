@@ -1,8 +1,33 @@
+# 人事風暴 V0.2.0-R1 本機驗收
+
+- 採用證據：負責人同意 R1 提案並明確回覆「同意一階段精修建議，可執行」。[開工前規格](r1/PLAN.md)、[BRIEF](BRIEF.md)、[開發後 23 項自查](r1/REVIEW.md)。
+- 回歸結果：PASS
+- 回歸證據：[規則](r1/evidence/rules.txt)、[資料](r1/evidence/schema.txt)、[互動](r1/evidence/chromium.txt)、[HTTP](r1/evidence/http.txt)、[分軌](r1/evidence/audio.txt)、[對話版聲音](r1/evidence/frame-audio.txt)、[影片](r1/evidence/mp4.txt)。僅限以下技術項目。
+
+dev/personnel-storm-r1-drama。程式 0892765dcf732c35497f46128674c98b0ef821d2。單檔 d668b22f0246b87d0fb49a202a13a30ea9eeee2401db4685d3e51a154a4b3a44。R1 之前的版本為 cae6f21。兩個版本並存，未推送或上線。
+
+## 檢驗方式與分母
+
+1. 依序執行 validate.py、build.py、check.cjs。三案內容通過建置，舊版 26 種查證路徑 × 4 回應共 104 組。新增排法 3 案 × 3 × 3，14 組合法、13 組拒絕，非滿點 27 組全拒。
+2. Chromium，r1/check.py 390-all 320 736-anim。390×844 模擬觸控跑三案九路，另九路全用王牌。加上只查一件與零證據兩局。320×568 與 736×844 各走人資公開路一次。均回到可重玩狀態。檢查滿點取消、時機、重看、兩宗私證、錯誤反問、恢復及重複確認。多數動作用 DOM 操作，另以真實瀏覽器觸控事件錄製一局。這些測試不能推估真人表現。
+3. portable_test.py 以暫時的本機回環網址載入相同位元的單檔。關閉 JS 後翻頁九路及兩個保密攔截通過。320 缺原生對話框及 390 一般版各跑一條人資路線。未驗手機附件預覽器或真機本地檔案權限。
+4. r1/audio.py 在音樂與效果音進入壓縮器前各量一軌，檢查 2048 個樣本的 RMS 峰值。點卡後音樂 0.09035、效果音 0.06700。跨 49.23 秒循環、單獨開關、兩路關閉、模擬 pagehide 與 pageshow、重建音訊後僅一個運作中的 AudioContext。移除 Web Audio 可繼續選目標。r1/frame_audio.py 另在沙盒點卡測得兩軌。輸出檔可見 [聲音記錄](r1/evidence/audio.txt)。
+5. r1/demo.py 取瀏覽器實際合成畫面、觸控位置及主混音錄製。[錄影步驟](r1/evidence/demo.txt)。77.46 秒，影片第一張點卡後約第 1.8 秒開始有聲。H.264 / AAC，48 kHz，平均 -25.2 dB，峰值 -7.4 dB。無配音。
+6. 舊版只測開關，未測訊號，本次已更正。另見 [初次對話框架測試](r1/evidence/embedded-initial.txt)，18 路已通，但外層預覽工具載入 Lucide，被全頁零請求檢查攔下。核對該網址僅存在於外層測試頁。新版以離線模式只容許框架嘗試該筆，仍要求單檔無網路請求。見 [離線重測](r1/evidence/embedded.txt) 及 [單檔重測](r1/evidence/standalone-retest.txt)。
+
+## 人工畫面複核與限制
+
+[現代交接](r1/evidence/390-intro.png) · [心聲](r1/evidence/390-thought.png) · [查證](r1/evidence/390-desk.png) · [反問](r1/evidence/390-cross.png) · [對照](r1/evidence/390-proof.png) · [批示](r1/evidence/390-resolve.png) · [古代後果](r1/evidence/390-epilogue.png) · [回電](r1/evidence/390-end.png)。額外調整訊息進場時的位置、批示落印時點與牌面高度。
+
+NOT TESTED　R1 首次真人 0、實體裝置 0。iPhone、Android、LINE 開啟、外放與聽感、實際重玩、臺灣用語及美術接受度均待驗收。未測外部訪客，未發邀請。BLOCKED　母藍圖原件、固定內測手冊、復盤與正式編號。遠端文件未同步，見 r1/evidence/published.txt。以下為歷史測試。
+
+---
+
 # 人事風暴 V0.1.0 本地原型回歸
 
-- 採用證據：2026-12-20 專案負責人確認「自查結果確認，核准開發」。依 BRIEF、核准清單、[實作前預期](SPEC.md)及 [Astra 九路表](ASTRA_HANDOFF.md)。對照 V1.3，文件提交 9b9d634339487ddad46315a1fa5d131c1b09e06a。
-- 回歸結果：PASS
-- 回歸證據：[瀏覽器輸出](evidence/browser.txt)、[規則測試](evidence/rules.txt)、[劇本檢查](evidence/schema.txt)、[錄影測試](evidence/record.txt)、[操作影片](evidence/demo.mp4)。限下述本機原型。未驗項獨立列出。
+- 早期依據：2026-12-20 專案負責人確認「自查結果確認，核准開發」。依 BRIEF、核准清單、[實作前預期](SPEC.md)及 [Astra 九路表](ASTRA_HANDOFF.md)。對照 V1.3，文件提交 9b9d634339487ddad46315a1fa5d131c1b09e06a。
+- 早期結果：PASS
+- 早期證據：[瀏覽器輸出](evidence/browser.txt)、[規則測試](evidence/rules.txt)、[劇本檢查](evidence/schema.txt)、[錄影測試](evidence/record.txt)、[操作影片](evidence/demo.mp4)。限下述本機原型。未驗項獨立列出。
 
 開發分支 dev/personnel-storm-prototype，遊戲提交 32d3855e086ced764eb7f69ca939b15596743653，HTML SHA-256 為 9e76995720dd0d6229db5b2d5fa5909aea733eccb2652ebf63f2e8166b1b6751。起始 5ef011dfd5e18c22f447844dad87ae122de874b5 的 Jobus_game_center 無差異，未修改既有 17 作、資料庫或部署設定。
 

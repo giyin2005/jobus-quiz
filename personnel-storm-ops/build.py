@@ -39,6 +39,7 @@ for p in art.glob('*.webp'):
 assert 'art/' not in html
 out=args.preview or root/'index.html'
 if args.preview:
+    html=html.replace('</style>', (here/'r1/frame.css').read_text()+'</style>', 1)
     assert len(html.encode())<1000000
 out.write_text(html)
 print(out,len(html.encode()))

@@ -1,0 +1,2 @@
+Sandbox frame first tap RMS peaks [0.1035383146454717, 0.07610385455365166, 0.015954352901426064]
+PASS real tap in rendered frame, music and fx, mute and unmute, no page errors

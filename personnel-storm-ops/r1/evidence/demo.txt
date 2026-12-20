@@ -1,0 +1,28 @@
+single file d668b22f0246b87d0fb49a202a13a30ea9eeee2401db4685d3e51a154a4b3a44
+open:0 69
+thought 154
+goals 203
+goal:0 222
+enter 295
+desk 360
+fold 410
+source:1 426
+take:1 435
+desk 450
+source:2 461
+take:2 474
+desk 486
+preview 499
+meeting 589
+claim:0 647
+pick:1 673
+pick:2 707
+submit 773
+answer:1 883
+resolve 1005
+epilogue 1096
+return 1199
+send 1229
+end 1364
+offset 1.8246090412139893 video length 77.47910904884338
+PASS MP4 77.45833333333333 s

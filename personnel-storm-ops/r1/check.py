@@ -16,6 +16,7 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
     p.on('request',lambda req: network.append(req.url[:80]) if req.url.startswith(('http:','https:')) else None)
     p.set_default_timeout(5500)
     if preview:
+        context.set_offline(True)
         p.set_content((screen/'preview.html').read_text())
         f=p.frame_locator('iframe')
     else:
@@ -24,7 +25,8 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
         f=p
     root=f.locator('#storm-r1')
     root.locator('.cover').first.wait_for()
-    def txt():return root.inner_text()
+    target=next(frame for frame in p.frames if frame!=p.main_frame) if preview else p
+    def txt():return target.evaluate("document.getElementById('storm-r1').innerText")
     def snap(label,delay=40):
         if label:
             p.wait_for_timeout(delay if not motion else max(delay,570))
@@ -39,12 +41,12 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
             try:
                 if real:
                     p.wait_for_timeout(258);btn.tap()
-                else:btn.evaluate('e=>e.click()')
+                else:target.evaluate('k=>Array.from(document.getElementById("storm-r1").querySelectorAll(k)).filter(e=>e.getClientRects().length).at(-1).click()',key)
             except Exception:
                 print('ERROR',width,key,errs,txt()[:320])
                 raise
         if errs:raise RuntimeError(errs)
-    def acts(k):return root.locator('[data-act="'+k+'"]:visible').count()
+    def acts(k):return target.evaluate('k=>Array.from(document.getElementById("storm-r1").querySelectorAll(k)).filter(e=>e.getClientRects().length).length','[data-act="'+k+'"]')
     def skip(a):
         if acts('skip'):click('skip')
         click(a)
@@ -110,7 +112,7 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
         click('end')
         if shots:snap('end',1000)
         assert '換一個職位' in txt()
-    snap('home')
+    snap('home',850 if preview else 80)
     jobs=[(0,'12',0,'三個人的明天'),(0,'01',1,'守口如瓶'),(0,'02',2,'還沒蓋下的章'),(1,'20',0,'獎金悄悄改回'),(1,'01',1,'更正寫進紀錄'),(1,'21',2,'一筆獎金待確認'),(2,'12',0,'紀錄補上 70 分鐘'),(2,'02',1,'前輩出面說明'),(2,'10',2,'書面說明已收件')]
     for j,(i,cards,k,result) in enumerate(jobs if allcases else jobs[:1]):
         enter(i,int(k==1),not j)
@@ -169,7 +171,11 @@ def run(browser,width,height,allcases=False,preview=False,motion=False,record=Fa
             p.evaluate("loadGame(bookmark)")
             assert '1 點' in txt() and acts('source:1')
             print('PASS pause, step, rewind, double confirmation, legal resume and invalid resume')
-    assert not network,network
+    if preview:
+        print('Offline test, host frame attempts',network)
+        # The preview shell always tries to load Lucide. The game includes only its own SVG.
+        assert all(u=='https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js' for u in network)
+    else:assert not network,network
     assert not errs,errs
     context.close()
 if __name__=='__main__':
