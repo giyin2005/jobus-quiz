@@ -1,0 +1,4 @@
+SHA-256 9b5edd7aedb11e616de89afbc6e5d601febcb3ce51ee65ee464c7b321f2f3154
+PASS 390 off 9/9 endings, 2 disclosure checks and return
+PASS 320 old 9/9 endings, 2 disclosure checks and return
+PASS HTTP animated edition (reduced motion), landing to result and replay 390

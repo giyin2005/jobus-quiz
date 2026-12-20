@@ -6,3 +6,5 @@
 - [首輪驗收摘要](人事風暴_首輪驗收摘要.pdf)、[試玩觀察表](PLAYTEST.md)、[測試證據](TESTS.md)、[影片](evidence/demo.mp4)。
 - [事前規格](SPEC.md)、[版本歷程](CHANGELOG.md)、[可沿用的做法](REUSE.md)、[本輪學習](LEARNING_LOG.md)。
 - 指導藍圖 V1.3 固定提交 9b9d634339487ddad46315a1fa5d131c1b09e06a。交接包附該提交的文件快照與本地學習變更檔。開發編號 personnel-storm，正式內測編號待查。未公開部署。
+
+若開啟時畫面空白，本次修補後可以直接選擇翻頁版故事。使用一般瀏覽器可獲得原本完整體驗。重建單檔另需 Node.js。翻頁 PDF 的重建命令為 python3 personnel-storm-ops/portable_pdf.py jobus-play.pdf，使用 PyMuPDF、fontTools、ImageMagick 及 Noto Sans CJK TC。
