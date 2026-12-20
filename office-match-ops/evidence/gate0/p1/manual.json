@@ -1,0 +1,88 @@
+{
+  "arrangements": 12540,
+  "cases": [
+    {
+      "key": "cold",
+      "title": "勿擾模式",
+      "mode": "固定牌組",
+      "index": "1",
+      "actions": "rrrrrrrrrrrr",
+      "actualClock": "18:00"
+    },
+    {
+      "key": "keeper",
+      "title": "交完就走",
+      "mode": "固定牌組",
+      "index": "2742142",
+      "actions": "adaaadaadarrrr",
+      "tool": "ppt",
+      "challenge": "urgent",
+      "actualClock": "18:00"
+    },
+    {
+      "key": "awkward",
+      "title": "最後一盞燈",
+      "mode": "固定牌組",
+      "index": "2373039",
+      "actions": "araardaararrad",
+      "tool": "tea",
+      "challenge": "v9",
+      "actualClock": "18:02"
+    },
+    {
+      "key": "love",
+      "title": "桌上有座山",
+      "mode": "固定牌組",
+      "index": "3090231",
+      "actions": "aaaaaaaaaaaaaaa",
+      "tool": "ppt",
+      "challenge": "urgent",
+      "actualClock": "19:16"
+    },
+    {
+      "key": "debt",
+      "title": "明早開箱",
+      "mode": "固定牌組",
+      "index": "1544731",
+      "actions": "dddddddddddd",
+      "actualClock": "18:00"
+    },
+    {
+      "key": "burnout",
+      "title": "螢幕前放空",
+      "mode": "換一副牌",
+      "index": "627659885207053972",
+      "actions": "dradaraaaraada",
+      "actualClock": "19:23"
+    },
+    {
+      "key": "angel",
+      "title": "盆栽我帶走",
+      "mode": "換一副牌",
+      "index": "872057927270551319",
+      "actions": "adaddaarraaad",
+      "actualClock": "18:17"
+    },
+    {
+      "key": "ufo",
+      "title": "火星登機證",
+      "mode": "換一副牌",
+      "index": "1769011117190194444",
+      "actions": "aaaraddaadarr",
+      "actualClock": "18:36"
+    },
+    {
+      "key": "escape",
+      "title": "電梯等等我",
+      "mode": "換一副牌",
+      "index": "200653078576465497",
+      "actions": "aaradrdrddda",
+      "actualClock": "18:00"
+    }
+  ],
+  "baseSets": 21881,
+  "commit": "4c96955422ee89f5753973d12e6049f19954db18",
+  "fixed": 3090231,
+  "total": 2081218397701766400,
+  "positions": 873419500800
+}

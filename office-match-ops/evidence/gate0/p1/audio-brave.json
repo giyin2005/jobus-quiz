@@ -1,0 +1,26 @@
+{
+  "browser": "brave",
+  "chromium": "159.0.8154.107",
+  "physicalDevice": false,
+  "viewport": [
+    390,
+    844
+  ],
+  "method": "Web Audio AnalyserNode on both buses, synthetic lifecycle events",
+  "checks": [
+    "no autoplay, music only after Start",
+    "music signal beyond 40-second loop",
+    "music muted, effect signal on choice",
+    "effects muted independently of music",
+    "pagehide/pageshow events, music and effects restored",
+    "spontaneous suspend/resume",
+    "simulated interrupted state returns to real running context",
+    "closed context rebuilt on gesture",
+    "rejected resume, preferences preserved, manual recovery",
+    "stalled resume, retry after watchdog",
+    "full round and replay, no extra context",
+    "manual restart from Help preserves current card",
+    "both off, re-enable effects alone"
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,151 @@
+{
+  "browser": "156.0.8078.79",
+  "physicalDevice": false,
+  "blockedStorage": "earned and spent 2 points",
+  "cases": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "retryBottom": 542.734375,
+      "postcardBottom": 382.078125,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        360,
+        680
+      ],
+      "retryBottom": 602.578125,
+      "postcardBottom": 441.921875,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "retryBottom": 696.53125,
+      "postcardBottom": 503.5625,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "retryBottom": 717.4375,
+      "postcardBottom": 524.46875,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        412,
+        753
+      ],
+      "retryBottom": 735.796875,
+      "postcardBottom": 542.828125,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "retryBottom": 750.375,
+      "postcardBottom": 557.40625,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "retryBottom": 771.40625,
+      "postcardBottom": 578.4375,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "retryBottom": 230.875,
+      "postcardBottom": 281.171875,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "retryBottom": 230.875,
+      "postcardBottom": 315.09375,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "retryBottom": 210.734375,
+      "postcardBottom": 340.53125,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "retryBottom": 804.65625,
+      "postcardBottom": 611.6875,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        935,
+        600
+      ],
+      "retryBottom": 295.1875,
+      "postcardBottom": 542.375,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "retryBottom": 355.40625,
+      "postcardBottom": 688.4375,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "retryBottom": 338.484375,
+      "postcardBottom": 650.8125,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "retryBottom": 426.6875,
+      "postcardBottom": 765.21875,
+      "navOverlap": false
+    },
+    {
+      "viewport": [
+        1728,
+        1117
+      ],
+      "retryBottom": 539.1875,
+      "postcardBottom": 877.71875,
+      "navOverlap": false
+    }
+  ]
+}

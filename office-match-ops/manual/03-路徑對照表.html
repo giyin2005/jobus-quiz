@@ -1,0 +1,557 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game 03 路徑對照表</title><style>
+:root{font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#241e3b;background:#f4f0f8;font-size:15px;line-height:1.55}
+*{box-sizing:border-box}body{max-width:1120px;margin:30px auto;padding:0 18px}
+h1,h2,h3,p{margin:0 0 .55em}h1{font-size:34px;line-height:1.25}h2{font-size:22px}h3{font-size:15px}
+a{color:#644193;text-underline-offset:3px}
+section.paper,section.panel{background:white;padding:24px 30px;border:1px solid #dfd6ee;border-radius:20px;margin-bottom:18px}
+.gflow{margin:.6em 0}.gline{display:grid;grid-template-columns:minmax(0,65fr) 42px minmax(0,35fr);align-items:center;gap:3px}.gline .node{font-size:.9em;padding:6px 10px}.yno{color:#654188;font-size:.75em;text-align:center;font-weight:800}.noarrow{margin:0;padding:1px 10px;color:#654188;font-size:.7em;line-height:1.2}.meta{font-size:12px;color:#655875}.meta b{color:#3c3056}.fine{font-size:12px}
+.pnum{float:right;color:#644193;font-weight:800}.kicker{font-weight:900;color:#7754a1;font-size:13px;margin-bottom:8px}
+.node{border:1px solid #d2c3e7;border-radius:12px;padding:9px 14px;background:#fbf8ff;margin:0;min-width:0}
+.node b,.node strong{color:#432d6a}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arr{text-align:center;color:#784d9a;font-size:19px;line-height:1.14;font-weight:900;padding:4px 0}.arr small{font-size:11px;color:#59486a}
+.stop{border-color:#d89b9e;background:#fff4f4}.safe{background:#edf8f0;border-color:#b1d9bb}
+ul,ol{margin:.35em 0 .65em;padding-left:1.3em}.state{margin:10px 0;background:#eee6fa;border-radius:10px;padding:9px 12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.6em 0;background:white}td,th{vertical-align:top;padding:7px 8px;border-bottom:1px solid #e5dbef;text-align:left}th{background:#eee6fa}
+.pill{border-radius:20px;padding:2px 7px;color:#554171;background:#f5eefb;font-weight:750}
+.foot{border-top:1px solid #ded1eb;margin-top:15px;padding-top:8px;font-size:11px;color:#5c5368}.exact{font-variant-numeric:tabular-nums}
+@media(max-width:700px){section.paper,section.panel{padding:16px}.row{gap:5px}.node{padding:6px 8px}.scroll{overflow:auto}.scroll table{min-width:700px}body{margin:12px auto;padding:0 10px}h1{font-size:29px}}
+@media print{@page{size:A4;margin:12mm 13mm}:root,body{background:white!important}body{padding:0;margin:0;max-width:none;font-size:10.3pt}section.paper{margin:0;padding:0;border:0;break-after:page}section.paper:last-child{break-after:auto}h1{font-size:24pt}h2{font-size:16pt}.node,td,th{break-inside:avoid}.pane{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+label{display:block;font-weight:750}select,input,button{font:inherit}select,input:not([type=checkbox]){margin:4px 0 8px;width:100%;padding:8px;border:1px solid #c8b6dd;border-radius:7px;background:#f9f7fc}fieldset{border:1px solid #ded4eb;border-radius:10px;margin:8px 0}fieldset label{display:inline-block;font-size:.82rem;margin:3px 9px}button{background:#573580;color:white;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.45}#error{color:#96303f}.active{background:#f9f4ff}td:nth-child(2){min-width:125px}.scroll{overflow:auto}.scroll table{min-width:750px}</style></head><body><section class="panel"><div class="kicker">JOBUS PLAY LAB ／ GAME 03</div>
+<h1>全路徑對照表</h1><p class="meta">《下班保衛戰》V0.2 精修試玩版 ｜ 4c96955422ee ｜ 單局從開局到結算</p>
+<p>每個路徑編號是一列。先選原始牌組來源，再輸入編號或翻頁。下方可看該列第一條路徑每一步的數值、條件及後續卡片。你可以改選挑戰、工具及開局前的進度，查看同一操作順序在不同設定下的結果。此文件直接用固定提交的規則與卡片資料計算，開啟 HTML 即可離線查閱。</p>
+<form id="form">
+<div class="row"><label>原始牌組來源<select id="mode"><option value="fixed">固定牌組</option><option value="random">換一副牌</option></select></label>
+<label>開局入口<select id="entry"><option value="first">第一次自由玩</option><option value="welcome">今天帶什麼？</option><option value="menu">挑戰與工具選單（同一副牌再試／換一副牌）</option><option value="quick">借 PPT 拚急件全交、準時走</option></select></label>
+<label>路徑編號（起始）<input id="index" value="1" inputmode="numeric" required></label></div>
+<div class="row"><label>挑戰<select id="challenge"><option value="">自由玩</option><option value="urgent">急件全交，準時走</option><option value="v9">改完還有精神</option></select></label>
+<label>工具<select id="tool"><option value="">空手上班</option><option value="ppt">用上次那份 PPT 改</option><option value="tea">先喝一口珍奶</option></select></label>
+<label>每頁列數<select id="rows"><option>1</option><option>5</option><option>10</option></select></label></div>
+<fieldset><legend>開局前進度</legend>
+<label><input type="checkbox" id="won-urgent">已領獎「急件全交，準時走」</label>
+<label><input type="checkbox" id="won-v9">已領獎「改完還有精神」</label>
+<label><input type="checkbox" id="owns-ppt">已解鎖「用上次那份 PPT 改」</label>
+<label><input type="checkbox" id="owns-tea">已解鎖「先喝一口珍奶」</label>
+<label><input type="checkbox" id="trial">已用過借來的 PPT</label><label><input type="checkbox" id="otherTab">借用後，另一分頁先接了 V9</label></fieldset>
+<p><button type="submit">查閱</button> <button type="button" id="prev">上一頁</button> <button type="button" id="next">下一頁</button></p></form>
+<p id="error" role="status"></p><p class="state"><b>所選入口總列數</b>　<span id="total"></span><br><b>所選牌序內編號</b>　<span id="local"></span><br><b>原始牌序</b>　<span id="deck"></span></p>
+<div class="scroll"><table><thead><tr><th>路徑編號</th><th>操作順序</th><th>剩餘資源</th><th>手上條件</th><th>可達結局</th><th>關鍵條件</th></tr></thead><tbody id="results"></tbody></table></div>
+<h2>第一列路徑逐步展開</h2>
+<div class="scroll"><table><thead><tr><th>操作順序</th><th>剩餘資源</th><th>手上條件</th><th>可達結局／下一步</th><th>關鍵條件</th></tr></thead><tbody id="steps"></tbody></table></div>
+<noscript>啟用 JavaScript 以查閱所有路徑。</noscript>
+</section>
+<section class="panel"><h2>列數、編號及重玩</h2>
+<p>固定牌組有 3,090,231 列。換一副牌有 873,419,500,800 個原始牌序，共 2,081,218,397,701,766,400 列。兩個挑戰由同一副牌衍生，可在上方各自查閱，結局表只列首次命中的稱號。結算後的重玩循環會返回開局節點。每一次新局的完整操作路徑，仍可用同一套編號查閱。</p>
+<p>原始牌序按稀有任務（無、離職小天使、外星總部特派員）、資料檔中的卡片集合及後 11 張的排列編號。牌序內按「先不接 → 明天再做 → 我來做」順序做深度優先編號。從 1 起算。同一個牌序內，相同操作序列不會有兩列。另一分頁先用掉免費借用時，V9 留在原卡。這次不計入操作，重選結果才計入。拖曳回彈等不改變狀態的操作可重複任意次，對照表保留回原節點的規則，操作序列列數只統計已提交的滑卡。</p>
+<table><thead><tr><th>可追加任務的原始卡數</th><th>有 V8</th><th>可洗出的原始卡集合</th><th>每個原始牌序的路徑數</th></tr></thead><tbody>
+<tr><td>2</td><td>否</td><td>6,045</td><td>1,476,225</td></tr><tr><td>2</td><td>是</td><td>6,045</td><td>2,066,715</td></tr>
+<tr><td>3</td><td>否</td><td>2,087</td><td>2,460,375</td></tr><tr><td>3</td><td>是</td><td>6,261</td><td>3,090,231</td></tr>
+<tr><td>4</td><td>是</td><td>1,443</td><td>4,323,699</td></tr></tbody></table>
+<p class="fine">卡集合計 21,881 組。每組固定報表小乖第一張，後面有 11! 種排序。急件、可排明天及會追加任務的保留卡在本版資料沒有重疊。任何符合三項各至少兩張（不含報表小乖）且至多一張稀有任務的集合，均可由原洗牌流程產生。</p>
+<p class="fine"><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L45-L80">原始牌組</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L81-L101">操作與追加</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L148-L172">結局</a></p></section><section class="panel"><h2>任務資料對照</h2><p>每張卡依三個選項列出卡片原始變動，工具例外與限額在下節。精神值與主管好感套用後以 0 至 100 為限。</p><div class="scroll"><table><thead><tr><th>任務／提示</th><th>操作</th><th>剩餘時間／精神值／主管好感／留到明天</th><th>追加任務／回覆</th><th>程式位置</th></tr></thead><tbody><tr><td>報表小乖・今天要交・急件</td><td>先不接</td><td>0 ／ +1 ／ -26 ／ 0</td><td>老闆說要自己找你對帳。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L205-L234">資料</a></td></tr><tr><td>報表小乖・今天要交・急件</td><td>明天再做</td><td>0 ／ -3 ／ -18 ／ +12</td><td>明早第一場會，先檢討這張表。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L205-L234">資料</a></td></tr><tr><td>報表小乖・今天要交・急件</td><td>我來做</td><td>-8 ／ -6 ／ +15 ／ 0</td><td>簽好了！老闆回了一個讚。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L205-L234">資料</a></td></tr><tr><td>簡報寶寶 V8・只改一頁</td><td>先不接</td><td>0 ／ +3 ／ -3 ／ 0</td><td>客戶說，那就用上一版好了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L236-L266">資料</a></td></tr><tr><td>簡報寶寶 V8・只改一頁</td><td>明天再做</td><td>0 ／ +2 ／ 0 ／ +6</td><td>明天一早，第三頁等你。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L236-L266">資料</a></td></tr><tr><td>簡報寶寶 V8・只改一頁</td><td>我來做</td><td>-6 ／ -5 ／ +5 ／ 0</td><td>剛存好 V8，主管又寄了 V9。 → 簡報寶寶 V9。達上限時：客戶回「這版可以」，收工！</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L236-L266">資料</a></td></tr><tr><td>會議先生・臨時開會</td><td>先不接</td><td>0 ／ +6 ／ -3 ／ 0</td><td>改用寄信的，五分鐘搞定。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L268-L298">資料</a></td></tr><tr><td>會議先生・臨時開會</td><td>明天再做</td><td>0 ／ 0 ／ 0 ／ +30</td><td>明天的行事曆又滿了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L268-L298">資料</a></td></tr><tr><td>會議先生・臨時開會</td><td>我來做</td><td>-30 ／ -21 ／ +6 ／ 0</td><td>講了半小時，只敲定下次開會時間。 → 會議紀錄君。達上限時：散會！有人自願整理紀錄。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L268-L298">資料</a></td></tr><tr><td>印表機阿伯・又卡紙了</td><td>先不接</td><td>0 ／ +2 ／ 0 ／ 0</td><td>總算有人打給廠商了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L300-L328">資料</a></td></tr><tr><td>印表機阿伯・又卡紙了</td><td>明天再做</td><td>0 ／ 0 ／ 0 ／ +12</td><td>阿伯明早在茶水間等你。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L300-L328">資料</a></td></tr><tr><td>印表機阿伯・又卡紙了</td><td>我來做</td><td>-12 ／ -11 ／ +3 ／ 0</td><td>修好了！整層樓都來找你。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L300-L328">資料</a></td></tr><tr><td>未讀小紅點・客戶急件・急件</td><td>先不接</td><td>0 ／ 0 ／ -24 ／ 0</td><td>司機直接打給主管了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L330-L359">資料</a></td></tr><tr><td>未讀小紅點・客戶急件・急件</td><td>明天再做</td><td>0 ／ -3 ／ -16 ／ +14</td><td>貨車在樓下停了一整晚。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L330-L359">資料</a></td></tr><tr><td>未讀小紅點・客戶急件・急件</td><td>我來做</td><td>-7 ／ -4 ／ +12 ／ 0</td><td>信一寄出去，貨車也開走了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L330-L359">資料</a></td></tr><tr><td>核銷精靈・今天截止・急件</td><td>先不接</td><td>0 ／ -3 ／ -25 ／ 0</td><td>同事開始清點泡麵庫存。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L361-L390">資料</a></td></tr><tr><td>核銷精靈・今天截止・急件</td><td>明天再做</td><td>0 ／ -2 ／ -18 ／ +16</td><td>下個月換你去追這筆錢。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L361-L390">資料</a></td></tr><tr><td>核銷精靈・今天截止・急件</td><td>我來做</td><td>-11 ／ -8 ／ +15 ／ 0</td><td>旅費入帳，全組歡呼。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L361-L390">資料</a></td></tr><tr><td>行事曆妹妹・明早再約</td><td>先不接</td><td>0 ／ 0 ／ -11 ／ 0</td><td>下週突然多了六場會。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L392-L421">資料</a></td></tr><tr><td>行事曆妹妹・明早再約</td><td>明天再做</td><td>0 ／ +4 ／ +5 ／ +5</td><td>明早先問一圈，省得改來改去。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L392-L421">資料</a></td></tr><tr><td>行事曆妹妹・明早再約</td><td>我來做</td><td>-10 ／ -7 ／ 0 ／ 0</td><td>剛發完邀請，三個人說不行。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L392-L421">資料</a></td></tr><tr><td>續命小拿鐵・補充精神</td><td>先不接</td><td>0 ／ -3 ／ 0 ／ 0</td><td>靈魂還在轉圈圈。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L423-L451">資料</a></td></tr><tr><td>續命小拿鐵・補充精神</td><td>明天再做</td><td>0 ／ 0 ／ 0 ／ +5</td><td>明天只剩一杯冰水。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L423-L451">資料</a></td></tr><tr><td>續命小拿鐵・補充精神</td><td>我來做</td><td>-5 ／ +23 ／ 0 ／ 0</td><td>喝完這杯，終於看得懂那封信了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L423-L451">資料</a></td></tr><tr><td>臭蟲弟弟・緊急修復・急件</td><td>先不接</td><td>0 ／ -4 ／ -28 ／ 0</td><td>下一個要結帳的剛好是老闆。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L453-L482">資料</a></td></tr><tr><td>臭蟲弟弟・緊急修復・急件</td><td>明天再做</td><td>0 ／ -5 ／ -21 ／ +24</td><td>明早打開信箱，全是客訴。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L453-L482">資料</a></td></tr><tr><td>臭蟲弟弟・緊急修復・急件</td><td>我來做</td><td>-16 ／ -13 ／ +18 ／ 0</td><td>訂單回來了，蟲跑去隔壁組了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L453-L482">資料</a></td></tr><tr><td>歸檔小箱・明天到齊</td><td>先不接</td><td>0 ／ +1 ／ -9 ／ 0</td><td>找不到檔案的人都來找你。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L484-L513">資料</a></td></tr><tr><td>歸檔小箱・明天到齊</td><td>明天再做</td><td>0 ／ +3 ／ +5 ／ +8</td><td>等到齊再編，一次搞定。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L484-L513">資料</a></td></tr><tr><td>歸檔小箱・明天到齊</td><td>我來做</td><td>-14 ／ -9 ／ +1 ／ 0</td><td>編好了！明天再重編一次。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L484-L513">資料</a></td></tr><tr><td>手搖飲公主・先幫忙墊</td><td>先不接</td><td>0 ／ +4 ／ 0 ／ 0</td><td>今天錢包平安下莊。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L515-L545">資料</a></td></tr><tr><td>手搖飲公主・先幫忙墊</td><td>明天再做</td><td>0 ／ +1 ／ -1 ／ +9</td><td>明天再開團，今天免對帳。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L515-L545">資料</a></td></tr><tr><td>手搖飲公主・先幫忙墊</td><td>我來做</td><td>-9 ／ -6 ／ +3 ／ 0</td><td>飲料都到了，少收一杯的錢。 → 飲料錢還沒轉。達上限時：大家當場付清，奇蹟發生了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L515-L545">資料</a></td></tr><tr><td>甩鍋小惡魔・先代一下</td><td>先不接</td><td>0 ／ +6 ／ +1 ／ 0</td><td>那欄還是他自己填。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L547-L577">資料</a></td></tr><tr><td>甩鍋小惡魔・先代一下</td><td>明天再做</td><td>0 ／ 0 ／ -2 ／ +19</td><td>明天連上個月的也要接。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L547-L577">資料</a></td></tr><tr><td>甩鍋小惡魔・先代一下</td><td>我來做</td><td>-14 ／ -13 ／ +3 ／ 0</td><td>隔天一看，負責人還是你。 → 負責人寫你。達上限時：只代今天，明天換他接手。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L547-L577">資料</a></td></tr><tr><td>尾牙麥霸・自由參加</td><td>先不接</td><td>0 ／ +5 ／ -2 ／ 0</td><td>麥克風傳給下一位了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L579-L607">資料</a></td></tr><tr><td>尾牙麥霸・自由參加</td><td>明天再做</td><td>0 ／ 0 ／ 0 ／ +23</td><td>明天記得帶喉糖。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L579-L607">資料</a></td></tr><tr><td>尾牙麥霸・自由參加</td><td>我來做</td><td>-23 ／ -15 ／ +7 ／ 0</td><td>唱到成年，主管還沒進場。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L579-L607">資料</a></td></tr><tr><td>董事長的貓・貓事優先</td><td>先不接</td><td>0 ／ -1 ／ -3 ／ 0</td><td>牠坐回你的 Enter 鍵上。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L609-L637">資料</a></td></tr><tr><td>董事長的貓・貓事優先</td><td>明天再做</td><td>0 ／ +1 ／ 0 ／ +5</td><td>明天再來幫董事長顧貓。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L609-L637">資料</a></td></tr><tr><td>董事長的貓・貓事優先</td><td>我來做</td><td>-5 ／ +15 ／ +5 ／ 0</td><td>聽到呼嚕聲，寄出一封亂碼信。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L609-L637">資料</a></td></tr><tr><td>慶生蛋糕・壽星休假</td><td>先不接</td><td>0 ／ +2 ／ -8 ／ 0</td><td>全組都想在你那張簽名。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L639-L668">資料</a></td></tr><tr><td>慶生蛋糕・壽星休假</td><td>明天再做</td><td>0 ／ +4 ／ +4 ／ +6</td><td>明天當面說，還能吃蛋糕。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L639-L668">資料</a></td></tr><tr><td>慶生蛋糕・壽星休假</td><td>我來做</td><td>-17 ／ -10 ／ +1 ／ 0</td><td>寫到第八張只剩「身體健康」。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L639-L668">資料</a></td></tr><tr><td>訊號小主管・下班待命</td><td>先不接</td><td>0 ／ +7 ／ -2 ／ 0</td><td>世界安靜了整整一秒。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L670-L698">資料</a></td></tr><tr><td>訊號小主管・下班待命</td><td>明天再做</td><td>0 ／ +1 ／ 0 ／ +25</td><td>明早有九十九張早安圖等你。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L670-L698">資料</a></td></tr><tr><td>訊號小主管・下班待命</td><td>我來做</td><td>-25 ／ -22 ／ +6 ／ 0</td><td>叮！主管又拉你進八個群組。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L670-L698">資料</a></td></tr><tr><td>外星總部特派員・稀有來電・稀有任務</td><td>先不接</td><td>0 ／ +4 ／ 0 ／ 0</td><td>地球暫時留住你了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L700-L729">資料</a></td></tr><tr><td>外星總部特派員・稀有來電・稀有任務</td><td>明天再做</td><td>0 ／ 0 ／ -1 ／ +42</td><td>明天開會，記得算火星時差。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L700-L729">資料</a></td></tr><tr><td>外星總部特派員・稀有來電・稀有任務</td><td>我來做</td><td>-42 ／ -18 ／ +16 ／ 0</td><td>機票公司出，回程再想辦法。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L700-L729">資料</a></td></tr><tr><td>時間黑洞・請勿靠近</td><td>先不接</td><td>0 ／ +4 ／ +1 ／ 0</td><td>差點就要留下來加班了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L731-L759">資料</a></td></tr><tr><td>時間黑洞・請勿靠近</td><td>明天再做</td><td>0 ／ -1 ／ 0 ／ +30</td><td>明天午休少了半小時。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L731-L759">資料</a></td></tr><tr><td>時間黑洞・請勿靠近</td><td>我來做</td><td>-30 ／ +12 ／ -7 ／ 0</td><td>煩惱沒了，半小時也是。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L731-L759">資料</a></td></tr><tr><td>離職小天使・稀有邀約・稀有任務</td><td>先不接</td><td>0 ／ +1 ／ +3 ／ 0</td><td>天使把履歷留給你保管。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L761-L790">資料</a></td></tr><tr><td>離職小天使・稀有邀約・稀有任務</td><td>明天再做</td><td>0 ／ +2 ／ 0 ／ +3</td><td>明天再想想要不要寄。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L761-L790">資料</a></td></tr><tr><td>離職小天使・稀有邀約・稀有任務</td><td>我來做</td><td>-3 ／ +28 ／ -30 ／ 0</td><td>信寄了。手邊的事做完就交接。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L761-L790">資料</a></td></tr><tr><td>逆時小鬧鐘・明天再用</td><td>先不接</td><td>0 ／ 0 ／ -7 ／ 0</td><td>說明書自己翻回第一頁。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L792-L821">資料</a></td></tr><tr><td>逆時小鬧鐘・明天再用</td><td>明天再做</td><td>0 ／ +6 ／ +3 ／ +4</td><td>明天再來，剛好趕上昨天。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L792-L821">資料</a></td></tr><tr><td>逆時小鬧鐘・明天再用</td><td>我來做</td><td>-18 ／ -10 ／ +2 ／ 0</td><td>第一頁寫著「明天再讀」。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L792-L821">資料</a></td></tr><tr><td>簡報寶寶 V9・又要改稿・追加任務</td><td>先不接</td><td>0 ／ +3 ／ -3 ／ 0</td><td>主管說，那張表先留著好了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L823-L853">資料</a></td></tr><tr><td>簡報寶寶 V9・又要改稿・追加任務</td><td>明天再做</td><td>0 ／ +1 ／ 0 ／ +9</td><td>那張表，明早再換。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L823-L853">資料</a></td></tr><tr><td>簡報寶寶 V9・又要改稿・追加任務</td><td>我來做</td><td>-9 ／ -9 ／ +3 ／ 0</td><td>V9 寄出，客戶又開了 V10。 → 簡報寶寶 V10。達上限時：客戶回「這版可以」，收工！</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L823-L853">資料</a></td></tr><tr><td>簡報寶寶 V10・最後一版・追加任務</td><td>先不接</td><td>0 ／ +3 ／ -4 ／ 0</td><td>最後一版就停在 V9。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L855-L883">資料</a></td></tr><tr><td>簡報寶寶 V10・最後一版・追加任務</td><td>明天再做</td><td>0 ／ 0 ／ 0 ／ +4</td><td>明天再找那份 V8。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L855-L883">資料</a></td></tr><tr><td>簡報寶寶 V10・最後一版・追加任務</td><td>我來做</td><td>-4 ／ -4 ／ +6 ／ 0</td><td>檔名改成「最終版_這次真的」。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L855-L883">資料</a></td></tr><tr><td>飲料錢還沒轉・還差一杯・追加任務</td><td>先不接</td><td>0 ／ -9 ／ 0 ／ 0</td><td>今天這杯算你請的。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L885-L913">資料</a></td></tr><tr><td>飲料錢還沒轉・還差一杯・追加任務</td><td>明天再做</td><td>0 ／ -2 ／ 0 ／ +7</td><td>明天再鼓起勇氣問一次。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L885-L913">資料</a></td></tr><tr><td>飲料錢還沒轉・還差一杯・追加任務</td><td>我來做</td><td>-4 ／ +10 ／ 0 ／ 0</td><td>收到了！六十五塊，含珍珠。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L885-L913">資料</a></td></tr><tr><td>負責人寫你・順便一下・追加任務</td><td>先不接</td><td>0 ／ +4 ／ +4 ／ 0</td><td>交接紀錄一拿出來，大家都安靜了。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L915-L943">資料</a></td></tr><tr><td>負責人寫你・順便一下・追加任務</td><td>明天再做</td><td>0 ／ -3 ／ -3 ／ +21</td><td>明天輪到你寫檢討報告。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L915-L943">資料</a></td></tr><tr><td>負責人寫你・順便一下・追加任務</td><td>我來做</td><td>-21 ／ -18 ／ -12 ／ 0</td><td>鍋底已經刻上你的名字。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L915-L943">資料</a></td></tr><tr><td>會議紀錄君・散會後補・追加任務</td><td>先不接</td><td>0 ／ 0 ／ -13 ／ +30</td><td>大家決定明天再開一次。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L945-L973">資料</a></td></tr><tr><td>會議紀錄君・散會後補・追加任務</td><td>明天再做</td><td>0 ／ +1 ／ -4 ／ +11</td><td>明天要靠通靈寫紀錄。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L945-L973">資料</a></td></tr><tr><td>會議紀錄君・散會後補・追加任務</td><td>我來做</td><td>-5 ／ -3 ／ +9 ／ 0</td><td>結論只有四個字，「下次再議」。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L945-L973">資料</a></td></tr></tbody></table></div></section><section class="panel"><h2>製作端驗收</h2><table><thead><tr><th>限制</th><th>通過條件</th><th>程式位置</th></tr></thead><tbody><tr><td>實時限制及結束</td><td>放著不操作，四項數值不變。加班、精神值 0、已知挑戰失敗均仍可操作。僅牌組用完時結算。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L150-L204">app.mjs L150</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L81-L101">engine.mjs L81</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L148-L172">engine.mjs L148</a></td></tr><tr><td>滑動門檻</td><td>閾值為卡寬 19%，以 52–84 CSS 像素夾限。左／右需 |x| ≥ 閾值且 |x| &gt; 1.28|y|。向上需 −y ≥ 閾值且 −y &gt; 1.28|x|。等於斜率界線、往下、取消及失焦不能提交。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L205-L245">app.mjs L205</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L150-L204">app.mjs L150</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L174-L179">engine.mjs L174</a></td></tr><tr><td>避免重複提交</td><td>動畫中、拖曳時、開選單或無當前卡片時攔截。方向鍵自動連發不計。結算後不應再記入選擇。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L150-L204">app.mjs L150</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L508-L510">app.mjs L508</a></td></tr><tr><td>資源扣除</td><td>「我來做」扣卡上分鐘數。左／上不扣時間。精神值、主管好感限在 0 至 100，留到明天累加，剩餘時間可為負數。開始新局重置四項數值。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L69-L80">engine.mjs L69</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L81-L101">engine.mjs L81</a></td></tr><tr><td>追加與稀有任務</td><td>追加上限 3，右滑可追加。插入目前索引 +2，最後一張時附在牌尾。隨機牌組 20% 帶 1 張稀有任務，兩種各半。固定牌組沒有。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L1-L6">engine.mjs L1</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L81-L101">engine.mjs L81</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L45-L67">app.mjs L45</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L53-L65">engine.mjs L53</a></td></tr><tr><td>用上次那份 PPT 改／先喝一口珍奶</td><td>接下 V9 花 6 分鐘。若另一分頁先用掉免費借用且仍未解鎖，取消提交並留在 V9，重新標示 9 分鐘，再由你選。珍奶在第一次接 5 分鐘以內的工作時讓精神值額外加 6。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L292-L329">app.mjs L292</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L81-L101">engine.mjs L81</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L150-L204">app.mjs L150</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/progress.mjs#L49-L69">progress.mjs L49</a></td></tr><tr><td>解鎖與借用</td><td>確認時需要 2 點才解鎖未買過的工具。購買失敗且仍未解鎖則重開選單。點數不足顯示「還差 2 點」。免費借用在 V9 提交才消耗。關閉選單不扣點。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/progress.mjs#L49-L69">progress.mjs L49</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L330-L348">app.mjs L330</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L445-L456">app.mjs L445</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L150-L204">app.mjs L150</a></td></tr><tr><td>放手前提示</td><td>急件全交至少需 26 分，接外星任務 42 分必然來不及。漏急件、時間不足或錯過 V8、V9 會提示，保留合法選擇。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L137-L149">app.mjs L137</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L253-L288">app.mjs L253</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L104-L139">engine.mjs L104</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L120-L146">engine.mjs L120</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/content.json#L700-L729">content.json L700</a></td></tr><tr><td>挑戰與稱號</td><td>按九項順序選一個稱號。急件全交且剩餘時間 0 成功，−1 沒過。接下 V9 且結算精神值 65 成功，64 沒過。每項首次成功得 2 點下班獎金。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L104-L139">engine.mjs L104</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L120-L146">engine.mjs L120</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L148-L172">engine.mjs L148</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L370-L422">app.mjs L370</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/progress.mjs#L49-L69">progress.mjs L49</a></td></tr><tr><td>同一副牌再試、換一副牌、重整</td><td>同一副牌再試沿用原來 12 張及順序，非前局的追加後牌序。換牌重新洗牌。重整沒有本局恢復，工具與下班獎金由瀏覽器儲存規則決定。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L69-L80">engine.mjs L69</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L416-L444">app.mjs L416</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L45-L67">app.mjs L45</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/progress.mjs#L8-L46">progress.mjs L8</a></td></tr><tr><td>錯誤處理</td><td>網路／HTTP／JSON／內容驗證失敗顯示「重新載入」。支援 AbortSignal.timeout 時請求 9 秒逾時。圖片錯誤回退至角色或移除配圖，儲存異常降級至分頁記憶。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L511-L527">app.mjs L511</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L89-L114">app.mjs L89</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/progress.mjs#L8-L46">progress.mjs L8</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L79-L88">app.mjs L79</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L409-L416">app.mjs L409</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/engine.mjs#L10-L43">engine.mjs L10</a></td></tr><tr><td>選填統計與音訊</td><td>統計與音訊無數值或路徑效果。統計預設關閉，僅同意且合格開局才送出開局及結局類別。撤回取消未完成請求。音訊可個別切換，也可依提示恢復。</td><td><a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L45-L67">app.mjs L45</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L18-L33">app.mjs L18</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/counts.mjs#L3-L39">counts.mjs L3</a></td></tr></tbody></table><p class="fine">若選擇紀錄或說明面板開啟，關閉後回到該卡或結算。瀏覽器未開 JavaScript 時頁面顯示啟用提示。<a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L503-L507">選擇紀錄</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/app.mjs#L445-L456">關閉</a> · <a href="https://github.com/giyin2005/jobus-quiz/blob/4c96955422ee89f5753973d12e6049f19954db18/Jobus_game_center/office-match/index.html#L98-L100">未啟用 JS</a></p></section><script>
+const sourceData={"version": "0.2", "art": {"report": {"shade": "peach", "face": [377, 365, -3.1, 152.6]}, "bill": {"shade": "peach", "face": [420, 347, 3.1, 125.7]}, "tea": {"shade": "peach", "face": [369, 367, -4.7, 116.0]}, "coin": {"shade": "peach", "face": [416, 346, 3.6, 139.2]}, "coffee": {"shade": "peach", "face": [439, 354, 4.3, 115.9]}, "clock": {"shade": "peach", "face": [393, 373, -8.4, 120.8]}, "cat": {"shade": "peach", "face": [369, 354, -2.9, 140.5]}, "printer": {"shade": "blue", "face": [431, 323, 1.5, 133.3]}, "meeting": {"shade": "blue", "face": [373, 334, -5.3, 135.2]}, "archive": {"shade": "blue", "face": [421, 369, 3.9, 140.2]}, "mic": {"shade": "blue", "face": [376, 359, 10.2, 122.0]}, "mail": {"shade": "mint", "face": [383, 348, -4.5, 131.6]}, "calendar": {"shade": "mint", "face": [418, 354, -6.3, 134.8]}, "bug": {"shade": "mint", "face": [356, 339, -5.0, 123.4]}, "pan": {"shade": "mint", "face": [426, 373, -9.8, 99.8]}, "cake": {"shade": "mint", "face": [442, 395, -8.5, 134.7]}, "pitch": {"shade": "purple", "face": [421, 346, 4.1, 135.7]}, "wifi": {"shade": "purple", "face": [371, 381, 9.7, 136.2]}, "angel": {"shade": "purple", "face": [436, 370, 3.5, 121.8]}, "devil": {"shade": "pink", "face": [433, 358, 4.5, 145.3]}, "hole": {"shade": "pink", "face": [335, 336, -10.7, 129.5]}, "ufo": {"shade": "pink", "face": [358, 326, -4.3, 123.3]}}, "cards": [{"id": "report", "name": "報表小乖", "tag": "今天要交", "kind": "日常", "mood": "joy", "quote": "老闆六點前要看這份報表，就差你簽名了。", "art": "report", "accept": {"time": 8, "energy": -6, "boss": 15, "debt": 0, "reply": "簽好了！老闆回了一個讚。"}, "reject": {"time": 0, "energy": 1, "boss": -26, "debt": 0, "reply": "老闆說要自己找你對帳。"}, "defer": {"time": 0, "energy": -3, "boss": -18, "debt": 12, "reply": "明早第一場會，先檢討這張表。"}, "urgent": true}, {"id": "pitch", "name": "簡報寶寶 V8", "tag": "只改一頁", "kind": "日常", "mood": "baby", "quote": "第三頁的數字幫忙改一下就好，真的。", "art": "pitch", "accept": {"time": 6, "energy": -5, "boss": 5, "debt": 0, "reply": "剛存好 V8，主管又寄了 V9。", "next": "pitch9", "limitReply": "客戶回「這版可以」，收工！"}, "reject": {"time": 0, "energy": 3, "boss": -3, "debt": 0, "reply": "客戶說，那就用上一版好了。"}, "defer": {"time": 0, "energy": 2, "boss": 0, "debt": 6, "reply": "明天一早，第三頁等你。"}}, {"id": "meeting", "name": "會議先生", "tag": "臨時開會", "kind": "日常", "mood": "smug", "quote": "借五分鐘講一下，我先訂半小時。", "art": "meeting", "accept": {"time": 30, "energy": -21, "boss": 6, "debt": 0, "reply": "講了半小時，只敲定下次開會時間。", "next": "notes", "limitReply": "散會！有人自願整理紀錄。"}, "reject": {"time": 0, "energy": 6, "boss": -3, "debt": 0, "reply": "改用寄信的，五分鐘搞定。"}, "defer": {"time": 0, "energy": 0, "boss": 0, "debt": 30, "reply": "明天的行事曆又滿了。"}}, {"id": "printer", "name": "印表機阿伯", "tag": "又卡紙了", "kind": "日常", "mood": "stoic", "quote": "你上次修好那台又卡紙了，可以來看一下嗎？", "art": "printer", "accept": {"time": 12, "energy": -11, "boss": 3, "debt": 0, "reply": "修好了！整層樓都來找你。"}, "reject": {"time": 0, "energy": 2, "boss": 0, "debt": 0, "reply": "總算有人打給廠商了。"}, "defer": {"time": 0, "energy": 0, "boss": 0, "debt": 12, "reply": "阿伯明早在茶水間等你。"}}, {"id": "mail", "name": "未讀小紅點", "tag": "客戶急件", "kind": "日常", "mood": "worried", "quote": "客戶在等你回信，貨車已經在樓下了。", "art": "mail", "accept": {"time": 7, "energy": -4, "boss": 12, "debt": 0, "reply": "信一寄出去，貨車也開走了。"}, "reject": {"time": 0, "energy": 0, "boss": -24, "debt": 0, "reply": "司機直接打給主管了。"}, "defer": {"time": 0, "energy": -3, "boss": -16, "debt": 14, "reply": "貨車在樓下停了一整晚。"}, "urgent": true}, {"id": "bill", "name": "核銷精靈", "tag": "今天截止", "kind": "日常", "mood": "worried", "quote": "會計今天要關帳，大家的出差費等你簽。", "art": "bill", "accept": {"time": 11, "energy": -8, "boss": 15, "debt": 0, "reply": "旅費入帳，全組歡呼。"}, "reject": {"time": 0, "energy": -3, "boss": -25, "debt": 0, "reply": "同事開始清點泡麵庫存。"}, "defer": {"time": 0, "energy": -2, "boss": -18, "debt": 16, "reply": "下個月換你去追這筆錢。"}, "urgent": true}, {"id": "calendar", "name": "行事曆妹妹", "tag": "明早再約", "kind": "日常", "mood": "joy", "quote": "明早才知道誰有空，要先約下週開會嗎？", "art": "calendar", "accept": {"time": 10, "energy": -7, "boss": 0, "debt": 0, "reply": "剛發完邀請，三個人說不行。"}, "reject": {"time": 0, "energy": 0, "boss": -11, "debt": 0, "reply": "下週突然多了六場會。"}, "defer": {"time": 0, "energy": 4, "boss": 5, "debt": 5, "reply": "明早先問一圈，省得改來改去。"}, "later": true}, {"id": "coffee", "name": "續命小拿鐵", "tag": "補充精神", "kind": "日常", "mood": "joy", "quote": "走啦，去茶水間喝杯咖啡，喘口氣。", "art": "coffee", "accept": {"time": 5, "energy": 23, "boss": 0, "debt": 0, "reply": "喝完這杯，終於看得懂那封信了。"}, "reject": {"time": 0, "energy": -3, "boss": 0, "debt": 0, "reply": "靈魂還在轉圈圈。"}, "defer": {"time": 0, "energy": 0, "boss": 0, "debt": 5, "reply": "明天只剩一杯冰水。"}}, {"id": "bug", "name": "臭蟲弟弟", "tag": "緊急修復", "kind": "日常", "mood": "smug", "quote": "客人說找不到結帳按鈕，快幫忙看一下！", "art": "bug", "accept": {"time": 16, "energy": -13, "boss": 18, "debt": 0, "reply": "訂單回來了，蟲跑去隔壁組了。"}, "reject": {"time": 0, "energy": -4, "boss": -28, "debt": 0, "reply": "下一個要結帳的剛好是老闆。"}, "defer": {"time": 0, "energy": -5, "boss": -21, "debt": 24, "reply": "明早打開信箱，全是客訴。"}, "urgent": true}, {"id": "archive", "name": "歸檔小箱", "tag": "明天到齊", "kind": "日常", "mood": "stoic", "quote": "還有兩份明早才到，要先把檔案編號嗎？", "art": "archive", "accept": {"time": 14, "energy": -9, "boss": 1, "debt": 0, "reply": "編好了！明天再重編一次。"}, "reject": {"time": 0, "energy": 1, "boss": -9, "debt": 0, "reply": "找不到檔案的人都來找你。"}, "defer": {"time": 0, "energy": 3, "boss": 5, "debt": 8, "reply": "等到齊再編，一次搞定。"}, "later": true}, {"id": "tea", "name": "手搖飲公主", "tag": "先幫忙墊", "kind": "浮誇", "mood": "joy", "quote": "幫大家訂飲料，錢晚點轉你。才三十杯啦！", "art": "tea", "accept": {"time": 9, "energy": -6, "boss": 3, "debt": 0, "reply": "飲料都到了，少收一杯的錢。", "next": "coin", "limitReply": "大家當場付清，奇蹟發生了。"}, "reject": {"time": 0, "energy": 4, "boss": 0, "debt": 0, "reply": "今天錢包平安下莊。"}, "defer": {"time": 0, "energy": 1, "boss": -1, "debt": 9, "reply": "明天再開團，今天免對帳。"}}, {"id": "devil", "name": "甩鍋小惡魔", "tag": "先代一下", "kind": "浮誇", "mood": "sly", "quote": "你先幫我代一下，負責人那欄先填你喔。", "art": "devil", "accept": {"time": 14, "energy": -13, "boss": 3, "debt": 0, "reply": "隔天一看，負責人還是你。", "next": "pan", "limitReply": "只代今天，明天換他接手。"}, "reject": {"time": 0, "energy": 6, "boss": 1, "debt": 0, "reply": "那欄還是他自己填。"}, "defer": {"time": 0, "energy": 0, "boss": -2, "debt": 19, "reply": "明天連上個月的也要接。"}}, {"id": "mic", "name": "尾牙麥霸", "tag": "自由參加", "kind": "浮誇", "mood": "smug", "quote": "陪我彩排主管的進場曲，從他出生那年唱起。", "art": "mic", "accept": {"time": 23, "energy": -15, "boss": 7, "debt": 0, "reply": "唱到成年，主管還沒進場。"}, "reject": {"time": 0, "energy": 5, "boss": -2, "debt": 0, "reply": "麥克風傳給下一位了。"}, "defer": {"time": 0, "energy": 0, "boss": 0, "debt": 23, "reply": "明天記得帶喉糖。"}}, {"id": "cat", "name": "董事長的貓", "tag": "貓事優先", "kind": "浮誇", "mood": "cat", "quote": "摸我五分鐘，我就從鍵盤上下來。", "art": "cat", "accept": {"time": 5, "energy": 15, "boss": 5, "debt": 0, "reply": "聽到呼嚕聲，寄出一封亂碼信。"}, "reject": {"time": 0, "energy": -1, "boss": -3, "debt": 0, "reply": "牠坐回你的 Enter 鍵上。"}, "defer": {"time": 0, "energy": 1, "boss": 0, "debt": 5, "reply": "明天再來幫董事長顧貓。"}}, {"id": "cake", "name": "慶生蛋糕", "tag": "壽星休假", "kind": "浮誇", "mood": "joy", "quote": "壽星明天才回來，要先寫三十張卡片嗎？", "art": "cake", "accept": {"time": 17, "energy": -10, "boss": 1, "debt": 0, "reply": "寫到第八張只剩「身體健康」。"}, "reject": {"time": 0, "energy": 2, "boss": -8, "debt": 0, "reply": "全組都想在你那張簽名。"}, "defer": {"time": 0, "energy": 4, "boss": 4, "debt": 6, "reply": "明天當面說，還能吃蛋糕。"}, "later": true}, {"id": "wifi", "name": "訊號小主管", "tag": "下班待命", "kind": "浮誇", "mood": "sly", "quote": "下班先別把群組靜音，等等有事問你。", "art": "wifi", "accept": {"time": 25, "energy": -22, "boss": 6, "debt": 0, "reply": "叮！主管又拉你進八個群組。"}, "reject": {"time": 0, "energy": 7, "boss": -2, "debt": 0, "reply": "世界安靜了整整一秒。"}, "defer": {"time": 0, "energy": 1, "boss": 0, "debt": 25, "reply": "明早有九十九張早安圖等你。"}}, {"id": "ufo", "name": "外星總部特派員", "tag": "稀有來電", "kind": "超現實", "mood": "sly", "quote": "地球這季業績沒達標，要去火星跑業務嗎？", "art": "ufo", "accept": {"time": 42, "energy": -18, "boss": 16, "debt": 0, "reply": "機票公司出，回程再想辦法。"}, "reject": {"time": 0, "energy": 4, "boss": 0, "debt": 0, "reply": "地球暫時留住你了。"}, "defer": {"time": 0, "energy": 0, "boss": -1, "debt": 42, "reply": "明天開會，記得算火星時差。"}, "rare": true}, {"id": "hole", "name": "時間黑洞", "tag": "請勿靠近", "kind": "超現實", "mood": "sly", "quote": "我幫你把這半小時的煩惱吸走，時間也一起。", "art": "hole", "accept": {"time": 30, "energy": 12, "boss": -7, "debt": 0, "reply": "煩惱沒了，半小時也是。"}, "reject": {"time": 0, "energy": 4, "boss": 1, "debt": 0, "reply": "差點就要留下來加班了。"}, "defer": {"time": 0, "energy": -1, "boss": 0, "debt": 30, "reply": "明天午休少了半小時。"}}, {"id": "angel", "name": "離職小天使", "tag": "稀有邀約", "kind": "超現實", "mood": "joy", "quote": "離職信幫你打好了。今天忙完，要不要寄？", "art": "angel", "accept": {"time": 3, "energy": 28, "boss": -30, "debt": 0, "reply": "信寄了。手邊的事做完就交接。"}, "reject": {"time": 0, "energy": 1, "boss": 3, "debt": 0, "reply": "天使把履歷留給你保管。"}, "defer": {"time": 0, "energy": 2, "boss": 0, "debt": 3, "reply": "明天再想想要不要寄。"}, "rare": true}, {"id": "clock", "name": "逆時小鬧鐘", "tag": "明天再用", "kind": "超現實", "mood": "worried", "quote": "時光機明天才能用，今天先看說明書嗎？", "art": "clock", "accept": {"time": 18, "energy": -10, "boss": 2, "debt": 0, "reply": "第一頁寫著「明天再讀」。"}, "reject": {"time": 0, "energy": 0, "boss": -7, "debt": 0, "reply": "說明書自己翻回第一頁。"}, "defer": {"time": 0, "energy": 6, "boss": 3, "debt": 4, "reply": "明天再來，剛好趕上昨天。"}, "later": true}, {"id": "pitch9", "name": "簡報寶寶 V9", "tag": "又要改稿", "kind": "連鎖", "mood": "sly", "quote": "主管又傳了一張表，順便換一下喔。", "art": "pitch", "accept": {"time": 9, "energy": -9, "boss": 3, "debt": 0, "reply": "V9 寄出，客戶又開了 V10。", "next": "pitch10", "limitReply": "客戶回「這版可以」，收工！"}, "reject": {"time": 0, "energy": 3, "boss": -3, "debt": 0, "reply": "主管說，那張表先留著好了。"}, "defer": {"time": 0, "energy": 1, "boss": 0, "debt": 9, "reply": "那張表，明早再換。"}}, {"id": "pitch10", "name": "簡報寶寶 V10", "tag": "最後一版", "kind": "連鎖", "mood": "worried", "quote": "真的最後一次了，幫我改回 V8 就好。", "art": "pitch", "accept": {"time": 4, "energy": -4, "boss": 6, "debt": 0, "reply": "檔名改成「最終版_這次真的」。"}, "reject": {"time": 0, "energy": 3, "boss": -4, "debt": 0, "reply": "最後一版就停在 V9。"}, "defer": {"time": 0, "energy": 0, "boss": 0, "debt": 4, "reply": "明天再找那份 V8。"}}, {"id": "coin", "name": "飲料錢還沒轉", "tag": "還差一杯", "kind": "連鎖", "mood": "worried", "quote": "剛剛那杯全糖珍奶誰點的？還差六十五塊。", "art": "coin", "accept": {"time": 4, "energy": 10, "boss": 0, "debt": 0, "reply": "收到了！六十五塊，含珍珠。"}, "reject": {"time": 0, "energy": -9, "boss": 0, "debt": 0, "reply": "今天這杯算你請的。"}, "defer": {"time": 0, "energy": -2, "boss": 0, "debt": 7, "reply": "明天再鼓起勇氣問一次。"}}, {"id": "pan", "name": "負責人寫你", "tag": "順便一下", "kind": "連鎖", "mood": "stoic", "quote": "上面寫你的名字耶，上季的也麻煩你了。", "art": "pan", "accept": {"time": 21, "energy": -18, "boss": -12, "debt": 0, "reply": "鍋底已經刻上你的名字。"}, "reject": {"time": 0, "energy": 4, "boss": 4, "debt": 0, "reply": "交接紀錄一拿出來，大家都安靜了。"}, "defer": {"time": 0, "energy": -3, "boss": -3, "debt": 21, "reply": "明天輪到你寫檢討報告。"}}, {"id": "notes", "name": "會議紀錄君", "tag": "散會後補", "kind": "連鎖", "mood": "stoic", "quote": "剛剛有人做筆記嗎？趁還記得，幫忙整理一下。", "art": "report", "accept": {"time": 5, "energy": -3, "boss": 9, "debt": 0, "reply": "結論只有四個字，「下次再議」。"}, "reject": {"time": 0, "energy": 0, "boss": -13, "debt": 30, "reply": "大家決定明天再開一次。"}, "defer": {"time": 0, "energy": 1, "boss": -4, "debt": 11, "reply": "明天要靠通靈寫紀錄。"}}], "endings": {"angel": ["盆栽我帶走", "交接檔在共用資料夾。這盆我帶走。"], "ufo": ["火星登機證", "火星出差。差旅費先墊一下。"], "debt": ["明早開箱", "明天一坐下，就有東西拆。"], "cold": ["勿擾模式", "群組還在跳，我先走了。"], "love": ["桌上有座山", "每說一次「我來」，桌上就多一疊。"], "burnout": ["螢幕前放空", "游標一直閃，我一直看。"], "keeper": ["交完就走", "報表送出了，椅子還在轉。"], "awkward": ["最後一盞燈", "再五分鐘。剛剛也是這樣說的。"], "escape": ["電梯等等我", "等一下！我也要下樓。"]}};
+const writtenRules=[["angel", "盆栽我帶走", "對「離職小天使」選「我來做」", "離職邀約", "154"], ["ufo", "火星登機證", "對「外星總部特派員」選「我來做」", "火星出差", "155"], ["debt", "明早開箱", "留到明天至少 60 分，或「明天再做」至少 7 次", "留到明天的工作過多", "156"], ["cold", "勿擾模式", "主管好感低於 35，或「先不接」至少 10 次", "主管好感偏低或常選先不接", "157"], ["love", "桌上有座山", "「我來做」至少 9 次", "接太多工作", "158"], ["burnout", "螢幕前放空", "精神值低於 30", "精神值低於門檻", "159"], ["keeper", "交完就走", "所有急件都選「我來做」、剩餘時間 ≥ 0、主管好感 ≥ 80、精神值 ≥ 65、留到明天 ≤ 22 分", "準時交件並守住資源", "160"], ["awkward", "最後一盞燈", "剩餘時間低於 0", "加班且未命中前項", "161"], ["escape", "電梯等等我", "未命中前八項", "準時下班但未拿到《交完就走》", "162"]];
+const moves = ['reject','defer','accept']
+const stats = ['time','energy','boss','debt']
+const endings = ['angel','ufo','debt','cold','love','burnout','keeper','awkward','escape']
+const baseCount = 12
+const maxChain = 3
+const clamp = n => Math.max(0, Math.min(100,n))
+const word = s => typeof s==='string' && s.trim().length>0
+const ensure = (valid, field) => { if(!valid) throw Error('內容有誤：'+field) }
+
+function validate(data) {
+  ensure(['0.1','0.2'].includes(data?.version) && Array.isArray(data.cards),'version/cards')
+  const ids = new Set()
+  for(const c of data.cards){
+    ensure(/^[a-z][a-z0-9]*$/.test(c.id) && !ids.has(c.id),c.id)
+    ids.add(c.id)
+    ensure(['name','tag','kind','quote','mood','art'].every(k=>word(c[k])),c.id)
+    const a=data.art?.[c.art]
+    ensure(/^[a-z]+$/.test(c.art) && a && Array.isArray(a.face) && a.face.length===4 &&
+      a.face.every(Number.isFinite) && a.face[3]>0 && word(a.shade),c.art)
+    for(const k of moves){
+      const effect=c[k]
+      ensure(word(effect?.reply) && stats.every(s=>Number.isInteger(effect[s])) &&
+        effect.debt>=0 && effect.time>=0 && (k==='accept' || (!effect.next && effect.time===0)),c.id+'/'+k)
+    }
+  }
+  for(const key of endings) ensure(data.endings?.[key]?.length===2 &&
+    Array.isArray(data.endings[key]) && data.endings[key].every(word),key)
+  const cards=Object.fromEntries(data.cards.map(c=>[c.id,c]))
+  const pool=data.cards.filter(c=>c.kind!=='連鎖')
+  const has=n=>pool.filter(c=>!c.rare && n(c)).length
+  ensure(has(()=>true)>=baseCount && has(c=>c.urgent)>=3 && cards.report?.urgent &&
+    has(c=>c.later && !c.urgent)>=2 && has(c=>c.accept.next && !c.urgent && !c.later)>=2 &&
+    cards.ufo?.rare && cards.angel?.rare,'牌組')
+  for(let c of data.cards) {
+    const seen=new Set([c.id])
+    while(c.accept.next){
+      const next=cards[c.accept.next]
+      ensure(next?.kind==='連鎖' && !seen.has(next.id) && word(c.accept.limitReply),c.id+'/next')
+      seen.add(next.id)
+      c=next
+    }
+  }
+  return {...data,cards,pool}
+}
+function shuffled(cards,random) {
+  const result=[...cards]
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1))
+    ;[result[i],result[j]]=[result[j],result[i]]
+  }
+  return result
+}
+function dealBase(data,random){
+  const pool=shuffled(data.pool.filter(c=>!c.rare),random)
+  const deck=['report']
+  function include(test,n) {
+    deck.push(...pool.filter(c=>test(c) && !deck.includes(c.id)).slice(0,n).map(c=>c.id))
+  }
+  include(c=>c.urgent,2)
+  include(c=>c.later,2)
+  include(c=>c.accept.next,2)
+  if(random()<.2) deck.push(random()<.5?'angel':'ufo')
+  include(()=>true,baseCount-deck.length)
+  return ['report',...shuffled(deck.slice(1),random)]
+}
+function begin(data,random=Math.random){
+  return newRound(data,{base:dealBase(data,random)})
+}
+function newRound(data,{base,challenge,tool}={}){
+  // Replay starts from the original 12, never from the expanded deck.
+  const order=base ?? dealBase(data,Math.random)
+  ensure(Array.isArray(order) && order.length===baseCount && new Set(order).size===baseCount &&
+    order.every(id=>data.pool.some(c=>c.id===id)), '原始牌組')
+  const hasPitch=order.includes('pitch')
+  return {base:[...order],deck:[...order],log:[],chains:0,
+    challenge:challenge==='urgent' || (challenge==='v9' && hasPitch) ? challenge : null,
+    tool:tool==='tea' || (tool==='ppt' && hasPitch) ? tool : null,used:false,
+    count:{accept:0,defer:0,reject:0},time:60,energy:80,boss:60,debt:0}
+}
+const current = state => state.deck[state.log.length]
+function choose(data,state,move) {
+  const id=current(state)
+  if(!id || !moves.includes(move)) return state
+  const effect=data.cards[id][move]
+  const deck=[...state.deck], i=state.log.length
+  const next=state.chains<maxChain ? effect.next : null
+  if(next) deck.splice(i+2,0,next)
+  let tool=null
+  if(move==='accept' && !state.used){
+    if(state.tool==='ppt' && id==='pitch9')tool='ppt'
+    if(state.tool==='tea' && effect.time<=5)tool='tea'
+  }
+  const minutes=tool==='ppt'?6:effect.time
+  const energy=effect.energy+(tool==='tea'?6:0)
+  const after={time:state.time-minutes,energy:clamp(state.energy+energy),
+    boss:clamp(state.boss+effect.boss),debt:state.debt+effect.debt}
+  const changes=Object.fromEntries(stats.map(k=>[k,after[k]-state[k]]))
+  const event={id,move,changes,reply:effect.next && !next ? effect.limitReply : effect.reply,next,tool}
+  return {...state,...after,deck,used:state.used || !!tool,
+    chains:state.chains+Number(Boolean(next)),log:[...state.log,event],
+    count:{...state.count,[move]:state.count[move]+1}}
+}
+// Preview with the same costs, tool effects and chain limits as a real swipe.
+function challengeDetails(data,state,move=null){
+  const projected=move ? choose(data,state,move) : state
+  const {base,deck,time,log,energy,chains}=projected
+  const upcoming=deck.slice(log.length)
+  const urgentTotal=base.filter(id=>data.cards[id].urgent).length
+  const played=log.filter(e=>data.cards[e.id].urgent)
+  const urgentSent=played.filter(e=>e.move==='accept').length
+  const missedUrgent=urgentSent<played.length
+  const urgentMinutes=upcoming.reduce((sum,id)=>{
+    const card=data.cards[id]
+    return sum+(card.urgent ? card.accept.time : 0)
+  },0)
+  const tooLate=time<urgentMinutes
+
+  const threshold=65
+  const v8=log.find(e=>e.id==='pitch')
+  const v9=log.find(e=>e.id==='pitch9')
+  const v9Accepted=v9?.move==='accept'
+  const v9Pending=upcoming.includes('pitch9')
+  let v9Failure=null
+  if(v8 && v8.move!=='accept') v9Failure='missed-v8'
+  else if(v9 && !v9Accepted) v9Failure='missed-v9'
+  // V9 can take the final chain slot. Low energy can recover until the last card.
+  else if(!v9 && !v9Pending && chains>=maxChain && base.includes('pitch')) v9Failure='chain-limit'
+  else if(v9Accepted && !current(projected) && energy<threshold) v9Failure='energy'
+  return {time,urgentTotal,urgentSent,urgentMinutes,missedUrgent,tooLate,
+    energy,threshold,v9Accepted,v9Pending,v9Failure}
+}
+function challengeStatus(data,state){
+  const finished=!current(state)
+  if(state.challenge==='urgent'){
+    const {urgentTotal,urgentSent,missedUrgent,tooLate}=challengeDetails(data,state)
+    const failed=missedUrgent || tooLate
+    const status=missedUrgent?'漏了急件':state.time<0?'已加班':tooLate?'時間不足':'準時'
+    return {done:finished && !failed && urgentSent===urgentTotal,failed,label:`急件 ${urgentSent}/${urgentTotal}・${status}`}
+  }
+  if(state.challenge==='v9'){
+    const {v9Accepted,v9Pending,v9Failure,energy,threshold}=challengeDetails(data,state)
+    const failed=!!v9Failure
+    const status=v9Accepted?'已交 V9':failed?'錯過 V9':v9Pending?'等交 V9':'先接 V8'
+    return {done:finished && v9Accepted && !failed,failed,label:`${status}・精神 ${energy}/${threshold}`}
+  }
+  return {done:false,failed:false,label:''}
+}
+function result(data,state){
+  if(current(state)) return null
+  const {log,time,boss,energy,debt,count}=state
+  const took=id=>log.some(e=>e.id===id && e.move==='accept')
+  const missed=log.some(e=>data.cards[e.id].urgent && e.move!=='accept')
+  let title
+  if(took('angel')) title='angel'
+  else if(took('ufo')) title='ufo'
+  else if(debt>=60 || count.defer>=7) title='debt'
+  else if(boss<35 || count.reject>=10) title='cold'
+  else if(count.accept>=9) title='love'
+  else if(energy<30) title='burnout'
+  else if(!missed && time>=0 && boss>=80 && energy>=65 && debt<=22) title='keeper'
+  else if(time<0) title='awkward'
+  else title='escape'
+  const priority=e=>{
+    const c=data.cards[e.id]
+    if(c.rare && e.move==='accept') return 1000
+    return (c.kind==='連鎖'?100:c.kind==='超現實'?75:c.kind==='浮誇'?50:0)+
+      Math.abs(e.changes.time)+e.changes.debt
+  }
+  const highlight=log.reduce((a,b)=>priority(a)>priority(b)?a:b)
+  const mins=18*60+Math.max(0,-time)
+  return {title,highlight,clock:Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')}
+}
+// A diagonal dead zone keeps the move stable on release.
+function gesture(x,y,width){
+  const threshold=Math.min(84,Math.max(52,width*.19))
+  if(Math.abs(x)>=threshold && Math.abs(x)>Math.abs(y)*1.28) return x<0?'reject':'accept'
+  if(-y>=threshold && -y>Math.abs(x)*1.28) return 'defer'
+  return null
+}
+
+// Explain the title already selected by result, independently of the challenge.
+function titleReason(data,state,title){
+  const {count,boss,energy,debt,time,log}=state
+  switch(title){
+    case 'angel': return '你聽了離職小天使的話，寄出離職信'
+    case 'ufo': return '你答應外星總部，去火星跑業務'
+    case 'debt':
+      if(count.defer<7) return `留到明天的工作累積了 ${debt} 分鐘`
+      if(debt<60) return `你選了 ${count.defer} 次「明天再做」`
+      return `${count.defer} 次「明天再做」，留到明天 ${debt} 分鐘`
+    case 'cold':
+      if(count.reject<10) return `主管好感剩 ${boss}，低於 35`
+      if(boss>=35) return `你說了 ${count.reject} 次「先不接」`
+      return `${count.reject} 次「先不接」，主管好感剩 ${boss}`
+    case 'love': return `你說了 ${count.accept} 次「我來做」`
+    case 'burnout': return `精神值只剩 ${energy}，低於 30`
+    case 'keeper': return `急件全交，準時下班，主管好感 ${boss}`
+    case 'awkward': return `工作花了 ${60-time} 分鐘，加班 ${-time} 分鐘`
+    case 'escape': {
+      const missed=log.filter(e=>data.cards[e.id].urgent && e.move!=='accept').length
+      if(missed) return `準時下班，還有 ${missed} 件急件沒交`
+      if(boss<80) return `準時下班，主管好感 ${boss}，未滿 80`
+      if(energy<65) return `準時下班，精神值 ${energy}，未滿 65`
+      return `留到明天 ${debt} 分鐘，超過 22 分鐘`
+    }
+    default: return ''
+  }
+}
+// Each completed challenge holds a single two-point credit. Spending it replaces
+// "earned" with the tool ID in one write. There is no separate balance to drift.
+function createProgress(storage) {
+  const prefix = 'jobus.office-match.v02.'
+  const challenges = ['urgent', 'v9']
+  const tools = ['ppt', 'tea']
+  let memory = {}
+  if (storage === undefined) {
+    try { storage = globalThis.localStorage } catch { storage = null }
+  }
+
+  function get() {
+    // A second tab may have finished a round or redeemed a tool since our last read.
+    if (storage) {
+      try {
+        const fresh = {}
+        for (const id of [...challenges, 'trial']) fresh[id] = storage.getItem(prefix + id)
+        memory = fresh
+      } catch {
+        storage = null
+      }
+    }
+    const won = []
+    const owned = []
+    for (const id of challenges) {
+      const credit = memory[id]
+      if (credit === 'earned') won.push(id)
+      else if (tools.includes(credit) && !owned.includes(credit)) {
+        won.push(id)
+        owned.push(credit)
+      }
+    }
+    return {
+      points: 2 * (won.length - owned.length),
+      won,
+      owned,
+      trialUsed: memory.trial === 'used',
+      persistent: !!storage
+    }
+  }
+
+  function write(id, value) {
+    memory[id] = value
+    if (storage) {
+      try { storage.setItem(prefix + id, value) } catch { storage = null }
+    }
+  }
+
+  return {
+    get,
+    win(challenge) {
+      if (!challenges.includes(challenge) || get().won.includes(challenge)) return 0
+      write(challenge, 'earned')
+      return 2
+    },
+    buy(tool) {
+      const {points, owned, won} = get()
+      if (!tools.includes(tool) || owned.includes(tool) || points < 2) return false
+      const credit = won.find(id => memory[id] === 'earned')
+      if (!credit) return false
+      write(credit, tool)
+      return true
+    },
+    useTrial() {
+      const {trialUsed, owned} = get()
+      if (trialUsed || owned.includes('ppt')) return false
+      write('trial', 'used')
+      return true
+    }
+  }
+}
+const cards=validate(sourceData)
+const proofTotal=2081218397701766400n
+const proofFixed=3090231n
+const tailPool=cards.pool.filter(c=>!c.rare && c.id!=='report')
+const starter=['report','calendar','mail','bill','coffee','cake','bug','pitch','archive','tea','cat','devil']
+const name=id=>cards.cards[id].name
+const action={reject:'先不接',defer:'明天再做',accept:'我來做'}
+const gears={ppt:'用上次那份 PPT 改',tea:'先喝一口珍奶'}
+const goals={urgent:'急件全交，準時走',v9:'改完還有精神','':'自由玩'}
+const formats=new Intl.NumberFormat('zh-TW')
+const number=n=>formats.format(n)
+const $=id=>document.getElementById(id)
+const factorial=[1n]
+for(let i=1;i<=11;i++)factorial.push(factorial[i-1]*BigInt(i))
+
+// Independent tree counter. Ordinary tasks have three choices and no child task.
+const cache=new Map()
+function leaves(todo,chains){
+  if(!todo.length)return 1n
+  if(chains>=3)return 3n**BigInt(todo.length)
+  const key=chains+':'+todo.map(id=>cards.cards[id].accept.next?id:'.').join(',')
+  if(cache.has(key))return cache.get(key)
+  const [id,...rest]=todo
+  const next=cards.cards[id].accept.next
+  let value
+  if(next){
+    const withNext=rest.slice()
+    withNext.splice(1,0,next)
+    value=2n*leaves(rest,chains)+leaves(withNext,chains+1)
+  }else value=3n*leaves(rest,chains)
+  cache.set(key,value)
+  return value
+}
+function profiles(){
+  const groups=[]
+  const byType=new Map()
+  let cursor=0n
+  // All four minimum quotas draw from disjoint pools in this commit.
+  for(const rare of [null,'angel','ufo']){
+    for(let mask=0;mask<(1<<tailPool.length);mask++){
+      let n=0,u=0,l=0,c=0,base=['report']
+      for(let i=0;i<tailPool.length;i++){
+        if(!(mask&(1<<i)))continue
+        const card=tailPool[i]
+        base.push(card.id)
+        n++;u+=Number(!!card.urgent);l+=Number(!!card.later);c+=Number(!!card.accept.next)
+      }
+      if(n!==11-Number(!!rare) || u<2 || l<2 || c<2)continue
+      if(rare)base.push(rare)
+      const has=base.includes('pitch')
+      const type=c+':'+Number(has)
+      if(!byType.has(type))byType.set(type,leaves(base,0))
+      const count=byType.get(type)
+      groups.push({base,count,start:cursor,end:cursor+count*factorial[11]})
+      cursor+=count*factorial[11]
+    }
+  }
+  if(cursor!==proofTotal || leaves(starter,0)!==proofFixed || groups.length!==21881)throw Error('路徑總數與決策樹不符')
+  return groups
+}
+const groups=profiles()
+function deckAt(mode,k){
+  if(mode==='fixed')return {base:starter.slice(),rank:k,length:proofFixed}
+  let lo=0,hi=groups.length-1
+  while(lo<hi){
+    const mid=Math.floor((lo+hi)/2)
+    if(k<groups[mid].end)hi=mid
+    else lo=mid+1
+  }
+  const {base:sorted,count,start}=groups[lo]
+  const tail=sorted.slice(1),base=['report']
+  let permutation=(k-start)/count
+  while(tail.length){
+    const size=factorial[tail.length-1]
+    const at=Number(permutation/size)
+    permutation%=size
+    base.push(tail.splice(at,1)[0])
+  }
+  return {base,rank:(k-start)%count,length:count}
+}
+function playAt(base,k,opts){
+  let state=newRound(cards,{...opts,base})
+  const steps=[]
+  while(current(state)){
+    const id=current(state)
+    const expired=opts.otherTab && id==='pitch9' && opts.borrow
+    if(expired)state={...state,tool:null}
+    let found=false
+    for(const move of moves){
+      const next=choose(cards,state,move)
+      const n=leaves(next.deck.slice(next.log.length),next.chains)
+      if(k>=n){k-=n;continue}
+      state=next
+      steps.push({id,move,state,expired,event:state.log.at(-1)})
+      found=true
+      break
+    }
+    if(!found)throw Error('路徑編號超過有效範圍')
+  }
+  return {steps,state,result:result(cards,state),check:challengeStatus(cards,state)}
+}
+const optsAt=base=>{
+ const eligiblePpt=base.includes('pitch')
+ const eligibleTea=base.some(id=>{
+   let c=cards.cards[id]
+   for(let i=0;c&&i<=3;i++,c=cards.cards[c.accept.next])if(c.accept.time<=5)return true
+   return false
+ })
+ return {eligiblePpt,eligibleTea}
+}
+function setupPoints(){
+ const r=createProgress(null)
+ const earned=['urgent','v9'].filter(k=>$('won-'+k).checked)
+ const unlocked=['ppt','tea'].filter(k=>$('owns-'+k).checked)
+ if(unlocked.length>earned.length)throw Error('解鎖工具數不能多於已領獎的挑戰數')
+ if($('trial').checked)r.useTrial()
+ for(const k of earned)r.win(k)
+ for(const k of unlocked)r.buy(k)
+ return r
+}
+function settings(base){
+ const money=setupPoints()
+ const {eligiblePpt,eligibleTea}=optsAt(base)
+ const tool=$('tool').value
+ const challenge=$('challenge').value
+ const entry=$('entry').value
+ const {won,owned,trialUsed,points}=money.get()
+ if(entry==='first' && (won.length||trialUsed||tool||challenge||$('mode').value!=='fixed'))
+   return {error:'第一次自由玩用固定牌組、不選挑戰、空手上班，而且尚無進度。'}
+ if(entry==='welcome' && (!won.length&&!trialUsed || $('mode').value!=='fixed'))
+   return {error:'「今天帶什麼？」須有進度，而且開場使用固定牌組。'}
+ if(entry==='quick' && (!eligiblePpt||owned.includes('ppt')||trialUsed||won.includes('urgent')||tool!=='ppt'||challenge!=='urgent'))
+   return {error:'「借 PPT 拚急件全交、準時走」需能免費借，又未領過急件挑戰的下班獎金。設定須選急件挑戰及「用上次那份 PPT 改」。'}
+ if(challenge==='v9'&&!eligiblePpt)return {error:'這副沒 V8，選單停用「改完還有精神」。'}
+ if(tool==='ppt'&&!eligiblePpt||tool==='tea'&&!eligibleTea)return {error:tool==='ppt'?'這副沒 V8':'沒有 5 分鐘內的工作'}
+ const borrow=tool==='ppt'&&!trialUsed&&!owned.includes(tool)
+ if(tool&&!owned.includes(tool)&&!borrow&&!money.buy(tool))return {error:'工具需要 2 點下班獎金。'}
+ if($('otherTab').checked && !borrow)return {error:'跨分頁重選只適用於免費借用「用上次那份 PPT 改」。'}
+ return {money,tool,challenge,borrow,otherTab:$('otherTab').checked,points,unlock:points-money.get().points}
+}
+function resources(s){
+ return '剩餘時間 '+s.time+' 分｜精神值 '+s.energy+'｜主管好感 '+s.boss+'｜留到明天 '+s.debt+' 分'
+}
+function td(txt){const el=document.createElement('td');el.textContent=txt;return el}
+function addRow(table,cells,mark){
+ const tr=document.createElement('tr')
+ for(const c of cells)tr.append(c instanceof Node?c:td(c))
+ if(mark)tr.className='active'
+ table.append(tr)
+}
+function show(){
+ try{
+  const mode=$('mode').value
+  const total=mode==='fixed'?proofFixed:proofTotal
+  const k=BigInt($('index').value.trim().replaceAll(',',''))
+  if(k<1n||k>total)throw Error('輸入 1 至 '+number(total)+' 的整數。')
+  const resultRows=$('results');resultRows.replaceChildren()
+  const details=$('steps');details.replaceChildren()
+  $('error').textContent=''
+  $('total').textContent=number(total)
+  const requested=deckAt(mode,k-1n)
+  $('deck').textContent=requested.base.map(name).join(' → ')
+  $('local').textContent=number(requested.rank+1n)+' ／ '+number(requested.length)
+  const count=Number($('rows').value)
+  for(let off=0;off<count && k+BigInt(off)<=total;off++){
+   const index=k+BigInt(off)
+   const {base,rank}=deckAt(mode,index-1n)
+   const cfg=settings(base)
+   const button=document.createElement('button')
+   button.textContent=number(index)
+   button.onclick=()=>{$('index').value=index.toString();show()}
+   const cell=td('');cell.append(button)
+   if(cfg.error){addRow(resultRows,[cell,'—','—',goals[$('challenge').value], '設定不可達',cfg.error],!off);continue}
+   const p=playAt(base,rank,cfg)
+   if(cfg.borrow && p.state.used)cfg.money.useTrial()
+   const earned=p.check.done?cfg.money.win(cfg.challenge):0
+   const verdict=!cfg.challenge?'自由玩':p.check.done?(earned?'挑戰成功，+2 點':'挑戰成功，已領過'):'挑戰沒過'
+   const route=p.steps.map((it,i)=>(i+1)+'. '+name(it.id)+'／'+action[it.move]).join(' → ')
+   const rule=writtenRules.find(r=>r[0]===p.result.title)
+   addRow(resultRows,[cell,route,resources(p.state),goals[cfg.challenge]+'｜'+(gears[cfg.tool]||'空手上班')+'｜下班獎金 '+cfg.money.get().points+' 點','《'+rule[1]+'》 '+p.result.clock,rule[2]+'｜'+verdict+(p.check.label?'（'+p.check.label+'）':'')],!off)
+   if(off)continue
+   addRow(details,['開局',resources(newRound(cards,{base})),goals[cfg.challenge]+'｜'+(gears[cfg.tool]||'空手上班')+'｜下班獎金 '+(cfg.points-cfg.unlock)+' 點','原始牌 12 張','解鎖扣 '+cfg.unlock+' 點'])
+   p.steps.forEach(({id,move,state,event,expired},i)=>{
+     const status=challengeStatus(cards,state)
+     if(expired)addRow(details,['另一分頁先用掉免費借用',resources(p.steps[i-1].state),'這次未扣時間','留在 V9，重選','再接要 9 分鐘，以下列出你的新選擇'])
+     const d=challengeDetails(cards,state)
+     addRow(details,[(i+1)+'. '+name(id)+'／'+action[move],
+       resources(state),
+       (status.label||goals[cfg.challenge])+(cfg.challenge==='urgent'?'｜尚待處理的急件需 '+d.urgentMinutes+' 分':'')+(state.tool?'｜'+gears[state.tool]+'（'+(state.used?'已用':'未用')+'）':''),
+       current(state)?'下一張 '+name(current(state)):'《'+rule[1]+'》 '+p.result.clock,
+       '追加 '+state.chains+'／3'+(event.next?'｜新增 '+name(event.next):'')+(event.tool?'｜使用 '+gears[event.tool]:'')+'｜'+event.reply
+     ])
+   })
+   addRow(details,['結算',resources(p.state),verdict+'｜下班獎金 '+cfg.money.get().points+' 點','《'+rule[1]+'》 '+p.result.clock,titleReason(cards,p.state,p.result.title)] )
+  }
+  $('prev').disabled=k<=1n
+  $('next').disabled=k+BigInt(count)>total
+ }catch(e){
+  $('results').replaceChildren()
+  $('steps').replaceChildren()
+  $('error').textContent=e.message
+ }
+}
+$('mode').onchange=()=>{
+ $('index').value='1'
+ $('total').textContent=number($('mode').value==='fixed'?proofFixed:proofTotal)
+ if($('mode').value==='random'&&['first','welcome'].includes($('entry').value))$('entry').value='menu'
+ show()
+}
+$('entry').onchange=()=>{
+ const entry=$('entry').value
+ if(entry==='first'||entry==='welcome'){
+   $('mode').value='fixed';$('index').value='1'
+ }
+ if(entry==='quick'){$('tool').value='ppt';$('challenge').value='urgent'}
+ show()
+}
+$('prev').onclick=()=>{$('index').value=String([BigInt($('index').value.replaceAll(',',''))-BigInt($('rows').value),1n].reduce((a,b)=>a>b?a:b));show()}
+$('next').onclick=()=>{$('index').value=String(BigInt($('index').value.replaceAll(',',''))+BigInt($('rows').value));show()}
+$('form').onsubmit=e=>{e.preventDefault();show()}
+$('rows').onchange=show
+$('challenge').onchange=show
+$('tool').onchange=show
+for(const el of $('form').querySelectorAll('input[type=checkbox]'))el.onchange=show
+show()
+</script></body></html>

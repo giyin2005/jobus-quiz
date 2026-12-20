@@ -1,3 +1,11 @@
+# Game 03《下班保衛戰》V0.2 精修試玩版
+
+[Gate 0 範圍與驗收](GATE0.md) · [新手說明](manual/01-玩法說明.md) · [決策樹](manual/02-決策樹.pdf) · [路徑表](manual/03-路徑對照表.html) · [離線備份](Office-Match-V0.2-Gate0.zip)
+
+分支 `dev/game03-office-match-v02-preview`。程式 `4c96955422ee89f5753973d12e6049f19954db18`。交付提交只追加文件與驗收證據。Preview 路徑 `/office-match/`，需核對部署 SHA，限時授權連結不可寫入 Git。P0、P1 工程回歸通過，實機與真人待驗。停在負責人試玩，未授權 P2、合併或正式發布。以下是精修前歷史。
+
+---
+
 # Game 03《下班保衛戰 Office Match》V0.2 試玩交接
 
 [本輪規格、三局玩法、九張稱號卡與驗收](V0.2.md) · [離線備份](Office-Match-V0.2.zip) · [操作錄影](evidence/v02/story.mp4)
