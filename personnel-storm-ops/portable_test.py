@@ -1,0 +1,78 @@
+"""Exercise the actual document via a temporary loopback-only HTTP listener."""
+from pathlib import Path
+import hashlib
+from threading import Thread
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]/'personnel-storm'
+out=Path(__file__).resolve().parent/'evidence'/'open'
+out.mkdir(exist_ok=True,parents=True)
+paths=[
+ (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'多了一道會簽'),(0,0,'02',2,'週五前補件'),
+ (1,0,'20',0,'獎金悄悄改回'),(1,1,'01',1,'更正寫進紀錄'),(1,0,'21',2,'一筆獎金待確認'),
+ (2,0,'12',0,'紀錄補上 70 分鐘'),(2,1,'02',1,'前輩出面說明'),(2,0,'01',2,'書面說明已收件')]
+digest=hashlib.sha256((root/'index.html').read_bytes()).hexdigest()
+print('SHA-256',digest)
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+
+def verify(b,url,w,h,mode):
+    p=b.new_page(has_touch=True,is_mobile=True,java_script_enabled=mode!='off',reduced_motion='reduce',viewport=dict(width=w,height=h))
+    errors=[]
+    p.on('pageerror',lambda err:errors.append(str(err)))
+    p.set_default_timeout(3500)
+    if mode=='old':
+        p.add_init_script("HTMLDialogElement.prototype.showModal=undefined")
+    resp=p.goto(url)
+    assert resp.status==200 and digest==hashlib.sha256(resp.body()).hexdigest()
+    assert p.locator('main .case:visible').count()==3
+    p.screenshot(path=out/f'{w}-{mode}.png')
+    if mode=='on':
+        for action in 'open:0 enter source:1 take:1 desk source:2 take:2 desk preview meeting claim:0 pick:1 pick:2 submit resolve end retry'.split():
+            p.locator('[data-act="'+action+'"]:visible').last.tap()
+        assert p.locator('body').get_attribute('data-view')=='intro'
+        print('PASS HTTP animated edition (reduced motion), landing to result and replay',w)
+    else:
+        def go(key):
+            p.locator('a[href="#'+key+'"]:visible').tap()
+            dest=p.locator('#'+key)
+            dest.wait_for(state='visible')
+            assert p.locator('.leaf:visible').count()==1
+            assert dest.bounding_box()['width']<=w
+        for i,g,cards,end,expected in paths:
+            entry='case'+str(i)
+            go(entry)
+            prefix=entry+'g'+str(g)
+            go(prefix)
+            key=prefix
+            for card in cards:
+                go(key+'q'+card)
+                key+=card
+                go(key+'read')
+                go(key)
+            go(key+'pre')
+            go(key+'meet')
+            if end!=2:
+                go(key+'claim'+str(end))
+                if end==1 and i!=1:
+                    go(key+'claim1no')
+                    assert '不能公開' in p.locator('.leaf:visible').inner_text()
+                    go(key+'claim1')
+            go(prefix+'confirm'+str(end))
+            go(prefix+'reply'+str(end))
+            go(prefix+'end'+str(end))
+            assert expected in p.locator('.leaf:visible').inner_text()
+            go('home')
+        print('PASS',w,mode,'9/9 endings, 2 disclosure checks and return')
+    assert not errors,errors
+    p.close()
+
+with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=root)) as http:
+    Thread(target=http.serve_forever,daemon=True).start()
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+        for w,h,mode in [(390,844,'off'),(320,568,'old'),(390,844,'on')]:
+            verify(b,f'http://127.0.0.1:{http.server_port}/index.html',w,h,mode)
+        b.close()
+    http.shutdown()

@@ -230,3 +230,12 @@ dialog[open]{animation:lay .18s both}
  [data-view=office] .scene{padding:9px 16px}
  [data-view=office] .foot{font-size:13px}
 }
+
+/* Native fragment navigation remains usable when the reader does not run scripts. */
+header[hidden],dialog:not([open]),.leaf,.leaf:target ~ #home{display:none}
+.leaf:target,#home{display:grid;width:100%;justify-items:center;scroll-margin-top:20px}
+.leaf a{text-decoration:none;min-height:44px;touch-action:manipulation}
+.leaf .say{color:var(--ink)}
+.leaf .link{justify-content:center}
+.leaf .lobby>small{background:#152524e0;border-radius:6px;padding:6px 14px;justify-self:center}
+body:not([data-view]) main{min-height:100vh;min-height:100svh;padding-block:16px}
