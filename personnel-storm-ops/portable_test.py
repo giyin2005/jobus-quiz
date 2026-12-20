@@ -6,7 +6,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'personnel-storm'
-out=Path(__file__).resolve().parent/'evidence'/'open'
+out=Path(__file__).resolve().parent/'r1'/'evidence'
 out.mkdir(exist_ok=True,parents=True)
 paths=[
  (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'多了一道會簽'),(0,0,'02',2,'週五前補件'),
@@ -26,16 +26,17 @@ def verify(b,url,w,h,mode):
         p.add_init_script("HTMLDialogElement.prototype.showModal=undefined")
     resp=p.goto(url)
     assert resp.status==200 and digest==hashlib.sha256(resp.body()).hexdigest()
-    assert p.locator('main .case:visible').count()==3
+    assert p.locator('main .case:visible' if mode=='off' else 'main .cover:visible').count()==3
     p.screenshot(path=out/f'{w}-{mode}.png')
-    if mode=='on':
-        for action in 'open:0 enter source:1 take:1 desk source:2 take:2 desk preview meeting claim:0 pick:1 pick:2 submit resolve end retry'.split():
+    if mode!='off':
+        for action in 'open:0 skip thought skip goals enter skip desk fold source:1 take:1 desk source:2 take:2 desk preview meeting claim:0 pick:1 pick:2 submit answer:1 resolve skip epilogue skip return send skip end retry'.split():
+            p.wait_for_timeout(255)
             p.locator('[data-act="'+action+'"]:visible').last.tap()
-        assert p.locator('body').get_attribute('data-view')=='intro'
+        assert p.locator('#storm-r1').get_attribute('data-view')=='intro'
         print('PASS HTTP animated edition (reduced motion), landing to result and replay',w)
     else:
         def go(key):
-            p.locator('a[href="#'+key+'"]:visible').tap()
+            p.locator('.leaf:visible a[href="#'+key+'"]').first.tap()
             dest=p.locator('#'+key)
             dest.wait_for(state='visible')
             assert p.locator('.leaf:visible').count()==1

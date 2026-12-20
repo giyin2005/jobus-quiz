@@ -1,18 +1,44 @@
-"""Build the offline, single-file game with no external dependencies."""
+"""Package a self-contained game. A static reader uses the same case data when JS is disabled."""
 from pathlib import Path
-from validate import check
+from validate import check, check_scenes
 from base64 import b64encode
-import json, subprocess
-root = Path(__file__).resolve().parents[1] / 'personnel-storm'
-html = (root/'template.html').read_text()
-for key, name in [('STYLE','game.css'), ('DATA','cases.json'), ('RULES','rules.js'),('GAME','game.js')]:
-    data = (root/name).read_text()
+import argparse, json, subprocess
+parser=argparse.ArgumentParser()
+parser.add_argument('--preview', type=Path)
+args=parser.parse_args()
+here=Path(__file__).resolve().parent
+root=here.parent/'personnel-storm'
+html=(root/'template.html').read_text()
+data=check(json.loads((root/'cases.json').read_text()))
+check_scenes(json.loads((root/'scenes.json').read_text()),data)
+if args.preview:
+    html=html.split('<!-- BEGIN PLAY -->')[1].split('<!-- END PLAY -->')[0].strip()
+else:
+    html=html.replace('/*BOOK*/',(root/'book.css').read_text())
+for key,name in [('STYLE','game.css'),('DATA','cases.json'),('SCENES','scenes.json'),('RULES','rules.js'),('SCORE','score.js'),('GAME','game.js')]:
+    value=(root/name).read_text()
+    if key=='STYLE':
+        scoped=[]
+        for line in value.splitlines():
+            if line and line[0] not in '@}':
+                selectors,rest=line.split('{',1)
+                heads=[h.replace('&','#storm-r1') if h.startswith('&') else '#storm-r1 '+h for h in selectors.split(',')]
+                line=','.join(heads)+'{'+rest
+            scoped.append(line)
+        value='\n'.join(scoped)
     if name.endswith('json'):
-        check(json.loads(data))
-        data = data.replace('</','<\\/')
-    html = html.replace('/*'+key+'*/',data)
-portable = subprocess.check_output(['node',str(Path(__file__).with_name('portable.cjs'))],encoding='utf8')
-html = html.replace('<!--PORTABLE-->',portable)
-for p in (root/'art').glob('*.webp'):
-    html = html.replace('art/'+p.name,'data:image/webp;base64,'+b64encode(p.read_bytes()).decode())
-(root/'index.html').write_text(html)
+        value=json.dumps(json.loads(value),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    if key=='RULES':
+        value=value.split('if(typeof module')[0]
+    html=html.replace('/*'+key+'*/',value)
+portable='' if args.preview else subprocess.check_output(['node',str(here/'portable.cjs')],encoding='utf8')
+html=html.replace('<!--PORTABLE-->',portable)
+art=here/'r1/compact' if args.preview else root/'art'
+for p in art.glob('*.webp'):
+    html=html.replace('art/'+p.name,'data:image/webp;base64,'+b64encode(p.read_bytes()).decode())
+assert 'art/' not in html
+out=args.preview or root/'index.html'
+if args.preview:
+    assert len(html.encode())<1000000
+out.write_text(html)
+print(out,len(html.encode()))

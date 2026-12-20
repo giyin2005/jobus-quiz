@@ -40,14 +40,14 @@ cases.forEach((s,id)=>{
         const x=reveal(r,i);
         const fields=[x.detail,x.limit,x.private?'原訊息限私交'+x.private+'。':''].filter(Boolean);
         const view=[id,x.label+' · 剩 '+left+' 次',x.fact,fields];
-        add(key+'read'+i,...view,[[key,'回到木案']]);
-        if(i===cards.at(-1))add(key+'read',...view,[[key,'回到木案']]);
+        add(key+'read'+i,...view,[[key,'回到本案']]);
+        if(i===cards.at(-1))add(key+'read',...view,[[key,'回到本案']]);
       }
       add(key,id,'古代辦公室 · '+s.office,'夜間查證 · 剩 '+left+' 次',['目標　'+aim,deadline(s,r)],
         [...choices,[key+'pre','預覽會議'],...(!cards.length?[[entry,'更換目標']]:[])]);
       add(key+'pre',id,'會前預覽',s.meeting,[labels.length?'你有「'+labels.join('」與「')+'」。':'還沒有證據，仍可選擇保留判斷。',
         left?'入會將放棄剩下的 '+left+' 次查證。':'兩次查證都用完了。'],
-        [[key+'meet',left?'放棄 '+left+' 次，進入會議':'進入會議'],[key,'回到木案']]);
+        [[key+'meet',left?'放棄 '+left+' 次，進入會議':'進入會議'],[key,'回到本案']]);
       const choicesAtMeeting=[];
       for(const claim of [0,3,1,2]){
         const rt=s.routes[claim];
@@ -95,7 +95,7 @@ if(process.argv.includes('--json'))process.stdout.write(JSON.stringify(scenes));
 else{
   const tag=(key,content)=>'<section class="leaf" id="'+key+'">'+content+'</section>';
   const cards=cases.map((s,i)=>`<a class="case c${i}" href="#case${i}"><span class="art"><span class="portrait p${i}"></span><span class="number">${'壹貳參'[i]}</span></span><span class="paper"><span class="role"><b>${s.suit} ${s.role}</b><small>${s.en}</small></span><strong>${s.title}</strong><span class="hook">${s.hook}</span><span class="open">${s.time}　查看訊息 →</span></span></a>`).join('');
-  const home=`<div class="lobby"><div class="title"><div class="ornament"><i></i>職 場 狼 人 殺<i></i></div><h1>人事風暴</h1><p>點選一張職務卡，開始查證。</p></div><div class="deck">${cards}</div><small>翻頁版　·　點卡片即可遊玩</small></div>`;
+  const home=`<div class="lobby"><div class="title"><div class="ornament"><i></i>職 場 狼 人 殺<i></i></div><h1>人事風暴</h1><p>點選一張職務卡，開始查證。</p></div><div class="deck">${cards}</div><small>翻頁版　·　靜態閱讀，不含配樂及動畫</small></div>`;
   process.stdout.write(scenes.slice(1).map(({key,role,label,title,paragraphs,links})=>
     tag(key,`<div class="sheet"><div class="scene"><span class="portrait p${role}"></span><div><small>${label}</small><h2>${title}</h2></div></div><div class="inside">
     ${paragraphs.map(t=>'<p>'+t+'</p>').join('')}

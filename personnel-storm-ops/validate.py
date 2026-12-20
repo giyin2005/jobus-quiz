@@ -43,3 +43,23 @@ if __name__=='__main__':
             continue
         raise AssertionError('invalid case accepted')
     print('PASS v1.0 original and reordered cases. Rejected missing field, unsupported version, bad reference, timing conflict and duplicate pair.')
+
+def check_scenes(scenes, cases):
+    assert len(scenes)==len(cases)
+    for index,scene in enumerate(scenes):
+        case=cases[index]
+        assert scene['actor']==case['role']
+        for key in ('night','alias','setting','actor'):
+            assert scene[key]
+        for key,size in [('thought',2),('goals',2),('arrival',3),('fork',3),('test',2),('duel',3),('after',3),('modern',3)]:
+            assert len(scene[key])==size
+        assert all(len(x)==3 and x[0] in ['manager','me','friend','system'] for x in scene['intro'])
+        assert len(scene['intro'])>=2
+        assert all(len(x)==5 and x[3] in (0,1) for x in scene['test'])
+        assert set(scene['ace'])=={'01','02','12'}
+        assert scene['fork'][0] in range(3)
+        assert all(len(x)==3 for x in scene['modern'])
+        assert all(2<=len(x)<=3 for x in scene['after'])
+        if index==0:
+            assert len(scene['final'])==3 and all(len(x)==4 for x in scene['final'])
+        assert not any(t in json.dumps(scene,ensure_ascii=False) for t in ['<','>','木案'])

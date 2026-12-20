@@ -1,0 +1,9 @@
+#storm-r1:not([data-ready]) {padding:16px;background:#193936}
+#storm-r1 .leaf{display:none;margin:auto;width:min(440px,100%);line-height:1.55;color:#ffefd8}
+#storm-r1 .leaf:last-child,#storm-r1 .leaf:target{display:block}
+#storm-r1 .leaf:target~.leaf{display:none}
+#storm-r1 .leaf a{display:block;background:#ffedc9;color:#322519;padding:11px 14px;margin:9px 0;text-decoration:none;border-radius:12px}
+#storm-r1 .leaf a span,#storm-r1 .leaf a b,#storm-r1 .leaf a strong{display:block}
+#storm-r1 .leaf a small{padding-left:8px}
+#storm-r1 .leaf .art{display:none}
+#storm-r1 .leaf .paper strong{font-size:22px}

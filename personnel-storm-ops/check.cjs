@@ -37,3 +37,26 @@ assert.equal(total,26);
 assert.equal(source(data[1],{cards:[2,1]},1).fact,'17:42 儲存草稿');
 assert.equal(randomCase(new Set([0,1]),3),2);
 console.log('PASS',total,'paths,',checks,'claim combinations, privacy, re-use, S17, draw');
+
+// Compare every pair with the independent table above, including illegal repeat/late pairs.
+const {spendAce}=require('../personnel-storm/rules.js');
+let accepted=0;
+data.forEach((s,id)=>{
+  for (let a=0;a<3;a++) for(let b=0;b<3;b++) {
+    const r=newRound(id), exp=Object.hasOwn(expected[id],String(a)+b);
+    assert.equal(spendAce(s,r,[a,b]),exp);
+    if(exp){
+      accepted++;
+      assert.deepEqual(r.cards,[a,b]);
+      assert.equal(r.ace,true);
+      assert.equal(spendAce(s,r,[b,a]),false);
+      assert.equal(uncover(s,r,3-a-b),false);
+    }else assert.deepEqual(r,newRound(id));
+    const partial=newRound(id);
+    assert.equal(uncover(s,partial,a),true);
+    assert.equal(spendAce(s,partial,[a,b]),false);
+    assert.deepEqual(partial.cards,[a]);
+  }
+});
+assert.equal(accepted,14);
+console.log("PASS 27 full ace pairs (14 legal, 13 rejected), 27 partial-hand attempts rejected");

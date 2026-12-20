@@ -5,25 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102529">
 <link rel="icon" href="data:,">
-<title>人事風暴 ｜ JobUs 職客卡牌</title>
-<style>/*STYLE*/</style>
+<title>人事風暴 ︱ JobUs 職客卡牌</title>
+<style>body{background:#101721;margin:0}#storm-r1{min-height:100svh;max-width:1060px;margin:auto}/*BOOK*/</style>
 </head>
 <body>
-<div id="stage"></div>
+<!-- BEGIN PLAY -->
+<div id="storm-r1" lang="zh-Hant-TW" data-light="study">
+<style>/*STYLE*/</style>
+<div class="backdrop" aria-hidden="true"></div>
 <header hidden>
-<button id="brand" aria-label="回到選案"><span class="seal">職</span> JobUs <span>職客卡牌</span></button>
-<nav><button id="sound" class="round"></button><button id="help" class="round" aria-label="玩法說明"></button></nav>
+<button id="brand" aria-label="回到選案"><span>職</span> JobUs</button>
+<nav aria-label="遊戲設定">
+<button id="sound" aria-label="聲音設定"></button>
+<button id="help" aria-label="玩法說明"></button>
+</nav>
 </header>
-<main id="app" tabindex="-1"><!--PORTABLE--></main>
-<dialog id="popup" aria-labelledby="popTitle"></dialog>
-<script type="application/json" id="cases">/*DATA*/</script>
+<button id="audioIssue" data-act="retryAudio" hidden>聲音未啟動 · 點一下重試</button>
+<main aria-live="polite">
+<div id="app"><!--PORTABLE--></div>
+<section id="popup" hidden aria-labelledby="popTitle"></section>
+</main>
+</div>
 <script>
-(function () {
+(function(){
 'use strict';
-if (typeof document.getElementById('popup').showModal !== 'function' || typeof window.matchMedia !== 'function') return;
+const root=document.getElementById('storm-r1');
+if(!root||root.dataset.ready)return;
+const stories=/*DATA*/;
+const scenes=/*SCENES*/;
 /*RULES*/
+/*SCORE*/
 /*GAME*/
-document.querySelector('header').hidden=false;
 })();
 </script>
-</body></html>
+<!-- END PLAY -->
+</body>
+</html>

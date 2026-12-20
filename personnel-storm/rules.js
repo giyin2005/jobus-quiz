@@ -47,4 +47,13 @@ function randomCase(played, count) {
   const pool = pending.length ? pending : all;
   return pool[Math.floor(Math.random() * pool.length)];
 }
-if (typeof module !== 'undefined') module.exports = {newRound, available, uncover, source, deadline, missing, objection, randomCase};
+// The helper never chooses evidence. Commit both legal picks atomically in time order.
+function spendAce(story, round, order) {
+  if(round.cards.length || round.ace || order.length!==2) return false;
+  const draft = newRound(round.id,round.goal);
+  if(!order.every(i=>Number.isInteger(i) && uncover(story,draft,i))) return false;
+  round.ace = true;
+  round.cards = draft.cards;
+  return true;
+}
+if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,deadline,missing,objection,randomCase,spendAce};
