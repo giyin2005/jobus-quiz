@@ -1,0 +1,17 @@
+Standalone 3334202 5c895c4ebfbb254d07e22b8d8c8b7fbe4f02744102bec5f3f5f1ebd40a06cd9f
+PASS A 三個人的明天
+PASS A 守口如瓶
+PASS A 還沒蓋下的章
+PASS A 業績悄悄改回
+PASS B 業績悄悄改回
+PASS A 更正寫進紀錄
+PASS B 更正寫進紀錄
+PASS A 一筆業績待確認
+PASS B 一筆業績待確認
+PASS A 紀錄補上 70 分鐘
+PASS B 紀錄補上 70 分鐘
+PASS A 前輩出面說明
+PASS B 前輩出面說明
+PASS A 書面說明已收件
+PASS B 書面說明已收件
+PASS offline 15/15 browser paths and return to case selection

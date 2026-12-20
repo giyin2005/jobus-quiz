@@ -1,3 +1,9 @@
+# 目前試玩版 V1.2-R4
+
+直接開啟 personnel-storm/index.html。全三案只有器樂配樂與操作音效。閱讀 [交接](ASTRA_HANDOFF.md)、[自查](v12/REVIEW.md)、[核准範圍](v12/PLAN.md) 與 [測試](TESTS.md)。下面內容為舊版本紀錄。
+
+---
+
 # Jobus Play Lab《人事風暴》 V0.2.3-R3
 
 入口為相鄰的 personnel-storm/index.html。先選「人資專員」，有聲試玩請保留「操作音效」。到週三場景可讓問早自動播完。左上「職 Jobus Play Lab」回選案，右上可開啟該角色的「怎麼玩」。若直接開檔受限，可使用對話中的遊戲，或依下方本機 HTTP 方式開啟。詳見 [本輪自查](r3/REVIEW.md)、[交接](ASTRA_HANDOFF.md) 與 [測試](TESTS.md)。以下保留歷史版本。

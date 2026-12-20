@@ -1,0 +1,12 @@
+PASS no speech playback, voice samples or TTS in HTML
+Local Chromium ready ms 1947
+PASS role 1 music 0.2795 effects 0.1696
+PASS role 2 music 0.3182 effects 0.1696
+PASS role 0 music 0.4323 effects 0.1696
+PASS 志明 seat, 3 instrumental oscillators, bus peak 0.21192
+PASS 阿晴 seat, 3 instrumental oscillators, bus peak 0.21719
+PASS 小真 seat, 3 instrumental oscillators, bus peak 0.18129
+PASS replay all three greetings in silence
+PASS 7 first choices and cancellation preserve mail, points and change of goal
+PASS 5 ace final warnings and zero-cost cancel
+PASS double tap, free reread, lost-goal warning, R3 restore, illegal restore, voluntary defer and same-opening goal swap

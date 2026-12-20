@@ -1,0 +1,16 @@
+PASS 0 A 0 12 normal 三個人的明天
+PASS 0 A 1 01 normal 守口如瓶
+PASS 0 A 0 02 normal 還沒蓋下的章
+PASS 1 A 0 20 normal 業績悄悄改回
+PASS 1 B 0 20 ace 業績悄悄改回
+PASS 1 A 1 01 normal 更正寫進紀錄
+PASS 1 B 1 10 ace 更正寫進紀錄
+PASS 1 A 0 21 normal 一筆業績待確認
+PASS 1 B 0 none normal 一筆業績待確認
+PASS 2 A 0 12 normal 紀錄補上 70 分鐘
+PASS 2 B 0 21 ace 紀錄補上 70 分鐘
+PASS 2 A 1 02 normal 前輩出面說明
+PASS 2 B 1 20 ace 前輩出面說明
+PASS 2 A 0 10 normal 書面說明已收件
+PASS 2 B 0 0 normal 書面說明已收件
+PASS offline 390 ['390', 'shots'] no uncaught errors or external requests

@@ -1,0 +1,7 @@
+PASS 1 A 0 20 normal 業績悄悄改回
+PASS 1 B 0 20 ace 業績悄悄改回
+PASS 1 A 1 01 normal 更正寫進紀錄
+PASS 1 B 1 10 ace 更正寫進紀錄
+PASS 1 A 0 21 normal 一筆業績待確認
+PASS 1 B 0 none normal 一筆業績待確認
+PASS offline 390 ['390', 'touch', 'shots', 'case', '1'] no uncaught errors or external requests

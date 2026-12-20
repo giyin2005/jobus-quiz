@@ -1,0 +1,4 @@
+PASS v1.0 original and reordered cases. Rejected missing field, unsupported version, bad reference, timing conflict and duplicate pair.
+PASS four openings, six outcomes, HR greetings and four malformed chapter rejections
+PASS 26 paths, 104 claim combinations, privacy, re-use, S17, draw
+PASS 27 full ace pairs (14 legal, 13 rejected), 27 partial-hand attempts rejected

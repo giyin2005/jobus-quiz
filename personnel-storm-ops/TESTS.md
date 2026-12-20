@@ -1,8 +1,21 @@
+# V1.2-R4 測試紀錄
+
+- 採用證據：負責人明確核准 V1.2、兩句路徑用語及母清單 23 項。三案不用人聲，人資保留問早文字與入座聲。見 [PLAN](v12/PLAN.md) 與 [GATE0](v12/GATE0.md)。
+- 回歸結果：PASS
+- 回歸證據：[業務](v12/evidence/touch1.txt) · [工程](v12/evidence/touch2.txt) · [明日早朝](v12/evidence/touch0.txt) · [100 組](v12/evidence/matrix.txt) · [聲音與操作](v12/evidence/edge.txt) · [單檔](v12/evidence/package.txt) · [對話版](v12/evidence/inline.txt) · [23 項自查](v12/REVIEW.md)
+
+1. 以 Chromium 390 px 觸控跑完 12+3 組，兩案先從 A 開始，換開場後走 B。兩張皆可取得時含錯答重試與收件人攔截。360 px 用畫面按鈕逐一走完合法組合，業務 6/6/32，工程 8/8/40。另各有一次零手牌到結算以切換開場，不重複計入分母。一般與王牌不重計。明細為案號、開場、原目標、依序取得的來源索引、查法、結局。
+2. 首次測試遇進場動畫尚在移動、平行載入逾 3.3 秒、切換 B 後又按換開場、單句對白無快轉按鈕、舊獎金標題等測試設定問題。調整取樣、等待及預期後重跑。翻頁測試期間改字造成檔案雜湊變更，凍結成品後完整重驗。詳 [翻頁](v12/evidence/portable.txt)。
+3. 已將業績歸屬與獎金分開。觸控及百組執行期間只再改業務說明與暫緩提醒短句、移除空白。凍結後重新測兩份成品各 15 局與錯誤操作。三案合成音效，使用瀏覽器音訊節點量測，並無裝置喇叭或真人聽感結果。[長時間音訊](v12/evidence/audio.txt) 與 [場次結構](v12/evidence/schema.txt)。
+4. 重跑方式見 ASTRA_HANDOFF。未蒐集真人行為、未測實體手機，不把程序覆蓋率當成可玩性或留存率。
+
+---
+
 # V0.2.3-R3《明日早朝》本機查核
 
-- 採用證據：負責人比較兩個結局後核准三位同事親自回應、三聲早安、不含早餐及首頁問句。[開工條件](r3/PLAN.md) · [修改前回歸](r3/evidence/before.txt) · [自查](r3/REVIEW.md)
-- 回歸結果：PASS
-- 回歸證據：[五局](r3/evidence/walk.txt) · [三句語音](r3/evidence/voices.txt) · [音樂](r3/evidence/audio.txt) · [單檔](r3/evidence/standalone.txt) · [對話版](r3/evidence/inline.txt) · [HTTP 及翻頁](r3/evidence/http.txt) · [規則](r3/evidence/rules.txt) · [資料](r3/evidence/schema.txt) · [角色引導](r3/evidence/guide.txt) · [對話框架](r3/evidence/frame-guide.txt)
+- R3 採用證據：負責人比較兩個結局後核准三位同事親自回應、三聲早安、不含早餐及首頁問句。[開工條件](r3/PLAN.md) · [修改前回歸](r3/evidence/before.txt) · [自查](r3/REVIEW.md)
+- R3 回歸結果：PASS
+- R3 回歸證據：[五局](r3/evidence/walk.txt) · [三句語音](r3/evidence/voices.txt) · [音樂](r3/evidence/audio.txt) · [單檔](r3/evidence/standalone.txt) · [對話版](r3/evidence/inline.txt) · [HTTP 及翻頁](r3/evidence/http.txt) · [規則](r3/evidence/rules.txt) · [資料](r3/evidence/schema.txt) · [角色引導](r3/evidence/guide.txt) · [對話框架](r3/evidence/frame-guide.txt)
 
 遊戲提交 ecca469dbb866c559abe45a02635447fa49a4928。[單檔、對話版及實錄校驗值](r3/evidence/artifacts.txt)。動畫單檔 SHA-256 e81a9b1182df378c4bfd97645f3449c775d3a316f4d3cc780d97c9811f53219b。對話版採用精簡圖像與相同判定。以 Linux Chromium 156 模擬手機。
 

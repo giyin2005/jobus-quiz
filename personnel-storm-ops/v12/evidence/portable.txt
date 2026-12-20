@@ -1,0 +1,4 @@
+SHA-256 5c895c4ebfbb254d07e22b8d8c8b7fbe4f02744102bec5f3f5f1ebd40a06cd9f
+PASS 390 off 9/9 endings, 1 disclosure interception and 1 fixed recipient and return
+PASS HTTP animated edition (reduced motion), landing to result and replay 320
+PASS HTTP animated edition (reduced motion), landing to result and replay 390
