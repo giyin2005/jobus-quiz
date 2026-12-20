@@ -34,7 +34,19 @@ data.forEach((s,id)=>{
   visit(newRound(id));
 });
 assert.equal(total,26);
-assert.equal(source(data[1],{cards:[2,1]},1).fact,'17:42 儲存草稿');
+assert.equal(source(data[1],{cards:[2,1]},1).fact,'酉時謄錄');
+const {recordFor,routeGap}=require('../personnel-storm/rules.js');
+const scenes=require('../personnel-storm/scenes.json');
+assert.equal(recordFor(scenes[1],{id:1,cards:[2,1]},1).fact,'17:42 儲存草稿');
+for(const id of [1,2]){
+  for(const [order,which] of Object.entries({...expected[id],'':2,0:2,1:2,2:2})){
+    const r={id,cards:Array.from(order,Number)};
+    for(const i of [0,1,2]){
+      assert.equal(!!recordFor(scenes[id],r,i),order.includes(String(i)));
+      assert.equal(!routeGap(data[id],r,i),i===which||i===2);
+    }
+  }
+}
 assert.equal(randomCase(new Set([0,1]),3),2);
 console.log('PASS',total,'paths,',checks,'claim combinations, privacy, re-use, S17, draw');
 

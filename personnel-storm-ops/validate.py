@@ -53,13 +53,19 @@ def check_scenes(scenes, cases):
             assert isinstance(scene['guide'][key],str) and scene['guide'][key].strip()
         for key in ('night','alias','setting','actor'):
             assert scene[key]
-        for key,size in [('goals',2),('fork',3),('test',2)]:
+        for key,size in [('goals',2),('fork',3)]:
             assert len(scene[key])==size
         if index:
             assert len(scene['openings'])==2 and len(scene['endings'])==3
             assert all(set(part)=={'chat','think','ancient'} for part in scene['openings'])
             assert all(set(part)=={'ancient','modern'} for part in scene['endings'])
-            minimum={1:[(4,4),(3,5),(4,3)],2:[(3,4),(3,6),(2,4)]}
+            minimum={1:[(2,3),(2,5),(2,3)],2:[(2,2),(2,3),(2,3)]}
+            assert len(scene['oldGoals'])==2 and len(scene['records'])==3
+            assert set(scene['modernAce'])==set(scene['ace'])
+            assert set(scene['questions'])=={'none','0','1','2','01','02','12'}
+            assert all(len(row)==6 and row[3] in (0,1) for row in scene['questions'].values())
+            assert all(row.get('label') and row.get('detail') and row.get('fact') for row in scene['records'])
+            if index==1:assert '17:42' in scene['records'][1]['alternate']['fact']
             for chapter,(a,m) in zip(scene['endings'],minimum[index]):
                 assert len(chapter['ancient'])==a and len(chapter['modern'])==m
             for phase in scene['openings']+scene['endings']:
@@ -71,7 +77,7 @@ def check_scenes(scenes, cases):
             assert len(scene[key])==size
         if not index: assert all(len(x)==3 and x[0] in ['manager','me','friend','system'] for x in scene['intro'])
         if not index: assert len(scene['intro'])>=2
-        assert all(len(x)==5 and x[3] in (0,1) for x in scene['test'])
+        if not index:assert len(scene['test'])==2 and all(len(x)==5 and x[3] in (0,1) for x in scene['test'])
         assert set(scene['ace'])=={'01','02','12'}
         assert scene['fork'][0] in range(3)
         if not index: assert all(len(x)==3 for x in scene['modern'])

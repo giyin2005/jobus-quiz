@@ -133,6 +133,13 @@ function createScore(changed) {
   function cue(name){
     if(!active()||!wantFx||!ctx||ctx.state==='closed')return;
     const now=ctx.currentTime, bell=['portal','resolve','pending','sealed'].includes(name);
+    if(name==='abacus'){
+      for(let i=0;i<4;i++)tone(fx,540-65*i,now+i*.054,.08,.18,'triangle',.002,.43);
+    }
+    if(name==='gate'||name==='drop'){
+      if(name==='gate')tone(fx,161,now,.42,.23,'triangle',.01,.28);
+      tone(fx,590,now+.14,.16,.12,'sine',.002,1.82);
+    }
     if(name.startsWith('seat')){
       // Chair reaches the desk, then a short wood tap.
       tone(fx,198,now,.17,.17,'triangle',.006,.41);

@@ -36,7 +36,7 @@ const sound=createScore(soundUI);
 const remaining=()=>2-r.cards.length;
 const goal=()=>s.routes[r.goal].goal;
 const route=()=>s.routes[r.claim];
-const rolePic=()=>r.id===0?0:'job'+r.id;
+const rolePic=()=>r.id===0?0:'office'+r.id;
 const ancient=(mood=3)=>r.id===0?mood:'job'+r.id;
 const pos=(i)=>'<span class="actor a'+i+'" aria-hidden="true"></span>';
 const badge=(i)=>'<span class="headpic">'+pos(i)+'</span>';
@@ -69,6 +69,7 @@ function firstVisit(){
 }
 function guide(){
   if(!r)return;
+  if(r.id)return chapterGuide();
   const g=d.guide;
   const step=['intro','thought','goals'].includes(page)?0
     : ['travel','arrive','office'].includes(page)?1
@@ -103,6 +104,7 @@ function closeDialog(resume=false){
   app.hidden=false;
   modalKey='';
   if(resume && oldFocus?.isConnected)oldFocus.focus({preventScroll:true});
+  if(resume && page==='echo')echoTimer();
   if(resume && reel && !reel.paused)schedule();
 }
 function dialog(key,tag,name,body,actions){
@@ -125,7 +127,7 @@ function scrollToScene(){
 }
 function show(view,html,light='study',song='night'){
   clearTimeout(clock);reel=null;closeDialog();
-  page=view;root.dataset.view=view;root.dataset.light=light;
+  page=view;root.dataset.view=view;root.dataset.role=r?.id??'';root.dataset.light=light;
   const help=$('#help');
   help.hidden=!r;
   if(r)help.setAttribute('aria-label','怎麼玩 · '+s.title);
@@ -209,17 +211,18 @@ function goals(){
   const message=firstVisit() && !r.entered
     ? (r.id===0?'今晚最多查兩份資料。明早，你要用證據說服尚書。':'最多查兩份資料。確認第一份證據前，可以換目標。')
     : '確認第一份證據前，可以更換目標。';
-  const choices=d.goals.map(([name,desc],i)=>{
+  const old=r.id&&r.entered;
+  const choices=(old?d.oldGoals:d.goals).map(([name,desc],i)=>{
     const chosen=r.goalChosen && r.goal===i;
     return card('goal:'+i,i?'search':'shield',name,desc,chosen?'chosen':'','aria-pressed="'+chosen+'"');
   });
   const action=r.entered?'desk':'enter';
   const label=r.entered?'回到本案':'翻開職務卡，穿越查證';
-  show('goals',strip(s.title+'　·　本局目標')+stage(rolePic(),'ponder mini')+
+  show('goals',strip((old?s.office:s.title)+'　·　本局目標')+stage(old?ancient():rolePic(),'ponder mini')+
     '<div class="caption">這次，你想先做到哪件事？</div>'+
-    hint(r.id?"選一個目標。你有 2 個查證點。帶支持你說法的證據去開會。":message)+pair(...choices)+
+    hint(r.id?'選一個目標。共 2 個查證點，確認第一份證據前可以更換。':message)+pair(...choices)+
     btn(action,r.goalChosen?label+icon('arrow'):'先點一張目標卡','primary',r.goalChosen?'':'disabled'),
-    'city','city');
+    old?'study':'city',old?'night':'city');
 }
 function selectGoal(i){
   if(r.cards.length || page!=='goals')return;
@@ -238,7 +241,7 @@ function travel(){
   r.entered=true;
   sound.cue('portal');
   if(reduced.matches)return arrive();
-  show('travel','<div class="passage"><div class="token"><b>'+s.suit+'</b>'+d.alias+'</div>'+chip('時空交錯')+title(s.office+' · 入夜')+btn('arrive','略過穿越','glass')+'</div>','study','night');
+  show('travel','<div class="passage"><div class="token"><b>'+s.suit+'</b>'+d.alias+'</div>'+chip('時空交錯')+title(r.id?d.setting:s.office+' · 入夜')+btn('arrive','略過穿越','glass')+'</div>','study','night');
   clock=setTimeout(()=>{arrive();persist()},1240);
 }
 function arrive(){
@@ -249,9 +252,9 @@ function arrive(){
 }
 function sourceCard(i){
   const item=source(s,{...r,cards:plan||r.cards},i);
-  const pic=[['people','ledger','stamp'],['ledger','mail','stamp'],['people','ledger','stamp']][r.id][i];
+  const pic=[['people','ledger','stamp'],['stamp','ledger','stamp'],['people','ledger','stamp']][r.id][i];
   const tag=item.first?'<span class="limitTag">限時線索 · 限第一輪</span>':'';
-  return card('source:'+i,pic,item.name,(item.after===2?'只能查內部儲存時間':item.hint)+tag);
+  return card('source:'+i,pic,item.name,(item.after===2?'只能查到謄錄時辰':item.hint)+tag);
 }
 function collection(){
   return '<div class="records">'+r.cards.map(i=>{
@@ -269,7 +272,7 @@ function cardChoices(order){
   const cards=choices.filter(i=>!folded || i!==idx).map(sourceCard);
   if(cards.length===1){
     cards.push(plan?card('replan','back','重新安排','回到第一輪查證'):
-      card('preview','clock','提早入會','放棄最後 1 個查證點'));
+      card('preview','clock',r.id?'提早赴會':'提早入會','放棄最後 1 個查證點'));
   }
   return pair(...cards);
 }
@@ -280,6 +283,7 @@ function searchDesk(){
   const phase=['第一輪查證','最後一輪查證','整理證據'][count];
   const budget='<div class="budget"><b>'+phase+'</b><span>'+icon('search')+' 剩 '+left+' 個查證點</span></div>';
   let info=deadline(s,r);
+  if(!count&&r.id&&!plan)info+=' 點卡先看，確認才扣點。';
   if(plan){
     info=count?'已排「'+s.sources[order[0]].name+'」。再選一份，確認前可重排。':
       '自己排好兩份，確認後一次花完 2 個查證點，獲得一條提示。';
@@ -287,9 +291,9 @@ function searchDesk(){
     info=folded?'先看兩份公卷的用途。確認查公卷後，書吏就會交班。':
       '點卡先看，確認查證才花 1 個查證點。書吏只在第一輪等你。';
   }else if(count===2){
-    info='已取得兩份證據。點證據可免費重看，準備好就去'+(r.id===0?'早朝':'會議')+'。';
+    info='已取得兩份證據。點證據可免費重看，準備好就'+(r.id===0?'去早朝':'赴會')+'。';
   }
-  const goalBar='<div class="mission">'+badge(ancient())+'<div><small>本局目標</small><b>'+goal()+'</b>'+officeStatus()+'</div>'+
+  const goalBar='<div class="mission">'+badge(ancient())+'<div><small>本局目標</small><b>'+(r.id?oldGoal():goal())+'</b>'+officeStatus()+'</div>'+
     (!count && !plan?link('goals','更換'):icon('lock'))+'</div>';
   let tools='';
   if(plan){
@@ -301,11 +305,11 @@ function searchDesk(){
     }else if(left===2){
       tools=btn('ace',icon('ace')+'提示王牌 · 自選兩份，一次用完 2 個查證點','ace');
     }
-    const previewLabel=left?'預覽入會':'準備'+(r.id===0?'上早朝':'入會');
+    const previewLabel=r.id?(count?'帶現有證據赴會':'先聽問話'):(left?'預覽入會':'準備上早朝');
     tools=collection()+tools+btn('preview',previewLabel+icon('arrow'),left?'glass':'gold');
   }
   show('office',strip(plan?'提示王牌 · 安排查證順序':d.setting+'　／　夜間查證')+
-    goalBar+mailStatus()+box(budget+'<p>'+info+'</p>','short')+
+    goalBar+mailStatus()+(r.id?hours():'')+box(budget+'<p>'+info+'</p>','short')+
     (count<2?cardChoices(order):'')+
     (folded?link('unfold',icon('back')+'回到查證選項'):'')+tools);
 }
@@ -332,13 +336,14 @@ function chooseSrc(i){
 }
 function read(i,firstAce=false){
   const x=source(s,r,i),priv=!!x.private;
-  const witness=priv?stage(r.id===0?8:staffPic(6),'mini'):r.id===0&&i===1?counts():'';
+  const witness=priv?stage(8,'mini'):i===1?counts():'';
   const privacy=priv?'<b class="locked">'+icon('lock')+' 僅私交'+x.private+'</b>':'';
   dialog('read',x.label+'　·　剩 '+remaining()+' 個查證點',x.fact,
-    witness+'<p>'+x.detail+'</p>'+privacy+hint(x.limit),
+    (r.id?inspectScroll(i,x):witness+'<p>'+x.detail+'</p>')+privacy+hint(x.limit),
     firstAce?btn('nextRead','翻開第二份證據'):btn('desk',remaining()?'回本案選資料':'回本案整理證據'));
 }
 function preview(){
+  if(r.id)return oldPreview();
   const n=remaining();
   const hand=r.cards.map(i=>source(s,r,i).label).join('、')||'尚未查證';
   const cost=n?'會放棄剩下的 '+n+' 個查證點。':'查證點已用完。';
@@ -358,7 +363,7 @@ function hearingSteps(current){
 }
 function meeting(){
   r.claim=null;r.selected=[];r.sealed=[];r.inference=false;
-  if(r.id)return choosePosition();
+  if(r.id)return hearing();
   const tip=r.cards.length<2
     ? (r.cards.length?'手上只有一份證據。':'手上還沒有證據。')+'可以選「'+s.routes[2].name+'」。'
     : '先挑一句你能用證據支持的開場說法。';
@@ -396,7 +401,7 @@ function present(){
     r.selected.length===2?'':'disabled');
   show('present',hearingSteps(1)+duo(6,ancient(4),'small')+
     box('<p class="quote">「'+(rt?.reply||s.trap)+'」</p>'+
-      proofSlots()+hint(guidance)+fields.join('')+submit+
+      hint(guidance)+fields.join('')+submit+
       '<div class="choiceLinks">'+link('meeting','換個說法')+link('claim:2',s.routes[2].name)+'</div>',
       'evidenceForm'),'study','debate');
 }
@@ -409,7 +414,6 @@ function objectionUI(msg,back){
 }
 function evidence(){
   const rt=route();
-  if(r.id===2)return proofSlots();
   return '<div class="compare">'+rt.pair.map(i=>{
     const x=source(s,r,i);
     return '<div><small>'+x.label+'</small><strong>'+(x.private?'密件已封存':x.fact)+'</strong><em>'+
@@ -445,7 +449,6 @@ function confirmRoute(){
     link(rt.pair?'present':'meeting',rt.pair?'換證據':'換個說法'),'result'),'study','debate');
 }
 function resolve(){
-  if(r.id)return newHearing();
   if(isTomorrow())return hearingWin();
   const rt=route();
   show('resolve',strip(rt.location||s.meeting)+duo(rt.pair?7:6,ancient(rt.pair?4:3),'react')+
@@ -539,7 +542,7 @@ function act(action){
     case 'source':return chooseSrc(i);
     case 'take':
       if(!plan&&modalKey==='cost'&&uncover(s,r,i)){
-        folded=false;searchDesk();sound.cue(s.sources[i].private?'secret':'card');read(i);
+        folded=false;searchDesk();sound.cue(s.sources[i].private?'secret':r.id===1?i===2?'stamp':'abacus':r.id===2?i===1?'gate':'drop':'card');read(i);
       }
       return;
     case 'ace':case 'replan':
@@ -552,37 +555,48 @@ function act(action){
     case 'nextRead':sound.cue('card');return read(r.cards[1]);
     case 'preview':return preview();
     case 'meeting':sound.cue('seal');return meeting();
+    case 'file':{
+      const file=recordFor(d,r,i);
+      if(!file||page!=='return')return;
+      return dialog('file',file.label,file.fact,'<p>'+file.detail+'</p>',btn('dismiss','回到我的資料'));
+    }
+    case 'recipient':return selectRecipient(i);
+    case 'echo':return echoScene();
+    case 'holdEcho':
+      echoPaused=!echoPaused;
+      $('[data-act=holdEcho]').textContent=echoPaused?'繼續':'暫停';
+      return echoTimer();
+    case 'reply':return answerChapter();
     case 'claim':
-      if(r.id&&(i===3||i!==2&&missing(s,r,s.routes[i])))return;
+      if(r.id)return chooseStatement(i);
       r.claim=i;r.selected=[];r.sealed=[];r.inference=false;
       sound.cue('select');return i===2?confirmRoute():present();
     case 'pick':
       if(!r.cards.includes(i))return;
       r.selected=r.selected.includes(i)?r.selected.filter(x=>x!==i):[...r.selected,i];
-      r.sealed=r.id===0?r.selected.filter(n=>s.sources[n].private):
-        r.sealed.filter(x=>r.selected.includes(x));
-      sound.cue(r.id===2&&i?'slot':'card');return present();
-    case 'public':case 'private':
-      if(r.id===0 || !r.selected.includes(i) || !s.sources[i].private)return;
-      r.sealed=r.sealed.filter(x=>x!==i);
-      if(key==='public'){present();return objectionUI('密件不能公開。請改選「私交專案經理」，原訊息會留在密件中。','present')}
-      r.sealed.push(i);sound.cue('envelope');
-      return present();
+      r.sealed=r.selected.filter(n=>s.sources[n].private);
+      sound.cue(r.id===2&&i?'slot':'card');
+      return r.id?hearing():present();
     case 'present':r.inference=false;return present();
     case 'submit':{
+      if(r.id){
+        if(r.selected.length!==r.cards.length)return;
+        sound.cue('open');return question();
+      }
       const msg=objection(s,r);
       if(msg)return objectionUI(msg,'present');
       sound.cue('open');return cross();
     }
     case 'answer':
+      if(r.id)return answerProof(i);
       if(i!==d.test[r.claim][3])return objectionUI(d.test[r.claim][4],'cross');
       r.inference=true;sound.cue('hit');return confirmRoute();
     case 'resolve':
       if(objection(s,r)||(!r.inference&&r.claim!==2))return meeting();
       return resolve();
     case 'epilogue':return epilogue();
-    case 'return':sound.cue('portal');return reality();
-    case 'send':sound.cue('seal');return reply();
+    case 'return':if(page!=='dispatch')sound.cue('portal');return reality();
+    case 'send':if(r.id)return sendChapter();sound.cue('seal');return reply();
     case 'end':sound.cue(r.claim===2?'pending':r.claim?'sealed':'resolve');return end();
   }
 }
@@ -590,17 +604,19 @@ function act(action){
 function persist(){
   if(!window.openai?.setWidgetState)return;
   const {wantMusic,wantFx}=sound.state;
-  const snap={ver:'storm-r4',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
+  const snap={ver:'storm-r5',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
   lastState=JSON.stringify(snap);
   try{window.openai.setWidgetState({modelContent:null,privateContent:snap}).catch(()=>{})}catch{}
 }
 function restore(state){
   const snap=state?.privateContent;
-  if(!snap||!['storm-r1','storm-r2','storm-r3','storm-r4'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
+  if(!snap||!['storm-r1','storm-r2','storm-r3','storm-r4','storm-r5'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
   const valid=i=>Number.isInteger(i)&&i>=0&&i<3;
   if(!Array.isArray(snap.played)||!snap.played.every(valid))return;
-  const q=snap.round,view=snap.page;
+  const q=snap.round;let view=snap.page;
   const screens={intro,thought,goals,arrive,office:desk,meeting,present,cross,confirm:confirmRoute,resolve,epilogue,return:reality,reply,morning,end};
+  const eraSteps={meeting:hearing,cross:question,confirm:()=>question('confirm'),dispatch:previewStatement,receipt,echo:echoScene};
+  if(q?.id)Object.assign(screens,eraSteps);
   if(view!=='home'){
     if(!Object.hasOwn(screens,view)||!valid(q?.id)||![0,1].includes(q.goal)||!Array.isArray(q.cards))return;
     if(q.opening!==undefined&&![0,1].includes(q.opening))return;
@@ -610,10 +626,28 @@ function restore(state){
     if(q.id&&q.claim===3&&view!=='present')return;
     if(q.cards.length&&['intro','thought','goals','arrive'].includes(view))return;
     for(const name of ['selected','sealed'])if(!Array.isArray(q[name])||!q[name].every(i=>q.cards.includes(i)))return;
-    if(['present','cross'].includes(view)&&![0,1,3].includes(q.claim))return;
-    if(view==='morning' && (q.id!==0||q.claim!==0))return;
-    if(['cross','confirm','resolve','epilogue','return','reply','morning','end'].includes(view)){
-      if(q.claim===null||objection(c,q)||(view!=='cross'&&q.claim!==2&&!q.inference))return;
+    if(q.id){
+      if(snap.ver!=='storm-r5' && !['intro','thought','goals','arrive','office'].includes(view)){
+        // A legacy claim can't represent consent to send in this version.
+        view='meeting';
+      }else{
+        if(['present','epilogue','resolve','morning'].includes(view))return;
+        const sent=['receipt','echo','reply','end'].includes(view);
+        if(!!q.sent!==sent || new Set(q.selected).size!==q.selected.length)return;
+        if(sent||view==='dispatch'){
+          if(!valid(q.claim)||routeGap(c,q,q.claim))return;
+          if(sent&&needsRecipient(q.id,q.claim)&&q.recipient!==true)return;
+        }else if(q.claim!==null)return;
+        if(['cross','confirm','return','dispatch'].includes(view)||sent){
+          if(q.selected.length!==q.cards.length || (view!=='cross'&&!q.inference))return;
+        }
+      }
+    }else{
+      if(['present','cross'].includes(view)&&![0,1,3].includes(q.claim))return;
+      if(view==='morning' && q.claim!==0)return;
+      if(['cross','confirm','resolve','epilogue','return','reply','morning','end'].includes(view)){
+        if(q.claim===null||objection(c,q)||(view!=='cross'&&q.claim!==2&&!q.inference))return;
+      }
     }
   }
   lastState=JSON.stringify(snap);
@@ -622,7 +656,7 @@ function restore(state){
   if(view==='home')return home();
   r=JSON.parse(JSON.stringify(q));s=stories[r.id];d=scenes[r.id];plan=null;folded=false;
   r.opening??=0;
-  if(r.id&&view==='present'&&(r.claim===3||missing(s,r,route())))return meeting();
+  if(r.id&&view==='meeting'&&snap.ver!=='storm-r5'){r.sent=r.recipient=false;return meeting()}
   if(r.goalChosen===undefined)r.goalChosen=true;
   if(r.id===0)r.sealed=r.selected.filter(i=>s.sources[i].private);
   screens[view]();
@@ -644,7 +678,7 @@ root.addEventListener('click',e=>{
 root.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&modalKey){e.preventDefault();closeDialog(true);persist()}
 });
-document.addEventListener('visibilitychange',schedule);
+document.addEventListener('visibilitychange',()=>page==='echo'?echoTimer():schedule());
 window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
 $('#help').innerHTML=icon('help')+'怎麼玩';
 soundUI();home();restore(window.openai?.widgetState);

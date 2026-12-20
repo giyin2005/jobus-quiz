@@ -6,7 +6,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'personnel-storm'
-out=Path(__file__).resolve().parent/'v12'/'evidence'
+out=Path(__file__).resolve().parent/'r5'/'evidence'
 out.mkdir(exist_ok=True,parents=True)
 paths=[
  (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'多了一道會簽'),(0,0,'02',2,'週五前補件'),
@@ -54,22 +54,25 @@ def verify(b,url,w,h,mode):
                 go(key)
             go(key+'pre')
             go(key+'meet')
-            if end!=2:
-                go(key+'claim'+str(end))
-                if end==1 and i==2:
-                    go(key+'claim1no')
-                    assert '不能公開' in p.locator('.leaf:visible').inner_text()
-                    go(key+'claim1')
-            if end==1 and i==0:
-                assert '紙條僅私交御史台' in p.locator('.leaf:visible').inner_text()
             if i:
+                go(key+'err')
+                go(key+'meet')
+                go(key+'fact')
+                go(key+'now')
                 target=key+'confirm'+str(end)
                 go(target)
-                go(target+'old')
-                go(target+'new')
+                if (i,end) in [(1,0),(2,1)]:
+                    go(target+'blocked')
+                    assert '不能公開' in p.locator('.leaf:visible').inner_text()
+                    go(target)
+                for stage in ('sent','old','new'):go(target+stage)
                 assert expected in p.locator('.leaf:visible').inner_text()
                 go('home')
                 continue
+            if end!=2:
+                go(key+'claim'+str(end))
+            if end==1 and i==0:
+                assert '紙條僅私交御史台' in p.locator('.leaf:visible').inner_text()
             go(prefix+'confirm'+str(end))
             go(prefix+'reply'+str(end))
             if i==0 and end==0:
@@ -77,7 +80,7 @@ def verify(b,url,w,h,mode):
             go(prefix+'end'+str(end))
             assert ('三個人的明天' if i==0 and end==0 else expected) in p.locator('.leaf:visible').inner_text()
             go('home')
-        print('PASS',w,mode,'9/9 endings, 1 disclosure interception and 1 fixed recipient and return')
+        print('PASS',w,mode,'9/9 endings, 2 disclosure interceptions and 1 fixed recipient and return')
     assert not errors,errors
     p.close()
 

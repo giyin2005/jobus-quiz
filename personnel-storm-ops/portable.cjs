@@ -2,7 +2,7 @@
 const allScenes=require('../personnel-storm/scenes.json');
 const hr=allScenes[0];
 const cases = require('../personnel-storm/cases.json');
-const {newRound, source, available, firstCost, deadline, objection, missing,chapterText,goalLoss,goalOpen} = require('../personnel-storm/rules.js');
+const {newRound, source, available, firstCost, deadline, objection, handCode,recordFor,needsRecipient,routeGap,chapterText,goalLoss,goalOpen} = require('../personnel-storm/rules.js');
 const scenes = [];
 function add(key, role, label, title, paragraphs, links) {
   if (key !== 'home' && !links.some(x=>x[0]==='home')) links.push(['home','重新選案']);
@@ -17,7 +17,8 @@ cases.forEach((s,id)=>{
   const d=allScenes[id];
   if(id){
     const a=d.openings[opening];
-    add(entry,id,s.time+' · 開場 '+'AB'[opening],s.title,[...lines(a.chat),...lines(a.think),s.office,...lines(a.ancient),s.stakes,'先選目標。你有 2 個查證點。'],[0,1].map(g=>[entry+'g'+g,s.routes[g].goal]));
+    add(entry,id,s.time+' · 開場 '+'AB'[opening],s.title,[...lines(a.chat),...lines(a.think),'先選目標。你有 2 個查證點。'],[0,1].map(g=>[entry+'g'+g,s.routes[g].goal]));
+    add(entry+'oldGoals',id,s.office,'更換目標',['確認第一份證據後便無法更換。'],d.oldGoals.map(([name,desc],g)=>[entry+'g'+g,name,desc]));
   }else
   add(entry,id,s.time+'　'+s.from,s.title,['「'+s.message+'」',s.story,s.stakes,'先選本局目標。你有 2 個查證點，確認查證才花 1 個。'],
     [0,1].map(g=>[entry+'g'+g,s.routes[g].goal]));
@@ -37,7 +38,7 @@ cases.forEach((s,id)=>{
           const q=key+'q'+i;
           const next=pathKey([...cards,i]);
           choices.push([q,x.name+(x.first?' · 限時線索 · 限第一輪':''),x.hint]);
-          const cost=cards.length?(x.afterCost?.[cards[0]]||x.cost):firstCost(s,r,i);
+          const cost=cards.length?(x.afterCost?.[cards[0]]||x.cost):id?x.cost:firstCost(s,r,i);
           add(q,id,'翻牌前 · 剩 '+left+' 個查證點',x.name,[cost,goalOpen(s,r,cards)&&goalLoss(s,r,[...cards,i]),'確認後剩 '+(left-1)+' 個查證點。'].filter(Boolean),
             [[next+'read','確認查證，花 1 個查證點'],[key,'再想想']]);
           walk([...cards,i]);
@@ -52,23 +53,59 @@ cases.forEach((s,id)=>{
         add(key+'read'+i,...view,[[key,'回到本案']]);
         if(i===cards.at(-1))add(key+'read',...view,[[key,'回到本案']]);
       }
+      if(id){
+        const [ask,a,b,correct,reason,answer]=d.questions[handCode(cards)];
+        const intro=cards.length?[]:lines(d.openings[opening].ancient);
+        const state=id===1?(cards[0]===2?'城南暫緩，其餘照傳。':'各房已收到城南這一筆。'):'昨夜時辰　酉時 → 戌時 → 亥時';
+        const proofs=cards.map(i=>s.sources[i].private?'私述已封存，不呈堂。':reveal(r,i).fact);
+        add(key,id,d.setting+' · '+d.alias,'夜間查證 · 剩 '+left+' 個查證點',
+          [...intro,'目標　'+d.oldGoals[goal][0],deadline(s,r)],
+          [...choices,[key+'pre',cards.length?'帶現有證據赴會':'先聽問話'],...(!cards.length?[[entry+'oldGoals','更換目標']]:[])]);
+        add(key+'pre',id,s.meeting,'準備赴會',[
+          ...(id===1&&!cards.length?['各房將收到城南這一筆。']:[]),...proofs,
+          left?'赴會將放棄剩下的 '+left+' 個查證點，之後無法再查。':'查證點已用完。'],
+          [[key+'meet','確認赴會'],[key,'回到本案']]);
+        add(key+'meet',id,s.meeting,ask,[state,...proofs],[a,b].map((text,i)=>[key+(i===correct?'fact':'err'),text]));
+        add(key+'err',id,'可以重答','再看一次憑據',[reason],[[key+'meet','再答一次']]);
+        add(key+'fact',id,s.meeting,'查明的事',[answer],[[key+'now','回到現代']]);
+        const actions=[];
+        for(let claim=0;claim<3;claim++){
+          const rt=s.routes[claim],gap=routeGap(s,r,claim),target=key+'confirm'+claim;
+          const secret=needsRecipient(id,claim);
+          const person=id===1?'業務協理':'專案經理';
+          const files=(rt.pair||[]).filter(i=>cards.includes(i)&&!s.sources[i].private).map(i=>recordFor(d,r,i).fact);
+          const {ancient,modern}=chapterText(d,{...r,claim,opening});
+          actions.push([target,rt.name,gap||rt.reply]);
+          const back=[key+'now','換個說法'];
+          if(gap){add(target,id,'尚未送出',rt.name,[rt.reply,gap],[back]);continue}
+          const note=id===2&&secret?['公開只附變更單。交辦訊息另行封存。',...(opening?['私下先提醒前輩，專案經理稍後會找他。']:[])]:[];
+          const action=secret?'只交給'+person:id===1?claim===2?'只暫緩 S17':'在月會記錄更正':claim===2?'送交人資覆核':'把時間軸寫入會議紀錄';
+          add(target,id,'送出前核對',rt.name,[rt.link||rt.reply,...files,...note,rt.risk],
+            [...(secret?[[target+'blocked','發給全組']]:[]),[target+'sent',action],back]);
+          if(secret)add(target+'blocked',id,'尚未送出','不能公開',['請只交給'+person+'。'],[[target,'重選收件人']]);
+          const result=id===1?['08:55 私送。09:10 首次公布為怡君 100%。09:30 月會依更正版確認。','月會紀錄已寫入更正。','只暫緩 S17，留待下週複核。']:
+            ['20:00 上線，21:10 首次開單。相差 70 分鐘，事故原因待查。','密件僅交給專案經理。評核暫緩。','人資已收件，仍待覆核。'];
+          add(target+'sent',id,'已送出',rt.name,[result[claim]],[[target+'old','看看另一邊']]);
+          add(target+'old',id,'回望・'+s.office,ancient[0][0],['「'+ancient[0][1]+'」',ancient[1].join('')],[[target+'new','回到現代']]);
+          add(target+'new',id,rt.when,rt.result,[...lines(modern),rt.after,'本局目標'+(claim===goal?'已達成':'未達成')+' · '+aim],[[entry,'同案再玩，重選目標'],[other,'換開場再玩']]);
+        }
+        const info=cards.map(i=>s.sources[i].private?'私下交辦訊息 · 僅供核實':recordFor(d,r,i).fact);
+        if(id===1)info.unshift('昨天 17:50 寄送紀錄 · '+(cards[0]===2?'略過 S17':'含 S17'));
+        if(!cards.length)info.push('尚無可引用的附件。');
+        add(key+'now',id,id===1?'隔日 08:55 · 業務部':'週四 09:00 · 檢討會','回到現代，這句話你要怎麼說？',info,actions);
+        return;
+      }
       add(key,id,['第一輪查證','最後一輪查證','整理證據'][cards.length]+' · '+s.office,'夜間查證 · 剩 '+left+' 個查證點',['目標　'+aim,deadline(s,r)],
         [...choices,[key+'pre','預覽會議'],...(!cards.length?[[entry,'更換目標']]:[])]);
-      add(key+'pre',id,'會前預覽',s.meeting,[...(id===1&&!cards.length?['含 S17 的草稿將寄出。']:[]),labels.length?'你有「'+labels.join('」與「')+'」。':'還沒有證據，仍可選擇先不下結論。',
+      add(key+'pre',id,'會前預覽',s.meeting,[labels.length?'你有「'+labels.join('」與「')+'」。':'還沒有證據，仍可選擇先不下結論。',
         left?'入會將放棄剩下的 '+left+' 個查證點，入會後無法再查。':'查證點已用完。'],
         [[key+'meet',left?'放棄 '+left+' 個查證點，確認入會':'進入會議'],[key,'回到本案']]);
       const choicesAtMeeting=[];
-      for(const claim of (id?[0,1,2]:[0,3,1,2])){
+      for(const claim of [0,3,1,2]){
         const rt=s.routes[claim];
         const name=rt?.name||s.confront;
         const reply=rt?.reply||s.trap;
         const decision=(id?key:prefix)+'confirm'+claim;
-        if(id && (claim===2 || !missing(s,r,rt))){
-          const {ancient,modern}=chapterText(d,{...r,claim,opening});
-          add(decision,id,'確認處置',rt.name,[rt.link||rt.reply,rt.risk],[[decision+'old','確認'+rt.name],[key+'meet','回到會議']]);
-          add(decision+'old',id,s.office,rt.name,lines(ancient),[[decision+'new','回到現代']]);
-          add(decision+'new',id,rt.when,rt.result,[...lines(modern),rt.after,'本局目標'+(claim===goal?'已達成':'未達成')+' · '+aim],[[entry,'同案再玩，重選目標'],[other,'換開場再玩']]);
-        }
         const target=key+'claim'+claim;
         choicesAtMeeting.push([claim===2?decision:target,name,reply]);
         if(claim===2)continue;

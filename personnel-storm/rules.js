@@ -75,36 +75,49 @@ function goalOpen(story, round, cards) {
   return cards.every(i=>pair.includes(i)) &&
     (!cards.length || !pair.some(i=>story.sources[i].first && i!==cards[0]));
 }
+// A confirmation costs the whole pending order. Warn only on the first lost option.
 function goalLoss(story, round, cards) {
-  if(!round.id || goalOpen(story,round,cards))return '';
+  if(!round.id || !goalOpen(story,round,round.cards) || goalOpen(story,round,cards))return '';
+  const both=cards.length-round.cards.length===2;
   if(round.id===1){
-    if(round.goal===1)return '全組將收到略過 S17 的版本。本局沒有已公布的 S17 可公開更正。';
-    if(cards[0]===2)return '你只會看到儲存時間。查完這張，就沒有點數查核准分配。';
-    return '查這張會讓含 S17 的草稿寄出。本局將錯過公布前更正。';
+    if(round.goal===1)return '各房拿到的抄本會略過這一筆，便沒有傳錯的那一頁可當眾訂正。';
+    if(cards[0]===2)return '只能查到謄錄時辰。點數用完，就查不到分功頁了。';
+    return '各房就會收到城南這一筆。這局來不及在傳出前改好。';
   }
-  return round.goal===0
-    ? '原話只供私下核實。花這 1 點後，點數不夠查齊兩張公開時間證據。'
-    : '這張能證明何時上線。選下去後，點數不夠同時查到交辦原話與變更單。';
+  if(both)return '這兩份查完，'+(round.goal?'無法再私下核對吩咐與公文。':'便湊不齊日誌和公文。');
+  if(round.goal===0)return cards.length===1?'私下的話不能呈堂。花下這一點，便湊不齊日誌和公文。':'用完這一點，就查不到另一份公卷了。';
+  return cards.length===1?'查了日誌，剩下的點數不夠同時問匠師、查公文。':'用完這一點，就沒法再問匠師了。';
 }
-// All conversations are copied before applying facts specific to this playthrough.
-function chapterText(scene, round) {
+const handCode=cards=>cards.slice().sort().join('')||'none';
+function recordFor(scene,round,i){
+  if(!round.cards.includes(i))return null;
+  const file=scene.records[i];
+  return round.id===1 && round.cards[0]===2 && i===1?file.alternate:file;
+}
+function routeGap(story,round,i){
+  if(i===2)return '';
+  if(round.id===1){
+    if(!i && round.cards[0]!==2)return '全組已收到 S17，錯過公布前更正。';
+    if(i && round.cards[0]===2)return '全組收到的版本略過 S17，沒有這筆可公開更正。';
+  }
+  return missing(story,round,story.routes[i]);
+}
+const needsRecipient=(id,claim)=>id===1?claim===0:claim===1;
+function chapterText(scene,round){
   const {id,claim,cards,opening}=round;
   const {ancient,modern}=JSON.parse(JSON.stringify(scene.endings[claim]));
   if(id===1){
-    if(!opening && claim===0)modern.pop();
-    if(opening && claim===1)modern[0][1]=modern[0][1].replace('怡君早就想跟大家分享這筆，','');
-    if(claim===2){
-      const both=cards.includes(0)&&cards.includes(1);
-      if(!both)ancient[3][1]='我先把複核日期記在這裡。到時一起看。';
-      if(cards.includes(0)&&cards.length===2){
-        ancient[0][1]='這一筆我想再核對一次。請留到七日後，先別定案。';
-        modern[1][1]='對。我把複核日期留好了，下週我們一起再對一次。';
-      }else if(!both)modern[1][1]='對。手上的資料還不夠。我把複核日期留好了，下週我們一起對。';
+    if(!opening && claim!==1)modern.pop();
+    if(claim===1){
+      if(opening)modern[0][1]='能讓她接著說嗎？';
+      else modern.splice(1,1);
     }
+    if(claim===2 && handCode(cards)!=='01')ancient[0][1]='我先把複核日期記在這裡。到時一起看。';
   }else if(!opening){
-    if(claim===0)modern.splice(2,2,['我','R32 是我改的，當時我在週二 18:15 提交修改。20:00 上線，21:10 才開單。事故原因還在查。']);
-    if(claim===2)modern.splice(2);
+    if(claim===0)modern[1]=['我・已送出摘要','是我改的，當時是週二 18:15 提交。20:00 上線，21:10 才開單。事故原因仍待查。'];
+    if(claim===1)modern.pop();
+    if(claim===2)modern.splice(1);
   }
   return {ancient,modern};
 }
-if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText};
+if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText,handCode,recordFor,routeGap,needsRecipient};
