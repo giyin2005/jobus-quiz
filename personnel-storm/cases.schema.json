@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JobUs 人事風暴 · 原型劇本 v1",
+  "type": "array",
+  "minItems": 3,
+  "maxItems": 3,
+  "items": {
+    "type": "object",
+    "required": [
+      "title",
+      "role",
+      "en",
+      "time",
+      "from",
+      "contact",
+      "suit",
+      "hook",
+      "message",
+      "story",
+      "stakes",
+      "office",
+      "meeting",
+      "speaker",
+      "challenge",
+      "trap",
+      "rebuke",
+      "confront",
+      "version",
+      "art",
+      "deadlineSource",
+      "later",
+      "sources",
+      "routes"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "role": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "en": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "time": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "from": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "contact": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "suit": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "hook": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "story": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "stakes": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "office": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "meeting": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "speaker": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "challenge": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "trap": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "rebuke": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "confront": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^<>]+$"
+      },
+      "version": {
+        "const": "1.0"
+      },
+      "art": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+      },
+      "deadlineSource": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+      },
+      "later": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^<>]+$"
+        }
+      },
+      "sources": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "hint",
+            "cost",
+            "label",
+            "fact",
+            "detail",
+            "limit",
+            "need"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "hint": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "cost": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "fact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "limit": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "need": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "first": {
+              "type": "boolean"
+            },
+            "private": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^<>]+$"
+            },
+            "afterCost": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              }
+            },
+            "alternate": {
+              "type": "object",
+              "required": [
+                "label",
+                "fact",
+                "detail",
+                "limit",
+                "need",
+                "after"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                },
+                "fact": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                },
+                "limit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                },
+                "need": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                },
+                "after": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "routes": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "reply",
+              "risk",
+              "answer",
+              "when",
+              "result",
+              "after",
+              "goal",
+              "link",
+              "tip",
+              "chat",
+              "pair"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "reply": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "risk": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "link": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "tip": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "chat": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                }
+              },
+              "contact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "audience": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "pair": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "reply",
+              "risk",
+              "answer",
+              "when",
+              "result",
+              "after",
+              "goal",
+              "link",
+              "tip",
+              "chat",
+              "pair"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "reply": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "risk": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "link": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "tip": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "chat": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                }
+              },
+              "contact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "audience": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "pair": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "reply",
+              "risk",
+              "answer",
+              "when",
+              "result",
+              "after",
+              "chat"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "reply": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "risk": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "chat": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^<>]+$"
+                }
+              },
+              "contact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              },
+              "audience": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^<>]+$"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+}

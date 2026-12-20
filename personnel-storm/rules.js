@@ -13,18 +13,16 @@ function uncover(story, round, i) {
 }
 function source(story, round, i) {
   const card = story.sources[i];
-  return card.alternate && round.cards[0] === 2 ? { ...card, ...card.alternate } : card;
+  return card.alternate && round.cards[0] === card.alternate.after ? { ...card, ...card.alternate } : card;
 }
 function deadline(story, round) {
   if (!round.cards.length) return story.stakes;
-  return story.later[story.sources[round.cards[0]].first || round.cards.includes(0) && round.id === 2 ? 0 : 1];
+  return story.later[round.cards.includes(story.deadlineSource) ? 0 : 1];
 }
 function missing(story, round, route) {
   const gap = route.pair.find(i => !round.cards.includes(i));
   if (gap !== undefined) {
-    if (round.id === 1 && round.cards[0] === 2 && gap === 1)
-      return '全組收到的草稿略過 S17，沒有可公開更正的這一筆。';
-    return story.sources[gap].need;
+    return source(story, round, gap).need;
   }
   return '';
 }

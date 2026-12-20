@@ -26,7 +26,7 @@ function play(notes) {
   if (muted) return;
   try {
     audio ||= new AudioContext();
-    if (audio.state === 'suspended') audio.resume();
+    if (audio.state === 'suspended') audio.resume().catch(()=>{});
     notes.forEach((hz,i)=>{
       const t = audio.currentTime + i * .1, osc = audio.createOscillator(), gain = audio.createGain();
       osc.type = 'sine';
@@ -38,6 +38,19 @@ function play(notes) {
       osc.start(t); osc.stop(t+.5);
     });
   } catch { muted = true; updateSound(); }
+}
+function rustle() {
+  if (!audio || muted || !audio.createBuffer) return;
+  const buf=audio.createBuffer(1, Math.floor(audio.sampleRate*.38), audio.sampleRate);
+  const samples=buf.getChannelData(0);
+  let n=0;
+  for (let i=0;i<samples.length;i++) {
+    const pos=i/samples.length;
+    n=.78*n+.22*(Math.random()*2-1);
+    samples[i]=n*.12*Math.sin(Math.PI*pos)*(1+.35*Math.cos(38*pos));
+  }
+  const src=audio.createBufferSource();
+  src.buffer=buf; src.connect(audio.destination); src.start(audio.currentTime+.14);
 }
 function updateSound() {
   $('#sound').innerHTML = icon(muted?'mute':'sound');
@@ -71,7 +84,7 @@ function home() {
     <div class="title">${tag('職 場 狼 人 殺')}<h1>人事風暴</h1>
     <p>選一則訊息，揭開明天會議的真相。</p></div>
     <div class="deck">${stories.map((c,i)=>btn('open:'+i,`
-      <span class="art">${portrait(i)}<span class="number">${num(i)}</span></span>
+      <span class="art">${portrait(c.art)}<span class="number">${num(i)}</span></span>
       <span class="paper"><span class="role"><b>${c.suit} ${c.role}</b><small>${c.en}</small></span>
         <strong>${c.title}</strong>
         <span class="hook">${c.hook}</span>
@@ -85,7 +98,7 @@ function start(id,goal=0) {
   s=stories[id]; r=newRound(id,goal); play([740,988]); intro();
 }
 function hero(extra='') {
-  return `<div class="hero">${portrait(r.id,extra)}<div><small>${s.role}　·　${s.en}</small><h2>${s.title}</h2></div></div>`;
+  return `<div class="hero">${portrait(s.art,extra)}<div><small>${s.role}　·　${s.en}</small><h2>${s.title}</h2></div></div>`;
 }
 function goals() {
   return `<div class="choices">${s.routes.slice(0,2).map((rt,i)=>btn('goal:'+i,`<i>${r.goal===i?icon('check'):''}</i>${rt.goal}`,'goal',`aria-pressed="${r.goal===i}"`)).join('')}</div>`;
@@ -103,14 +116,15 @@ function intro(keep=false) {
 function travel() {
   if (reduced.matches) return office();
   play([330,494,659,988]);
-  show('travel',`<div class="portal"><span class="fold">${icon('mail')}</span>
+  rustle();
+  show('travel',`<div class="portal"><span class="fold">${icon('mail')}<b>${s.title}</b></span>
   ${tag('卷 宗 展 開')}<h2>${s.office} · 入夜</h2>${btn('skip','略過穿越 '+icon('arrow'),'glass')}</div>`);
   timer=setTimeout(office,1150);
 }
 const remaining = () => 2-r.cards.length;
 const aim = () => s.routes[r.goal].goal;
 function head(text, title) {
-  return `<div class="scene">${portrait(r.id,r.id===0?'worried':'')}<div><small>${text}</small><h2>${title}</h2></div></div>`;
+  return `<div class="scene">${portrait(s.art,s.art===0?'worried':'')}<div><small>${text}</small><h2>${title}</h2></div></div>`;
 }
 function office() {
   const left=remaining();
@@ -118,7 +132,7 @@ function office() {
     ${head('古代辦公室 · '+s.office,'夜間查證')}
     <div class="inside">
     <div class="focus"><span>目標　${aim()}</span>${left===2?btn('goals','更換','link'):icon('lock')}</div>
-    <div class="meter"><h3>${left?'你要先查哪一份？':'證據已收齊'}</h3><b>剩 ${left} 次　${left?'◆'.repeat(left):''}${'◇'.repeat(2-left)}</b></div>
+    <div class="meter"><h3>${left===2?'你要先查哪一份？':left?'最後一次，查哪份？':'查證結束'}</h3><b>剩 ${left} 次　${left?'◆'.repeat(left):''}${'◇'.repeat(2-left)}</b></div>
     <p class="note">${deadline(s,r)}</p>
     <div class="choices">${s.sources.map((item,i)=>{
       const card=source(s,r,i), own=r.cards.includes(i), can=available(s,r,i);
@@ -135,16 +149,10 @@ function previewCard(i) {
   if (r.cards.includes(i)) return readCard(i,false);
   if (!available(s,r,i)) return;
   const x=s.sources[i];
-  let cost=x.cost;
+  let cost=x.afterCost?.[r.cards[0]]||x.cost;
   if (!r.cards.length && s.sources.some(a=>a.first) && !x.first) cost+= ' '+s.later[1];
-  if (remaining()===1) {
-    if (r.id===0 && r.cards[0]===0 && i===2) cost='能比對交辦和附件，但沒有實際案件數，會上只能要求補件。';
-    if (r.id===1 && r.cards[0]===2 && i===1) cost='只能查到內部改檔時間。用完最後一次，就查不到核准分配。';
-    if (r.id===0 && i===1) cost='可以查到三人各自的案件數和進度。';
-    if (r.id===2 && i===0) cost='前輩只願私下說明，無法在群組公開他的訊息。';
-  }
   modal('翻牌前 · 剩 '+remaining()+' 次',x.name,`<p>${cost}</p><aside>確認後剩 ${remaining()-1} 次，不能收回這一步。</aside>`,
-    btn('take:'+i,r.id===1&&i===2?'蓋印暫緩，花 1 次':'確認查證，花 1 次')+btn('dismiss','再想想','link'));
+    btn('take:'+i,x.first&&i===2?'蓋印暫緩，花 1 次':'確認查證，花 1 次')+btn('dismiss','再想想','link'));
 }
 function readCard(i, fresh) {
   const x=source(s,r,i);
@@ -165,20 +173,20 @@ function preview() {
 function meeting() {
   r.claim=null; r.selected=[];r.sealed=[];
   show('meeting',`<div class="sheet">
-    ${head(s.meeting,r.id===1?'月會前的追問':'會議對質')}
+    ${head(s.meeting,s.meeting.includes('會前')?'月會前的追問':'會議對質')}
     <div class="inside"><small class="kicker">${s.speaker}</small><blockquote>「${s.challenge}」</blockquote>
     <p class="note">本局目標　${aim()}</p>
     <h3>你怎麼回應？</h3>
     <div class="choices">${[0,3,1,2].map(i=>{
       const route=s.routes[i];
-      return btn('claim:'+i,`<span>${route?`<b>${route.name}</b>`:''}${route?.reply||s.trap}</span>${icon('arrow')}`,'say');
+      return btn('claim:'+i,`<span><b>${route?.name||s.confront}</b>${route?.reply||s.trap}</span>${icon('arrow')}`,'say');
     }).join('')}</div></div></div>`);
 }
 function present(keep=false) {
   const route=s.routes[r.claim];
-  const target=r.id===1 && r.claim===0?'私交協理':'會上公開';
+  const target=route?.audience||'會上公開';
   show('present',`<div class="sheet"><div class="inside">
-   <p class="kicker">${r.id===1&&r.claim===0?'月會前 · 私下核對':'會議桌 · 選擇證據'}</p>
+   <p class="kicker">${route?.location||'會議桌 · 選擇證據'}</p>
    <blockquote>「${route?.reply||s.trap}」</blockquote>
    <p class="note">${r.cards.length?'點兩份資料出牌，再確認誰能看到。再點可收回。':'手上沒有證據。你可以改成先保留判斷。'}</p>
    <div class="choices">${r.cards.map(i=>{
@@ -206,7 +214,7 @@ function confirmRoute() {
     <p class="kicker">${pair?'兩份證據 · 對照結果':'會議決定 · 不公開證據'}</p>
     <h2>${route.name}</h2>
     ${pair?`<div class="compare">${pair.map(i=>{
-      const x=source(s,r,i);return `<div><small>${x.label}</small><strong>${x.fact}</strong><em>${x.private?'私交'+x.private:r.id===1&&r.claim===0?'私交協理':'會上公開'}</em></div>`;
+      const x=source(s,r,i);return `<div><small>${x.label}</small><strong>${x.fact}</strong><em>${x.private?'私交'+x.private:route.audience||'會上公開'}</em></div>`;
     }).join('')}</div><p>${route.link}</p>`:
     `<blockquote>「${route.reply}」</blockquote><p>${gap.every(Boolean)?'還欠哪一步？'+gap[r.goal]:'你已有足夠資料提出其他處置，也可以先保留判斷。'}</p>`}
     <aside>${route.risk}</aside>
@@ -216,7 +224,7 @@ function confirmRoute() {
 function resolve() {
   const rt=s.routes[r.claim];
   play([392,523,659]);
-  show('resolve',`<div class="sheet">${head(r.id===1&&r.claim===0?'月會前 · 協理辦公室':s.meeting,rt.name)}
+  show('resolve',`<div class="sheet">${head(rt.location||s.meeting,rt.name)}
    <div class="inside"><p class="kicker">${s.speaker}</p><blockquote>「${rt.answer}」</blockquote>
    ${btn('end','回到現代，查看後續 '+icon('msg'))}</div></div>`);
 }
@@ -226,7 +234,7 @@ function end() {
   play(win?[523,659,784,1046]:[494,659]);
   show('end',`<div class="phone">
     <div class="status"><b>回到現代</b><time>${rt.when}</time></div>
-    <div class="result">${portrait(r.id,r.id===0&&r.claim!==2?'happy':'')}<div>
+    <div class="result">${portrait(s.art,s.art===0&&r.claim!==2?'happy':'')}<div>
       <small>${win?'本局目標達成':'本局目標未達成'} · ${rt.name}</small><h2>${rt.result}</h2></div></div>
     <p>${rt.after}</p><div class="chat"><small>${rt.contact||s.contact}</small>
       ${rt.chat.map((line,i)=>`<p class="${i%2?'me':''}">${line}</p>`).join('')}</div>
@@ -271,7 +279,7 @@ function act(action) {
 }
 document.addEventListener('click', e=>{
   const button=e.target.closest('button[data-act]');
-  if (!button || button.disabled || e.detail>1) return;
+  if (!button || button.disabled || !button.isConnected) return;
   act(button.dataset.act);
 });
 popup.addEventListener('cancel', e=>{ e.preventDefault();act(popup.dataset.close); });
@@ -290,5 +298,10 @@ $('#help').onclick=()=>{
     <p><b>參　用兩份證據說話</b><br>先選回應，再點牌。私訊要選對收件人。反問時能換牌或改口，也能保留判斷看完故事。</p>
     <aside>三案各有三個結局。重玩可換目標和順序。案件純屬虛構，重整頁面會重置進度。</aside>`,btn('dismiss','知道了'));
 };
+document.addEventListener('visibilitychange',()=>{
+  if(!audio || muted) return;
+  if(document.hidden) audio.suspend().catch(()=>{});
+  else audio.resume().catch(()=>{});
+});
 updateSound();
 home();
