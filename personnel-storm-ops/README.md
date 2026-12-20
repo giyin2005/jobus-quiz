@@ -2,6 +2,8 @@
 
 請以瀏覽器開啟相鄰 personnel-storm 內的 index.html，點人資專員卡。右上可看「怎麼玩」或調整聲音。左上「職 Jobus」回選案。若只有翻頁版，請將檔案存到本機後改用允許 JavaScript 的瀏覽器開啟。
 
+受管理的瀏覽器可能封鎖直接開檔。本次已測對話試玩和本機 HTTP，詳見 TESTS。製作人員可從本資料夾的上層執行 `python3 -m http.server 8000 --bind 127.0.0.1 --directory personnel-storm`，再開啟 http://127.0.0.1:8000/ 。
+
 本輪請看 [BRIEF](BRIEF.md)、[規格](r2/PLAN.md)、[開發後自查，含劇透](r2/REVIEW.md)、[實測](TESTS.md)。歷史文件記錄修改前的設計，與 R2 有差異時以 R2 為準。
 
 ---

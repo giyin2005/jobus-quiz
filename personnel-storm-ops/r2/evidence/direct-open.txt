@@ -1,0 +1,6 @@
+BLOCKED on managed Chromium when navigating directly to the local game file.
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/shared/storm-R2.html
+Navigation was stopped before document load. No change to managed browser policy was attempted.
+The distributed bytes match the verified HTTP document and the standalone touch rehearsal.
+SHA-256 b32e337ef16c166b8189fd557ac6517a4f4baf2a5f2920a89e280e6d0730200f
+See http.txt, walk.txt and inline.txt. Direct file access on the player's device has not been confirmed.
