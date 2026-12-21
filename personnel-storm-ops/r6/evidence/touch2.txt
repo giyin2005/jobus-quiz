@@ -1,0 +1,11 @@
+index.html 40b0af1bad0f103b0c54a4714ee4240c0ebbab61b831062fc54d158cc90027ac ['390', 'touch', 'case', '2']
+PASS 2 A 0 12 0 normal 紀錄補上 70 分鐘
+PASS 2 B 0 21 0 ace 紀錄補上 70 分鐘
+PASS 2 A 1 02 1 normal 前輩出面說明
+PASS 2 B 1 20 1 ace 前輩出面說明
+entrance width delta proof 4 settled 0
+PASS 2 A 0 10 2 normal 書面說明已收件
+entrance width delta proof 18 settled 0
+PASS 2 B 0 0 2 normal 書面說明已收件
+TOTAL 2 6 [4, 0, 2]
+PASS offline and no page errors

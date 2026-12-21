@@ -1,0 +1,21 @@
+diff --git a/docs/play-lab/LEARNING_LOG.md b/docs/play-lab/LEARNING_LOG.md
+index 28b15aa..6241eb7 100644
+--- a/docs/play-lab/LEARNING_LOG.md
++++ b/docs/play-lab/LEARNING_LOG.md
+@@ -42,3 +42,16 @@
+ - 決策：測試不得沿著既有錯誤畫面定義預期；已核准共用精修制度，藍圖升版另待核准
+ - 下一步：確認精修設計後，複核同一路徑及完整週末，再取得無提示試玩證據
+ - 狀態：試驗（原候選 FAIL，修正方案待確認）
++
++### personnel-storm-guidance-r6
++
++- 來源：personnel-storm《人事風暴》，R5 基準 cc2e372ccd2b4fbe6c2259838a2ad01cd16b2752，R6 遊戲 bf0d426e933ff6a9f991d614b23e26fa25c37700，通用流程 7ac50e5b2f689070aa3ece90eb5c409ac2cd94ad
++- 版本：V1.2-R6
++- 假設：讓玩家先從兩人對話建立處境，首手失效後緊接著顯示可行操作，能降低新手停頓
++- 改動：重寫四個開場，三案明示代價、目標失效、尚可做的事與預覽赴會。缺件說法只供查原因
++- 證據：personnel-storm-ops/r6/REVIEW.md、evidence/compare.txt、matrix0 至 matrix2。保留 R5 暫緩、私交及九結局。初稿單卡出現 undefined，截圖揭露後修正，逐幕加驗
++- 分母：兩版各 25 局同路核對，其中 6 局首手失效後實走另一種處置。另測 204 組決策路徑及 15 局模擬觸控。真人 0
++- 限制：測例有重疊，無法推算真實勝率、首局理解或自發重玩。未上線，未驗實體裝置
++- 決策：保留原目標與可行處置分離，逐條檢查提示指向的真實按鈕。以同類局面跨案比較。維持試驗
++- 下一步：觀察首次玩家能否說出第一個目標失效的原因，主動用完最後一點或決定赴會
++- 狀態：試驗

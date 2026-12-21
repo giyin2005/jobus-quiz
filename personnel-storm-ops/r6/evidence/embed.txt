@@ -1,0 +1,20 @@
+preview.html 94f92005cf6c994834bb713546753afc735c6bad4dc5744bc995561d1db7fd80 ['320', 'inline']
+PASS 0 A 0 12 0 normal 三個人的明天
+PASS 0 A 1 01 1 normal 守口如瓶
+PASS 0 A 0 02 2 normal 還沒蓋下的章
+TOTAL 0 2/0/1
+PASS 1 A 0 20 0 normal 業績悄悄改回
+PASS 1 B 0 20 0 ace 業績悄悄改回
+PASS 1 A 1 01 1 normal 更正寫進紀錄
+PASS 1 B 1 01 1 ace 更正寫進紀錄
+PASS 1 A 0 21 2 normal 一筆業績待確認
+PASS 1 B 0 21 2 ace 一筆業績待確認
+TOTAL 1 4/0/2
+PASS 2 A 0 12 0 normal 紀錄補上 70 分鐘
+PASS 2 B 0 12 0 ace 紀錄補上 70 分鐘
+PASS 2 A 1 02 1 normal 前輩出面說明
+PASS 2 B 1 02 1 ace 前輩出面說明
+PASS 2 A 0 10 2 normal 書面說明已收件
+PASS 2 B 0 10 2 ace 書面說明已收件
+TOTAL 2 4/0/2
+PASS offline browser, no JS errors

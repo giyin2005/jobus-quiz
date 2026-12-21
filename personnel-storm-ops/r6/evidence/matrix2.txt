@@ -1,0 +1,99 @@
+index.html 40b0af1bad0f103b0c54a4714ee4240c0ebbab61b831062fc54d158cc90027ac ['360', '2']
+PASS 2 A 0 0 2 normal 書面說明已收件
+PASS 2 B 0 0 2 normal 書面說明已收件
+PASS 2 A 1 0 2 normal 書面說明已收件
+PASS 2 B 1 0 2 normal 書面說明已收件
+PASS 2 A 0 1 2 normal 書面說明已收件
+PASS 2 B 0 1 2 normal 書面說明已收件
+PASS 2 A 1 1 2 normal 書面說明已收件
+PASS 2 B 1 1 2 normal 書面說明已收件
+PASS 2 A 0 2 2 normal 書面說明已收件
+PASS 2 B 0 2 2 normal 書面說明已收件
+PASS 2 A 1 2 2 normal 書面說明已收件
+PASS 2 B 1 2 2 normal 書面說明已收件
+PASS 2 A 0 10 2 normal 書面說明已收件
+PASS 2 B 0 10 2 normal 書面說明已收件
+PASS 2 A 0 10 2 ace 書面說明已收件
+PASS 2 B 0 10 2 ace 書面說明已收件
+PASS 2 A 1 10 2 normal 書面說明已收件
+PASS 2 B 1 10 2 normal 書面說明已收件
+PASS 2 A 1 10 2 ace 書面說明已收件
+PASS 2 B 1 10 2 ace 書面說明已收件
+PASS 2 A 0 12 0 normal 紀錄補上 70 分鐘
+PASS 2 B 0 12 0 normal 紀錄補上 70 分鐘
+PASS 2 A 0 12 0 ace 紀錄補上 70 分鐘
+PASS 2 B 0 12 0 ace 紀錄補上 70 分鐘
+PASS 2 A 1 12 0 normal 紀錄補上 70 分鐘
+PASS 2 B 1 12 0 normal 紀錄補上 70 分鐘
+PASS 2 A 1 12 0 ace 紀錄補上 70 分鐘
+PASS 2 B 1 12 0 ace 紀錄補上 70 分鐘
+PASS 2 A 0 12 2 normal 書面說明已收件
+PASS 2 B 0 12 2 normal 書面說明已收件
+PASS 2 A 0 12 2 ace 書面說明已收件
+PASS 2 B 0 12 2 ace 書面說明已收件
+PASS 2 A 1 12 2 normal 書面說明已收件
+PASS 2 B 1 12 2 normal 書面說明已收件
+PASS 2 A 1 12 2 ace 書面說明已收件
+PASS 2 B 1 12 2 ace 書面說明已收件
+PASS 2 A 0 20 1 normal 前輩出面說明
+PASS 2 B 0 20 1 normal 前輩出面說明
+PASS 2 A 0 20 1 ace 前輩出面說明
+PASS 2 B 0 20 1 ace 前輩出面說明
+PASS 2 A 1 20 1 normal 前輩出面說明
+PASS 2 B 1 20 1 normal 前輩出面說明
+PASS 2 A 1 20 1 ace 前輩出面說明
+PASS 2 B 1 20 1 ace 前輩出面說明
+PASS 2 A 0 20 2 normal 書面說明已收件
+PASS 2 B 0 20 2 normal 書面說明已收件
+PASS 2 A 0 20 2 ace 書面說明已收件
+PASS 2 B 0 20 2 ace 書面說明已收件
+PASS 2 A 1 20 2 normal 書面說明已收件
+PASS 2 B 1 20 2 normal 書面說明已收件
+PASS 2 A 1 20 2 ace 書面說明已收件
+PASS 2 B 1 20 2 ace 書面說明已收件
+PASS 2 A 0 21 0 normal 紀錄補上 70 分鐘
+PASS 2 B 0 21 0 normal 紀錄補上 70 分鐘
+PASS 2 A 0 21 0 ace 紀錄補上 70 分鐘
+PASS 2 B 0 21 0 ace 紀錄補上 70 分鐘
+PASS 2 A 1 21 0 normal 紀錄補上 70 分鐘
+PASS 2 B 1 21 0 normal 紀錄補上 70 分鐘
+PASS 2 A 1 21 0 ace 紀錄補上 70 分鐘
+PASS 2 B 1 21 0 ace 紀錄補上 70 分鐘
+PASS 2 A 0 21 2 normal 書面說明已收件
+PASS 2 B 0 21 2 normal 書面說明已收件
+PASS 2 A 0 21 2 ace 書面說明已收件
+PASS 2 B 0 21 2 ace 書面說明已收件
+PASS 2 A 1 21 2 normal 書面說明已收件
+PASS 2 B 1 21 2 normal 書面說明已收件
+PASS 2 A 1 21 2 ace 書面說明已收件
+PASS 2 B 1 21 2 ace 書面說明已收件
+PASS 2 A 0 - 2 normal 書面說明已收件
+PASS 2 B 0 - 2 normal 書面說明已收件
+PASS 2 A 1 - 2 normal 書面說明已收件
+PASS 2 B 1 - 2 normal 書面說明已收件
+PASS 2 A 0 01 2 normal 書面說明已收件
+PASS 2 B 0 01 2 normal 書面說明已收件
+PASS 2 A 0 01 2 ace 書面說明已收件
+PASS 2 B 0 01 2 ace 書面說明已收件
+PASS 2 A 1 01 2 normal 書面說明已收件
+PASS 2 B 1 01 2 normal 書面說明已收件
+PASS 2 A 1 01 2 ace 書面說明已收件
+PASS 2 B 1 01 2 ace 書面說明已收件
+PASS 2 A 0 02 1 normal 前輩出面說明
+PASS 2 B 0 02 1 normal 前輩出面說明
+PASS 2 A 0 02 1 ace 前輩出面說明
+PASS 2 B 0 02 1 ace 前輩出面說明
+PASS 2 A 1 02 1 normal 前輩出面說明
+PASS 2 B 1 02 1 normal 前輩出面說明
+PASS 2 A 1 02 1 ace 前輩出面說明
+PASS 2 B 1 02 1 ace 前輩出面說明
+PASS 2 A 0 02 2 normal 書面說明已收件
+PASS 2 B 0 02 2 normal 書面說明已收件
+PASS 2 A 0 02 2 ace 書面說明已收件
+PASS 2 B 0 02 2 ace 書面說明已收件
+PASS 2 A 1 02 2 normal 書面說明已收件
+PASS 2 B 1 02 2 normal 書面說明已收件
+PASS 2 A 1 02 2 ace 書面說明已收件
+PASS 2 B 1 02 2 ace 書面說明已收件
+TOTAL 2 16/16/64
+PASS offline browser, no JS errors

@@ -1,0 +1,2 @@
+PASS 390 offline report 20 comparisons, 40 images, 25 records, anchors
+PASS 936 offline report 20 comparisons, 40 images, 25 records, anchors

@@ -1,8 +1,53 @@
+# V1.2-R6　離線遊戲與回歸結果
+
+- 採用證據：負責人確認四開場、人資案名與三案穿越查證優化。[反例和設計約束](r6/ACCEPTANCE.md)先於程式改動撰寫。實讀通用流程 7ac50e5b2f689070aa3ece90eb5c409ac2cd94ad。
+- 回歸結果：PASS
+- 回歸證據：[25 局同路核對](r6/evidence/compare.txt) · [R6 母清單](r6/REVIEW.md) · [小螢幕與 R5 恢復](r6/evidence/compact.txt) · [邊界操作](r6/evidence/edges.txt) · [單檔](r6/evidence/narrow.txt) · [嵌入版](r6/evidence/embed.txt) · [閱讀版連結](r6/evidence/static.txt)
+
+遊戲候選 bf0d426e933ff6a9f991d614b23e26fa25c37700。PASS 限本機。R5 的單檔從 cc2e372 讀取，兩版以同尺寸、開場、原始目標與取牌順序操作。逐幕文字與路徑輸出保存在 r6/evidence 的 hr、sales、eng JSON，舊版在 before 子目錄。R5 原始 FAIL 與新舊畫面索引詳見 [REVIEW](r6/REVIEW.md)。進度相容性另取兩份從 R5 按鈕正常操作所得的存檔，恢復到 R6，未用存檔替代主測試。
+
+| 方法 | 通過範圍 |
+|---|---|
+| 390 × 844，離線可見按鈕 | R5 與 R6 各 25 局。三案從兩個原目標走偏各一局，照提示完局。確認預覽退回不扣點。空手、單證、證據不成對各案各一局。 |
+| 390 × 844，保留動畫，模擬點按 | [人資](r6/evidence/touch0.txt) 3 局、[業務](r6/evidence/touch1.txt) 6 局、[工程](r6/evidence/touch2.txt) 6 局，全數結算。人物滑入時曾量到 4 或 18 像素寬差，動畫結束後為零。 |
+| 360 × 720，減少動態 | 204 組，由獨立表列預期。涵蓋出牌及主動保留、預覽取消、錯答重試、封袋、錯誤收件與各張附件。 |
+| 320 × 720，離線 | 單檔與嵌入版各 15 局。嵌入版的三角色情境另驗[觸控開聲與靜音](r6/evidence/audio.txt)。 |
+| 320 × 568 | 首頁、開局、目標、穿越與失效畫面沒有按鈕超出左右邊界，抽查最低 44 px 高，提示最下緣小於 320 px。三案各觸碰一次建議操作，確認開啟該張卡。 |
+| 閱讀版 | 1,403 頁面節點連通，122 組合法路徑。另以短暫的本機回環 HTTP 走查。 |
+| 真人及發布 | NOT TESTED。未測真機音量、iOS、Android、LINE、首次玩家、雲端存檔或正式站。未上傳、未公開。 |
+
+## 重跑指令
+
+從儲存庫根目錄執行。需 Python、jsonschema、Node、Playwright 與 /usr/bin/chromium。R5 的 walk.py 與 package_test.py 預設讀取當前成品，此處僅重用操作腳本。audit.py 和 portable_test.py 會重新擷取畫面，若要保留已提交的證據，請在另存的工作目錄執行。嵌入版用本輪產生的片段與隔離 iframe 外框測試。
+
+```bash
+python -B personnel-storm-ops/build.py
+cd personnel-storm-ops
+python -B validate.py
+node check.cjs
+for i in 0 1 2; do
+  python -B r6/audit.py "$i"
+  python -B r6/matrix.py 360 "$i" >"r6/evidence/matrix$i.txt"
+  python -B r5/walk.py 390 touch case "$i"
+done
+python -B r6/evidence/compare.py
+python -B r6/compact.py
+python -B r6/edges.py
+python -B r5/package_test.py 320
+node portable.cjs --json | node r6/reader.cjs
+python -B portable_test.py
+# 若已使用現有的嵌入版測試外框，將 STORM_PREVIEW 設為外框檔案路徑
+python -B r5/package_test.py 320 inline
+python -B r5/frame_audio.py
+```
+
+---
+
 # V1.2-R5　離線試玩驗收
 
-- 採用證據：負責人核准[古今分場稿](era-handoff/PROPOSAL.md)後，指示「已經核准，繼續開發」。[R4 已知失敗及本輪預期](r5/ACCEPTANCE.md)。
-- 回歸結果：PASS
-- 回歸證據：[遊戲及交付檔雜湊](r5/evidence/artifacts.txt) · [15 局](r5/evidence/package.txt) · [嵌入版 15 局](r5/evidence/iframe.txt) · [額外手牌](r5/evidence/inline.txt) · [100 組](r5/evidence/full.txt) · [音效與邊界](r5/evidence/edge.txt) · [畫面](r5/evidence/capture.txt) · [自查](r5/REVIEW.md)
+- R5 採用證據：負責人核准[古今分場稿](era-handoff/PROPOSAL.md)後，指示「已經核准，繼續開發」。[R4 已知失敗及本輪預期](r5/ACCEPTANCE.md)。
+- R5 回歸結果：PASS
+- R5 回歸證據：[遊戲及交付檔雜湊](r5/evidence/artifacts.txt) · [15 局](r5/evidence/package.txt) · [嵌入版 15 局](r5/evidence/iframe.txt) · [額外手牌](r5/evidence/inline.txt) · [100 組](r5/evidence/full.txt) · [音效與邊界](r5/evidence/edge.txt) · [畫面](r5/evidence/capture.txt) · [自查](r5/REVIEW.md)
 
 **範圍**　PASS 僅涵蓋本機功能回歸。R5 遊戲提交 e85ac38362207dc5bc151cd11bdd97ca862c5ba3。Chromium 模擬手機。320 px 單檔與嵌入版各跑人資 3 局、業務 6 局、工程 6 局。另在短螢幕測過不同順序和提前入會。[HTTP 及閱讀版](r5/evidence/portable.txt)測 320、390 px 動畫版人資重玩與停用腳本時九個結局。雲端 Chrome 直接開 file:// 遭 ERR_BLOCKED_BY_ADMINISTRATOR。離線測試直接載入成品內容，另經本機 HTTP 核對回傳雜湊。未測實體手機、真人或公開站。
 

@@ -1,0 +1,13 @@
+PASS no speech playback, voice samples or TTS in HTML
+Local Chromium ready ms 6606
+PASS role 1 music 0.2242 effects 0.0612
+PASS role 2 music 0.2541 effects 0.1696
+PASS role 0 music 0.2940 effects 0.1696
+PASS 志明 seat, 3 instrumental oscillators, bus peak 0.20929
+PASS 阿晴 seat, 3 instrumental oscillators, bus peak 0.13140
+PASS 小真 seat, 3 instrumental oscillators, bus peak 0.18129
+PASS replay all three greetings in silence
+PASS 7 first choices, nested help, no charge on cancellation or change of goal
+PASS 5 ace warnings and free reordering
+PASS double tap, free reread, R3/R4 migration, invalid state rejection, R6 save at question, recipient and receipt, echo pause/replay, retry
+PASS no repeated warning, blocked disclosure, reject missing recipient at receipt

@@ -1,0 +1,28 @@
+PASS hr goal0 三個人的明天 達成
+PASS hr goal1 守口如瓶 達成
+PASS hr wrong0 守口如瓶 未達成
+PASS hr wrong1 三個人的明天 未達成
+PASS hr early0 還沒蓋下的章 未達成
+PASS hr early1 還沒蓋下的章 未達成
+PASS hr blocked 還沒蓋下的章 未達成
+PASS hr 36 unique routes
+PASS sales a-goal0 業績悄悄改回 達成
+PASS sales a-goal1 更正寫進紀錄 達成
+PASS sales wrong0 更正寫進紀錄 未達成
+PASS sales early0 一筆業績待確認 未達成
+PASS sales b-goal0 業績悄悄改回 達成
+PASS sales b-goal1 更正寫進紀錄 達成
+PASS sales wrong1 業績悄悄改回 未達成
+PASS sales early1 一筆業績待確認 未達成
+PASS sales blocked 一筆業績待確認 未達成
+PASS sales 72 unique routes
+PASS eng a-goal0 紀錄補上 70 分鐘 達成
+PASS eng a-goal1 前輩出面說明 達成
+PASS eng wrong0 前輩出面說明 未達成
+PASS eng early0 書面說明已收件 未達成
+PASS eng b-goal0 紀錄補上 70 分鐘 達成
+PASS eng b-goal1 前輩出面說明 達成
+PASS eng wrong1 紀錄補上 70 分鐘 未達成
+PASS eng early1 書面說明已收件 未達成
+PASS eng blocked 書面說明已收件 未達成
+PASS eng 96 unique routes

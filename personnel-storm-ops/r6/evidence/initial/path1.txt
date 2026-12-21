@@ -1,0 +1,31 @@
+RUN sales a-goal0
+PASS sales a-goal0 A 20 業績悄悄改回 True
+RUN sales a-goal1
+PASS sales a-goal1 A 01 更正寫進紀錄 True
+RUN sales wrong0
+Traceback (most recent call last):
+  File "/workspace/jobus-quiz/personnel-storm-ops/r6/audit.py", line 180, in <module>
+    assert button('claim:'+str(route)).locator('b').inner_text() in root.locator('.direction').inner_text()
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 19446, in inner_text
+    self._sync(self._impl_obj.inner_text(timeout=to_milliseconds(timeout)))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 498, in inner_text
+    return await self._frame.inner_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 743, in inner_text
+    return await self._channel.send(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.inner_text: Error: strict mode violation: locator("#storm-r1").locator(".direction") resolved to 2 elements:
+    1) <div class="direction">…</div> aka get_by_text("還能做什麼？ 可選「月會公開更正」，把更正寫進月會紀錄。")
+    2) <div class="direction">…</div> aka get_by_text("還能做什麼？ 可在論功堂對照兩頁，提出當眾訂正的依據。")
+
+Call log:
+  - waiting for locator("#storm-r1").locator(".direction")
