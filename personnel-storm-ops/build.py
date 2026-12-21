@@ -28,7 +28,19 @@ for key,name in [('STYLE','game.css'),('DATA','cases.json'),('SCENES','scenes.js
             scoped.append(line)
         value='\n'.join(scoped)
     if name.endswith('json'):
-        value=json.dumps(json.loads(value),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+        values=json.loads(value)
+        if args.preview and key=='DATA':
+            # The inline edition uses scenes.json for introductions and chapter dialogue.
+            for index,story in enumerate(values):
+                for field in ('from','message','story','art','version'):
+                    story.pop(field,None)
+                if index:
+                    for field in ('trap','contact','challenge','confront','rebuke'):
+                        story.pop(field,None)
+                    for route in story['routes']:
+                        for field in ('answer','chat','contact','location','audience'):
+                            route.pop(field,None)
+        value=json.dumps(values,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     if key=='RULES':
         value=value.split('if(typeof module')[0]
     html=html.replace('/*'+key+'*/',value)

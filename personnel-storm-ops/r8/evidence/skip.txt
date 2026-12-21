@@ -1,0 +1,11 @@
+8d286e9b5fc876a9ed78ab57f418ece705e90198d5e0e345d30fdd3b60695907
+PASS case0arrive0 核對辦案數，請尚書重審名冊 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case0arrive1 保護書吏，追查造冊的交代 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case1arrive0 傳閱前查清功勞歸誰，及時更正 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case1arrive1 核對兩份簿冊，明日當眾訂正 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case1Barrive0 傳閱前查清功勞歸誰，及時更正 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case1Barrive1 核對兩份簿冊，明日當眾訂正 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case2arrive0 查清開閘與首次立文的先後 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case2arrive1 私下核對昨夜換板的交辦經過 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case2Barrive0 查清開閘與首次立文的先後 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending
+PASS case2Barrive1 私下核對昨夜換板的交辦經過 muted skip, transcript, restore, static text, enlarged tap, 2 points, empty-hand ending

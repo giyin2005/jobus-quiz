@@ -6,7 +6,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'personnel-storm'
-out=Path(__file__).resolve().parent/'r6'/'evidence'
+out=Path(__file__).resolve().parent/'r8'/'evidence'
 out.mkdir(exist_ok=True,parents=True)
 paths=[
  (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'守口如瓶'),(0,0,'02',2,'還沒蓋下的章'),
@@ -56,17 +56,16 @@ def verify(b,url,w,h,mode):
             go(key+'pre')
             go(key+'meet')
             if i:
-                go(key+'err')
-                go(key+'meet')
-                go(key+'fact')
-                go(key+'now')
                 target=key+'confirm'+str(end)
                 go(target)
+                go(target+'err')
+                go(target)
+                for stage in ('fact','ruling','after','now','dispatch'):go(target+stage)
                 if (i,end) in [(1,0),(2,1)]:
                     go(target+'blocked')
                     assert '不能公開' in p.locator('.leaf:visible').inner_text()
-                    go(target)
-                for stage in ('sent','old','new'):go(target+stage)
+                    go(target+'dispatch')
+                for stage in ('sent','new'):go(target+stage)
                 assert expected in p.locator('.leaf:visible').inner_text()
                 go('home')
                 continue
@@ -78,6 +77,7 @@ def verify(b,url,w,h,mode):
             go(prefix+'reply'+str(end))
             if i==0 and end==0:
                 for phase in ['return','chat','morning']:go(prefix+phase)
+            else:go(prefix+'return'+str(end))
             go(prefix+'end'+str(end))
             assert ('三個人的明天' if i==0 and end==0 else expected) in p.locator('.leaf:visible').inner_text()
             go('home')

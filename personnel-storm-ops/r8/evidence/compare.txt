@@ -1,0 +1,29 @@
+R7 ed90ea3d9eb1d07b9abb8dd606641a04ef05edf2077f2d051b367e83b2bab327
+R8 8d286e9b5fc876a9ed78ab57f418ece705e90198d5e0e345d30fdd3b60695907
+role / sample / opening / goal / cards / decision / ending / goal met
+PASS hr goal0 A 0 12 0 三個人的明天 True
+PASS hr goal1 A 1 01 1 守口如瓶 True
+PASS hr wrong0 A 0 01 1 守口如瓶 False
+PASS hr wrong1 A 1 12 0 三個人的明天 False
+PASS hr early0 A 0 - 2 還沒蓋下的章 False
+PASS hr early1 A 1 0 2 還沒蓋下的章 False
+PASS hr blocked A 0 02 2 還沒蓋下的章 False
+PASS sales a-goal0 A 0 20 0 業績悄悄改回 True
+PASS sales a-goal1 A 1 01 1 更正寫進紀錄 True
+PASS sales wrong0 A 0 01 1 更正寫進紀錄 False
+PASS sales early0 A 0 - 2 一筆業績待確認 False
+PASS sales b-goal0 B 0 20 0 業績悄悄改回 True
+PASS sales b-goal1 B 1 10 1 更正寫進紀錄 True
+PASS sales wrong1 B 1 20 0 業績悄悄改回 False
+PASS sales early1 B 1 0 2 一筆業績待確認 False
+PASS sales blocked B 0 21 2 一筆業績待確認 False
+PASS eng a-goal0 A 0 12 0 紀錄補上 70 分鐘 True
+PASS eng a-goal1 A 1 02 1 前輩出面說明 True
+PASS eng wrong0 A 0 02 1 前輩出面說明 False
+PASS eng early0 A 0 - 2 書面說明已收件 False
+PASS eng b-goal0 B 0 21 0 紀錄補上 70 分鐘 True
+PASS eng b-goal1 B 1 20 1 前輩出面說明 True
+PASS eng wrong1 B 1 12 0 紀錄補上 70 分鐘 False
+PASS eng early1 B 1 0 2 書面說明已收件 False
+PASS eng blocked B 0 01 2 書面說明已收件 False
+PASS 25 matched routes, 9 endings.

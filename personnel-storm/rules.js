@@ -108,22 +108,33 @@ function routeGap(story,round,i){
   return missing(story,round,story.routes[i]);
 }
 const needsRecipient=(id,claim)=>id===1?claim===0:claim===1;
+// A held copy is corrected in the accounts office, before public circulation.
+function venue(story,round){
+  return round.id===1 && round.cards[0]===2?'商號 · 帳房':story.meeting;
+}
+function hearingGap(story,round,i){
+  if(!routeGap(story,round,i))return '';
+  if(round.id===1){
+    if(!i && round.cards[0]!==2)return '城南已傳到各房，錯過傳閱前更正的時機。';
+    if(i && round.cards[0]===2)return '各房的抄本略過了城南，沒有傳錯的名字可當眾訂正。';
+  }
+  return '還缺'+story.routes[i].pair.filter(n=>!round.cards.includes(n)).map(n=>story.sources[n].label).join('和')+'。';
+}
 function chapterText(scene,round){
-  const {id,claim,cards,opening}=round;
-  const {ancient,modern}=JSON.parse(JSON.stringify(scene.endings[claim]));
+  const {id,claim,opening}=round;
+  const {ancient,modern,after}=JSON.parse(JSON.stringify(scene.endings[claim]));
   if(id===1){
     if(!opening && claim!==1)modern.pop();
     if(claim===1){
       if(opening)modern[0][1]='能讓她接著說嗎？';
       else modern.splice(1,1);
     }
-    if(claim===2 && handCode(cards)!=='01')ancient[0][1]='我先把複核日期記在這裡。到時一起看。';
   }else if(!opening){
     if(claim===0)modern[1]=['我・已送出摘要','是我改的，當時是週二 18:15 提交。20:00 上線，21:10 才開單。事故原因仍待查。'];
     if(claim===1)modern.pop();
     if(claim===2)modern.splice(1);
   }
-  return {ancient,modern};
+  return {ancient,modern,after:after[opening]};
 }
 // A preview projects the hand at the hearing. No action here changes the chosen goal.
 function guidance(story,scene,round,phase='desk'){
@@ -136,8 +147,7 @@ function guidance(story,scene,round,phase='desk'){
   let text='';
   if(open){
     if(lost)text=scene.lostFirst[cards[0]];
-  }else if(phase==='modern'){
-    text=scene.backNow[option];
+
   }else{
     text=scene.options[option];
     if(option===2){
@@ -150,4 +160,4 @@ function guidance(story,scene,round,phase='desk'){
   }
   return {lost,option,text};
 }
-if(typeof module!=='undefined')module.exports={guidance,newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText,handCode,recordFor,routeGap,needsRecipient};
+if(typeof module!=='undefined')module.exports={venue,hearingGap,guidance,newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText,handCode,recordFor,routeGap,needsRecipient};

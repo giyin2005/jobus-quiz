@@ -1,0 +1,39 @@
+index.html 8d286e9b5fc876a9ed78ab57f418ece705e90198d5e0e345d30fdd3b60695907 ['360', '0']
+PASS 0 A 0 0 2 normal 還沒蓋下的章
+PASS 0 A 1 0 2 normal 還沒蓋下的章
+PASS 0 A 0 1 2 normal 還沒蓋下的章
+PASS 0 A 1 1 2 normal 還沒蓋下的章
+PASS 0 A 0 2 2 normal 還沒蓋下的章
+PASS 0 A 1 2 2 normal 還沒蓋下的章
+PASS 0 A 0 12 0 normal 三個人的明天
+PASS 0 A 0 12 0 ace 三個人的明天
+PASS 0 A 1 12 0 normal 三個人的明天
+PASS 0 A 1 12 0 ace 三個人的明天
+PASS 0 A 0 12 2 normal 還沒蓋下的章
+PASS 0 A 0 12 2 ace 還沒蓋下的章
+PASS 0 A 1 12 2 normal 還沒蓋下的章
+PASS 0 A 1 12 2 ace 還沒蓋下的章
+PASS 0 A 0 21 0 normal 三個人的明天
+PASS 0 A 0 21 0 ace 三個人的明天
+PASS 0 A 1 21 0 normal 三個人的明天
+PASS 0 A 1 21 0 ace 三個人的明天
+PASS 0 A 0 21 2 normal 還沒蓋下的章
+PASS 0 A 0 21 2 ace 還沒蓋下的章
+PASS 0 A 1 21 2 normal 還沒蓋下的章
+PASS 0 A 1 21 2 ace 還沒蓋下的章
+PASS 0 A 0 - 2 normal 還沒蓋下的章
+PASS 0 A 1 - 2 normal 還沒蓋下的章
+PASS 0 A 0 01 1 normal 守口如瓶
+PASS 0 A 0 01 1 ace 守口如瓶
+PASS 0 A 1 01 1 normal 守口如瓶
+PASS 0 A 1 01 1 ace 守口如瓶
+PASS 0 A 0 01 2 normal 還沒蓋下的章
+PASS 0 A 0 01 2 ace 還沒蓋下的章
+PASS 0 A 1 01 2 normal 還沒蓋下的章
+PASS 0 A 1 01 2 ace 還沒蓋下的章
+PASS 0 A 0 02 2 normal 還沒蓋下的章
+PASS 0 A 0 02 2 ace 還沒蓋下的章
+PASS 0 A 1 02 2 normal 還沒蓋下的章
+PASS 0 A 1 02 2 ace 還沒蓋下的章
+TOTAL 0 6/6/24
+PASS offline browser, no JS errors

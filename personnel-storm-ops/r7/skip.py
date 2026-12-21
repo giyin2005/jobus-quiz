@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from hashlib import sha256
 
 base = Path(__file__).resolve().parent
-out = base / 'evidence'
+out = base.parent / 'r8' / 'evidence'
 out.mkdir(exist_ok=True)
 game = (base.parents[1] / 'personnel-storm/index.html').read_bytes()
 print(sha256(game).hexdigest(),flush=True)
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
                 assert '剩 2 個查證點' in root.inner_text()
                 enlarged.evaluate('s=>s.remove()')
                 if role:
-                    play('preview meeting submit answer:'+str(1 if role==1 else 0)+' return claim:2 send echo holdEcho reply skip end')
+                    play('preview meeting claim:2 submit answer:'+str(1 if role==1 else 0)+' resolve skip epilogue skip return dispatch send reply skip end')
                 else:
                     play('preview meeting claim:2 resolve skip epilogue skip return send skip end')
                 assert root.get_attribute('data-view')=='end'

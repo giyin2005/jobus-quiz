@@ -61,7 +61,7 @@ def check_scenes(scenes, cases):
         for opening in scene['openings'] if index else [scene]:
             assert isinstance(opening['crossing'],str) and opening['crossing'].strip()
         if index:
-            assert len(scene['backNow'])==3 and all(scene['backNow']) and scene['reminder']
+            assert scene['reminder']
             for opening in scene['openings']:
                 assert len({who for who,_ in opening['chat']})==2
                 assert len(opening['ancient'])==3
@@ -69,7 +69,11 @@ def check_scenes(scenes, cases):
             if index==1:assert len(scene['notes'])==2
             assert len(scene['openings'])==2 and len(scene['endings'])==3
             assert all(set(part)=={'chat','think','ancient','crossing'} for part in scene['openings'])
-            assert all(set(part)=={'ancient','modern'} for part in scene['endings'])
+            for part in scene['endings']:
+                assert all(part.get(k) for k in ['ancient','modern','action','risk','decision','place','wake','after'])
+                assert len(part['after'])==2
+                for rows in part['after']:
+                    assert len(rows)==2 and all(who and text for who,text in rows)
             minimum={1:[(2,3),(2,5),(2,3)],2:[(2,2),(2,3),(2,3)]}
             assert len(scene['oldGoals'])==2 and len(scene['records'])==3
             assert set(scene['modernAce'])==set(scene['ace'])
@@ -81,7 +85,7 @@ def check_scenes(scenes, cases):
                 assert len(chapter['ancient'])==a and len(chapter['modern'])==m
             for phase in scene['openings']+scene['endings']:
                 for key,lines in phase.items():
-                    if key=='crossing':continue
+                    if key not in ('chat','think','ancient','modern'):continue
                     assert all(who and text for who,text in lines)
                 assert phase['ancient'] and (phase.get('chat') or phase.get('modern'))
             assert all(scene['goals'][i][0]==case['routes'][i]['goal'] for i in (0,1))

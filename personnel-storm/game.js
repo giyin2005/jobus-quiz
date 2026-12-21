@@ -105,7 +105,6 @@ function closeDialog(resume=false){
   app.hidden=false;
   modalKey='';
   if(resume && oldFocus?.isConnected)oldFocus.focus({preventScroll:true});
-  if(resume && page==='echo')echoTimer();
   if(resume && reel && !reel.paused)schedule();
 }
 function dialog(key,tag,name,body,actions){
@@ -362,9 +361,9 @@ function preview(){
   const consequence=n?'<p class="warning">將放棄 '+n+' 個查證點。'+
     (sales()&&!r.cards.length?'各房將收到城南這筆。':'')+
     (goalOpen(s,r,r.cards)?'確認後，本局目標將無法達成。':'原目標已無法達成。')+'</p>':'';
-  dialog('preview',s.meeting,'確認要赴會嗎？',
+  dialog('preview',venue(s,r),'確認要赴會嗎？',
     '<p>手上證據　'+hand+'</p>'+consequence+direction(step)+
-    hint('確認赴會後不能再查證或更換目標。'+(r.id?'依手上的憑據回答一問。':'')),
+    hint('確認赴會後不能再查證或更換目標。'+(r.id?'先選處置，再依憑據回答一問。':'')),
     btn('meeting','確認赴會')+link('dismiss','再想想'));
 }
 function duo(boss=6,me=ancient(4),cls=''){
@@ -378,7 +377,7 @@ function hearingSteps(current){
 }
 function meeting(){
   r.claim=null;r.selected=[];r.sealed=[];r.inference=false;
-  if(r.id)return hearing();
+  if(r.id)return chooseDisposition();
   const step=guidance(s,d,r,'meeting');
   const options=[0,1,2].filter(i=>i===2||step.option===i).map(i=>
     btn('claim:'+i,'<span><b>'+s.routes[i].name+'</b><small>'+d.stances[i]+'</small></span>'+icon('arrow'),
@@ -473,6 +472,7 @@ function confirmRoute(){
     link(rt.pair?'present':'meeting',rt.pair?'換證據':'換個說法'),'result'),'study','debate');
 }
 function resolve(){
+  if(r.id)return ruling();
   if(isTomorrow())return hearingWin();
   const rt=route();
   show('resolve',strip(rt.location||s.meeting)+duo(rt.pair?7:6,ancient(rt.pair?4:3),'react')+
@@ -481,7 +481,7 @@ function resolve(){
     {html:line(s.speaker,rt.answer,false,rt.pair?7:6),actor:0,sound:'seal'}],'epilogue','看看會後');
 }
 function epilogue(){
-  if(r.id)return returnChapter();
+  if(r.id)return ruling(true);
   if(isTomorrow())return thankYou();
   const happy=r.claim!==2,hero=ancient(happy?5:3),ally=r.id?2:8;
   show('epilogue',strip(['吏部 · 廊下','散會後 · 商號','散朝後 · 工部'][r.id])+
@@ -585,11 +585,7 @@ function act(action){
       return dialog('file',file.label,file.fact,'<p>'+file.detail+'</p>',btn('dismiss','回到我的資料'));
     }
     case 'recipient':return selectRecipient(i);
-    case 'echo':return echoScene();
-    case 'holdEcho':
-      echoPaused=!echoPaused;
-      $('[data-act=holdEcho]').textContent=echoPaused?'繼續':'暫停';
-      return echoTimer();
+    case 'dispatch':return previewStatement();
     case 'reply':return answerChapter();
     case 'gap':return showGap(i);
     case 'claim':
@@ -618,7 +614,7 @@ function act(action){
       if(i!==d.test[r.claim][3])return objectionUI(d.test[r.claim][4],'cross');
       r.inference=true;sound.cue('hit');return confirmRoute();
     case 'resolve':
-      if(objection(s,r)||(!r.inference&&r.claim!==2))return meeting();
+      if(objection(s,r)||(!r.inference&&(r.id||r.claim!==2)))return meeting();
       return resolve();
     case 'epilogue':return epilogue();
     case 'return':if(page!=='dispatch')sound.cue('portal');return reality();
@@ -630,18 +626,21 @@ function act(action){
 function persist(){
   if(!window.openai?.setWidgetState)return;
   const {wantMusic,wantFx}=sound.state;
-  const snap={ver:'storm-r6',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
+  const snap={ver:'storm-r8',round:r,played:[...played],page:page==='travel'?'arrive':page,wantMusic,wantFx};
   lastState=JSON.stringify(snap);
   try{window.openai.setWidgetState({modelContent:null,privateContent:snap}).catch(()=>{})}catch{}
 }
 function restore(state){
   const snap=state?.privateContent;
-  if(!snap||!['storm-r1','storm-r2','storm-r3','storm-r4','storm-r5','storm-r6'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
+  if(!snap||!['storm-r1','storm-r2','storm-r3','storm-r4','storm-r5','storm-r6','storm-r8'].includes(snap.ver)||JSON.stringify(snap)===lastState)return;
   const valid=i=>Number.isInteger(i)&&i>=0&&i<3;
   if(!Array.isArray(snap.played)||!snap.played.every(valid))return;
   const q=snap.round;let view=snap.page;
   const screens={intro,thought,goals,arrive,office:desk,meeting,present,cross,confirm:confirmRoute,resolve,epilogue,return:reality,reply,morning,end};
-  const eraSteps={meeting:hearing,cross:question,confirm:()=>question('confirm'),dispatch:previewStatement,receipt,echo:echoScene};
+  const eraSteps={meeting:chooseDisposition,present:hearing,cross:question,confirm:()=>question('confirm'),dispatch:previewStatement,receipt};
+  const legacy=snap.ver!=='storm-r8';
+  let resetMeeting=false;
+  if(q?.id&&legacy&&view==='echo')view='reply';
   if(q?.id)Object.assign(screens,eraSteps);
   if(view!=='home'){
     if(!Object.hasOwn(screens,view)||!valid(q?.id)||![0,1].includes(q.goal)||!Array.isArray(q.cards))return;
@@ -653,19 +652,22 @@ function restore(state){
     if(q.cards.length&&['intro','thought','goals','arrive'].includes(view))return;
     for(const name of ['selected','sealed'])if(!Array.isArray(q[name])||!q[name].every(i=>q.cards.includes(i)))return;
     if(q.id){
-      if(!['storm-r5','storm-r6'].includes(snap.ver) && !['intro','thought','goals','arrive','office'].includes(view)){
-        // A legacy claim can't represent consent to send in this version.
-        view='meeting';
+      const early=['intro','thought','goals','arrive','office'].includes(view);
+      if(legacy && !['storm-r5','storm-r6'].includes(snap.ver) && !early){
+        resetMeeting=true;
       }else{
-        if(['present','epilogue','resolve','morning'].includes(view))return;
-        const sent=['receipt','echo','reply','end'].includes(view);
-        if(!!q.sent!==sent || new Set(q.selected).size!==q.selected.length)return;
-        if(sent||view==='dispatch'){
+        const sent=['receipt','reply','end'].includes(view);
+        if(view==='morning'||!!q.sent!==sent||new Set(q.selected).size!==q.selected.length)return;
+        if(legacy && !sent && !early){
+          // Old hearings had no binding disposition. Keep the hand and ask again.
+          resetMeeting=true;
+        }else if(early||view==='meeting'){
+          if(q.claim!==null)return;
+        }else{
           if(!valid(q.claim)||routeGap(c,q,q.claim))return;
           if(sent&&needsRecipient(q.id,q.claim)&&q.recipient!==true)return;
-        }else if(q.claim!==null)return;
-        if(['cross','confirm','return','dispatch'].includes(view)||sent){
-          if(q.selected.length!==q.cards.length || (view!=='cross'&&!q.inference))return;
+          if(view!=='present'&&q.selected.length!==q.cards.length)return;
+          if(!['present','cross'].includes(view)&&!q.inference)return;
         }
       }
     }else{
@@ -682,9 +684,9 @@ function restore(state){
   if(view==='home')return home();
   r=JSON.parse(JSON.stringify(q));s=stories[r.id];d=scenes[r.id];plan=null;folded=false;
   r.opening??=0;
-  if(r.id&&view==='meeting'&&!['storm-r5','storm-r6'].includes(snap.ver)){r.sent=r.recipient=false;return meeting()}
+  if(resetMeeting){r.sent=r.recipient=false;return meeting()}
   if(r.goalChosen===undefined)r.goalChosen=true;
-  if(r.id===0)r.sealed=r.selected.filter(i=>s.sources[i].private);
+  r.sealed=r.selected.filter(i=>s.sources[i].private);
   if(!r.id&&view==='present'&&(r.claim===3||missing(s,r,s.routes[r.claim])))return meeting();
   screens[view]();
 }
@@ -707,8 +709,7 @@ root.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{
   if(page==='travel')return;
-  if(page==='echo')echoTimer();
-  else schedule();
+  schedule();
 });
 window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
 $('#help').innerHTML=icon('help')+'怎麼玩';

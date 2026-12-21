@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 base = Path(__file__).parent
 rootpath = base.resolve().parents[1]
 file = rootpath/'personnel-storm/index.html'
-out = base / 'evidence'
+out = base.parent / 'r8' / 'evidence'
 out.mkdir(exist_ok=True)
 print(sha256(file.read_bytes()).hexdigest(), flush=True)
 errors = []
@@ -76,15 +76,15 @@ with sync_playwright() as pw:
             else:
                 if role==1:
                     if opening:
-                        tap('fold source:0 take:0 desk source:1 take:1 desk preview meeting pick:0 pick:1 submit answer:1 return claim:1')
+                        tap('fold source:0 take:0 desk source:1 take:1 desk preview meeting claim:1 pick:0 pick:1 submit answer:1 resolve skip epilogue skip return dispatch')
                     else:
-                        tap('source:2 take:2 desk source:0 take:0 desk preview meeting pick:2 pick:0 submit answer:0 return claim:0 recipient:1')
+                        tap('source:2 take:2 desk source:0 take:0 desk preview meeting claim:0 pick:2 pick:0 submit answer:0 resolve skip epilogue skip return dispatch recipient:1')
                 else:
                     if opening:
-                        tap('source:0 take:0 desk source:2 take:2 desk preview meeting pick:0 pick:2 submit answer:0 return claim:1 recipient:1')
+                        tap('source:0 take:0 desk source:2 take:2 desk preview meeting claim:1 pick:0 pick:2 submit answer:0 resolve skip epilogue skip return dispatch recipient:1')
                     else:
-                        tap('fold source:1 take:1 desk source:2 take:2 desk preview meeting pick:1 pick:2 submit answer:1 return claim:0')
-                tap('send echo holdEcho reply skip end')
+                        tap('fold source:1 take:1 desk source:2 take:2 desk preview meeting claim:0 pick:1 pick:2 submit answer:1 resolve skip epilogue skip return dispatch')
+                tap('send reply skip end')
             assert '本局目標已達成' in root.inner_text(), root.inner_text()
             print('PASS', label, 'touch to end, goal achieved', flush=True)
         tap('home')

@@ -28,13 +28,13 @@ for(let i=0;i<3;i++)for(const op of i?['','B']:[''])for(const g of [0,1]){
     assert.ok(pages.get(key).title.includes('剩 '+(2-hand.length)+' 個查證點'));
     go(last+'pre');go(last+'meet');
     if(i){
-      go(last+'fact');go(last+'now');
       const target=last+'confirm'+route;
-      go(target);go(target+'sent');go(target+'old');go(target+'new');
+      go(target);
+      for(const step of ['fact','ruling','after','now','dispatch','sent','new'])go(target+step);
     }else{
       if(route!==2)go(last+'claim'+route);
       go(prefix+'confirm'+route);go(prefix+'reply'+route);
-      if(route===0){go(prefix+'return');go(prefix+'chat');go(prefix+'morning')}
+      if(route===0){go(prefix+'return');go(prefix+'chat');go(prefix+'morning')}else go(prefix+'return'+route)
       go(prefix+'end'+route);
     }
     assert.ok(pages.get(key).paragraphs.some(t=>t.includes('本局目標'+(g===route?'已':'未')+'達成')));

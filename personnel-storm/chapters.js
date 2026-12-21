@@ -2,7 +2,7 @@
 const openingStory=()=>d.openings[r.opening];
 const sales=()=>r.id===1;
 const roleLine=()=>s.title+' · 開場 '+(r.opening?'B':'A');
-const oldView=()=>['arrive','office','meeting','cross','confirm','echo','travel','present','resolve','epilogue'].includes(page)||page==='goals'&&r.entered;
+const oldView=()=>['arrive','office','meeting','cross','confirm','travel','present','resolve','epilogue'].includes(page)||page==='goals'&&r.entered;
 const deskNote=(tag,content,tail='')=>'<div class="folio '+(sales()?'amber':'indigo')+'"><small>'+tag+'</small><strong>'+content+'</strong>'+(tail?'<span>'+tail+'</span>':'')+'</div>';
 const oldGoal=()=>d.oldGoals[r.goal][0];
 const hours=()=>sales()?'':'<div class="hours">昨夜的時辰　酉時　→　戌時　→　亥時</div>';
@@ -10,29 +10,28 @@ const proof=()=>d.questions[handCode(r.cards)];
 const privatePath=()=>needsRecipient(r.id,r.claim);
 const recipient=()=>sales()?'業務協理':'專案經理';
 const privateNote='專案經理稍後會找你。我照說好的，只交給他。';
+const outcome=()=>d.endings[r.claim];
 function chapterGuide(){
-  const old=oldView(), echo=page==='echo';
-  const stage=old ? d.alias+' · '+s.office : s.role+' · '+s.title;
-  const steps=echo?[['回望','這是你剛才選擇的結果。看完會自動回去，重看不影響結果。']]:
-    old?[
-      ['選定目標',oldGoal()+'。確認查證或赴會後，目標就會鎖定。'],
-      ['查卷宗',d.oldGuide[0]+' 點卡先看，確認後花 1 點，重看免費。'],
-      ['出示卷宗',d.oldGuide[1]+' 帶幾份就放幾份，空手也能先聽問話。'],
-      ['回答最後一問','只說憑據能證明的事。答錯可以再試，答完再決定怎麼做。']
-    ]:[
-      ['選本局目標',d.guide.goal+' 第一次看訊息免費。'],
-      ['穿越查證','共 2 點，每份 1 點。'+d.guide.check],
-      ['回公司選說法',d.guide.play+' 點開可看附件與收件範圍，確認後才送出。']
-    ];
-  const tips=steps.map(([name,text])=>'<li><b>'+name+'</b>'+text+'</li>').join('');
-  dialog('help',stage,echo?'這一幕是回望':'怎麼玩？','<ol class="instructions">'+tips+'</ol>'+
-    (echo?'':hint('提早赴會會放棄剩餘點數。提示王牌只在剩 2 點時可用，自選兩份，確認才一次扣完。'))+
-    '<small>點左上「職 Jobus Play Lab」回到選案首頁。</small>',btn('dismiss',page==='end'?'回到結局':'繼續這一局'));
+  const old=oldView();
+  const steps=old?[
+    ['查證',oldGoal()+'。'+d.oldGuide[0]],
+    ['選擇處置','先選有憑據的做法。'+d.oldGuide[1]],
+    ['回答最後一問','答錯可再試。確認處置前都能改選，確認後就看當場與會後的結果。']
+  ]:[
+    ['選本局目標',d.guide.goal],
+    ['穿越查證',d.guide.check],
+    ['執行同一項決定',d.guide.play+' 送出前，確認附件和收件人。']
+  ];
+  dialog('help',old?d.alias+' · '+s.office:s.role+' · '+s.title,'怎麼玩？',
+    '<ol class="instructions">'+steps.map(([name,text])=>'<li><b>'+name+'</b>'+text+'</li>').join('')+'</ol>'+
+    hint('共 2 點，預覽免費。提示王牌讓你一次自選兩份。提早赴會會放棄剩餘點數，確認赴會後不能再查。'),
+    btn('dismiss',page==='end'?'回到結局':'繼續這一局'));
 }
 function portrait(who,old=false){
   if(who.startsWith('我')||who===d.alias)return old?ancient():rolePic();
   if(/怡君|資深夥計/.test(who))return staffPic(old?1:7);
   if(/阿傑|夥計|當班|匠師|書吏/.test(who))return staffPic(old?0:6);
+  if(who==='書吏')return staffPic(2);
   if(who==='人資專員')return 0;
   if(who==='專案經理')return 2;
   return old?6:1;
@@ -104,33 +103,71 @@ function hearingPaper(i,lock=false){
   const content='<span class="sealMini">'+(hidden?'密':sales()?['核','傳','緩'][i]:i===1?'誌':'印')+'</span>'+
     '<span><small>'+title+'</small><b>'+(hidden?'私述已封存':x.fact)+'</b></span>';
   return lock?'<div class="slip placed">'+content+'</div>':
-    btn('pick:'+i,content+'<em>'+(placed?icon('check')+(hidden?' 已放案邊':' 已放好'):hidden?'放案邊 · 私下核實':'點按放卷')+'</em>','slip '+(placed?'placed':''),'aria-pressed="'+placed+'"');
+    btn('pick:'+i,content+'<em>'+(placed?icon('check')+(hidden?' 已放案邊':' 已放好'):hidden?'放案邊 · 不公開':'點按放卷')+'</em>','slip '+(placed?'placed':''),'aria-pressed="'+placed+'"');
 }
 function dossiers(lock=false){
   if(!r.cards.length)return '';
   const order=sales()?[2,0,1]:[1,2,0];
   return '<div class="papers">'+order.filter(i=>r.cards.includes(i)).map(i=>hearingPaper(i,lock)).join('')+'</div>';
 }
-function hearing(){
-  const n=r.cards.length, ready=n===r.selected.length;
-  const challenge=sales()?'城南的功勞簿有疑處？把你查到的攤開。':
-    handCode(r.cards)==='12'?'這份文書，開閘前就立好了吧？':'昨夜的事，可有能呈堂的憑據？';
-  const line2=!sales()&&r.cards.includes(0)?'<p class="aside">另有一段經過，請容我另呈。</p>':'';
+function chooseDisposition(){
   const step=guidance(s,d,r,'meeting');
-  show('meeting',strip(s.meeting+'　／　'+(n?'出示卷宗':'先聽問話'))+duo(6,ancient(),'small')+
-    box('<b>'+s.speaker+'</b><p>'+challenge+'</p>'+line2+
-      (sales()?hint(r.cards[0]===2?'城南暫緩，其餘照傳。':'各房已收到城南這一筆。'):hours())+
-      (step.lost?direction(step):'')+dossiers()+(n?hint(ready?'點已放好的卷宗可收回。':!sales()&&r.cards.includes(0)?'逐份點按。封袋放案邊，只供監工官私下核實。':'點一下卷宗，把它放上桌。'):'')+
-      btn('submit',n?'回答最後一問　'+r.selected.length+' / '+n:'先聽問話','primary',ready?'':'disabled'),'tribunal'),'study','debate');
+  const rows=d.endings.map((item,i)=>{
+    const gap=hearingGap(s,r,i);
+    return btn('claim:'+i,'<span><b>'+item.action+'</b><small>'+(gap?'查看原因 · '+gap:item.risk)+
+      '</small></span>'+icon(gap?'lock':'arrow'),'statement '+(gap?'unready':''));
+  });
+  const state=sales()?(r.cards[0]===2?'城南尚未傳出。':'各房已收到城南這一筆。'):'昨夜換過閘板，堤口出事的原因仍待查。';
+  show('meeting',strip(venue(s,r)+' · 選擇處置')+duo(6,ancient(),'small')+
+    box('<b>'+s.speaker+'</b><p>'+state+(sales()?'這筆功勞，你打算怎麼辦？':'你想把什麼留在案卷裡？')+'</p>'+
+      (step.lost?direction(step):''),'short')+'<div class="choicesNow">'+rows.join('')+'</div>','study','debate');
+}
+function chooseStatement(i){
+  const gap=hearingGap(s,r,i);
+  if(gap)return dialog('gap','尚未處置',d.endings[i].action,'<p>'+gap+'</p>'+direction(guidance(s,d,r,'meeting')),btn('dismiss','回去選處置'));
+  r.claim=i;r.recipient=false;sound.cue('select');hearing();
+}
+function hearing(){
+  const n=r.cards.length,ready=n===r.selected.length,hidden=!sales()&&r.cards.includes(0);
+  const challenge=!n?'手上沒有卷宗。先說說，哪些事還不能斷定？':
+    !sales()&&r.claim===0?'這份文書，開閘前就立好了吧？':'把手上的憑據備好。你能確定哪幾件事？';
+  show('present',strip(venue(s,r)+' · '+outcome().action)+duo(6,ancient(),'small')+
+    box('<b>'+s.speaker+'</b><p>'+challenge+'</p>'+dossiers()+
+      (hidden?hint(r.claim===1?'堂上只呈公文。封袋放案邊，散會後只交監工官。':'封袋留在案邊，不呈堂，也不隨陳述送出。'):
+        n?hint('點一下放卷，再點可收回。'):'')+
+      btn('submit',n?'回答最後一問　'+r.selected.length+' / '+n:'先聽問話','primary',ready?'':'disabled')+
+      link('meeting','改選處置'),'tribunal'),'study','debate');
 }
 function question(view='cross'){
-  const [ask,a,b,,,fact]=proof();
+  const [ask,a,b,,,fact]=proof(),item=outcome();
   const side=!sales()&&handCode(r.cards)==='02';
-  const done=view==='confirm';
-  show(view,strip((side?'案邊 · 私下核對':s.meeting)+'　／　'+(done?'核對結果':'最後一問'))+
-    duo(6,ancient(),'small')+box(hours()+dossiers(true)+
-      (done?chip('查明的事')+'<p class="verdict">'+fact+'</p>'+btn('return','回到現代，決定怎麼說'+icon('arrow')):
-        title(ask)+pair(btn('answer:0',a,'answer'),btn('answer:1',b,'answer'))+hint('答錯可以再試，不扣點。')),'tribunal'),'study','debate');
+  const done=view==='confirm', voluntary=r.claim===2&&guidance(s,d,r,'meeting').option!==2;
+  const risk=voluntary?'<p class="warning">已有足夠資料。選擇保留，這局不會達成原目標。</p>':'';
+  const notify=!sales()&&r.claim===1&&r.opening?hint('照約定，散會後先知會匠師，再把封袋私交監工官。'):'';
+  show(view,strip((side?'案邊 · 私下核對':venue(s,r))+'　／　'+(done?'確認處置':'最後一問'))+
+    (done?'':duo(6,ancient(),'small'))+box(hours()+dossiers(true)+
+      (done?chip('查明的事')+'<p class="verdict">'+fact+'</p><blockquote>「'+item.ancient[0][1]+'」</blockquote>'+
+        hint(item.risk)+notify+risk+btn('resolve','確認'+item.action):
+        title(ask)+pair(btn('answer:0',a,'answer'),btn('answer:1',b,'answer'))+hint('答錯可以再試，不扣點。'))+
+      link('meeting','改選處置'),'tribunal'),'study','debate');
+}
+function ruling(after=false){
+  const item=outcome(),script=chapterText(d,r);
+  const lines=after?script.after:script.ancient;
+  const guest=lines.find(([who])=>who!=='我')[0];
+  show(after?'epilogue':'resolve',strip(after?item.place:venue(s,r)+' · 當場處置')+
+    duo(portrait(guest,true),ancient(),'small '+(after?'parting':''))+
+    (after?deskNote('處置結果',item.decision):'')+
+    storyRail(after?'會後的話':item.action,'rulingTalk'),'study',after?'dawn':'debate');
+  sequence(lines.map(([who,text],i)=>{
+    const mine=who==='我',name=mine?d.alias:who;
+    return {who:name,text,html:line(name,text,mine,portrait(who,true)),actor:mine?1:0,
+      delay:Math.max(2000,880+text.length*104),sound:mine?'me':after?'ping':'seal',
+      draw(){
+        if(!mine)$('.duo .side').innerHTML=pos(portrait(who,true));
+        if(!after)$('.duo i').textContent=i?(r.claim===2?(sales()?'候':'收'):'准'):'對質';
+      }};
+  }),after?'return':'epilogue',after?'回到現代':'看看會後');
 }
 function answerProof(i){
   if(i!==proof()[3]){
@@ -153,31 +190,23 @@ function myFiles(){
     (r.ace?'<details class="advanced"><summary>重看提示王牌</summary>'+d.modernAce[handCode(r.cards)]+'</details>':'');
 }
 function returnChapter(){
-  r.claim=null;r.recipient=false;
-  const stamp=sales()?'隔日 08:55 · 業務部':'週四 09:00 · 上線檢討會';
+  r.recipient=false;
+  const stamp=sales()?'隔日 08:55 · 業務部':r.claim===2?'週四 14:10 · 人資系統':'週四 09:00 · 上線檢討會';
   const status=sales()?'昨天 17:50 寄送紀錄 · '+(r.cards[0]===2?'略過青禾百貨，其餘已寄':'已寄全組，含青禾百貨'):'我的資料 · 尚未送出';
-  const step=guidance(s,d,r,'modern');
-  const rows=s.routes.map((rt,i)=>{
-    const gap=routeGap(s,r,i);
-    return btn('claim:'+i,'<span><b>'+rt.name+'</b><span>'+rt.reply+'</span><small>'+(gap?'查看原因 · '+gap:'預覽送出內容')+'</small></span>'+icon('arrow'),'statement '+(gap?'unready':''));
-  });
   show('return',strip('回到現代　／　'+stamp)+
-    mission(rolePic(),goal(),step.lost)+(step.lost?box(direction(step),'short'):'')+
+    '<div class="deskWake">'+stage(rolePic(),'mini ponder')+'<div class="mind">'+outcome().wake+'</div></div>'+
     box('<b>'+status+'</b>'+myFiles(),'short drawer')+
-    '<div class="caption">這句話，你要怎麼說？</div><div class="choicesNow">'+rows.join('')+'</div>','sun','city');
+    box(chip(route().name)+'<p>「'+route().reply+'」</p>'+btn('dispatch','核對送出內容'+icon('arrow')),'short'),'sun','city');
 }
 function previewStatement(){
   const rt=route(),i=r.claim,secret=privatePath();
-  const gap=routeGap(s,r,i);
   const scope=sales()?['08:55 · 協理私訊','09:30 · 月會紀錄','09:30 · 月會中'][i]:
     ['週四 09:00 · 會議紀錄','週四 09:00 · 私下核實','週四 14:10 · 人資系統'][i];
   const send=sales()?['私下送出','在月會提出更正並記錄','只暫緩青禾百貨這筆'][i]:
     ['把時間軸寫入會議紀錄',r.opening?'通知前輩並私下送出':'私下送交專案經理','送交人資覆核'][i];
   let attachments='';
   if(i===2){
-    const eligible=[0,1].some(k=>!routeGap(s,r,k));
-    attachments=hint(sales()?'只註記青禾百貨這筆與下週複核日期，其他項目照常。':'僅附個人陳述，與原會議紀錄併存。')+
-      (eligible?'<p class="warning">已有足夠資料。這次先保留，原目標將不會達成。</p>':'');
+    attachments=hint(sales()?'只註記青禾百貨這筆與下週複核日期，其他項目照常。':'僅附個人陳述，與原會議紀錄併存。');
   }else{
     attachments='<b>'+(!sales()&&secret?'會議公開欄 · 只附變更單':secret?'私訊附件 · 兩份':'公開附件 · 兩份')+'</b>'+
       '<div class="papers">'+rt.pair.filter(n=>!s.sources[n].private).map(n=>fileTile(n,false)).join('')+'</div>';
@@ -191,12 +220,7 @@ function previewStatement(){
   }
   show('dispatch',strip('送出前確認　／　'+scope)+box(title(rt.name)+
     '<p class="quote">「'+(rt.link||rt.reply)+'」</p>'+attachments+hint(rt.risk)+
-    btn('send',send,'primary',secret&&!r.recipient?'disabled':'')+link('return','換個說法'),'dispatch'),'sun','city');
-}
-function chooseStatement(i){
-  const gap=routeGap(s,r,i);
-  if(gap)return dialog('gap','說法預覽 · 尚未送出',s.routes[i].name,'<p>'+s.routes[i].reply+'</p>'+hint(gap),btn('dismiss','回去選說法'));
-  r.claim=i;r.recipient=false;sound.cue('select');previewStatement();
+    btn('send',send,'primary',secret&&!r.recipient?'disabled':'')+link('return','回去核對資料'),'dispatch'),'sun','city');
 }
 function selectRecipient(i){
   if(!privatePath())return;
@@ -226,30 +250,10 @@ function receipt(){
     ['週四 14:10　人資系統','個人陳述已收件','併原會議紀錄 · 待覆核']
   ];
   show('receipt',strip(sales()?'業務部 · 已送出':'研發部 · 已送出')+stage(rolePic(),'mini')+
-    deskNote(...rows[i])+(i===1&&!sales()&&r.opening?hint('已先私訊通知前輩。'):'')+btn('echo','看看另一邊發生了什麼'+icon('arrow'),'gold'),'sun','dawn');
-}
-function echoScene(){
-  const [voice,move]=chapterText(d,r).ancient;
-  const who=move[0],i=r.claim;
-  const iconText=sales()?['正','功','候'][i]:['錄','密','收'][i];
-  const actor=sales()&&i!==2?staffPic(4):portrait(who,true);
-  show('echo',strip('回望・'+(sales()?'商號':'工部'))+
-    '<div class="memory m'+r.id+i+'">'+pos(actor)+'<i>'+iconText+'</i></div>'+
-    box(chip(voice[0])+'<p class="quote">「'+voice[1]+'」</p><p>'+who+move[1]+'</p>','memoryText')+
-    '<div class="echoControls">'+link('holdEcho','暫停')+btn('reply','快轉'+icon('skip'),'glass')+'</div>','study','dawn');
-  sound.cue(i===1&&!sales()?'gate':i===2?'stamp':'card');
-  echoPaused=false;
-  echoTimer();
-}
-let echoPaused=false;
-function echoTimer(){
-  clearTimeout(clock);
-  if(document.hidden||modalKey||echoPaused||page!=='echo')return;
-  clock=setTimeout(()=>{answerChapter();persist()},3000);
+    deskNote(...rows[i])+(i===1&&!sales()&&r.opening?hint('已先私訊通知前輩。'):'')+btn('reply',sales()&&i===1?'繼續月會':'看看後續回應','gold'),'sun','dawn');
 }
 function answerChapter(){
   const i=r.claim,rows=chapterText(d,r).modern;
-  const replay=link('echo','重看回望');
   if(sales()){
     const prop=[
       deskNote('09:30 · 月會依更正版確認','青禾百貨｜怡君 100%','給協理的說明草稿 ▤ ▤ ▤'),
@@ -265,7 +269,6 @@ function answerChapter(){
     scenePlay('reply',i===0?route().when:'週四 · '+route().when,heading,rows,'end','看看後續',
       {prop,fx:{0:i===1?'envelope':'receipt'},effect:!r.opening&&!i?'summary':''});
   }
-  $('.chapterTitle').insertAdjacentHTML('afterbegin',replay);
 }
 function roleEnding(win,nextRoute){
   const rt=route(),i=r.claim;

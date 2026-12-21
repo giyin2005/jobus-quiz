@@ -1,3 +1,41 @@
+# V1.2-R8　古代處置與現代承接
+
+[動工前驗收條件](r8/ACCEPTANCE.md) · [單檔](../personnel-storm/index.html) · [測試紀錄](r8/evidence/)
+
+使用本機 Chromium 156.0.8078.79。單檔 SHA-256 `8d286e9b5fc876a9ed78ab57f418ece705e90198d5e0e345d30fdd3b60695907`。斷網載入 HTML 內容及本機 HTTP 皆已驗證。模擬觸控與自動跑局有重疊，各列分開計算。實體 iOS／Android、正式站與真人理解待驗，真人樣本 0。
+
+| 驗收內容 | 結果 |
+|---|---|
+| 五開場、九結局 | 從首頁選職務，經結算重玩、換 B，最後回首頁。390 × 844 及 320 × 568 模擬觸控 15/15，逐幕保留[人資 3 局](r8/evidence/hr-touch.json)、[業務 6 局](r8/evidence/sales-touch.json)、[工程 6 局](r8/evidence/eng-touch.json)。第一輪人資會後台詞超過測試的 10 秒上限，改等至多 45 秒後完整通過。 |
+| [相同路徑比對](r8/evidence/compare.txt) | 以 R7 查核的 25 局，核對開場、目標、查證順序、路線、結局及達標狀態。25/25 一致，包含 6 局首手失效後改走其他結局。 |
+| 互動版 | 360 寬單檔及 320 寬嵌入版各跑 [36](r8/evidence/hr.txt)／[72](r8/evidence/sales.txt)／[96](r8/evidence/eng.txt) 組。各 204/204。含空手、缺件、可行卻自選保留、錯答、王牌、分場、保密、送件回覆、無回望。 |
+| [略過、靜音與穿越交接](r8/evidence/skip.txt) | 五開場各兩個目標，10/10 可重讀、恢復交接、放大到 21 px 後點入案桌、空手赴會完局。 |
+| [存檔與權限](r8/evidence/edges.txt) | 在確認前改選，還原處置與會後畫面，舊版未送出保留手牌重選，已送出的舊回望直達回應。拒絕缺收件人、攔截重複送件。三次入座、靜音、取消及重玩通過。 |
+| [閱讀版及 HTTP](r8/evidence/portable.txt) | 閱讀版 1691 節點可達，122 條路徑通過。停用腳本下走完九結局。HTTP 動畫版用 320 與 390 寬各跑完好結局並重玩。 |
+
+**業務 A**　[帳房](r8/evidence/salesA0-resolve.jpg) → [送簿後](r8/evidence/salesA0-epilogue.jpg) → [準備私訊](r8/evidence/salesA0-return.jpg)
+
+**工程 B**　[問責堂](r8/evidence/engB1-resolve.jpg) → [偏室交代](r8/evidence/engB1-epilogue.jpg) → [檢討會](r8/evidence/engB1-return.jpg)
+
+在儲存庫根目錄執行。舊版說明只適用當時版本。畫面測試會更新 R8 證據，另指定暫存路徑可保留當前走查紀錄。
+
+```bash
+python3 -B personnel-storm-ops/build.py
+python3 -B personnel-storm-ops/validate.py
+node personnel-storm-ops/check.cjs
+node personnel-storm-ops/portable.cjs --json | node personnel-storm-ops/r6/reader.cjs
+for i in 0 1 2; do
+  python3 -B personnel-storm-ops/r8/play.py "$i" /tmp/storm-r8/play
+  python3 -B personnel-storm-ops/r6/audit.py "$i" /tmp/storm-r8/audit
+  python3 -B personnel-storm-ops/r6/matrix.py 360 "$i"
+done
+python3 -B personnel-storm-ops/r7/skip.py
+python3 -B personnel-storm-ops/r6/edges.py
+python3 -B personnel-storm-ops/portable_test.py
+```
+
+---
+
 # V1.2-R7　穿越與交接試玩
 
 [動工前驗收條件](r7/ACCEPTANCE.md) · [單檔](../personnel-storm/index.html) · [查驗輸出](r7/evidence/)

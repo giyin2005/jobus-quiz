@@ -89,6 +89,14 @@
     if(projected!==g)assert(text().includes('還能做什麼'),'meeting action');
     if(i){
       old(true);
+      const where=i===1?(order[0]==='2'?'帳房':'論功堂'):'問責堂';
+      assert(text().includes(where)&&text().includes('選擇處置'),'venue');
+      for(const j of [0,1])if(j!==legal[i][order]){
+        click('claim:'+j);old(true);
+        assert(!visible('submit')&&text().includes('尚未處置'),'gap');
+        click('dismiss');
+      }
+      click('claim:'+k);old(true);
       assert(content().querySelectorAll('.slip').length===order.length,'slips');
       if(order.length){
         const n=order[0];click('pick:'+n,'pick:'+n);
@@ -100,11 +108,20 @@
       if(i===1&&order==='0')assert(text().includes('各房看到'),'known assignment');
       click('answer:'+(1-ans));old(true);assert(text().includes('不扣點'),'retry');
       click('dismiss','answer:'+ans);old(true);
-      assert(text().includes('查明的事'),'fact');
-      click('return');
-      if(g!==projected){
-        assert(text().includes('已無法達成')&&content().querySelector('.direction').innerText.includes(names[projected]),'alternative');
-      }
+      assert(text().includes('查明的事')&&!visible('return'),'fact');
+      if(k===2)assert(text().includes('已有足夠資料')===Object.hasOwn(legal[i],order),'voluntary');
+      click('resolve','skip');old(true);
+      assert(text().includes(where)&&visible('epilogue')&&!visible('return'),'ordered ruling');
+      const ruling=i===1?['照這一份傳','照核章頁訂正','七日後帶齊']:['兩個時辰照卷','單獨問話','交書吏收下'];
+      assert(text().includes(ruling[k]),'explicit decision');
+      click('lines');assert(text().includes(ruling[k]),'ruling transcript');click('dismiss','epilogue','skip');old(false);
+      assert(text().includes('處置結果')&&visible('return')&&!visible('send'),'after');
+      const response=i===1?[['契書','當面跟她'],['準備了半年','把位子'],['賞銀','等七日']]:
+        [['沒漏','沒拿出來'],['封袋我收了','先來說一聲'],['一起送去覆核','沒寫進去']];
+      assert(text().includes(response[k][o]),'opening-specific aftermath');
+      click('lines');assert(text().includes(response[k][o]),'after transcript');
+      click('dismiss','return');
+      assert(text().includes(names[k])&&!visible('claim:2')&&visible('dispatch'),'same route');
       assert(content().querySelectorAll('.fileTile').length===order.length,'record count');
       if(i===1){
         assert(text().includes('17:42')===(order==='21'),'alternate');
@@ -121,15 +138,10 @@
         assert(text().includes('17:40')===(i===2&&n==='0'),'timestamp');
         click('dismiss');
       }
-      for(const j of [0,1])if(j!==legal[i][order]){
-        click('claim:'+j);
-        assert(!visible('send')&&text().includes('尚未送出'),'gap');
-        click('dismiss');
-      }
-      click('claim:'+k);
+      click('dispatch','return','dispatch');
+      assert(text().includes(names[k])&&!visible('claim:2'),'review without changing decision');
       const priv=(i===1&&k===0)||(i===2&&k===1);
       assert(content().querySelectorAll('.fileTile').length===(k===2?0:i===2&&k===1?1:2),'files');
-      if(k===2)assert(text().includes('已有足夠資料')===Object.hasOwn(legal[i],order),'voluntary');
       if(priv){
         assert(visible('send').disabled,'recipient');
         click('recipient:0');
@@ -140,9 +152,10 @@
       click('send');
       assert(root.dataset.view==='receipt','receipt');
       if(i===1&&k===0)assert(/08:55.*09:10.*09:30/s.test(text())&&!text().includes('待補'),'time order');
-      click('echo','holdEcho');old(false);
-      if(i===1&&k===2)assert(text().includes('兩個版本都')===(legal[1][order]===1),'versions');
-      click('reply','skip','lines');
+      assert(visible('reply')&&!visible('echo'),'direct modern response');
+      click('reply','skip');
+      assert(root.dataset.view==='reply'&&!visible('echo')&&!text().includes('回望'),'stay modern');
+      click('lines');
       if(i===1&&k===1)assert(text().includes('本來就想')===!o&&text().includes('終於講出口'),'speech');
       if(i===2&&k===0&&!o)assert(!secret.test(text()),'public summary');
       if(i===2&&k===1)assert(text().includes('謝謝你先跟我說')===!!o,'advance notice');

@@ -1,9 +1,10 @@
-"""Replay R5 paths on R6 through its displayed controls and record evidence."""
+"""Replay the original paths on R8 through its displayed controls and record evidence."""
 import sys,json,hashlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 repo=Path(__file__).resolve().parents[2]
-out=Path(__file__).parent/'evidence'
+out=Path(sys.argv[2]) if len(sys.argv)>2 and sys.argv[2]!='touch' else Path(__file__).parent.parent/'r8'/'evidence'/'audit'
+out.mkdir(parents=True,exist_ok=True)
 game=(repo/'personnel-storm/index.html').read_bytes()
 role=int(sys.argv[1])
 caseprefix=['hr','sales','eng'][role]
@@ -160,6 +161,14 @@ with sync_playwright() as pw:
             if route==0:tap('morning skip')
             tap('end')
         else:
+            if route!=g:
+                has('還能做什麼')
+                tap('claim:'+str(g))
+                has('尚未處置')
+                assert not button('send').count()
+                shot('gap',label in ['wrong0','wrong1','blocked'])
+                tap('dismiss')
+            tap('claim:'+str(route))
             if order:
                 assert button('submit').is_disabled()
                 tap(' '.join('pick:'+s for s in order))
@@ -173,20 +182,16 @@ with sync_playwright() as pw:
             tap('answer:'+str(correct))
             has('查明的事')
             shot('proof',label in ['a-goal0','b-goal1','early0','early1'])
+            tap('resolve skip')
+            shot('ruling')
+            tap('epilogue skip')
+            has('處置結果')
+            shot('after')
             tap('return')
             assert root.locator('.fileTile:visible').count()==len(order)
-            if route!=g:
-                has('已無法達成')
-                has('還能做什麼')
-                assert button('claim:'+str(route)).locator('b').inner_text() in root.locator('.direction:visible').inner_text()
+            assert not button('claim:'+str(route)).count()
             shot('modern',label.startswith(('early','wrong')) or label=='blocked')
-            if route!=g:
-                tap('claim:'+str(g))
-                has('尚未送出')
-                assert not button('send').count()
-                shot('gap',label in ['wrong0','wrong1','blocked'])
-                tap('dismiss')
-            tap('claim:'+str(route))
+            tap('dispatch')
             if (role,route) in [(1,0),(2,1)]:
                 assert button('send').is_disabled()
                 tap('recipient:0')
@@ -198,7 +203,7 @@ with sync_playwright() as pw:
                     has('通知前輩並私下送出' if op else '私下送交專案經理')
             tap('send')
             assert root.get_attribute('data-view')=='receipt'
-            tap('echo holdEcho reply skip end')
+            tap('reply skip end')
         has(endings[route])
         has('本局目標'+('已' if g==route else '未')+'達成')
         case['result']=endings[route]
