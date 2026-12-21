@@ -102,3 +102,50 @@
 .slip b,.fileTile b{font-size:15px}
 .statement{padding:9px 11px}
 }
+&[data-view=intro] .thread{gap:10px;min-height:clamp(405px,65svh,550px)}
+&[data-view=intro] .beats{gap:9px}
+&[data-view=intro] .bubbleRow>div{max-width:calc(100% - 52px)}
+&[data-view=intro] .bubbleRow p{padding:9px 12px;font-size:16px;line-height:1.43;text-wrap:pretty}
+&[data-view=intro] .threadTitle{color:#ffe5ae}
+&[data-view=intro] .system{color:#462d1e}
+.draft{display:grid;padding-block:8px;margin:0 6px;gap:1px}
+.draft b{color:#8c301b;font-size:16px}
+.reminder{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #dfa75f;background:#112537f5;color:#fff1cc;font-size:15px;border-radius:12px}
+&[data-view=arrive] .chapter .beats .bubbleRow{display:flex}
+&[data-view=arrive] .chapter{min-height:345px}
+&[data-view=arrive] .chapter .bubbleRow p{color:#302018;background:#fff9ed}
+&[data-view=arrive] .chapter .bubbleRow.right p{background:#c8efc4;color:#123225}
+.mission small{display:flex;align-items:center;gap:8px;color:#f9e6c6}
+.mission em{font:700 13px/1.6 var(--sans);color:#ffce96}
+.goalState{display:flex;align-items:center;gap:4px;font-size:13px;color:#f8deae}
+.goalState svg{width:15px}
+.direction{font-size:15px;line-height:1.55;text-align:left;color:var(--ink);text-wrap:pretty}
+.direction strong{display:inline-block;font-weight:800;color:#8e2911}
+.advice .direction{border-top:1px solid #ac825688;padding-top:6px}
+&[data-view=office] .playcard{min-height:clamp(182px,27svh,232px);padding:13px 9px}
+&[data-view=office] .playcard .emblem{width:60px;height:60px}
+&[data-view=office] .playcard:only-child{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;min-height:116px;text-align:left;column-gap:21px;padding:17px 22px}
+&[data-view=office] .playcard:only-child .emblem{grid-row:span 2}
+&[data-view=office] .playcard:only-child b{margin:0;align-self:end}
+&[data-view=office] .playcard:only-child small{align-self:start}
+.stance{display:flex;justify-content:space-between;text-align:left;border-radius:15px;padding:12px 18px}
+.stance b,.stance small{display:block}
+.stance small{font:500 15px/1.5 var(--sans);color:#fff2ce}
+.whyMissing{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;border-top:1px solid #f7ce8466;padding-top:9px}
+.whyMissing small{color:#fff5d3}
+.whyMissing .reason{padding:6px 9px;gap:4px;font-size:14px}
+.whyMissing svg{width:14px}
+@media(max-width:365px),(max-height:710px){
+&[data-view=intro] .thread{padding:10px;gap:8px}
+&[data-view=intro] .headpic{width:34px;height:34px}
+&[data-view=intro] .bubbleRow>div{max-width:calc(100% - 43px)}
+&[data-view=intro] .bubbleRow p{font-size:15px;padding:7px 10px}
+&[data-view=arrive] .stage .actor{width:118px}
+&[data-view=office] .playcard .emblem{width:49px;height:49px}
+&[data-view=office] .playcard b{margin-top:9px}
+&[data-view=office] .playcard:only-child b{margin-top:0}
+&[data-view=office] .playcard:only-child{min-height:100px}
+&[data-view=office] .playcard{min-height:153px}
+.goalState{flex-direction:column;gap:1px}
+.whyMissing small{width:100%;text-align:center}
+}

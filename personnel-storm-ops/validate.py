@@ -55,7 +55,15 @@ def check_scenes(scenes, cases):
             assert scene[key]
         for key,size in [('goals',2),('fork',3)]:
             assert len(scene[key])==size
+        assert len(scene['options'])==3 and len(scene['lostFirst'])==3
+        assert all(scene['options'])
         if index:
+            assert len(scene['backNow'])==3 and all(scene['backNow']) and scene['reminder']
+            for opening in scene['openings']:
+                assert len({who for who,_ in opening['chat']})==2
+                assert len(opening['ancient'])==3
+                assert all('S17' not in t and 'R32' not in t for who,t in opening['chat'])
+            if index==1:assert len(scene['notes'])==2
             assert len(scene['openings'])==2 and len(scene['endings'])==3
             assert all(set(part)=={'chat','think','ancient'} for part in scene['openings'])
             assert all(set(part)=={'ancient','modern'} for part in scene['endings'])

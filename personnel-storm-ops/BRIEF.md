@@ -1,3 +1,9 @@
+# Jobus Play Lab《人事風暴》V1.2-R6
+
+第一次玩的使用者需要先看懂誰遇到什麼事，首步走偏也要知道還能幫誰。依[動工前驗收](r6/ACCEPTANCE.md)整合核准開局、吏部案名、三案確認與失效提示。沿用三案結局、兩點及全程無人聲。限本機交付。以下歷史版本依各自當時規格留存。
+
+---
+
 # Jobus Play Lab《人事風暴》V1.2-R5
 
 **試玩問題**　玩家已經進了商號、工部，查的卻是公司信件與系統紀錄。兩個年代同時要求玩家作決定，連「我替誰說話」都不容易回答。[核准的分場稿](era-handoff/PROPOSAL.md) · [逐項核對](era-handoff/REVIEW.md) · [動工前驗收條件](r5/ACCEPTANCE.md) · [成品自查](r5/REVIEW.md)
@@ -75,12 +81,12 @@ R2 程式提交 7e054999d5c3c5abdda2a5cf10fe6f0bc54b2262。[已核准七項與�
 ## 啟動欄位
 
 - 代號：personnel-storm
-- 作品版本：V1.2-R5
-- 企劃與基準：dev/personnel-storm-v12 的 R5 從 afc62447bb41c07e8af874e0a4d2c5370dbd8046 起始。R4 自 b8f2369885e19f3805024747b5d1b8498bf43d7b。前版 dev/personnel-storm-r3-morning 自 2abe12da99bd54279687c31c9fc6cddbdd9ba132。歷史基準為 dev/personnel-storm-r2-first-play 自 7e782ab70fd31e57b1173fc5e9aa2ba15a6b3336。原始版本為《人事風暴》，改編自 Jobus 職客卡牌與《職場狼人殺劇本集》。GitHub 主線參照為 5ef011dfd5e18c22f447844dad87ae122de874b5，開發分支 dev/personnel-storm-prototype 以該 SHA 起始。開發識別碼 personnel-storm，固定網址用的數字編號仍待內測庫核對。
+- 作品版本：V1.2-R6
+- 企劃與基準：dev/personnel-storm-v12 的 R6 從 cc2e372ccd2b4fbe6c2259838a2ad01cd16b2752 起始。dev/personnel-storm-v12 的 R5 從 afc62447bb41c07e8af874e0a4d2c5370dbd8046 起始。R4 自 b8f2369885e19f3805024747b5d1b8498bf43d7b。前版 dev/personnel-storm-r3-morning 自 2abe12da99bd54279687c31c9fc6cddbdd9ba132。歷史基準為 dev/personnel-storm-r2-first-play 自 7e782ab70fd31e57b1173fc5e9aa2ba15a6b3336。原始版本為《人事風暴》，改編自 Jobus 職客卡牌與《職場狼人殺劇本集》。GitHub 主線參照為 5ef011dfd5e18c22f447844dad87ae122de874b5，開發分支 dev/personnel-storm-prototype 以該 SHA 起始。開發識別碼 personnel-storm，固定網址用的數字編號仍待內測庫核對。
 - 母藍圖：V1.0
 - 指導藍圖：V1.3
-- 文件提交：9b9d634339487ddad46315a1fa5d131c1b09e06a
-- 已讀：AGENTS.md、HANDOVER.md、NEW_GAME_START.md、GAME_DESIGN_BLUEPRINT.md、holiday48-ops/REUSE.md、holiday48-ops/TESTS.md、LEARNING_LOG.md，以及 Game 03 REUSE.md、TESTS.md、V0.2.md。[指導藍圖固定版本](https://github.com/giyin2005/jobus-quiz/blob/9b9d634339487ddad46315a1fa5d131c1b09e06a/docs/play-lab/GAME_DESIGN_BLUEPRINT.md)
+- 文件提交：7ac50e5b2f689070aa3ece90eb5c409ac2cd94ad
+- 已讀：REFINEMENT_PROTOCOL.md、QUALITY_GATE.md、AGENTS.md、HANDOVER.md、NEW_GAME_START.md、GAME_DESIGN_BLUEPRINT.md、holiday48-ops/REUSE.md、holiday48-ops/TESTS.md、LEARNING_LOG.md，以及 Game 03 REUSE.md、TESTS.md、V0.2.md。[指導藍圖固定版本](https://github.com/giyin2005/jobus-quiz/blob/7ac50e5b2f689070aa3ece90eb5c409ac2cd94ad/docs/play-lab/GAME_DESIGN_BLUEPRINT.md)
 - 復盤：Game 01 V0.3 企劃與 L5 復盤、Game 03 V0.1.1 模擬與 V0.2 同牌再試／換牌文件已核讀。jobus-playtest 固定網址手冊與復盤受阻，詳文末。
 - 痛點：發現職場資料有矛盾，還要判斷公開說、私下交代或先要求補件，並顧及提供消息的同事。臺灣 25–35 歲上班族、新鮮人與轉職族為首輪觀察對象，目標是手機獨玩 2–3 分鐘。
 - 採用準則：V1.3 第 03、06–07、09–18 章及核查母清單。直接起手、有限查證、明示代價、依可見證據處置，逐案完整走到會後與重玩。
@@ -90,8 +96,8 @@ R2 程式提交 7e054999d5c3c5abdda2a5cf10fe6f0bc54b2262。[已核准七項與�
 - 首個操作：點人資專員卡看現代訊息，親選本局目標，再翻卡穿越到古代辦公室。確認首次查證前可換目標。
 - 重玩或分享：同案保留事實，清除前局證據和決定，可換目標或查證順序。換案切換職位及兩難。結算如自願截圖，避免包含受限私訊。
 - 資料計畫：案件內容使用版本化 JSON，分開記錄證據、取得時機、可揭露對象、對質與結果。真人試玩採去識別觀察，首輪遊戲零自動統計。抽案偏好只需本分頁紀錄，儲存受限時仍可玩。
-- 測試計畫：業務與工程四開場各走三結局，另驗 100 組、保密、時序、王牌及三案無人聲。人資三結局逐一觸控檢查，另驗少查、錯配、保密、說明與重玩。擬由 5–8 位首次玩家無提示試玩，至少八成能獨自完局、說出取捨並指出下一次會改哪一步。實機與模擬分列。
-- 學習編號：personnel-storm-era-06
+- 測試計畫：重走 R5 的 25 局，另驗失效後可行動作和點數。業務與工程四開場各走三結局，另驗 100 組、保密、時序、王牌及三案無人聲。人資三結局逐一觸控檢查，另驗少查、錯配、保密、說明與重玩。擬由 5–8 位首次玩家無提示試玩，至少八成能獨自完局、說出取捨並指出下一次會改哪一步。實機與模擬分列。
+- 學習編號：personnel-storm-guidance-r6
 
 ## 早期共用流程紀錄（業務與工程自 R5 改為分場）
 

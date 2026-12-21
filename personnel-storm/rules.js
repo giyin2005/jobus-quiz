@@ -77,14 +77,19 @@ function goalOpen(story, round, cards) {
 }
 // A confirmation costs the whole pending order. Warn only on the first lost option.
 function goalLoss(story, round, cards) {
-  if(!round.id || !goalOpen(story,round,round.cards) || goalOpen(story,round,cards))return '';
+  if(!goalOpen(story,round,round.cards) || goalOpen(story,round,cards))return '';
   const both=cards.length-round.cards.length===2;
+  if(!round.id){
+    if(!round.goal)return '本局無法在會後更正名單。';
+    return cards[0]===0?'缺了受理簿，這局無法保密追查交辦。':'書吏交班後，這局無法保密追查交辦。';
+  }
   if(round.id===1){
     if(round.goal===1)return '各房拿到的抄本會略過這一筆，便沒有傳錯的那一頁可當眾訂正。';
     if(cards[0]===2)return '只能查到謄錄時辰。點數用完，就查不到分功頁了。';
     return '各房就會收到城南這一筆。這局來不及在傳出前改好。';
   }
   if(both)return '這兩份查完，'+(round.goal?'無法再私下核對吩咐與公文。':'便湊不齊日誌和公文。');
+  if(cards.length===2 && !cards.includes(2))return '用完這一點就查不到修繕公文，無法核對'+(round.goal?'交辦。':'先後。');
   if(round.goal===0)return cards.length===1?'私下的話不能呈堂。花下這一點，便湊不齊日誌和公文。':'用完這一點，就查不到另一份公卷了。';
   return cards.length===1?'查了日誌，剩下的點數不夠同時問匠師、查公文。':'用完這一點，就沒法再問匠師了。';
 }
@@ -97,8 +102,8 @@ function recordFor(scene,round,i){
 function routeGap(story,round,i){
   if(i===2)return '';
   if(round.id===1){
-    if(!i && round.cards[0]!==2)return '全組已收到 S17，錯過公布前更正。';
-    if(i && round.cards[0]===2)return '全組收到的版本略過 S17，沒有這筆可公開更正。';
+    if(!i && round.cards[0]!==2)return '全組已收到青禾百貨這筆，錯過公布前更正。';
+    if(i && round.cards[0]===2)return '全組收到的版本略過青禾百貨，沒有這筆可公開更正。';
   }
   return missing(story,round,story.routes[i]);
 }
@@ -120,4 +125,29 @@ function chapterText(scene,round){
   }
   return {ancient,modern};
 }
-if(typeof module!=='undefined')module.exports={newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText,handCode,recordFor,routeGap,needsRecipient};
+// A preview projects the hand at the hearing. No action here changes the chosen goal.
+function guidance(story,scene,round,phase='desk'){
+  const {id,cards,goal}=round;
+  const open=phase==='desk' && cards.length<2;
+  const viable=i=>open ? goalOpen(story,{...round,goal:i},cards)
+    : story.routes[i].pair.every(n=>cards.includes(n));
+  const lost=!viable(goal);
+  const option=!lost?goal:viable(1-goal)?1-goal:2;
+  let text='';
+  if(open){
+    if(lost)text=scene.lostFirst[cards[0]];
+  }else if(phase==='modern'){
+    text=scene.backNow[option];
+  }else{
+    text=scene.options[option];
+    if(option===2){
+      if(!id && cards.length===2)text='缺少受理簿，無法證明三人的辦案數。'+text;
+      if(id===1 && cards.includes(0))text='只知核准歸屬。先說明分功頁，傳閱的名字仍待核對。';
+      if(id===1 && cards.length===2)text='抄本只剩謄錄時辰，缺核章分功頁。'+text;
+      if(id===2 && cards.includes(2))text='缺開閘日誌。可先說明首次立文的時辰。';
+      if(id===2 && cards.includes(0))text+='封袋放案邊，不公開。';
+    }
+  }
+  return {lost,option,text};
+}
+if(typeof module!=='undefined')module.exports={guidance,newRound,available,uncover,source,firstCost,deadline,missing,objection,randomCase,spendAce,goalOpen,goalLoss,chapterText,handCode,recordFor,routeGap,needsRecipient};

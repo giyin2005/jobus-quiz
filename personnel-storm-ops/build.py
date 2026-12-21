@@ -41,6 +41,7 @@ assert 'art/' not in html
 out=args.preview or root/'index.html'
 if args.preview:
     html=html.replace('</style>', (here/'r1/frame.css').read_text()+'</style>', 1)
+    html="\n".join(line.strip() for line in html.splitlines() if line.strip() and not line.strip().startswith("//"))
     assert len(html.encode())<1000000
 out.write_text(html)
 print(out,len(html.encode()))

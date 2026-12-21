@@ -2,7 +2,7 @@
 const openingStory=()=>d.openings[r.opening];
 const sales=()=>r.id===1;
 const roleLine=()=>s.title+' · 開場 '+(r.opening?'B':'A');
-const oldView=()=>['arrive','office','meeting','cross','confirm','echo','travel'].includes(page)||page==='goals'&&r.entered;
+const oldView=()=>['arrive','office','meeting','cross','confirm','echo','travel','present','resolve','epilogue'].includes(page)||page==='goals'&&r.entered;
 const deskNote=(tag,content,tail='')=>'<div class="folio '+(sales()?'amber':'indigo')+'"><small>'+tag+'</small><strong>'+content+'</strong>'+(tail?'<span>'+tail+'</span>':'')+'</div>';
 const oldGoal=()=>d.oldGoals[r.goal][0];
 const hours=()=>sales()?'':'<div class="hours">昨夜的時辰　酉時　→　戌時　→　亥時</div>';
@@ -62,48 +62,37 @@ function scenePlay(view,label,heading,lines,next,cta,options={}){
   }),next,cta);
 }
 function openChapter(){
-  const heading=sales()?r.opening?'阿傑 · 私訊':'業務部 · 怡君':r.opening?'當班前輩 · 私訊':'研發群組 · 有人提到你';
   const label=sales()?'月會前一天 17:45':'週三 18:05';
-  const cta=sales()?r.opening?'打開阿傑的預覽':'對照排行草稿':r.opening?'查看前輩私訊':'展開提到我的訊息';
-  const prop=(firstVisit()?'<p class="navHint">點左上「職 Jobus Play Lab」回選案</p>':'')+
-    deskNote(label,sales()?'S17｜這筆大客戶業績':'R32｜試用期最後一週',sales()?'業績系統 · 年終排行':'昨晚上線後，客戶資料顯示異常。');
-  scenePlay('intro',roleLine(),heading,openingStory().chat,'thought',cta,{light:'city',song:'city',prop});
+  const rows=openingStory().chat.map(([who,text])=>{
+    const mine=who==='我';
+    return {who,text,html:line(who,text,mine,portrait(who)),sound:mine?'me':'ping',
+      delay:Math.max(1900,780+text.length*100)};
+  });
+  if(d.notes){
+    const [who,text]=d.notes[r.opening];
+    rows.push({who,text,html:'<div class="system draft"><small>'+who+'</small><b>'+text+'</b></div>',sound:'think'});
+  }
+  companyChat(label+' · 開場 '+(r.opening?'B':'A'),rows);
 }
 function inspectChapter(){
-  const prop=sales()?r.opening
-    ?deskNote('S17 · 阿傑個別核對用','預覽　阿傑 100%','尚未寄給全組。實際歸屬要看核准分配。')
-    :deskNote('S17 · 未寄出的排行草稿','報價單窗口　怡君　／　排行　阿傑','服務窗口是聯絡人。這筆業績算誰的？')
-    :r.opening?deskNote('前輩私訊 · 僅你可見','願意私下說明','還沒取得交辦原話與時間。')
-    :deskNote('週四 09:00｜上線檢討會','請說明 R32 修改經過','群組裡的半句話還沒送出。');
-  const rows=openingStory().think;
-  const label=strip('免費查看 · 不花查證點');
-  show('thought',label+stage(rolePic(),'ponder mini')+prop+storyRail('會前疑點','drama'),'city','city');
-  sequence(rows.map(([who,text])=>({who,text,html:line(who,text,who.startsWith('我'),portrait(who)),sound:'think'})),'goals','決定目標');
+  innerThought(openingStory().think.map(row=>row[1]),d.reminder);
 }
 function arriveChapter(){
   scenePlay('arrive',d.setting,d.alias+' · '+(sales()?'論功前夜':'問責前夜'),openingStory().ancient,'desk','開始查證',
-    {old:true,song:'night',prop:deskNote(d.alias+' · 本局目標',oldGoal(),d.oldGoals[r.goal][1])});
+    {old:true,song:'night'});
 }
 function goalWarning(order){
   const loss=goalLoss(s,r,order);
   return loss?'<p class="warning">'+loss+'</p>':'';
 }
-function officeStatus(){
-  if(!r.id||!r.cards.length||goalOpen(s,r,r.cards))return '';
-  let reason=sales()?(r.cards[0]===2?'城南尚未傳出，無從當眾訂正。':'各房已見到這一筆。')
-    :r.goal?'無法查齊私述與公文。':'無法查齊兩份公卷。';
-  if(sales()&&r.cards.join('')==='21'&&!r.goal)reason='只查到謄錄時辰，缺分功頁。';
-  return '<small class="lost">目標已無法達成 · '+reason+'</small>';
+function mission(pic,label,lost,change=false){
+  const status=plan?'尚未確認':'已鎖定';
+  return '<div class="mission">'+badge(pic)+'<div><small>本局目標'+(lost?'<em>已無法達成</em>':'')+
+    '</small><b>'+label+'</b></div>'+(change?link('goals','更換'):
+      '<span class="goalState">'+(plan?'':icon('lock'))+status+'</span>')+'</div>';
 }
-function mailStatus(){
-  if(!sales()||!r.cards.length)return '';
-  return r.cards[0]===2?'<div class="sent">城南暫緩 · 其餘照傳</div>':
-    '<div class="sent expired">'+icon('lock')+' 各房已收到城南這一筆</div>';
-}
-function earlyWarning(){
-  if(!r.id||!remaining())return '';
-  const mail=sales()&&!r.cards.length?'各房將收到城南這一筆。':'';
-  return '<p class="warning">'+mail+(goalOpen(s,r,r.cards)?'現在赴會，本局目標將無法達成。':'')+'確認後目標鎖定。</p>';
+function direction(step){
+  return '<div class="direction"><strong>'+(step.lost?'還能做什麼？':'下一步')+'</strong> '+step.text+'</div>';
 }
 function inspectScroll(i,x){
   const kind=sales()?['核','傳','緩'][i]:['密','誌','印'][i];
@@ -111,20 +100,13 @@ function inspectScroll(i,x){
   return '<div class="paperMark"><b>'+kind+'</b>'+x.label+'</div>'+marks+
     (x.private?stage(staffPic(0),'mini'):'')+'<p>'+x.detail+'</p>';
 }
-function oldPreview(){
-  const n=remaining();
-  dialog('preview',s.meeting,n?'現在就赴會？':'卷宗備齊了嗎？',
-    '<p>'+(r.cards.map(i=>source(s,r,i).label).join('、')||'尚未查證。可先聽問話，不能憑空斷定。')+'</p>'+
-    earlyWarning()+hint('赴會後無法再查。只需依手上的憑據回答一問。'),
-    btn('meeting',n?'放棄 '+n+' 個查證點，確認赴會':'帶兩份證據赴會')+link('dismiss','回到本案'));
-}
 function hearingPaper(i,lock=false){
   const x=source(s,r,i),hidden=!!x.private,placed=lock||r.selected.includes(i);
   const title=hidden?'封袋 · 不呈堂':sales()?x.label:i===1?'開閘':'首次立文';
   const content='<span class="sealMini">'+(hidden?'密':sales()?['核','傳','緩'][i]:i===1?'誌':'印')+'</span>'+
     '<span><small>'+title+'</small><b>'+(hidden?'私述已封存':x.fact)+'</b></span>';
   return lock?'<div class="slip placed">'+content+'</div>':
-    btn('pick:'+i,content+'<em>'+(placed?icon('check')+' 已放好':hidden?'放在案邊':'點按放卷')+'</em>','slip '+(placed?'placed':''),'aria-pressed="'+placed+'"');
+    btn('pick:'+i,content+'<em>'+(placed?icon('check')+(hidden?' 已放案邊':' 已放好'):hidden?'放案邊 · 私下核實':'點按放卷')+'</em>','slip '+(placed?'placed':''),'aria-pressed="'+placed+'"');
 }
 function dossiers(lock=false){
   if(!r.cards.length)return '';
@@ -136,10 +118,11 @@ function hearing(){
   const challenge=sales()?'城南的功勞簿有疑處？把你查到的攤開。':
     handCode(r.cards)==='12'?'這份文書，開閘前就立好了吧？':'昨夜的事，可有能呈堂的憑據？';
   const line2=!sales()&&r.cards.includes(0)?'<p class="aside">另有一段經過，請容我另呈。</p>':'';
+  const step=guidance(s,d,r,'meeting');
   show('meeting',strip(s.meeting+'　／　'+(n?'出示卷宗':'先聽問話'))+duo(6,ancient(),'small')+
     box('<b>'+s.speaker+'</b><p>'+challenge+'</p>'+line2+
       (sales()?hint(r.cards[0]===2?'城南暫緩，其餘照傳。':'各房已收到城南這一筆。'):hours())+
-      dossiers()+(n?hint(ready?'點已放好的卷宗可收回。':!sales()&&r.cards.includes(0)?'每份點一下。私下的話留在封袋裡。':'點一下卷宗，把它放上桌。'):'')+
+      (step.lost?direction(step):'')+dossiers()+(n?hint(ready?'點已放好的卷宗可收回。':!sales()&&r.cards.includes(0)?'逐份點按。封袋放案邊，只供監工官私下核實。':'點一下卷宗，把它放上桌。'):'')+
       btn('submit',n?'回答最後一問　'+r.selected.length+' / '+n:'先聽問話','primary',ready?'':'disabled'),'tribunal'),'study','debate');
 }
 function question(view='cross'){
@@ -174,13 +157,14 @@ function myFiles(){
 function returnChapter(){
   r.claim=null;r.recipient=false;
   const stamp=sales()?'隔日 08:55 · 業務部':'週四 09:00 · 上線檢討會';
-  const status=sales()?'昨天 17:50 寄送紀錄 · '+(r.cards[0]===2?'略過 S17，其餘已寄':'已寄全組，含 S17'):'我的資料 · 尚未送出';
+  const status=sales()?'昨天 17:50 寄送紀錄 · '+(r.cards[0]===2?'略過青禾百貨，其餘已寄':'已寄全組，含青禾百貨'):'我的資料 · 尚未送出';
+  const step=guidance(s,d,r,'modern');
   const rows=s.routes.map((rt,i)=>{
     const gap=routeGap(s,r,i);
-    return btn('claim:'+i,'<span><b>'+rt.name+'</b><span>'+rt.reply+'</span><small>'+(gap||'預覽送出內容')+'</small></span>'+icon('arrow'),'statement '+(gap?'unready':''));
+    return btn('claim:'+i,'<span><b>'+rt.name+'</b><span>'+rt.reply+'</span><small>'+(gap?'查看原因 · '+gap:'預覽送出內容')+'</small></span>'+icon('arrow'),'statement '+(gap?'unready':''));
   });
   show('return',strip('回到現代　／　'+stamp)+
-    '<div class="mission">'+badge(rolePic())+'<div><small>本局目標</small><b>'+goal()+'</b></div></div>'+
+    mission(rolePic(),goal(),step.lost)+(step.lost?box(direction(step),'short'):'')+
     box('<b>'+status+'</b>'+myFiles(),'short drawer')+
     '<div class="caption">這句話，你要怎麼說？</div><div class="choicesNow">'+rows.join('')+'</div>','sun','city');
 }
@@ -189,12 +173,12 @@ function previewStatement(){
   const gap=routeGap(s,r,i);
   const scope=sales()?['08:55 · 協理私訊','09:30 · 月會紀錄','09:30 · 月會中'][i]:
     ['週四 09:00 · 會議紀錄','週四 09:00 · 私下核實','週四 14:10 · 人資系統'][i];
-  const send=sales()?['私下送出','在月會提出更正並記錄','只暫緩 S17'][i]:
+  const send=sales()?['私下送出','在月會提出更正並記錄','只暫緩青禾百貨這筆'][i]:
     ['把時間軸寫入會議紀錄',r.opening?'通知前輩並私下送出':'私下送交專案經理','送交人資覆核'][i];
   let attachments='';
   if(i===2){
     const eligible=[0,1].some(k=>!routeGap(s,r,k));
-    attachments=hint(sales()?'只標 S17 與下週複核日期，其他項目照常。':'僅附個人陳述，與原會議紀錄併存。')+
+    attachments=hint(sales()?'只註記青禾百貨這筆與下週複核日期，其他項目照常。':'僅附個人陳述，與原會議紀錄併存。')+
       (eligible?'<p class="warning">已有足夠資料。這次先保留，原目標將不會達成。</p>':'');
   }else{
     attachments='<b>'+(!sales()&&secret?'會議公開欄 · 只附變更單':secret?'私訊附件 · 兩份':'公開附件 · 兩份')+'</b>'+
@@ -235,9 +219,9 @@ function sendChapter(){
 function receipt(){
   const i=r.claim;
   const rows=sales()?[
-    ['08:55　已私送業務協理','09:10　首次公布 S17 · 怡君 100%','09:30　月會依更正版確認'],
-    ['09:30　月會紀錄已更新','S17 依核准分配更正','阿傑 100%　→　怡君 100%'],
-    ['會後　業績系統已更新','S17　下週複核','其他項目照常']
+    ['08:55　已私送業務協理','09:10　首次公布 青禾百貨 · 怡君 100%','09:30　月會依更正版確認'],
+    ['09:30　月會紀錄已更新','青禾百貨 依核准分配更正','阿傑 100%　→　怡君 100%'],
+    ['會後　業績系統已更新','青禾百貨　下週複核','其他項目照常']
   ]:[
     ['會議紀錄已修正','20:00 上線　→　21:10 首次開單','已刪除「依單上線」 · 事故原因待查'],
     ['公開紀錄只附變更單','交辦訊息只交給專案經理','研發主管提出異議，評核暫緩。'],
@@ -270,9 +254,9 @@ function answerChapter(){
   const replay=link('echo','重看回望');
   if(sales()){
     const prop=[
-      deskNote('09:30 · 月會依更正版確認','S17｜怡君 100%','給協理的說明草稿 ▤ ▤ ▤'),
-      deskNote('月會紀錄 · 業績歸屬','S17｜怡君 100%','更正已寫進月會紀錄'),
-      deskNote('會後 · 其他項目照常','S17｜下週複核',r.cards.includes(0)?'已知核准歸屬，本次尚未完成更正。':'歸屬待確認')
+      deskNote('09:30 · 月會依更正版確認','青禾百貨｜怡君 100%','給協理的說明草稿 ▤ ▤ ▤'),
+      deskNote('月會紀錄 · 業績歸屬','青禾百貨｜怡君 100%','更正已寫進月會紀錄'),
+      deskNote('會後 · 其他項目照常','青禾百貨｜下週複核',r.cards.includes(0)?'已知核准歸屬，本次尚未完成更正。':'歸屬待確認')
     ][i];
     scenePlay('reply',i===1?'09:30 · 月會發言':route().when,i===1?'月會發言與會後私訊':'業務部 · 私訊',rows,'end','看看後續',
       {prop,effect:['erase','floor','pending'][i],fx:i===1?{0:'stamp',1:'',2:'ping'}:{0:i?'card':'receipt',1:'thanks'}});

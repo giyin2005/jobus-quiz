@@ -2,7 +2,7 @@
 const allScenes=require('../personnel-storm/scenes.json');
 const hr=allScenes[0];
 const cases = require('../personnel-storm/cases.json');
-const {newRound, source, available, firstCost, deadline, objection, handCode,recordFor,needsRecipient,routeGap,chapterText,goalLoss,goalOpen} = require('../personnel-storm/rules.js');
+const {guidance,newRound, source, available, firstCost, deadline, objection, handCode,recordFor,needsRecipient,routeGap,chapterText,goalLoss,goalOpen} = require('../personnel-storm/rules.js');
 const scenes = [];
 function add(key, role, label, title, paragraphs, links) {
   if (key !== 'home' && !links.some(x=>x[0]==='home')) links.push(['home','重新選案']);
@@ -15,13 +15,19 @@ cases.forEach((s,id)=>{
   const other='case'+id+(opening?'':'B');
   const lines=rows=>rows.map(([who,text])=>who+'　'+text);
   const d=allScenes[id];
-  if(id){
-    const a=d.openings[opening];
-    add(entry,id,s.time+' · 開場 '+'AB'[opening],s.title,[...lines(a.chat),...lines(a.think),'先選目標。你有 2 個查證點。'],[0,1].map(g=>[entry+'g'+g,s.routes[g].goal]));
-    add(entry+'oldGoals',id,s.office,'更換目標',['確認第一份證據後便無法更換。'],d.oldGoals.map(([name,desc],g)=>[entry+'g'+g,name,desc]));
-  }else
-  add(entry,id,s.time+'　'+s.from,s.title,['「'+s.message+'」',s.story,s.stakes,'先選本局目標。你有 2 個查證點，確認查證才花 1 個。'],
-    [0,1].map(g=>[entry+'g'+g,s.routes[g].goal]));
+  const a=d.openings?.[opening];
+  const intro=id?[...lines(a.chat),...(d.notes?[d.notes[opening].join('　')]:[])]:
+    d.intro.map(([kind,who,t])=>who+'　'+t+(kind==='system'?'　小真、志明、阿晴均為 0 件':''));
+  add(entry,id,s.time+(id?' · 開場 '+'AB'[opening]:''),s.title,intro,[[entry+'think','看看疑點']]);
+  add(entry+'think',id,s.role,'心聲',id?[...lines(a.think),d.reminder]:d.thought,[[entry+'goals','決定目標']]);
+  add(entry+'goals',id,s.title,'本局目標',['共 2 個查證點。確認查證或赴會前可以更換目標。'],
+    d.goals.map(([name,desc],g)=>[entry+'portal'+g,name,desc]));
+  for(let g=0;g<2;g++){
+    add(entry+'portal'+g,id,s.role,d.goals[g][0],[d.goals[g][1]],[[entry+'arrive'+g,'翻開職務卡，穿越查證'],[entry+'goals','更換目標']]);
+    add(entry+'arrive'+g,id,d.setting,id?d.alias:d.oldTitle,id?lines(a.ancient).map(t=>t.replace(/^我　/,d.alias+'　')):
+      d.arrival.map((t,i)=>(i===1?s.speaker:d.alias)+'　'+t),[[entry+'g'+g,'開始查證']]);
+  }
+  add(entry+'oldGoals',id,s.office,'更換目標',['確認第一份證據或赴會後便無法更換。'],(d.oldGoals||d.goals).map(([name,desc],g)=>[entry+'g'+g,name,desc]));
   for(let goal=0;goal<2;goal++){
     const prefix=entry+'g'+goal;
     const aim=s.routes[goal].goal;
@@ -30,14 +36,18 @@ cases.forEach((s,id)=>{
     function walk(cards){
       const r={...newRound(id,goal),cards};
       const key=pathKey(cards), left=2-cards.length;
-      const labels=cards.map(i=>reveal(r,i).fact);
+      const labels=cards.map(i=>reveal(r,i).label);
+      const advice=phase=>{
+        const step=guidance(s,d,r,phase);
+        return (step.lost?'目標已無法達成。還能做什麼？':'')+(step.text||deadline(s,r));
+      };
       const choices=[];
       for(let i=0;i<3;i++) {
         const x=reveal(r,i);
         if(available(s,r,i)){
           const q=key+'q'+i;
           const next=pathKey([...cards,i]);
-          choices.push([q,x.name+(x.first?' · 限時線索 · 限第一輪':''),x.hint]);
+          choices.push([q,x.name+(x.first?' · 限時線索 · 限第一輪':''),x.after===2?'只能查到謄錄時辰':x.hint]);
           const cost=cards.length?(x.afterCost?.[cards[0]]||x.cost):id?x.cost:firstCost(s,r,i);
           add(q,id,'翻牌前 · 剩 '+left+' 個查證點',x.name,[cost,goalOpen(s,r,cards)&&goalLoss(s,r,[...cards,i]),'確認後剩 '+(left-1)+' 個查證點。'].filter(Boolean),
             [[next+'read','確認查證，花 1 個查證點'],[key,'再想想']]);
@@ -55,14 +65,14 @@ cases.forEach((s,id)=>{
       }
       if(id){
         const [ask,a,b,correct,reason,answer]=d.questions[handCode(cards)];
-        const intro=cards.length?[]:lines(d.openings[opening].ancient);
+
         const state=id===1?(cards[0]===2?'城南暫緩，其餘照傳。':'各房已收到城南這一筆。'):'昨夜時辰　酉時 → 戌時 → 亥時';
         const proofs=cards.map(i=>s.sources[i].private?'私述已封存，不呈堂。':reveal(r,i).fact);
         add(key,id,d.setting+' · '+d.alias,'夜間查證 · 剩 '+left+' 個查證點',
-          [...intro,'目標　'+d.oldGoals[goal][0],deadline(s,r)],
-          [...choices,[key+'pre',cards.length?'帶現有證據赴會':'先聽問話'],...(!cards.length?[[entry+'oldGoals','更換目標']]:[])]);
+          ['目標　'+d.oldGoals[goal][0],advice('desk')],
+          [...choices,[key+'pre','預覽赴會'],...(!cards.length?[[entry+'oldGoals','更換目標']]:[])]);
         add(key+'pre',id,s.meeting,'準備赴會',[
-          ...(id===1&&!cards.length?['各房將收到城南這一筆。']:[]),...proofs,
+          ...(id===1&&!cards.length?['各房將收到城南這一筆。']:[]),...labels,advice('meeting'),
           left?'赴會將放棄剩下的 '+left+' 個查證點，之後無法再查。':'查證點已用完。'],
           [[key+'meet','確認赴會'],[key,'回到本案']]);
         add(key+'meet',id,s.meeting,ask,[state,...proofs],[a,b].map((text,i)=>[key+(i===correct?'fact':'err'),text]));
@@ -79,27 +89,28 @@ cases.forEach((s,id)=>{
           const back=[key+'now','換個說法'];
           if(gap){add(target,id,'尚未送出',rt.name,[rt.reply,gap],[back]);continue}
           const note=id===2&&secret?['公開只附變更單。交辦訊息另行封存。',...(opening?['私下先提醒前輩，專案經理稍後會找他。']:[])]:[];
-          const action=secret?'只交給'+person:id===1?claim===2?'只暫緩 S17':'在月會記錄更正':claim===2?'送交人資覆核':'把時間軸寫入會議紀錄';
+          const action=secret?'只交給'+person:id===1?claim===2?'只暫緩青禾百貨這筆':'在月會記錄更正':claim===2?'送交人資覆核':'把時間軸寫入會議紀錄';
           add(target,id,'送出前核對',rt.name,[rt.link||rt.reply,...files,...note,rt.risk],
             [...(secret?[[target+'blocked','發給全組']]:[]),[target+'sent',action],back]);
           if(secret)add(target+'blocked',id,'尚未送出','不能公開',['請只交給'+person+'。'],[[target,'重選收件人']]);
-          const result=id===1?['08:55 私送。09:10 首次公布為怡君 100%。09:30 月會依更正版確認。','月會紀錄已寫入更正。','只暫緩 S17，留待下週複核。']:
+          const result=id===1?['08:55 私送。09:10 首次公布為怡君 100%。09:30 月會依更正版確認。','月會紀錄已寫入更正。','只暫緩青禾百貨這筆，留待下週複核。']:
             ['20:00 上線，21:10 首次開單。相差 70 分鐘，事故原因待查。','密件僅交給專案經理。評核暫緩。','人資已收件，仍待覆核。'];
           add(target+'sent',id,'已送出',rt.name,[result[claim]],[[target+'old','看看另一邊']]);
           add(target+'old',id,'回望・'+s.office,ancient[0][0],['「'+ancient[0][1]+'」',ancient[1].join('')],[[target+'new','回到現代']]);
           add(target+'new',id,rt.when,rt.result,[...lines(modern),rt.after,'本局目標'+(claim===goal?'已達成':'未達成')+' · '+aim],[[entry,'同案再玩，重選目標'],[other,'換開場再玩']]);
         }
         const info=cards.map(i=>s.sources[i].private?'私下交辦訊息 · 僅供核實':recordFor(d,r,i).fact);
-        if(id===1)info.unshift('昨天 17:50 寄送紀錄 · '+(cards[0]===2?'略過 S17':'含 S17'));
+        if(id===1)info.unshift('昨天 17:50 寄送紀錄 · '+(cards[0]===2?'略過青禾百貨這筆':'含青禾百貨這筆'));
         if(!cards.length)info.push('尚無可引用的附件。');
+        info.unshift(advice('modern'));
         add(key+'now',id,id===1?'隔日 08:55 · 業務部':'週四 09:00 · 檢討會','回到現代，這句話你要怎麼說？',info,actions);
         return;
       }
-      add(key,id,['第一輪查證','最後一輪查證','整理證據'][cards.length]+' · '+s.office,'夜間查證 · 剩 '+left+' 個查證點',['目標　'+aim,deadline(s,r)],
-        [...choices,[key+'pre','預覽會議'],...(!cards.length?[[entry,'更換目標']]:[])]);
+      add(key,id,['第一輪查證','最後一輪查證','整理證據'][cards.length]+' · '+s.office,'夜間查證 · 剩 '+left+' 個查證點',[d.oldTitle,'目標　'+aim,advice('desk')],
+        [...choices,[key+'pre','預覽赴會'],...(!cards.length?[[entry+'oldGoals','更換目標']]:[])]);
       add(key+'pre',id,'會前預覽',s.meeting,[labels.length?'你有「'+labels.join('」與「')+'」。':'還沒有證據，仍可選擇先不下結論。',
-        left?'入會將放棄剩下的 '+left+' 個查證點，入會後無法再查。':'查證點已用完。'],
-        [[key+'meet',left?'放棄 '+left+' 個查證點，確認入會':'進入會議'],[key,'回到本案']]);
+        advice('meeting'),left?'赴會將放棄 '+left+' 個查證點，之後無法再查。':'查證點已用完。'],
+        [[key+'meet','確認赴會'],[key,'回到本案']]);
       const choicesAtMeeting=[];
       for(const claim of [0,3,1,2]){
         const rt=s.routes[claim];
@@ -107,7 +118,8 @@ cases.forEach((s,id)=>{
         const reply=rt?.reply||s.trap;
         const decision=(id?key:prefix)+'confirm'+claim;
         const target=key+'claim'+claim;
-        choicesAtMeeting.push([claim===2?decision:target,name,reply]);
+        if(claim===2||claim===guidance(s,d,r,'meeting').option)choicesAtMeeting.unshift([claim===2?decision:target,name,d.stances[claim]]);
+        else choicesAtMeeting.push([target,claim===3?'質疑具印人':'查看缺哪份 · '+name]);
         if(claim===2)continue;
         const restricted=cards.find(i=>s.sources[i].private);
         const result=objection(s,{...r,claim,selected:cards,sealed:[restricted]});
@@ -128,7 +140,7 @@ cases.forEach((s,id)=>{
           add(target,id,'確認證據與收件人',name,['「'+reply+'」',...hand],[...actions,...back]);
         }
       }
-      add(key+'meet',id,s.speaker+' · '+s.meeting,'選開場說法',['「'+s.challenge+'」','目標　'+aim],choicesAtMeeting);
+      add(key+'meet',id,s.speaker+' · '+s.meeting,'選開場說法',['「'+s.challenge+'」','目標　'+aim,advice('meeting')],choicesAtMeeting);
     }
     walk([]);
     if(!id)s.routes.forEach((rt,i)=>{
@@ -149,7 +161,7 @@ cases.forEach((s,id)=>{
           [[entry,'同案再玩，重選目標'],['home','換一個職位']]);
       }else{
         add(prefix+'reply'+i,id,s.speaker,rt.name,['「'+rt.answer+'」'],[[prefix+'end'+i,'回到現代，查看後續']]);
-        add(prefix+'end'+i,id,rt.when,rt.result,
+        add(prefix+'end'+i,id,rt.when,hr.final[i][1],
           [rt.after,...rt.chat.map((line,n)=>(n%2?'你':rt.contact||s.contact)+'　'+line),'本局目標'+(success?'已達成':'未達成')+' · '+aim,'下一局 · '+next.goal+'　'+next.tip],
           [[entry,'同案再玩，重選目標'],['home','換一個職位']]);
       }

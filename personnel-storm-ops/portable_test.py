@@ -6,10 +6,10 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'personnel-storm'
-out=Path(__file__).resolve().parent/'r5'/'evidence'
+out=Path(__file__).resolve().parent/'r6'/'evidence'
 out.mkdir(exist_ok=True,parents=True)
 paths=[
- (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'多了一道會簽'),(0,0,'02',2,'週五前補件'),
+ (0,0,'12',0,'三人移出名單'),(0,1,'01',1,'守口如瓶'),(0,0,'02',2,'還沒蓋下的章'),
  (1,0,'20',0,'業績悄悄改回'),(1,1,'01',1,'更正寫進紀錄'),(1,0,'21',2,'一筆業績待確認'),
  (2,0,'12',0,'紀錄補上 70 分鐘'),(2,1,'02',1,'前輩出面說明'),(2,0,'01',2,'書面說明已收件')]
 digest=hashlib.sha256((root/'index.html').read_bytes()).hexdigest()
@@ -45,6 +45,7 @@ def verify(b,url,w,h,mode):
             entry='case'+str(i)
             go(entry)
             prefix=entry+'g'+str(g)
+            for step in ("think","goals","portal"+str(g),"arrive"+str(g)):go(entry+step)
             go(prefix)
             key=prefix
             for card in cards:
