@@ -134,6 +134,7 @@ function show(view,html,light='study',song='night'){
   else help.removeAttribute('aria-label');
   app.innerHTML=html;
   sound.theme(song,r?.id||0);
+  /*PLAYTEST_SCENE*/
   scrollToScene();
 }
 function home(){
@@ -155,6 +156,7 @@ function welcome(){
 function start(id,g=0,replay=false,opening=0){
   s=stories[id];d=scenes[id];r=newRound(id,g);plan=null;folded=false;
   r.goalChosen=replay;r.opening=opening;
+  /*PLAYTEST_START*/
   sound.open();intro();
 }
 // Scroll-free cue sequence. Players can see previous messages, stop, or reveal all.

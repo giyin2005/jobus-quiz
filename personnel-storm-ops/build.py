@@ -4,7 +4,9 @@ from validate import check, check_scenes
 from base64 import b64encode
 import argparse, json, subprocess
 parser=argparse.ArgumentParser()
-parser.add_argument('--preview', type=Path)
+edition=parser.add_mutually_exclusive_group()
+edition.add_argument('--preview', type=Path)
+edition.add_argument('--friends', type=Path, help='build the offline friend playtest edition')
 args=parser.parse_args()
 here=Path(__file__).resolve().parent
 root=here.parent/'personnel-storm'
@@ -43,14 +45,27 @@ for key,name in [('STYLE','game.css'),('DATA','cases.json'),('SCENES','scenes.js
         value=json.dumps(values,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     if key=='RULES':
         value=value.split('if(typeof module')[0]
+    if key=='GAME':
+        hooks={
+            '/*PLAYTEST_START*/': 'trial.begin(r);',
+            '/*PLAYTEST_SCENE*/': 'trial.scene(view,r);'
+        }
+        for marker,hook in hooks.items():
+            value=value.replace('  '+marker+'\n', '  '+hook+'\n' if args.friends else '')
     html=html.replace('/*'+key+'*/',value)
+if args.friends:
+    stats='\n'.join((here/'friends'/name).read_text() for name in ['report.js','trial.js'])
+    html=html.replace("const stories=",stats+"\nconst stories=",1)
+    summary=(here/'friends/summary.html').read_text()
+    summary=summary.replace('/*REPORT_SCHEMA*/',(here/'friends/report.js').read_text())
+    args.friends.with_name('匿名統計彙整.html').write_text(summary)
 portable='' if args.preview else subprocess.check_output(['node',str(here/'portable.cjs')],encoding='utf8')
 html=html.replace('<!--PORTABLE-->',portable)
 art=here/'r1/compact' if args.preview else root/'art'
 for p in art.glob('*.webp'):
     html=html.replace('art/'+p.name,'data:image/webp;base64,'+b64encode(p.read_bytes()).decode())
 assert 'art/' not in html
-out=args.preview or root/'index.html'
+out=args.preview or args.friends or root/'index.html'
 if args.preview:
     html=html.replace('</style>', (here/'r1/frame.css').read_text()+'</style>', 1)
     html="\n".join(line.strip() for line in html.splitlines() if line.strip() and not line.strip().startswith("//"))
