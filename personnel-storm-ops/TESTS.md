@@ -1,3 +1,22 @@
+# V1.2-R7　穿越與交接試玩
+
+[動工前驗收條件](r7/ACCEPTANCE.md) · [單檔](../personnel-storm/index.html) · [查驗輸出](r7/evidence/)
+
+本機 Chromium 156 通過。單檔 SHA-256 `ed90ea3d9eb1d07b9abb8dd606641a04ef05edf2077f2d051b367e83b2bab327`。雲端 Chromium 限制直接開啟 file URL，改測斷網載入單檔內容及本機 HTTP。實體 iOS／Android 與無提示首玩待驗，真人樣本 0。
+
+| 驗收 | 結果 |
+|---|---|
+| [模擬觸控](r7/evidence/touch.txt) | 390 × 844，三案首局看完翻卡，業務和工程從結算換 B，略過動畫。五局均重看、用兩點完成目標並回首頁。 |
+| [略過與續讀](r7/evidence/skip.txt) | 320 × 568，五開場各兩個目標，10/10 靜音略過和快轉仍可回看，模擬宿主還原，逐句核對靜態閱讀版，字級調至 21 px 可按開始查證，空手赴會可完局。 |
+| 與 R6 同路核對 | [人資 7](r7/evidence/audit0.txt)、[業務 9](r7/evidence/audit1.txt)、[工程 9](r7/evidence/audit2.txt)，25 局的開場、目標、取證順序、路線、結果及達標判定均相同。 |
+| 路徑與相容性 | [人資 36](r7/evidence/matrix0.txt)、[業務 72](r7/evidence/matrix1.txt)、[工程 96](r7/evidence/matrix2.txt)，共 204 組。核對穿越身分、人物、任務與回看，古代查證維持分場。[窄版](r7/evidence/narrow.txt)與[嵌入版](r7/evidence/embed.txt)各 15 局。[舊進度](r7/evidence/compact.txt)、[邊界](r7/evidence/edges.txt)、[單檔與 HTTP](r7/evidence/portable.txt)均通過。 |
+
+從儲存庫根目錄執行 `python3 -B personnel-storm-ops/r7/touch.py` 與 `python3 -B personnel-storm-ops/r7/skip.py`，會更新 r7/evidence 的截圖。R6 的 audit 與 compact 等腳本會覆寫歷史證據，應在獨立副本重跑。
+
+翻卡 [現代](r7/evidence/hrA-flip1.png) → [古代](r7/evidence/hrA-flip2.png) → [人資交接](r7/evidence/hrA.png) · [業務 A](r7/evidence/salesA.png) · [業務 B](r7/evidence/salesB.png) · [工程 A](r7/evidence/engA.png) · [工程 B](r7/evidence/engB.png)
+
+---
+
 # V1.2-R6　離線遊戲與回歸結果
 
 - 採用證據：負責人確認四開場、人資案名與三案穿越查證優化。[反例和設計約束](r6/ACCEPTANCE.md)先於程式改動撰寫。實讀通用流程 7ac50e5b2f689070aa3ece90eb5c409ac2cd94ad。

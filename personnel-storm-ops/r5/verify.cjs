@@ -26,7 +26,15 @@
     click('thought','skip','goals');
     assert(o||visible('enter').disabled,'no preselection');
     click('goal:'+g,'enter','arrive','skip');
-    if(i){old(false);click('lines');old(false);click('dismiss')}
+    if(i){
+      // The bridge compares both periods. Keep checking the ancient dialogue separately.
+      const bridge=content().querySelector('.crossing');
+      assert(!modern.test(text().replace(bridge?.innerText||'','')),'ancient handoff');
+      click('lines');
+      const recap=content().querySelector('.recap');
+      assert(!modern.test(text().replace(recap?.innerText||'','')),'ancient transcript');
+      click('dismiss');
+    }
     click('desk');
     if(i){
       old(false);header('help');old(false);click('dismiss','goals');old(false);click('desk');

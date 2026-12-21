@@ -1,0 +1,15 @@
+RUN hr goal0
+PASS hr goal0 A 12 三個人的明天 True
+RUN hr goal1
+PASS hr goal1 A 01 守口如瓶 True
+RUN hr wrong0
+PASS hr wrong0 A 01 守口如瓶 False
+RUN hr wrong1
+PASS hr wrong1 A 12 三個人的明天 False
+RUN hr early0
+PASS hr early0 A - 還沒蓋下的章 False
+RUN hr early1
+PASS hr early1 A 0 還沒蓋下的章 False
+RUN hr blocked
+PASS hr blocked A 02 還沒蓋下的章 False
+PASS total hr 7 visible DOM controls

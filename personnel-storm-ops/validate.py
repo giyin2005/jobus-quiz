@@ -57,6 +57,9 @@ def check_scenes(scenes, cases):
             assert len(scene[key])==size
         assert len(scene['options'])==3 and len(scene['lostFirst'])==3
         assert all(scene['options'])
+        assert len(scene['tasks'])==2 and all(scene['tasks'])
+        for opening in scene['openings'] if index else [scene]:
+            assert isinstance(opening['crossing'],str) and opening['crossing'].strip()
         if index:
             assert len(scene['backNow'])==3 and all(scene['backNow']) and scene['reminder']
             for opening in scene['openings']:
@@ -65,7 +68,7 @@ def check_scenes(scenes, cases):
                 assert all('S17' not in t and 'R32' not in t for who,t in opening['chat'])
             if index==1:assert len(scene['notes'])==2
             assert len(scene['openings'])==2 and len(scene['endings'])==3
-            assert all(set(part)=={'chat','think','ancient'} for part in scene['openings'])
+            assert all(set(part)=={'chat','think','ancient','crossing'} for part in scene['openings'])
             assert all(set(part)=={'ancient','modern'} for part in scene['endings'])
             minimum={1:[(2,3),(2,5),(2,3)],2:[(2,2),(2,3),(2,3)]}
             assert len(scene['oldGoals'])==2 and len(scene['records'])==3
@@ -77,7 +80,8 @@ def check_scenes(scenes, cases):
             for chapter,(a,m) in zip(scene['endings'],minimum[index]):
                 assert len(chapter['ancient'])==a and len(chapter['modern'])==m
             for phase in scene['openings']+scene['endings']:
-                for lines in phase.values():
+                for key,lines in phase.items():
+                    if key=='crossing':continue
                     assert all(who and text for who,text in lines)
                 assert phase['ancient'] and (phase.get('chat') or phase.get('modern'))
             assert all(scene['goals'][i][0]==case['routes'][i]['goal'] for i in (0,1))
@@ -91,6 +95,7 @@ def check_scenes(scenes, cases):
         if not index: assert all(len(x)==3 for x in scene['modern'])
         if not index: assert all(2<=len(x)<=3 for x in scene['after'])
         if index==0:
+            assert all(who and text for who,text in scene['arrival'])
             t=scene['tomorrow']
             for part in ('court','hall','chat','morning'):
                 assert all(len(row)==3 and row[1] and row[2]>0 for row in t[part])

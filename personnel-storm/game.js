@@ -218,7 +218,7 @@ function thought(){
 }
 function goals(){
   const message=firstVisit() && !r.entered
-    ? (r.id===0?'今晚最多查兩份資料。明早，你要用證據說服尚書。':'最多查兩份資料。確認第一份證據前，可以換目標。')
+    ? (r.id===0?'今晚最多查兩份資料。明早開會，你要怎麼替三人說明？':'最多查兩份資料。確認第一份證據前，可以換目標。')
     : '確認第一份證據前，可以更換目標。';
   const old=r.entered;
   const choices=(old&&r.id?d.oldGoals:d.goals).map(([name,desc],i)=>{
@@ -250,15 +250,25 @@ function travel(){
   r.entered=true;
   sound.cue('portal');
   if(reduced.matches)return arrive();
-  show('travel','<div class="passage"><div class="token"><b>'+s.suit+'</b>'+d.alias+'</div>'+chip('時空交錯')+title(r.id?d.setting:s.office+' · 入夜')+btn('arrive','略過穿越','glass')+'</div>','study','night');
-  clock=setTimeout(()=>{arrive();persist()},1240);
+  const face=(pic,label)=>'<div class="cardFace">'+pos(pic)+'<b>'+label+'</b></div>';
+  show('travel','<div class="passage"><div class="token">'+face(rolePic(),s.role)+face(ancient(),d.alias)+
+    '</div>'+chip('時空交錯')+title(d.setting)+btn('arrive','略過動畫','glass')+'</div>','study','night');
+  clock=setTimeout(()=>{arrive();persist()},1800);
 }
 function arrive(){
-  if(r.id)return arriveChapter();
-  show('arrive',strip(d.setting+' · '+d.oldTitle)+stage(ancient(),'big')+storyRail(d.alias+' · 裁撤名冊','arrival'));
-  sequence(d.arrival.map((t,i)=>({who:i===1?s.speaker:d.alias,text:t,delay:Math.max(1900,780+t.length*100),
-    html:line(i===1?s.speaker:d.alias,t,i!==1,i===1?6:ancient()),
-    sound:i===1?'seal':'me'})),'desk','開始查證');
+  const role=(pic,name)=>'<div>'+pos(pic)+'<b>'+name+'</b></div>';
+  const bridge='<section class="crossing"><div class="identities">'+role(rolePic(),s.role)+
+    '<span aria-label="穿越成為">→</span>'+role(ancient(),d.alias)+'</div><p>'+crossingText()+'</p></section>';
+  const place=r.id?d.setting:d.setting+' · '+d.oldTitle;
+  const lines=r.id?openingStory().ancient:d.arrival;
+  show('arrive',strip(place)+bridge+storyRail(d.tasks[r.goal],'arrival'));
+  sequence(lines.map(([who,text],i)=>{
+    const mine=who==='我';
+    const name=mine?d.alias:who;
+    const delay=Math.max(2000,880+text.length*104);
+    return {who:name,text,html:line(name,text,mine,portrait(who,true)),
+      delay:i===0?delay+2500:delay,sound:r.id?'card':mine?'me':'seal'};
+  }),'desk','開始查證');
 }
 function sourceCard(i){
   const item=source(s,{...r,cards:plan||r.cards},i);
@@ -695,7 +705,11 @@ root.addEventListener('click',e=>{
 root.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&modalKey){e.preventDefault();closeDialog(true);persist()}
 });
-document.addEventListener('visibilitychange',()=>page==='echo'?echoTimer():schedule());
+document.addEventListener('visibilitychange',()=>{
+  if(page==='travel')return;
+  if(page==='echo')echoTimer();
+  else schedule();
+});
 window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
 $('#help').innerHTML=icon('help')+'怎麼玩';
 soundUI();home();restore(window.openai?.widgetState);

@@ -38,18 +38,17 @@ function portrait(who,old=false){
   return old?6:1;
 }
 function scenePlay(view,label,heading,lines,next,cta,options={}){
-  const {old=false,prop='',light=old?'study':'sun',song=old?'debate':'dawn',fx={},effect=''}=options;
+  const {prop='',fx={},effect=''}=options;
   const cast='<div class="players '+effect+'"><div class="guest"></div><div class="hero">'+
-    pos(old?ancient():rolePic())+'</div><i>'+s.suit+'</i></div>';
-  show(view,strip(label)+cast+prop+storyRail(heading,'drama'),light,song);
+    pos(rolePic())+'</div><i>'+s.suit+'</i></div>';
+  show(view,strip(label)+cast+prop+storyRail(heading,'drama'),'sun','dawn');
   const first=lines.find(([who])=>!who.startsWith('我'))?.[0];
   sequence(lines.map(([who,text],i)=>{
-    const mine=who.startsWith('我'), pic=portrait(who,old);
-    const name=old&&mine?d.alias:who;
-    return {who:name,text,html:line(name,text,mine,pic),delay:Math.max(1950,880+text.length*104),
-      sound:fx[i]??(old?'card':mine?'me':'ping'),draw(){
+    const mine=who.startsWith('我'), pic=portrait(who);
+    return {who,text,html:line(who,text,mine,pic),delay:Math.max(1950,880+text.length*104),
+      sound:fx[i]??(mine?'me':'ping'),draw(){
         const players=$('.players');
-        if(!mine||i===0)$('.guest').innerHTML=pos(mine?portrait(first,old):pic);
+        if(!mine||i===0)$('.guest').innerHTML=pos(mine?portrait(first):pic);
         players.dataset.side=mine?'right':'left';
         if(effect==='floor'){
           const after=who.includes('私訊');
@@ -77,9 +76,8 @@ function openChapter(){
 function inspectChapter(){
   innerThought(openingStory().think.map(row=>row[1]),d.reminder);
 }
-function arriveChapter(){
-  scenePlay('arrive',d.setting,d.alias+' · '+(sales()?'論功前夜':'問責前夜'),openingStory().ancient,'desk','開始查證',
-    {old:true,song:'night'});
+function crossingText(){
+  return r.id?openingStory().crossing:d.crossing;
 }
 function goalWarning(order){
   const loss=goalLoss(s,r,order);

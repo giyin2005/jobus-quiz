@@ -1,0 +1,19 @@
+156.0.8078.79 8b836ecd4dc4eb2c1192d2258a234ff62b5707d3731ad78a4d5d5b21de671cef
+156.0.8078.79 ed90ea3d9eb1d07b9abb8dd606641a04ef05edf2077f2d051b367e83b2bab327
+PASS original R5 HR unsupported presentation -> choose again, R5 engineering hand retained
+home [0, [], None, 44]
+intro [0, [], None, 44]
+goals [0, [], None, 44]
+arrival [0, [], None, 44]
+lost [0, [], 297.046875, 44]
+PASS additional lost choice -> tap recommended card 0
+intro [0, [], None, 44]
+goals [0, [], None, 44]
+arrival [0, [], None, 44]
+lost [0, [], 319.546875, 44]
+PASS additional lost choice -> tap recommended card 1
+intro [0, [], None, 44]
+goals [0, [], None, 44]
+arrival [0, [], None, 44]
+lost [0, [], 297.046875, 44]
+PASS additional lost choice -> tap recommended card 2

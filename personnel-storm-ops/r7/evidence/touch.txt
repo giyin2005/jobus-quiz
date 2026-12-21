@@ -1,0 +1,12 @@
+ed90ea3d9eb1d07b9abb8dd606641a04ef05edf2077f2d051b367e83b2bab327
+156.0.8078.79
+PASS hrA auto 核對辦案數，請尚書重審名冊 {'x': 158, 'y': 694.578125, 'width': 205, 'height': 49}
+PASS hrA touch to end, goal achieved
+PASS salesA auto 傳閱前查清功勞歸誰，及時更正 {'x': 158, 'y': 671.390625, 'width': 205, 'height': 49}
+PASS salesA touch to end, goal achieved
+PASS salesB skip 核對兩份簿冊，明日當眾訂正 {'x': 158, 'y': 694.578125, 'width': 205, 'height': 49}
+PASS salesB touch to end, goal achieved
+PASS engA auto 查清開閘與首次立文的先後 {'x': 158, 'y': 694.578125, 'width': 205, 'height': 49}
+PASS engA touch to end, goal achieved
+PASS engB skip 私下核對昨夜換板的交辦經過 {'x': 158, 'y': 694.578125, 'width': 205, 'height': 49}
+PASS engB touch to end, goal achieved

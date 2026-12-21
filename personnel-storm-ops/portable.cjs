@@ -24,8 +24,9 @@ cases.forEach((s,id)=>{
     d.goals.map(([name,desc],g)=>[entry+'portal'+g,name,desc]));
   for(let g=0;g<2;g++){
     add(entry+'portal'+g,id,s.role,d.goals[g][0],[d.goals[g][1]],[[entry+'arrive'+g,'翻開職務卡，穿越查證'],[entry+'goals','更換目標']]);
-    add(entry+'arrive'+g,id,d.setting,id?d.alias:d.oldTitle,id?lines(a.ancient).map(t=>t.replace(/^我　/,d.alias+'　')):
-      d.arrival.map((t,i)=>(i===1?s.speaker:d.alias)+'　'+t),[[entry+'g'+g,'開始查證']]);
+    const arrival=lines(id?a.ancient:d.arrival).map(t=>t.replace(/^我　/,d.alias+'　'));
+    add(entry+'arrive'+g,id,id?d.setting:d.setting+' · '+d.oldTitle,s.role+' → '+d.alias,
+      [id?a.crossing:d.crossing,d.tasks[g],...arrival],[[entry+'g'+g,'開始查證']]);
   }
   add(entry+'oldGoals',id,s.office,'更換目標',['確認第一份證據或赴會後便無法更換。'],(d.oldGoals||d.goals).map(([name,desc],g)=>[entry+'g'+g,name,desc]));
   for(let goal=0;goal<2;goal++){

@@ -28,7 +28,23 @@
     click('thought','skip','goals');
     assert(o||visible('enter').disabled,'no preselection');
     click('goal:'+g,'enter','arrive','skip');
-    if(i){old(false);click('lines');old(false);click('dismiss')}
+    // Only the transition narration and its replay may connect the two eras.
+    const bridge=content().querySelector('.crossing');
+    const narrative=bridge.querySelector('p').innerText;
+    const identity=bridge.querySelector('.identities').innerText.replace(/\s/g,'');
+    assert(identity===['人資專員→吏部官員','業務助理→掌簿人','新進工程師→見習匠師'][i],'identity');
+    assert(narrative.includes('職務卡')&&narrative.includes('醒'),'crossing');
+    const cue=[['小真'],['怡君','阿傑'],['研發主管','前輩']][i][o];
+    assert(narrative.includes(cue),'opening continuity');
+    const task=content().querySelector('.arrival .chapterTitle b').innerText;
+    const query=[['辦案數','造冊'],['傳閱前','當眾訂正'],['立文','私下核對']][i][g];
+    assert(task.includes(query),'handoff task');
+    if(i)assert(!modern.test(text().replace(bridge.innerText,'')),'ancient handoff');
+    click('lines');
+    const recap=content().querySelector('.recap').innerText;
+    assert(recap.includes(narrative)&&recap.includes(task),'replay crossing');
+    if(i)assert(!modern.test(text().replace(recap,'')),'ancient transcript');
+    click('dismiss');
     click('desk');
     if(i){
       old(false);header('help');old(false);click('dismiss','goals');old(false);click('desk');

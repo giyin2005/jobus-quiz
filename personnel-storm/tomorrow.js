@@ -24,9 +24,11 @@ function storyRail(label,kind=''){
 }
 function reviewLines(){
   if(!reel?.lines[0]?.text)return;
+  const context=page==='arrive'?'<div class="recap"><b>'+s.role+' → '+d.alias+'</b><p>'+
+    crossingText()+'</p><b>'+d.tasks[r.goal]+'</b></div>':'';
   const entries=reel.lines.slice(0,reel.at).map(n=>
     '<p>'+(n.who?'<b>'+n.who+'</b>　':'')+n.text+'</p>').join('');
-  dialog('transcript',r.id&&oldView()?s.office:caseTitle(),'回看對話','<div class="readback">'+entries+'</div>',btn('dismiss','繼續這一幕'));
+  dialog('transcript',r.id&&oldView()?s.office:caseTitle(),'回看對話','<div class="readback">'+context+entries+'</div>',btn('dismiss','繼續這一幕'));
 }
 function hearingWin(){
   show('resolve',strip('吏部大堂　／　早朝')+duo(6,ancient(4),'react small')+

@@ -1,0 +1,19 @@
+RUN sales a-goal0
+PASS sales a-goal0 A 20 業績悄悄改回 True
+RUN sales a-goal1
+PASS sales a-goal1 A 01 更正寫進紀錄 True
+RUN sales wrong0
+PASS sales wrong0 A 01 更正寫進紀錄 False
+RUN sales early0
+PASS sales early0 A - 一筆業績待確認 False
+RUN sales b-goal0
+PASS sales b-goal0 B 20 業績悄悄改回 True
+RUN sales b-goal1
+PASS sales b-goal1 B 10 更正寫進紀錄 True
+RUN sales wrong1
+PASS sales wrong1 B 20 業績悄悄改回 False
+RUN sales early1
+PASS sales early1 B 0 一筆業績待確認 False
+RUN sales blocked
+PASS sales blocked B 21 一筆業績待確認 False
+PASS total sales 9 visible DOM controls

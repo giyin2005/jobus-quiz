@@ -1,0 +1,19 @@
+RUN eng a-goal0
+PASS eng a-goal0 A 12 紀錄補上 70 分鐘 True
+RUN eng a-goal1
+PASS eng a-goal1 A 02 前輩出面說明 True
+RUN eng wrong0
+PASS eng wrong0 A 02 前輩出面說明 False
+RUN eng early0
+PASS eng early0 A - 書面說明已收件 False
+RUN eng b-goal0
+PASS eng b-goal0 B 21 紀錄補上 70 分鐘 True
+RUN eng b-goal1
+PASS eng b-goal1 B 20 前輩出面說明 True
+RUN eng wrong1
+PASS eng wrong1 B 12 紀錄補上 70 分鐘 False
+RUN eng early1
+PASS eng early1 B 0 書面說明已收件 False
+RUN eng blocked
+PASS eng blocked B 01 書面說明已收件 False
+PASS total eng 9 visible DOM controls
