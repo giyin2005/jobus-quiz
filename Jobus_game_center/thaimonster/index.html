@@ -31,6 +31,7 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid #ddd}
 .hand{flex:0!important;align-self:center;font-size:26px;animation:h 1s infinite}@keyframes h{50%{transform:translateX(5px)}}
 .k{display:inline-block;text-align:center;vertical-align:top;line-height:1.15;color:var(--a);font-size:19px}.k small{display:block;font-size:12px;color:var(--ink)}
 .opt{margin:5px 0;padding:6px 10px;font-size:16px}button:disabled{opacity:.55}
+.home{min-height:40px;padding:6px 14px;margin:0 0 6px;font-size:15px}
 .warn{background:#fff0b8;border-radius:12px;padding:8px 12px;font-size:14px}
 </style>
 </head>
@@ -73,6 +74,8 @@ function mon(i,cls,emoji){const c=COL[i],n=3+i%4;let h="";for(let k=0;k<n;k++)h+
  const eye=x=>`<circle cx="${x}" cy="85" r="${13+i%2*3}" fill="#fff"/><circle cx="${x+2}" cy="87" r="6" fill="#2b2150"/>`;
  return `<div class="mon ${cls||""}"><svg viewBox="0 0 200 180">${h}<ellipse cx="100" cy="105" rx="${62+i%3*7}" ry="${66-i%2*8}" fill="${c}"/>${i%5==4?eye(100):eye(77)+eye(123)}<path d="M80 122 Q100 ${136+i%3*6} 120 122" stroke="#2b2150" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="75" cy="170" rx="18" ry="9" fill="${c}"/><ellipse cx="125" cy="170" rx="18" ry="9" fill="${c}"/></svg><span class="prop">${emoji||""}</span></div>`}
 let player,seq=0;
+// 慢速：分段唸（手機語音常忽略速度值）。索引同 P
+const W=["สะ|หวัด|ดี","ขอบ|คุณ","ขอ|โทษ","ไม่|เป็น|ไร","เอา","ไม่|เอา","ได้|ไหม","เท่า|ไหร่","ไม่|เข้า|ใจ","พูด|ช้าๆ|หน่อย"];
 const HELP="請開音量、關閉靜音，再按一次聽。仍沒聲音，請到手機語音設定下載泰語。";
 function say(i,slow,text,done){
  const k=S.g+(i+1),my=++seq;let fin=false;
@@ -80,9 +83,12 @@ function say(i,slow,text,done){
  if(!text&&AUDIO[k]){player&&player.pause();player=new Audio(AUDIO[k]);player.playbackRate=slow?.7:1;player.play().then(()=>end(true)).catch(()=>end(false,"聲音沒有播出來。請再按一次聽。"));return}
  const sy=window.speechSynthesis;
  if(!sy){end(false,"這個瀏覽器不能播語音，請改用 Safari 或 Chrome。");return}
- sy.cancel();const u=new SpeechSynthesisUtterance(text||th(i));u.lang="th-TH";u.rate=slow?.55:.9;
+ sy.cancel();const parts=slow&&!text?[...W[i].split("|"),END[S.g][P[i][4]][0]]:[text||th(i)];
+ const make=t=>{const x=new SpeechSynthesisUtterance(t);x.lang="th-TH";x.rate=slow?.55:.9;return x};
+ const u=make(parts[0]);
  const vs=sy.getVoices(),v=vs.find(v=>/^th/i.test(v.lang));if(v)u.voice=v;
  const noTh=!v&&vs.length>0;
+ let n=0;const chain=x=>{x.onend=()=>setTimeout(()=>{if(my!==seq||++n>=parts.length)return;const y=make(parts[n]);if(v)y.voice=v;chain(y);sy.speak(y)},600)};chain(u);
  u.onstart=()=>noTh?end(false,"手機裡找不到泰語語音。"+HELP):end(true);
  u.onerror=e=>{if(!/interrupted|canceled/.test(e.error))end(false,"聲音播放失敗。"+HELP)};
  sy.speak(u);
@@ -106,7 +112,7 @@ function home(){const got=Object.keys(S.m).length,done=P.filter((_,i)=>st(i)&&st
  on("go",round);on("sw",start);on("rs",()=>{if(confirm("清除所有怪獸？")){S.m={};S.tut=false;save();home()}});
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>detail(+b.dataset.i))}
 
-function detail(i){const s=st(i);show(`<div class="card">${mon(i,"",s.e)}<h2>${P[i][0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p class="mut">${ruby(s.a)}</p>${local(i)}<div class="row"><button id="p">🔊 聽</button><button id="sl">🐢 慢速</button></div><button class="wide" id="b">放大泰文給對方看</button></div><button class="wide" id="h">回圖鑑</button>`);
+function detail(i){const s=st(i);show(`<button class="home">← 回首頁</button><div class="card">${mon(i,"",s.e)}<h2>${P[i][0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p class="mut">${ruby(s.a)}</p>${local(i)}<div class="row"><button id="p">🔊 聽</button><button id="sl">🐢 逐字慢速</button></div><button class="wide" id="b">放大泰文給對方看</button></div><button class="wide" id="h">回圖鑑</button>`);
  on("p",()=>say(i));on("sl",()=>say(i,true));on("b",()=>big(i));on("h",home)}
 
 let Q=[],total=0,again=0;
@@ -115,18 +121,21 @@ function round(){const ids=P.map((_,i)=>i);
  const old=ids.filter(st).sort((a,b)=>(st(b).miss-st(a).miss)||(st(a).lv-st(b).lv)||(st(a).t-st(b).t)).slice(0,fresh.length?5:8);
  Q=[...fresh.map(i=>({i,t:"hatch"})),...fresh.map(i=>({i,t:"call"})),...old.map(i=>({i,t:"call"}))];total=Q.length;again=0;next()}
 function next(){const q=Q.shift();if(!q)return end();q.t=="hatch"?hatch(q.i):call(q.i)}
-const head=()=>`<div class="bar"><i style="width:${(1-(Q.length+1)/(total+again))*100}%"></i></div>`;
+const goHome=()=>{seq++;window.speechSynthesis&&speechSynthesis.cancel();home()};
+document.addEventListener("click",e=>{if(e.target.closest(".home"))goHome()});
+const head=()=>`<button class="home">← 回首頁</button><div class="bar"><i style="width:${(1-(Q.length+1)/(total+again))*100}%"></i></div>`;
 
 function hatch(i){const p=P[i],tut=!S.tut;
- show(`${head()}<div class="card hc">${mon(i,"sil")}<h2>新怪獸：${p[0]}</h2><div class="mut">${p[1]}</div><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><div class="row">${tut?'<span class="hand">👉</span>':''}<button id="p">🔊 先聽</button><button id="sl">🐢 慢速</button></div><div id="warn"></div><button id="skip" hidden>聽不到聲音，仍要繼續</button></div>
+ show(`${head()}<div class="card hc">${mon(i,"sil")}<h2>新怪獸：${p[0]}</h2><div class="mut">${p[1]}</div><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><div class="row">${tut?'<span class="hand">👉</span>':''}<button id="p">🔊 先聽</button><button id="sl">🐢 逐字慢速</button></div><div id="warn"></div><button id="skip" hidden>聽不到聲音，仍要繼續</button></div>
  <div id="step" class="mut">① 按「先聽」　② 挑一個畫面</div>${p[5].map((o,k)=>`<button class="opt" data-k="${k}" disabled>${o[0]} ${ruby(o[1])}</button>`).join("")}
  <p class="mut">大字是諧音，下方是泰語音節。諧音只是接近，聲調看拼音符號：à 低、â 降、á 高、ǎ 升、無符號為中。</p>
  <input id="own" maxlength="40" placeholder="或寫你自己的聯想"><button class="wide" id="mine" disabled>用我的聯想</button><details><summary>本地人常這樣說</summary>${local(i)}</details>`);
  const unlock=()=>{app.querySelectorAll("[data-k],#mine").forEach(b=>b.disabled=false);const h=app.querySelector(".hand");h&&h.remove();const t=document.getElementById("step");t&&(t.textContent="② 挑一個最好記的畫面")};
- const heard=slow=>say(i,slow,null,ok=>{const k=document.getElementById("skip");if(!k)return;if(ok){k.hidden=true;document.getElementById("warn").className="";document.getElementById("warn").textContent="";unlock()}else k.hidden=false});
+ let waiting;
+ const heard=slow=>(waiting=waiting||setTimeout(()=>{const k=document.getElementById("skip"),o=app.querySelector("[data-k]");if(k&&o&&o.disabled&&document.getElementById("step").isConnected)k.hidden=false},3000),say(i,slow,null,ok=>{const k=document.getElementById("skip");if(!k)return;if(ok){k.hidden=true;document.getElementById("warn").className="";document.getElementById("warn").textContent="";unlock()}else k.hidden=false}));
  on("p",()=>heard(false));on("sl",()=>heard(true));on("skip",unlock);
  const born=(e,a)=>{S.m[i]={lv:1,e,a,t:Date.now(),miss:0};S.tut=true;save();
-  show(`${head()}<div class="card hc">${mon(i,"",e)}<h2>孵化成功！${p[0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p>${ruby(a)}</p><div class="row"><button id="p">🔊 再聽</button><button id="sl">🐢 慢速</button></div><div id="warn"></div></div><button class="ok wide" id="n">大聲唸一次，下一步</button>${local(i)}`);on("p",()=>say(i));on("sl",()=>say(i,true));say(i);on("n",next)};
+  show(`${head()}<div class="card hc">${mon(i,"",e)}<h2>孵化成功！${p[0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p>${ruby(a)}</p><div class="row"><button id="p">🔊 再聽</button><button id="sl">🐢 逐字慢速</button></div><div id="warn"></div></div><button class="ok wide" id="n">大聲唸一次，下一步</button>${local(i)}`);on("p",()=>say(i));on("sl",()=>say(i,true));say(i);on("n",next)};
  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>born(...p[5][+b.dataset.k]));
  on("mine",()=>{const v=document.getElementById("own").value.trim();v?born("✨",v):document.getElementById("own").focus()})}
 
@@ -136,7 +145,7 @@ function call(i){const p=P[i],s=st(i);let hint=0;const lv=Math.min(s.lv,4);
  let idle=setTimeout(()=>{const b=document.getElementById("hb");b&&b.classList.add("point")},3000);
  on("hb",()=>{hint++;const first=p[3].split(/[ -]/)[0];document.getElementById("hint").innerHTML=hint==1?s.e+" "+ruby(s.a):"開頭是 "+first+"…"});
  on("an",()=>{clearTimeout(idle);
-  show(`${head()}<div class="card hc">${mon(i,"",s.e)}<h2>${p[0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p class="mut">${ruby(s.a)}</p><div class="row"><button id="p">🔊 再聽</button><button id="sl">🐢 慢速</button></div><div id="warn"></div></div><div class="row"><button id="no">再來</button><button id="yes" class="ok">會了</button></div><details><summary>本地人常這樣說</summary>${local(i)}</details>`);
+  show(`${head()}<div class="card hc">${mon(i,"",s.e)}<h2>${p[0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p class="mut">${ruby(s.a)}</p><div class="row"><button id="p">🔊 再聽</button><button id="sl">🐢 逐字慢速</button></div><div id="warn"></div></div><div class="row"><button id="no">再來</button><button id="yes" class="ok">會了</button></div><details><summary>本地人常這樣說</summary>${local(i)}</details>`);
   say(i);on("p",()=>say(i));on("sl",()=>say(i,true));
   on("yes",()=>{if(!s.redo)s.lv=Math.min(4,s.lv+1);delete s.redo;s.miss=Math.max(0,s.miss-1);s.t=Date.now();save();next()});
   on("no",()=>{s.miss++;s.redo=1;s.lv=Math.max(1,s.lv-1);s.t=Date.now();save();Q.splice(2,0,{i,t:"call"});again++;next()})})}
