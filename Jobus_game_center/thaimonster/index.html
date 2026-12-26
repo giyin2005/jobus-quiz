@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>泰語怪獸圖鑑</title>
+<style>
+:root{--bg:#fff6e6;--ink:#2b2150;--card:#fff;--a:#ff6b4a;--b:#0f9d8a;--mut:#736b8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-size:17px;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:24px;margin:6px 0}h2{font-size:20px;margin:8px 0}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;padding:12px 16px;background:var(--card);box-shadow:0 2px 0 #0002;cursor:pointer;min-height:48px}
+.pri{background:var(--a);color:#fff;font-weight:700}.ok{background:var(--b);color:#fff;font-weight:700}
+.wide{display:block;width:100%;margin:10px 0}.row{display:flex;gap:10px;justify-content:center;margin:10px 0}.row>*{flex:1}
+.card{background:var(--card);border-radius:20px;padding:16px;text-align:center;margin:10px 0}
+.mon{position:relative;width:180px;height:170px;margin:0 auto}.mon svg{width:100%;height:100%}
+.prop{position:absolute;right:0;bottom:4px;font-size:54px}
+.sil{filter:brightness(0);opacity:.85}.sleep{filter:grayscale(1);opacity:.55}
+.th{font-size:30px;margin:4px 0}.ro{font-size:21px;font-weight:700}.mut{color:var(--mut);font-size:14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{padding:8px}.grid .mon{width:110px;height:104px}.grid .prop{font-size:32px}
+input{width:100%;padding:12px;border-radius:12px;border:2px solid #ddd}
+.point{outline:3px solid var(--a)}
+.big{position:fixed;inset:0;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;text-align:center;font-size:min(13vw,72px);padding:20px;z-index:9}
+.bar{height:8px;background:#0001;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--b)}
+.loc{background:#eef8f6;border-radius:12px;padding:10px;margin-top:10px;font-size:15px}.lt{font-size:22px}.lp{min-height:44px;padding:6px 12px;margin-top:6px}
+.hc{padding:8px;margin:6px 0}.hc .mon{width:80px;height:72px}.hc .prop{font-size:24px}.hc h2{margin:0;font-size:17px}.hc .th{font-size:24px;margin:0}.hc .ro{font-size:18px}.hc .row{margin:6px 0 0}
+.hand{flex:0!important;align-self:center;font-size:26px;animation:h 1s infinite}@keyframes h{50%{transform:translateX(5px)}}
+.k{display:inline-block;text-align:center;vertical-align:top;line-height:1.15;color:var(--a);font-size:19px}.k small{display:block;font-size:12px;color:var(--ink)}
+.opt{margin:5px 0;padding:6px 10px;font-size:16px}button:disabled{opacity:.55}
+.warn{background:#fff0b8;border-radius:12px;padding:8px 12px;font-size:14px}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+/* 之後放入錄好的音檔：AUDIO["m1"]="data:audio/mpeg;base64,..."（m=男, f=女） */
+const AUDIO={};
+// [中文, 情境, 泰文, 拼音, 語尾類型(s直述/q問句), 三個諧音畫面[emoji,文字]]
+const P=[
+["你好","走進店裡，店員對你微笑。","สวัสดี","sà-wàt-dii","s",[["🌸","「撒|sà」完花瓣「哇|wàt」一聲，「滴|dii」下眼淚"],["🎣","「撒|sà」網撈到「娃|wàt」娃「弟|dii」"],["💦","「灑|sà」水嚇得青「蛙|wàt」趴「地|dii」"]]],
+["謝謝","店員幫你把東西裝好了。","ขอบคุณ","khòp khun","s",[["👖","「扣|khòp」子很「睏|khun」"],["🎩","「闊|khòp」氣的「坤|khun」叔"],["🐛","「叩|khòp」頭謝「昆|khun」蟲"]]],
+["對不起／不好意思","你在商場不小心撞到人。","ขอโทษ","khǎw thôot","s",[["📝","「考|khǎw」試被抓「偷|thôot」看"],["🐨","「考|khǎw」拉「拖|thôot」著尾巴道歉"],["🍞","「烤|khǎw」焦的「吐|thôot」司認錯"]]],
+["沒關係","對方跟你道歉，你想說沒事。","ไม่เป็นไร","mâi pen rai","s",[["🍜","「賣|mâi」「扁|pen」食的說「來|rai」沒事"],["🖊️","「賣|mâi」「本|pen」子的招手「來|rai」"],["🌾","「麥|mâi」子「變|pen」「賴|rai」皮"]]],
+["要","店員問你要不要袋子，你要。","เอา","ao","s",[["🕳️","「凹|ao」洞怪伸手要"],["🐨","「澳|ao」洲無尾熊抱著不放"],["🍲","「熬|ao」湯鍋張大嘴"]]],
+["不要","路邊推銷，你不需要。","ไม่เอา","mâi ao","s",[["🧥","「賣|mâi」「襖|ao」的被搖手拒絕"],["🌾","「麥|mâi」子不肯「凹|ao」"],["🐱","「邁|mâi」步走的「傲|ao」嬌貓"]]],
+["可以嗎","你想拿起商品試試看。","ได้ไหม","dâi mǎi","q",[["👛","「帶|dâi」錢去「買|mǎi」"],["🛍️","「袋|dâi」子能「埋|mǎi」嗎"],["🌾","「呆|dâi」呆的「麥|mǎi」子舉手"]]],
+["多少錢","看中一件東西，想問價錢。","เท่าไหร่","thâo-rài","q",[["🐙","章魚「掏|thâo」出「來|rài」"],["🍑","「桃|thâo」子滾過「來|rài」"],["📦","「套|thâo」餐送「來|rài」"]]],
+["我聽不懂","對方講了一長串泰語。","ไม่เข้าใจ","mâi khâo jai","s",[["🍗","「賣|mâi」「烤|khâo」雞的住「宅|jai」"],["⛰️","「麥|mâi」子「靠|khâo」著山「寨|jai」"],["🎧","「邁|mâi」步「靠|khâo」近「摘|jai」耳機"]]],
+["請說慢一點","對方講太快了。","พูดช้าๆ หน่อย","phûut cháa cháa nòi","s",[["🦥","樹懶「鋪|phûut」開「茶|cháa」「茶|cháa」加「奶|nòi」"],["🐢","烏龜「撲|phûut」向「茶|cháa」「茶|cháa」和「奶|nòi」"],["🐌","「普|phûut」洱「茶|cháa」「茶|cháa」配「奶|nòi」"]]]
+];
+// 本地人常見說法 [泰文, 拼音, 說明]；沒列的照原句就很自然。索引同 P
+const L={0:["หวัดดี","wàt-dii","熟人之間常這樣縮短；對店員照原句就好。"],
+5:["ไม่เป็นไร","mâi pen rai","婉拒推銷時說「不用了」，比較柔和。"],
+6:["ได้มั้ย","dâi mái","口語多半這樣唸。"],
+8:["ฟังไม่ทัน","fang mâi than","對方講太快、沒跟上時常用。"]};
+function local(i){const l=L[i],m=S.g=="m"?'<br>男生的 ครับ 常唸成 คับ kháp。':'';
+ return `<div class="loc"><b>本地人常這樣說</b><br>${l?`<span class="lt">${l[0]}</span>　${l[1]}<br><span class="mut">${l[2]}</span> <button class="lp" data-l="${i}">🔊 聽聽看</button>`:'照原句就很自然。'}<span class="mut">${m}</span></div>`}
+const END={m:{s:["ครับ","khráp"],q:["ครับ","khráp"]},f:{s:["ค่ะ","khâ"],q:["คะ","khá"]}};
+const ruby=t=>esc(t).replace(/「([^|」]+)\|([^」]+)」/g,'<b class="k">$1<small>$2</small></b>');
+const COL=["#ff8a65","#4db6ac","#ba9cf0","#ffd54f","#81c784","#f48fb1","#64b5f6","#ffb74d","#a1887f","#90a4ae"];
+const KEY="thaimon-v1",DAY=864e5;
+let S={g:null,m:{},tut:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const th=i=>P[i][2]+" "+END[S.g][P[i][4]][0];
+const ro=i=>P[i][3]+" "+END[S.g][P[i][4]][1];
+function mon(i,cls,emoji){const c=COL[i],n=3+i%4;let h="";for(let k=0;k<n;k++)h+=`<circle cx="${55+k*90/(n-1)}" cy="${42-(k%2)*12}" r="${11+i%3*3}" fill="${c}"/>`;
+ const eye=x=>`<circle cx="${x}" cy="85" r="${13+i%2*3}" fill="#fff"/><circle cx="${x+2}" cy="87" r="6" fill="#2b2150"/>`;
+ return `<div class="mon ${cls||""}"><svg viewBox="0 0 200 180">${h}<ellipse cx="100" cy="105" rx="${62+i%3*7}" ry="${66-i%2*8}" fill="${c}"/>${i%5==4?eye(100):eye(77)+eye(123)}<path d="M80 122 Q100 ${136+i%3*6} 120 122" stroke="#2b2150" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="75" cy="170" rx="18" ry="9" fill="${c}"/><ellipse cx="125" cy="170" rx="18" ry="9" fill="${c}"/></svg><span class="prop">${emoji||""}</span></div>`}
+let player,seq=0;
+const HELP="請開音量、關閉靜音，再按一次聽。仍沒聲音，請到手機語音設定下載泰語。";
+function say(i,slow,text,done){
+ const k=S.g+(i+1),my=++seq;let fin=false;
+ const end=(ok,msg)=>{if(fin||my!==seq)return;fin=true;if(msg)warn(msg);done&&done(ok)};
+ if(!text&&AUDIO[k]){player&&player.pause();player=new Audio(AUDIO[k]);player.playbackRate=slow?.7:1;player.play().then(()=>end(true)).catch(()=>end(false,"聲音沒有播出來。請再按一次聽。"));return}
+ const sy=window.speechSynthesis;
+ if(!sy){end(false,"這個瀏覽器不能播語音，請改用 Safari 或 Chrome。");return}
+ sy.cancel();const u=new SpeechSynthesisUtterance(text||th(i));u.lang="th-TH";u.rate=slow?.55:.9;
+ const vs=sy.getVoices(),v=vs.find(v=>/^th/i.test(v.lang));if(v)u.voice=v;
+ const noTh=!v&&vs.length>0;
+ u.onstart=()=>noTh?end(false,"手機裡找不到泰語語音。"+HELP):end(true);
+ u.onerror=e=>{if(!/interrupted|canceled/.test(e.error))end(false,"聲音播放失敗。"+HELP)};
+ sy.speak(u);
+ setTimeout(()=>end(false,"沒有偵測到聲音播出。"+HELP),2500)}
+function warn(t){let w=document.getElementById("warn");if(w){w.textContent=t;w.className="warn"}}
+function on(id,f){const e=document.getElementById(id);if(e)e.onclick=f}
+function show(h){app.innerHTML=h;if(!document.getElementById("warn")){const w=document.createElement("div");w.id="warn";const c=app.querySelector(".card");c?c.appendChild(w):app.appendChild(w)}scrollTo(0,0);app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>say(+b.dataset.l,false,L[b.dataset.l][0]))}
+function big(i){const d=document.createElement("div");d.className="big";d.innerHTML=`<div>${th(i)}<div class="ro">${ro(i)}</div><div class="mut">點一下關閉</div></div>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+const st=i=>S.m[i];
+const asleep=i=>st(i)&&Date.now()-st(i).t>2*DAY;
+
+function start(){show(`<h1>泰語怪獸圖鑑</h1><div class="card">${mon(1,"","👋")}<p>聽一句泰語、挑一個好笑畫面養成怪獸。<br>之後看到怪獸就大聲喊出那句話。</p></div><p class="mut">要聽聲音：請開音量，iPhone 關閉靜音模式。</p><h2>你是誰？</h2><div class="row"><button class="pri" id="m">男生（句尾 khráp）</button><button class="pri" id="f">女生（句尾 khâ／khá）</button></div>`);
+ on("m",()=>{S.g="m";save();home()});on("f",()=>{S.g="f";save();home()})}
+
+function home(){const got=Object.keys(S.m).length,done=P.filter((_,i)=>st(i)&&st(i).lv>=4).length;
+ show(`<h1>第 1 關・基本萬用</h1><p class="mut">已孵化 ${got}／10，完全記住 ${done}／10</p><div class="bar"><i style="width:${P.reduce((a,_,i)=>a+(st(i)?st(i).lv:0),0)/40*100}%"></i></div>
+ <button class="pri wide" id="go">${got<10?"開始：養新怪獸，再看圖喊出泰語":"開始複習：看圖喊出泰語"}</button>
+ <p class="mut">「？」是還沒孵化的怪獸，按上面的開始就會出現。</p><div class="grid">${P.map((p,i)=>`<button data-i="${i}" ${st(i)?"":"disabled"}>${st(i)?mon(i,asleep(i)?"sleep":"",st(i).e):mon(i,"sil")}<div>${st(i)?p[0]+(asleep(i)?" 💤":" "+"★".repeat(st(i).lv-1))+'<div class="mut">'+ro(i)+"</div>":"？"}</div></button>`).join("")}</div>
+ <div class="row"><button id="sw">換男／女</button><button id="rs">重新開始</button></div>
+ <p class="mut">iPhone 請關閉靜音模式。諧音只幫助聯想，聲調以語音為準。</p>`);
+ on("go",round);on("sw",start);on("rs",()=>{if(confirm("清除所有怪獸？")){S.m={};S.tut=false;save();home()}});
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>detail(+b.dataset.i))}
+
+function detail(i){const s=st(i);show(`<div class="card">${mon(i,"",s.e)}<h2>${P[i][0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p class="mut">${ruby(s.a)}</p>${local(i)}<div class="row"><button id="p">🔊 聽</button><button id="sl">🐢 慢速</button></div><button class="wide" id="b">放大泰文給對方看</button></div><button class="wide" id="h">回圖鑑</button>`);
+ on("p",()=>say(i));on("sl",()=>say(i,true));on("b",()=>big(i));on("h",home)}
+
+let Q=[],total=0,again=0;
+function round(){const ids=P.map((_,i)=>i);
+ const fresh=ids.filter(i=>!st(i)).slice(0,3);
+ const old=ids.filter(st).sort((a,b)=>(st(b).miss-st(a).miss)||(st(a).lv-st(b).lv)||(st(a).t-st(b).t)).slice(0,fresh.length?5:8);
+ Q=[...fresh.map(i=>({i,t:"hatch"})),...fresh.map(i=>({i,t:"call"})),...old.map(i=>({i,t:"call"}))];total=Q.length;again=0;next()}
+function next(){const q=Q.shift();if(!q)return end();q.t=="hatch"?hatch(q.i):call(q.i)}
+const head=()=>`<div class="bar"><i style="width:${(1-(Q.length+1)/(total+again))*100}%"></i></div>`;
+
+function hatch(i){const p=P[i],tut=!S.tut;
+ show(`${head()}<div class="card hc">${mon(i,"sil")}<h2>新怪獸：${p[0]}</h2><div class="mut">${p[1]}</div><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><div class="row">${tut?'<span class="hand">👉</span>':''}<button id="p">🔊 先聽</button><button id="sl">🐢 慢速</button></div><div id="warn"></div><button id="skip" hidden>聽不到聲音，仍要繼續</button></div>
+ <div id="step" class="mut">① 按「先聽」　② 挑一個畫面</div>${p[5].map((o,k)=>`<button class="opt" data-k="${k}" disabled>${o[0]} ${ruby(o[1])}</button>`).join("")}
+ <p class="mut">大字是諧音，下方是泰語音節。諧音只是接近，聲調看拼音符號：à 低、â 降、á 高、ǎ 升、無符號為中。</p>
+ <input id="own" maxlength="40" placeholder="或寫你自己的聯想"><button class="wide" id="mine" disabled>用我的聯想</button><details><summary>本地人常這樣說</summary>${local(i)}</details>`);
+ const unlock=()=>{app.querySelectorAll("[data-k],#mine").forEach(b=>b.disabled=false);const h=app.querySelector(".hand");h&&h.remove();const t=document.getElementById("step");t&&(t.textContent="② 挑一個最好記的畫面")};
+ const heard=slow=>say(i,slow,null,ok=>{const k=document.getElementById("skip");if(!k)return;if(ok){k.hidden=true;document.getElementById("warn").className="";document.getElementById("warn").textContent="";unlock()}else k.hidden=false});
+ on("p",()=>heard(false));on("sl",()=>heard(true));on("skip",unlock);
+ const born=(e,a)=>{S.m[i]={lv:1,e,a,t:Date.now(),miss:0};S.tut=true;save();
+  show(`${head()}<div class="card hc">${mon(i,"",e)}<h2>孵化成功！${p[0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p>${ruby(a)}</p><div class="row"><button id="p">🔊 再聽</button><button id="sl">🐢 慢速</button></div><div id="warn"></div></div><button class="ok wide" id="n">大聲唸一次，下一步</button>${local(i)}`);on("p",()=>say(i));on("sl",()=>say(i,true));say(i);on("n",next)};
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>born(...p[5][+b.dataset.k]));
+ on("mine",()=>{const v=document.getElementById("own").value.trim();v?born("✨",v):document.getElementById("own").focus()})}
+
+function call(i){const p=P[i],s=st(i);let hint=0;const lv=Math.min(s.lv,4);
+ const face=lv==1?mon(i,"",s.e)+`<h2>${p[0]}</h2>`:lv==2?mon(i,"sil")+`<h2>${p[0]}</h2>`:`<p class="mut">只看情境</p><h2>${p[1]}</h2>`;
+ show(`${head()}<div class="card">${face}<p><b>用泰語大聲喊出來！</b></p><div id="hint" class="mut"></div></div><button id="hb" class="wide">卡住了，給提示</button><button id="an" class="pri wide">喊完了，聽答案</button>`);
+ let idle=setTimeout(()=>{const b=document.getElementById("hb");b&&b.classList.add("point")},3000);
+ on("hb",()=>{hint++;const first=p[3].split(/[ -]/)[0];document.getElementById("hint").innerHTML=hint==1?s.e+" "+ruby(s.a):"開頭是 "+first+"…"});
+ on("an",()=>{clearTimeout(idle);
+  show(`${head()}<div class="card hc">${mon(i,"",s.e)}<h2>${p[0]}</h2><div class="th">${th(i)}</div><div class="ro">${ro(i)}</div><p class="mut">${ruby(s.a)}</p><div class="row"><button id="p">🔊 再聽</button><button id="sl">🐢 慢速</button></div><div id="warn"></div></div><div class="row"><button id="no">再來</button><button id="yes" class="ok">會了</button></div><details><summary>本地人常這樣說</summary>${local(i)}</details>`);
+  say(i);on("p",()=>say(i));on("sl",()=>say(i,true));
+  on("yes",()=>{if(!s.redo)s.lv=Math.min(4,s.lv+1);delete s.redo;s.miss=Math.max(0,s.miss-1);s.t=Date.now();save();next()});
+  on("no",()=>{s.miss++;s.redo=1;s.lv=Math.max(1,s.lv-1);s.t=Date.now();save();Q.splice(2,0,{i,t:"call"});again++;next()})})}
+
+function end(){const weak=P.map((_,i)=>i).filter(i=>st(i)&&st(i).miss);
+ show(`<div class="card">${mon(3,"","🎉")}<h2>這一局完成！</h2><p>${weak.length?"下次先出現："+weak.map(i=>P[i][0]).join("、"):"這局沒有卡住的句子。"}</p></div><button class="pri wide" id="go">再一局</button><button class="wide" id="h">看圖鑑</button>`);on("go",round);on("h",home)}
+
+window.speechSynthesis&&speechSynthesis.getVoices();
+S.g?home():start();
+</script>
+</body>
+</html>
